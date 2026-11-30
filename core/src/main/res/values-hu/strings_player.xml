@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Eredeti (1:1)</string>
     <string name="player_zoom_force_16_9">16:9 kényszerítése</string>
     <string name="player_zoom_force_4_3">4:3 kényszerítése</string>
+    <string name="player_zoom_force_20_9">20:9 kényszerítése</string>
     <string name="player_mini_top_left">Bal felül</string>
     <string name="player_mini_top_center">Középen felül</string>
     <string name="player_mini_top_right">Jobb felül</string>
@@ -22,13 +23,14 @@
     <string name="player_timeshift_resume_title">Folytatod, ahol abbahagytad?</string>
     <string name="player_timeshift_resume_message">Ez a csatorna mentődött, amíg távol voltál.</string>
     <string name="player_previous_channel">Előző csatorna</string>
+    <string name="player_tool_sources">Források</string>
+    <string name="player_sources_none">Nem található másik változat ehhez a csatornához.</string>
+    <string name="player_next_channel_in_list">Következő csatorna</string>
+    <string name="player_previous_channel_in_list">Előző csatorna a listában</string>
     <string name="player_live_scrub_at"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g></string>
     <string name="player_tool_volume">Hangerő</string>
-    <!-- Translators: Label under the brightness button on the phone player's control bar, and the label on the slider a vertical swipe on the left of the picture shows. Keep this very short (14 characters maximum) — it sits inside a small button. -->
     <string name="player_tool_brightness">Fényerő</string>
-    <!-- Translators: Spoken label for the phone player's skip-backwards button, which jumps back by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_back">Ugrás vissza</string>
-    <!-- Translators: Spoken label for the phone player's skip-forwards button, which jumps forward by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_forward">Ugrás előre</string>
     <string name="player_tool_audio">Hang</string>
     <string name="player_tool_subtitles">Felirat</string>
@@ -55,6 +57,13 @@
     <string name="player_adjust">BEÁLLÍTÁS</string>
     <string name="player_search_subtitles">Keresés az OpenSubtitles-en</string>
     <string name="player_select_local_subtitle">Helyi feliratfájl kiválasztása</string>
+    <string name="player_subtitle_find_in_folder">Keresés mappában</string>
+    <string name="player_subtitle_folder_title">Feliratok a mappában</string>
+    <string name="player_subtitle_folder_choose">Feliratmappa kiválasztása</string>
+    <string name="player_subtitle_folder_change">Mappa módosítása</string>
+    <string name="player_subtitle_folder_empty">Ebben a mappában nincsenek feliratfájlok</string>
+    <string name="player_subtitle_folder_auto">Egyező felirat automatikus betöltése</string>
+    <string name="player_subtitle_folder_auto_description">Az a film vagy epizód, amelynek nincs saját felirata, az innen származó egyetlen, a nevével egyező fájlt kapja. Ha több egyezik, egyik sem töltődik be.</string>
     <string name="player_no_tracks">Nincs elérhető sáv.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · kép</string>
     <string name="player_av_sync">A/V-szinkron</string>
@@ -87,6 +96,7 @@
     <string name="player_time_remaining">−<xliff:g id="time">%1$s</xliff:g></string>
     <string name="player_switch_exo">Átváltva ExoPlayerre</string>
     <string name="player_switch_mpv">Átváltva MPV-re</string>
+    <string name="player_smoothness_hint">Ez a csatorna képkockákat ejt el. Ha a lejátszót MPV-re váltod, simábban futhat.</string>
     <string name="player_error_image_subtitle_audio">A képalapú feliratok nem érhetők el ennek a videónak a hangformátumához.</string>
     <string name="player_error_both_engines_exo_first">A lejátszás mindkét videómotorral meghiúsult (előbb ExoPlayer, majd mpv). Lehet, hogy a fájl sérült, vagy olyan formátumot használ, amelyet ez a tévé nem tud lejátszani.</string>
     <string name="player_error_both_engines_mpv_first">A lejátszás mindkét videómotorral meghiúsult (mpv és ExoPlayer). Lehet, hogy a fájl sérült, vagy olyan formátumot használ, amelyet ez a tévé nem tud lejátszani. (<xliff:g id="error">%1$s</xliff:g>)</string>
@@ -99,8 +109,6 @@
     <string name="player_error_image_format">A képalapú feliratok nem érhetők el ennek a fájlnak a formátumához.</string>
     <string name="player_error_image_show">A képalapú feliratokat nem sikerült megjeleníteni ehhez a fájlhoz.</string>
     <string name="player_external_could_not_open">Ezt az adatfolyamot nem sikerült megnyitni.</string>
-    <string name="player_external_play_with">Lejátszás ezzel</string>
-    <string name="player_external_play_with_item">„<xliff:g id="channel">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g>” lejátszása ezzel…</string>
     <string name="player_external_not_found">Nem található külső lejátszó — telepítsd a VLC-t vagy az MX Playert.</string>
     <string name="player_error_audio_no_video">A hang szól, de a képet nem sikerült megjeleníteni ezen az eszközön.</string>
     <string name="player_error_file_corrupt">Ennek a videónak a fájlja hibás vagy sérült, ezért nem játszható le.</string>
@@ -108,8 +116,10 @@
     <string name="player_error_decoder_busy">Ennek a tévének a videódekódere le van terhelve. Próbáld újra egy pillanat múlva.</string>
     <string name="player_error_no_internet">Nincs internetkapcsolat. Ellenőrizd a hálózatot, és próbáld újra.</string>
     <string name="player_error_stream_unavailable">Ezt az adatfolyamot nem sikerült lejátszani. Lehet, hogy a forrás offline, vagy nem támogatott formátumot használ. <xliff:g id="hint">%1$s</xliff:g></string>
+    <string name="player_error_account_in_use">Ez a fiók már lejátszik egy másik eszközön vagy alkalmazásban. Állítsa le ott, majd nyomja meg az Újra gombot.</string>
     <string name="player_error_mpv_open_decode">Az mpv nem tudta megnyitni vagy dekódolni ezt a fájlt.</string>
     <string name="player_error_mpv_stream_never_started">Az adatfolyam több próbálkozás után sem indult el az mpv-ben.</string>
+    <string name="player_error_fairplay">Ezt az adatfolyamot Apple FairPlay védi, amelyet az Android-eszközök nem tudnak lejátszani. A lista Apple-eszközökre készült.</string>
     <string name="player_error_surround">Ez a hangkimenet nem támogatja a térhangzást — átváltás sztereóra.</string>
     <string name="player_error_hardware_fallback">Ennek az adatfolyamnak a formátumát nem sikerült hardveresen dekódolni ezen a tévén, ezért a szoftveres dekódolás vette át, amely a(z) <xliff:g id="resolution">%1$s</xliff:g> felbontással már nem bír a tévé túlterhelése nélkül. Más 4K-s tartalmak továbbra is gond nélkül működhetnek; az okot ennek az adatfolyamnak a formátuma jelenti.</string>
     <string name="player_error_hardware_disabled">A hardveres dekódolás ki van kapcsolva — a szoftveres dekódolás nem bír a(z) <xliff:g id="resolution">%1$s</xliff:g> felbontású videóval. Kapcsold be a Beállítások → Videolejátszó menüben.</string>
@@ -269,12 +279,13 @@
     <string name="player_subtitles_search_language_description">A találatok között csak az ezen a nyelven elérhető feliratok jelennek meg. Az eredményeknél továbbra is megnyomhatod az „Összes nyelv” gombot a keresés összes találatához.</string>
     <string name="player_subtitles_language_not_set">Nincs beállítva</string>
     <string name="player_frame_rate_prompt_title">Ennél a csatornánál akadozhat a kép</string>
-    <string name="player_frame_rate_prompt_description">A lejátszás <xliff:g id="fps">%1$d</xliff:g> fps sebességgel fut, miközben a tévéd <xliff:g id="current_hz">%2$d</xliff:g> Hz-en jár, így a tévé nem tudja egyenletesen megjeleníteni ezeket a képkockákat — a mozgás enyhén rángatottnak tűnik.\n\nAz automatikus képkockasebesség lejátszás közben <xliff:g id="target_hz">%3$d</xliff:g> Hz-re váltja a tévédet, utána pedig visszaállítja. Egyes tévéknél a képernyő rövid időre elsötétül a váltáskor; a funkciót a Beállítások → Videolejátszó menüben bármikor kikapcsolhatod.</string>
+    <string name="player_frame_rate_prompt_description">A lejátszás <xliff:g id="fps">%1$d</xliff:g> fps sebességgel fut, miközben a tévéd <xliff:g id="current_hz">%2$d</xliff:g> Hz-en jár, így a tévé nem tudja egyenletesen megjeleníteni ezeket a képkockákat — a mozgás enyhén rángatottnak tűnik.\n\nAz automatikus képkockasebesség lejátszás közben <xliff:g id="target_hz">%3$d</xliff:g> Hz-re váltja a tévédet, utána pedig visszaállítja. Egyes tévéknél a képernyő rövid időre elsötétül a váltáskor; a funkciót a Beállítások → Kép → Képkockasebesség menüben bármikor kikapcsolhatod.</string>
     <string name="player_frame_rate_turn_on">Bekapcsolás</string>
     <string name="player_reason_live_fallback">Az élő lejátszás tartalék megoldásra váltott</string>
     <string name="player_reason_live_no_fallback">Az élő lejátszás meghiúsult — nincs több tartalék megoldás</string>
     <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> Újrapróbálkozás <xliff:g id="seconds">%3$d</xliff:g> mp múlva.</string>
     <string name="player_provider_busy">A szolgáltató túlterhelt.</string>
+    <string name="player_reconnecting">Az adás megszakadt. Újracsatlakozás…</string>
     <string name="player_error_data_saver">Az adatforgalom-csökkentés be van kapcsolva, ezért a mobiladaton való lejátszás ki van kapcsolva. Csatlakozz Wi-Fihez, vagy kapcsold ki a beállításokban.</string>
     <string name="player_sleep_timer">Elalvási időzítő</string>
     <string name="player_sleep_timer_end_of_programme">A műsor vége</string>
@@ -315,4 +326,17 @@
     <string name="player_trailer_blocked_title">Ez az előzetes nem játszható le az OwnTV-ben</string>
     <string name="player_trailer_blocked_body">A tulajdonosa csak a YouTube-on engedi a lejátszást.</string>
     <string name="player_trailer_open_youtube">Megnyitás a YouTube-on</string>
+    <string name="player_lock_screen">Képernyő zárolása</string>
+    <string name="player_hold_to_unlock">Tartsa lenyomva a feloldáshoz</string>
+    <string name="player_skip_intro">Intró kihagyása</string>
+    <string name="player_skip_recap">Összefoglaló kihagyása</string>
+    <string name="player_skip_credits">Stáblista kihagyása</string>
+    <string name="player_skip_preview">Előzetes kihagyása</string>
+    <string name="player_skipped_intro">Intró kihagyva</string>
+    <string name="player_skipped_recap">Összefoglaló kihagyva</string>
+    <string name="player_skipped_credits">Stáblista kihagyva</string>
+    <string name="player_skipped_preview">Előzetes kihagyva</string>
+    <string name="player_watch_credits">Stáblista megtekintése</string>
+    <string name="player_keep_credits">Nyomjon meg egy gombot a stáblista megtekintéséhez</string>
+    <string name="player_keep_credits_mobile">Koppintson a stáblista megtekintéséhez</string>
 </resources>

@@ -18,9 +18,7 @@
     <string name="settings_movies_keep_watching_description">Vis kort for å fortsette filmer i hovedraden.</string>
     <string name="settings_series_keep_watching">Serier i Fortsett å se</string>
     <string name="settings_series_keep_watching_description">Vis kort for å fortsette episoder i hovedraden.</string>
-    <!-- Translators: Toggle label for playing the highlighted Home item's video in the hero row. -->
     <string name="settings_hero_preview">Spill av video i hovedraden</string>
-    <!-- Translators: Description of the hero-row video preview toggle. -->
     <string name="settings_hero_preview_description">Videoen til det markerte elementet spilles av etter et øyeblikk. Slå av for å spare strøm og minne mens du blar på startskjermen.</string>
     <string name="settings_android_tv_home">Android TV-startskjerm</string>
     <string name="settings_android_tv_home_description">Vis Fortsett å se og nylige direktekanaler på TV-ens startskjerm.</string>
@@ -30,11 +28,8 @@
     <string name="settings_done_check">Ferdig ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">Skjult</string>
-    <string name="settings_nav_dynamic_description">Dynamisk — ikonene tilpasser seg innholdet i den aktive spillelisten. Startskjerm og Innstillinger vises alltid.</string>
-    <string name="settings_nav_static_description">Statisk — velg manuelt hvilke ikoner som vises nedenfor.</string>
     <string name="settings_static">Statisk</string>
     <string name="settings_dynamic">Dynamisk</string>
-    <string name="settings_http_proxy">HTTP-proxy</string>
     <string name="settings_use_proxy">Bruk proxy</string>
     <string name="settings_proxy_description">Send all OwnTV-trafikk og avspilling gjennom en HTTP-proxy.</string>
     <string name="settings_host">Vert</string>
@@ -75,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">Langt trykk</string>
     <string name="settings_remote_shortcuts_unknown_button">Fjernkontrollknapp %1$d</string>
     <string name="settings_remote_shortcuts_help">• Som standard blar CH+/CH− og tilbake/frem i lister; hold for første eller siste element.\n• Korte og lange trykk kan tilordnes separat.\n• Hopp til siste er deaktivert i svært store «Alle»-lister.\n• Langt trykk på Tilbake fokuserer alltid på Spilles nå og kan ikke endres.\n• Vanligvis tilordnbare knapper er rød/grønn/gul/blå, tall, CH+/CH− og spol tilbake/fremover.\n• Tilbake, D-pad, OK, volum, Hjem og strøm er beskyttet.\n• Tallgenveier virker under blaing; i fullskjerm har kanalinntasting prioritet.</string>
+    <string name="settings_player_buttons">Spillerknapper</string>
+    <string name="settings_player_hold_ok">Hold OK i spilleren</string>
+    <string name="settings_player_hold_ok_description">Hva et langt trykk på OK åpner mens kontrollene er skjult</string>
+    <string name="settings_help_player_hold_ok">Hold OK inne i direktespilleren i fullskjerm med kontrollene skjult for å åpne kanallisten, guiden eller programinfo. Av lar OK være som før. Mens dette er på, virker et kort OK når du slipper. Filmer og episoder beholder vanlig OK.</string>
+    <string name="settings_player_short_ok">OK når kontrollene er skjult</string>
+    <string name="settings_player_short_ok_description">Hva et kort trykk på OK gjør i spilleren i fullskjerm</string>
+    <string name="settings_help_player_short_ok">Et kort trykk på OK i spilleren i fullskjerm viser kontrollene. Velg Kanalliste eller Guide for å åpne den i stedet på direktekanaler; alle andre knapper spilleren ikke bruker, viser fortsatt kontrollene. Filmer og episoder viser alltid kontrollene.</string>
+    <string name="settings_player_swap_channel_keys">Bytt kanal opp/ned</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ og Opp går til forrige kanal</string>
+    <string name="settings_help_player_swap_channel_keys">Vanligvis går CH+ og Opp til neste kanal og CH− og Ned til forrige. Slå på for å bytte dem mens du ser, i fullskjerm og i minispilleren. Lister du blar i, endres ikke.</string>
+    <string name="settings_player_number_keys_tune">Talltaster bytter kanal</string>
+    <string name="settings_player_number_keys_tune_description">Skriv et kanalnummer i direktespilleren</string>
+    <string name="settings_help_player_number_keys_tune">Skriv et kanalnummer på fjernkontrollen i direktespilleren i fullskjerm for å hoppe til den kanalen. Slå av for å holde talltastene frie til fjernkontrollsnarveiene dine. Å skrive et nummer krever også at Kanalnumre er på i innstillingene for Direkte-TV.</string>
+    <string name="settings_player_dpad_up_down">D-pad opp/ned</string>
+    <string name="settings_player_dpad_up_down_description">Hva Opp og Ned gjør i direktespilleren</string>
+    <string name="settings_help_player_dpad_up_down">I direktespilleren i fullskjerm bytter Opp og Ned kanal. Velg Kontroller og nylig sett for å vise kontrollene med Ned og åpne kanalene du nylig har sett med Opp, eller Av, slik at ingen av knappene gjør noe. CH+ og CH− bytter alltid kanal.</string>
+    <string name="settings_player_dpad_zap">Bytt kanal</string>
+    <string name="settings_player_dpad_controls_history">Kontroller og nylig sett</string>
+    <string name="settings_player_ok_channel_list">Kanalliste</string>
+    <string name="settings_player_ok_guide">Guide</string>
+    <string name="settings_player_ok_programme_info">Programinfo</string>
+    <string name="settings_player_ok_show_controls">Vis kontroller</string>
     <string name="settings_remote_button_channel_up">Kanal +</string>
     <string name="settings_remote_button_channel_down">Kanal −</string>
     <string name="settings_remote_button_rewind">Spol tilbake</string>
@@ -96,14 +113,14 @@
     <string name="settings_remote_action_page_last">Bla mot siste elementer</string>
     <string name="settings_remote_action_jump_first">Gå til første element</string>
     <string name="settings_remote_action_jump_last">Gå til siste element</string>
+    <string name="settings_remote_action_toggle_favorite">Legg til eller fjern favoritt</string>
+    <string name="settings_remote_action_record_or_download">Ta opp eller last ned</string>
     <string name="settings_large_skips_warning">Store hopp går forbi korte lister og kan oppleves rykkete på enklere TV-er.</string>
     <string name="settings_weather">Vær</string>
     <string name="settings_show_weather">Vis været</string>
     <string name="settings_show_weather_description">Vis gjeldende vær på topplinjen.</string>
     <string name="settings_custom_location">Egendefinert sted</string>
     <string name="settings_custom_location_description">Overstyr byen som brukes for været. La feltet stå tomt for automatisk registrering, eller angi en by (f.eks. London) eller «breddegrad,lengdegrad» (f.eks. 51.5,-0.12). Dette er nyttig med VPN, der automatisk registrering finner serverens by.</string>
-    <string name="settings_use_device_location">Bruk posisjonen til denne enheten</string>
-    <string name="settings_use_device_location_description">Været følger der telefonen er. Slå av for å skrive inn en by selv.</string>
     <string name="settings_temperature_unit">Temperaturenhet</string>
     <string name="settings_temperature_description">Vis temperaturen i Celsius eller Fahrenheit.</string>
     <string name="settings_auto">Automatisk</string>
@@ -123,6 +140,7 @@
     <string name="settings_allowance_minute">Minutt</string>
     <string name="settings_allowance_hour">Time</string>
     <string name="settings_allowance_day">Dag</string>
+    <string name="settings_allowance_unlimited">Ingen daglig grense</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> igjen</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> igjen</item>
@@ -165,10 +183,9 @@
     <string name="settings_quick_live_preview">Direkteforhåndsvisning</string>
     <string name="settings_quick_preview_sound">Lyd i forhåndsvisning</string>
     <string name="settings_quick_channel_numbers">Kanalnumre</string>
-    <string name="settings_quick_hdr">HDR (bare mpv)</string>
+    <string name="settings_quick_prefer_sdr">Foretrekk SDR</string>
     <string name="settings_quick_autoplay">Automatisk avspilling</string>
     <string name="settings_quick_check_update">Se etter oppdatering</string>
-    <string name="settings_search_hint">Søk i innstillinger…</string>
     <string name="settings_language">Språk</string>
     <string name="settings_language_description">Visningsspråk for appen</string>
     <string name="settings_language_system_default">Systemstandard</string>
@@ -183,15 +200,12 @@
     <string name="settings_epg_sources_nav_description">Legg til XMLTV-kilder for programoversikten</string>
     <string name="settings_customize">Tilpass kategorier og elementer</string>
     <string name="settings_customize_nav_description">Skjul og vis elementer, gi kategorier nytt navn og endre rekkefølgen</string>
-    <string name="settings_sidebar_description_root">Tilpass sideikonene automatisk til spillelisten, eller skjul bestemte ikoner</string>
     <string name="settings_ch_paging">Fjernkontrollsnarveier</string>
     <string name="settings_ch_paging_description">Tilordne ledige knapper til navigasjon, avspilling og blaing. Viktige navigasjonsknapper forblir beskyttet.</string>
-    <!-- Translators: Settings navigation label for the long-press content menus. -->
     <string name="settings_content_menus_title">Menyer ved langt trykk</string>
-    <!-- Translators: Description of the long-press content menus settings. -->
-    <string name="settings_content_menus_description">Endre rekkefølgen på handlingene i menyene for kanaler, filmer, serier og episoder</string>
-    <!-- Translators: Hint shown above the list when arranging a long-press menu. -->
-    <string name="settings_content_menus_hint">Hold inne OK på en handling for å plukke den opp, og flytt den så opp og ned. Trykk OK igjen for å slippe den.</string>
+    <string name="settings_content_menus_description">Endre rekkefølgen på eller skjul handlingene i menyene for kanaler, filmer, serier og episoder</string>
+    <string name="settings_content_menus_hint">Trykk OK på en handling for å vise eller skjule den. Hold inne OK for å plukke den opp, flytt den opp og ned, og trykk OK igjen for å slippe den.</string>
+    <string name="settings_content_menus_note">Noen handlinger vises bare der de passer.</string>
     <string name="settings_browsing_lists">Blaing og lister</string>
     <string name="settings_browsing_description">Husk den siste kategorien og det siste elementet i Direkte-TV, filmer og serier</string>
     <string name="settings_home_root">Startskjerm</string>
@@ -199,7 +213,6 @@
     <string name="settings_metadata_root_description">Plakater, handlingsbeskrivelser, skuespillere og vurderinger for filmer og serier</string>
     <string name="settings_download_folder">Nedlastingsmappe</string>
     <string name="settings_backup_restore">Sikkerhetskopiering og gjenoppretting</string>
-    <string name="settings_backup_restore_description">Eksporter eller gjenopprett profiler og kilder</string>
     <string name="settings_clear_history">Tøm seerhistorikken</string>
     <string name="settings_appearance_group">Utseende</string>
     <string name="settings_theme">Tema</string>
@@ -215,25 +228,26 @@
     <string name="settings_focus_width_thick">Tykk</string>
     <string name="settings_focus_width_extra">Ekstra tykk</string>
     <string name="settings_focus_highlight_sample">Fokusert</string>
-    <string name="settings_glass_effect">Glasseffekt</string>
-    <string name="settings_glass_description">Gjennomsiktige, frostede paneler, bakgrunnsbilde og transparens</string>
     <string name="settings_ui_zoom">Zoom i brukergrensesnittet</string>
     <string name="settings_ui_zoom_description">Skaler hele grensesnittet</string>
     <string name="settings_animations">Animasjoner</string>
     <string name="settings_animations_description">Slå bevegelser i grensesnittet av eller på — Av føles raskere på enklere TV-bokser</string>
-    <string name="settings_animations_description_mobile">Slå bevegelser i grensesnittet av eller på — Av føles raskere på eldre telefoner og nettbrett</string>
     <string name="settings_weather_description_root">Værbrikke på topplinjen: vis eller skjul den, angi et egendefinert sted og velg Celsius eller Fahrenheit.</string>
     <string name="settings_playback_group">Avspilling</string>
     <string name="settings_live_preview_description">Spill av en kanal automatisk når du fokuserer på den</string>
     <string name="settings_preview_audio">Lyd i forhåndsvisning</string>
     <string name="settings_preview_audio_description">Spill av lyd i direkteforhåndsvisningen</string>
+    <string name="settings_preview_on_ok">OK viser forhåndsvisning først</string>
+    <string name="settings_preview_on_ok_description">OK spiller kanalen i forhåndsvisningen, et nytt OK åpner den i fullskjerm</string>
     <string name="settings_mini_player_root">Miniavspiller</string>
     <string name="settings_mini_player_root_description">Størrelse og plassering for den forankrede miniavspilleren</string>
-    <string name="settings_hdr_description">Bruk HDR-utdata når videoen og TV-en støtter det. Bare mpv: ExoPlayer-motoren støtter ikke denne innstillingen og sender alltid strømmens HDR uendret videre.</string>
-    <string name="settings_hdr_description_mobile">Bruk HDR-utdata når videoen og skjermen støtter det. Bare mpv: ExoPlayer-motoren støtter ikke denne innstillingen og sender alltid strømmens HDR uendret videre.</string>
-    <string name="settings_auto_frame_rate">Automatisk bildefrekvens</string>
-    <string name="settings_auto_frame_rate_description">Tilpass TV-ens oppdateringsfrekvens til videoen (24/25/50/60 bilder/s) i fullskjerm for Direkte-TV og VOD, og gjenopprett den når du avslutter. Slå av hvis TV-en eller mottakeren utfører et støyende HDMI-håndtrykk ved hvert kanalbytte.</string>
-    <string name="settings_auto_frame_rate_description_mobile">Tilpass skjermens oppdateringsfrekvens til videoen (24/25/50/60 bilder/s) i fullskjerm for Direkte-TV og VOD, og gjenopprett den når du avslutter. Slå av hvis skjermen flimrer eller blir mørk når en video starter.</string>
+    <string name="settings_pip_on_leave">Bilde-i-bilde når du forlater appen</string>
+    <string name="settings_pip_on_leave_description">Videoen fortsetter i et lite vindu når du trykker på Hjem</string>
+    <string name="settings_prefer_sdr_description">Når en strøm har både et SDR- og et HDR-bilde, spilles SDR av: for en TV der HDR ser blek eller for mørk ut. En strøm med bare HDR forblir HDR. Bare ExoPlayer.</string>
+    <string name="settings_auto_frame_rate_films">Automatisk bildefrekvens for filmer og serier</string>
+    <string name="settings_auto_frame_rate_films_description">Tilpass TV-ens oppdateringsfrekvens til filmen eller episoden (24/25/50/60 bilder/s) i fullskjerm, og gjenopprett den når du avslutter.</string>
+    <string name="settings_auto_frame_rate_live">Automatisk bildefrekvens for Direkte-TV</string>
+    <string name="settings_auto_frame_rate_live_description">Tilpass TV-ens oppdateringsfrekvens til kanalen (25/50/60 bilder/s) i fullskjerm, og gjenopprett den når du avslutter. Slå av hvis TV-en eller mottakeren utfører et støyende HDMI-håndtrykk ved hvert kanalbytte.</string>
     <string name="settings_afr_pause">Pause under skjermbytte</string>
     <string name="settings_afr_pause_description">Bare filmer. Når TV-en må synkronisere på nytt til en ny skjermmodus, venter filmen så lenge, slik at begynnelsen ikke går tapt i det svarte bildet. Et sømløst bytte pauser aldri.</string>
     <string name="settings_afr_resolution">Tilpass oppløsning</string>
@@ -242,7 +256,10 @@
     <string name="settings_surround_description_mobile">Dekod Dolby/DTS til surroundlyd (5.1/7.1) for en ekte 5.1/7.1-mottaker koblet til denne enheten. La dette være AV for den innebygde høyttaleren, hodetelefoner eller en stereolydplanke — flerkanalslyd kan føre til at lyden henger etter bildet. Hvis synkroniseringen forskyves, finjusterer du den i avspillerens meny Lyd → A/V-synkronisering.</string>
     <string name="settings_audio_passthrough">Dolby- og DTS-passthrough</string>
     <string name="settings_audio_passthrough_description">På: Dolby og DTS sendes udekodet til TV-en, lydplanken eller receiveren når den sier at den kan spille dem av (ExoPlayer). Av: appen dekoder dem, fortsatt som surround der Surroundlyd tillater det. mpv dekoder alltid. Brukes ikke mens Nattmodus eller Volumutjevning er på.</string>
-    <string name="settings_audio_passthrough_description_mobile">På: Dolby og DTS sendes udekodet til en tilkoblet TV eller receiver når den sier at den kan spille dem av (ExoPlayer). Av: appen dekoder dem, fortsatt som surround der Surroundlyd tillater det. mpv dekoder alltid. Brukes ikke mens Nattmodus eller Volumutjevning er på.</string>
+    <string name="settings_ffmpeg_audio">FFmpeg-lyd for ExoPlayer</string>
+    <string name="settings_ffmpeg_audio_description">På: ExoPlayer kan også dekode lyd som enheten ikke har dekoder for, for eksempel DTS, TrueHD eller MP2. Enhetens egne dekodere kommer fortsatt først. Av: ExoPlayer bruker bare enhetens dekodere. mpv dekoder alltid med FFmpeg. En endring starter OwnTV på nytt.</string>
+    <string name="settings_line_ffmpeg_audio">For lyd enheten ikke kan dekode</string>
+    <string name="settings_ffmpeg_audio_restart_message">Lyddekoderen byttes når OwnTV har startet på nytt.</string>
     <string name="settings_night_mode">Nattmodus</string>
     <string name="settings_night_mode_description">Demper høye scener og løfter stille dialog, for å se med lavt volum.</string>
     <string name="settings_volume_leveling">Volumutjevning</string>
@@ -253,7 +270,6 @@
     <string name="settings_mobile_data_quality_description">På en forbindelse med datamåling spilles høyst denne kvaliteten av. Av: det samme som på Wi-Fi.</string>
     <string name="settings_tunneled_playback">Tunnelert avspilling (eksperimentell)</string>
     <string name="settings_tunneled_playback_description">Direkte-TV på ExoPlayer: TV-ens egen maskinvare holder bilde og lyd sammen, med mindre arbeid for prosessoren. Virker bare på noen TV-er og slår seg av selv hvis en kanal feiler med den. Lydsynkronisering kan ikke justeres mens den er på.</string>
-    <string name="settings_tunneled_playback_description_mobile">Direkte-TV på ExoPlayer: enhetens egen maskinvare holder bilde og lyd sammen, med mindre arbeid for prosessoren. Virker bare på noen enheter og slår seg av selv hvis en kanal feiler med den. Lydsynkronisering kan ikke justeres mens den er på.</string>
     <string name="settings_tunneled_playback_failed">Slått av etter at en kanal feilet med den på denne enheten.</string>
     <string name="settings_autoplay_next">Spill av neste episode automatisk</string>
     <string name="settings_autoplay_next_description">Når en episode slutter, starter neste automatisk — og fortsetter inn i neste sesong. Arkiv fortsetter også til neste program.</string>
@@ -264,13 +280,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">Ingen kanaler med arkiv er tilgjengelige i denne spillelisten</string>
     <string name="settings_device">Enhet</string>
-    <string name="settings_video_player">Innstillinger for videoavspiller</string>
-    <string name="settings_video_player_description">Dekoder, undertekster, synkronisering</string>
     <string name="settings_playback_error_log">Feillogg</string>
     <string name="settings_playback_speed">Avspillingshastighet</string>
     <string name="settings_player_zoom">Avspillerzoom</string>
-    <string name="settings_playback_error_description">Krasj og avspillingsfeil — detaljer du kan lese eller rapportere</string>
-    <string name="settings_network_group">Nettverk</string>
     <string name="settings_app_group">App</string>
     <string name="settings_app_startup">Oppstart av appen</string>
     <string name="settings_app_startup_description">Hva OwnTV åpner ved oppstart</string>
@@ -278,13 +290,20 @@
     <string name="settings_check_updates_description">Hent den nyeste versjonen fra GitHub Releases</string>
     <string name="settings_update_startup">Se etter oppdateringer ved oppstart</string>
     <string name="settings_update_startup_description">Se etter en ny versjon når appen åpnes</string>
+    <string name="settings_auto_start_boot">Start automatisk ved påslag</string>
+    <string name="settings_auto_start_boot_description">Åpne OwnTV når TV-en slås på</string>
+    <string name="settings_auto_start_wake">Start automatisk ved oppvåkning</string>
+    <string name="settings_auto_start_wake_description">Åpne OwnTV når TV-en våkner fra hvilemodus</string>
+    <string name="settings_auto_start_needs_overlay">Krever «Vis over andre apper»</string>
     <string name="settings_about">Om</string>
-    <string name="settings_about_description">Versjon, lisens og prosjektinformasjon</string>
     <string name="settings_live_latency">Direkteforsinkelse</string>
     <string name="settings_no_settings_match">Ingen innstillinger samsvarer med «<xliff:g id="query">%1$s</xliff:g>»</string>
+    <string name="settings_search_empty_hint">Skriv navnet på en innstilling</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">Startskjerm</string>
     <string name="settings_startup_last_channel">Siste kanal</string>
+    <string name="settings_startup_last_channel_guide">Siste kanal · Programoversikt</string>
+    <string name="settings_startup_last_channel_live">Siste kanal · Direkte-TV</string>
     <string name="settings_startup_favorites">Direkte · Favoritter</string>
     <string name="settings_startup_specific_channel">Bestemt kanal</string>
     <string name="settings_startup_channel_unavailable">Oppstartskanalen er ikke tilgjengelig. Hjem ble åpnet.</string>
@@ -301,11 +320,8 @@
     <string name="settings_color_picker">Fargevelger</string>
     <string name="settings_use_color">Bruk denne fargen</string>
     <string name="settings_about_version">Versjon <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="settings_about_description_full_mobile">Din egen IPTV-avspiller for Android — en gratis app med åpen kildekode som bare er en avspiller. Den leverer ingen kanaler eller noe innhold. Du bruker dine egne kilder som du har lovlig tilgang til.</string>
-    <string name="settings_about_license">© 2026 OwnTV · GPLv3-lisens</string>
     <string name="settings_join_telegram">Bli med på Telegram</string>
     <string name="settings_telegram_qr">QR-kode for Telegram-gruppen</string>
-    <string name="settings_telegram_scan">Skann QR-koden for å bli med fra telefonen, eller åpne lenken ovenfor.</string>
     <string name="settings_contributions">Bidrag, feilrapporter og stjerner er velkomne på GitHub.</string>
     <string name="settings_playback_error_description_full">Det siste krasjet og de nyeste avspillingsfeilene (nyeste først). Ta med disse detaljene når du rapporterer et problem.</string>
     <string name="settings_loading">Laster inn…</string>
@@ -313,15 +329,8 @@
     <string name="settings_live">Direkte</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">Tøm loggen</string>
-    <string name="settings_browsing_title">Blaing og lister</string>
     <string name="settings_browsing_description_full">Hva Direkte-TV, filmer og serier går tilbake til når du kommer tilbake.</string>
-    <string name="settings_glass_surfaces">Glassflater</string>
-    <string name="settings_glass_surfaces_description">Velg hvilke deler av appen som skal vises som glass. Hvis alle flater slås av, slås glasseffekten av.</string>
-    <string name="settings_all_surfaces_on">Alle flater: På</string>
-    <string name="settings_all_surfaces_off">Alle flater: Av</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>: <xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">Hvor mye som skinner gjennom panelene (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Høyere verdi gir mer ugjennomsiktige paneler.</string>
-    <string name="settings_catchup_description">Hvordan tidsstempler for arkiv sendes. Bruk enhetens tidssone, eller angi forskyvningen som leverandørens server forventer.</string>
+    <string name="settings_catchup_timezone_description">Hvordan tidsstempler for arkiv sendes. Automatisk bruker tidssonen leverandørens server oppgir, eller enhetens hvis den ikke oppgir noen. Du kan også velge Enhet eller angi forskyvningen selv.</string>
     <string name="settings_manual">Manuelt</string>
     <string name="settings_theme_dark">Mørkt</string>
     <string name="settings_theme_light">Lyst</string>
@@ -344,34 +353,16 @@
     <string name="settings_group_summary_appearance">Tema, aksent, glass, bevegelse og tekststørrelse</string>
     <string name="settings_group_summary_layout">Sidepanel, paneler, lister og startskjermen</string>
     <string name="settings_group_summary_content_metadata">Navn, bilder og teksttjenester</string>
-    <string name="settings_group_summary_playback">Videospilleren og feilloggen</string>
-    <!-- Translators: Video player settings: name of the section holding volume, audio language and surround settings. -->
     <string name="settings_vp_section_sound">Lyd</string>
-    <!-- Translators: Video player settings: one-line summary under the "Subtitles" section name. -->
-    <string name="settings_vp_section_subtitles_summary">Størrelse, farge, plassering</string>
-    <!-- Translators: Video player settings: one-line summary under the "Diagnostics" section name. -->
-    <string name="settings_vp_section_diagnostics_summary">Detaljerte spillerlogger</string>
     <string name="settings_vp_cat_player">Avspiller</string>
-    <string name="settings_vp_cat_player_summary">Hvilken avspiller, per spilleliste, eksterne apper</string>
     <string name="settings_vp_cat_picture">Bilde</string>
-    <string name="settings_vp_cat_picture_summary">Dekoder, HDR, kvalitet, zoom</string>
     <string name="settings_vp_cat_frame_rate">Bildefrekvens</string>
     <string name="settings_vp_cat_frame_rate_summary">Tilpass skjermen til videoen</string>
     <string name="settings_vp_cat_streaming">Strømming</string>
-    <string name="settings_vp_cat_streaming_summary">Buffer, tidsavbrudd, nye tilkoblinger</string>
-    <string name="settings_vp_cat_live_summary">Kanalnumre, pause og spoling tilbake</string>
     <string name="settings_vp_cat_live_tuning">Direkte-innstilling</string>
-    <string name="settings_vp_cat_live_tuning_summary">Forsinkelse, forhåndsbuffer, starttid</string>
-    <string name="settings_vp_cat_controls">Kontroller</string>
-    <string name="settings_vp_cat_controls_summary">Hopp- og tilbakespolingstrinn</string>
     <string name="settings_vp_cat_multiview">Multiview og miniavspiller</string>
     <string name="settings_vp_cat_multiview_summary_mobile">Flere direktekanaler samtidig</string>
-    <string name="settings_vp_cat_sound_summary">Volum, surround, nattmodus, synkronisering</string>
     <string name="settings_vp_cat_languages">Språk og undertekster</string>
-    <string name="settings_vp_cat_languages_summary">Lyd- og undertekstspråk, undertekststil</string>
-    <string name="settings_vp_cat_resume">Gjenoppta og autoavspilling</string>
-    <string name="settings_vp_cat_resume_summary">Hvor den starter, neste episode</string>
-    <string name="settings_group_summary_network">Proxy og DNS for strømmetilkoblinger</string>
     <string name="settings_group_summary_app">Språk, oppstart, oppdateringer og appinfo</string>
     <string name="settings_group_quick">Hurtig</string>
     <string name="settings_group_summary_quick">Bryterne du bruker mest</string>
@@ -383,7 +374,6 @@
     <string name="settings_search_keywords_epg">XMLTV programoversikt kilde program</string>
     <string name="settings_search_keywords_logos">kanal logo ikon XMLTV programoversikt picon spilleliste</string>
     <string name="settings_search_keywords_customize">skjul vis gi nytt navn endre rekkefølge kategorier</string>
-    <string name="settings_search_keywords_sidebar">sidelinje ikoner dynamisk statisk skjul vis tilpass spilleliste</string>
     <string name="settings_search_keywords_ch">kanal opp ned hopp side liste kategori kanal</string>
     <string name="settings_search_keywords_browsing">husk posisjon rull kategori siste element direkte filmer serier tilbakestill topp</string>
     <string name="settings_search_keywords_home">rader hovedrad endre rekkefølge filtrer</string>
@@ -400,7 +390,7 @@
     <string name="settings_search_keywords_audio">volum høyt lavt leppesynk forsinkelse lydspor språk</string>
     <string name="settings_search_keywords_channel_numbers">kanal nummer direkte innstilling skriv sifre tastatur numerisk kanalbytte LCN</string>
     <string name="settings_search_keywords_mini">forankret PiP miniavspiller størrelse plassering skala prosent hjørne flytt</string>
-    <string name="settings_search_keywords_hdr">HDR høyt dynamisk område utdata</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr standard dynamisk område blekt mørkt bilde</string>
     <string name="settings_search_keywords_afr">AFR oppdateringsfrekvens Hz hakking 24bilder/s 25bilder/s 50Hz 60Hz visningsmodus tilpass</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 mottaker lyd</string>
     <string name="settings_search_keywords_autoplay">automatisk avspilling serier sesong</string>
@@ -414,6 +404,7 @@
     <string name="settings_search_keywords_startup">start åpne landingsside</string>
     <string name="settings_search_keywords_updates">GitHub utgivelse versjon</string>
     <string name="settings_search_keywords_update_auto">automatisk oppdatering ny versjon</string>
+    <string name="settings_search_keywords_auto_start">oppstart påslag oppvåkning hvilemodus standby automatisk åpne</string>
     <string name="settings_language_default">Standard (engelsk)</string>
     <string name="settings_language_device">Enhetsspråk</string>
     <string name="settings_language_arabic">Arabisk</string>
@@ -459,7 +450,8 @@
     <string name="settings_language_vietnamese">Vietnamesisk</string>
     <string name="settings_hardware_decoding">Maskinvaredekoding</string>
     <string name="settings_hardware_decoding_description">Bruk TV-ens maskinvaredekoder. Slå av hvis enkelte strømmer hakker eller viser bildefeil.</string>
-    <string name="settings_hardware_decoding_description_mobile">Bruk enhetens maskinvaredekoder. Slå av hvis enkelte strømmer hakker eller viser bildefeil.</string>
+    <string name="settings_software_decode_above_1080p">Programvaredekoding over 1080p</string>
+    <string name="settings_software_decode_above_1080p_description">Spiller av 4K og annen video over 1080p i programvare når TV-ens maskinvaredekoder er slått av eller svikter. Krever en rask prosessor: på de fleste TV-er hakker det.</string>
     <string name="settings_movies_series_player">Avspiller for filmer og serier</string>
     <string name="settings_live_tv_player">Avspiller for direkte-TV</string>
     <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>, deretter <xliff:g id="second">%2$s</xliff:g></string>
@@ -469,37 +461,21 @@
     <string name="settings_external_player">Ekstern avspiller</string>
     <string name="settings_default_zoom">Standardzoom</string>
     <string name="settings_default_zoom_description">Bildeformat/zoom som brukes når avspillingen starter.</string>
-    <!-- Translators: Setting label for the volume level playback starts at. -->
     <string name="settings_default_volume">Standardlydstyrke</string>
-    <!-- Translators: Description of the default volume setting. -->
     <string name="settings_default_volume_description">Lydstyrke som brukes når avspillingen starter. Over 100 %% forsterkes strømmer med lav lyd.</string>
-    <!-- Translators: Settings-row title for forgetting the zoom saved for individual items. -->
     <string name="settings_reset_saved_zoom">Tilbakestill lagret zoom</string>
-    <!-- Translators: Description of the reset-saved-zoom setting row. -->
     <string name="settings_reset_saved_zoom_description">Når du endrer zoom i avspilleren, lagres det for den kanalen, filmen eller episoden. Tilbakestilling gjør at alt følger standardzoom igjen.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm">Tilbakestille lagret zoom?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm_description">Alle kanaler, filmer og episoder går tilbake til standardzoom. Lagrede lydstyrker beholdes. Du kan når som helst stille inn en enkelt av dem igjen fra avspilleren.</string>
-    <!-- Translators: Settings-row title for forgetting the volume saved for individual items. -->
     <string name="settings_reset_saved_volume">Tilbakestill lagret lydstyrke</string>
-    <!-- Translators: Description of the reset-saved-volume setting row. -->
     <string name="settings_reset_saved_volume_description">Når du endrer lydstyrken i avspilleren, lagres den for den kanalen, filmen eller episoden. Tilbakestilling gjør at alt følger standardlydstyrken igjen.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm">Tilbakestille lagret lydstyrke?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm_description">Alle kanaler, filmer og episoder går tilbake til standardlydstyrken. Lagrede zoominnstillinger beholdes. Du kan når som helst stille inn en enkelt av dem igjen fra avspilleren.</string>
-    <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">Tilbakestill lagret A/V-synkronisering</string>
-    <!-- Translators: Description of the reset-saved-audio-sync row. -->
     <string name="settings_reset_saved_audio_delay_description">Når du velger «Husk denne forsinkelsen» i avspilleren, lagres lydsynkroniseringen for den kanalen, filmen eller episoden. Tilbakestilling gjør at alt følger innstillingen ovenfor igjen.</string>
-    <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">Tilbakestille lagret A/V-synkronisering?</string>
-    <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">Hver kanal, film og episode går tilbake til lydsynkroniseringen ovenfor. Lagret zoom og lydstyrke beholdes. Du kan alltid stille inn en enkelt på nytt fra avspilleren.</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">Spolesteg</string>
-    <!-- Translators: Description of the seek step setting. -->
     <string name="settings_seek_step_description">Hvor langt spol bakover og fremover hopper i en film eller episode.</string>
     <string name="settings_vod_buffer">Filmbuffer</string>
     <string name="settings_vod_buffer_description">Hvor langt frem filmer, episoder og catch-up lastes inn. Auto bruker det som passer denne enheten. En lengre buffer tåler en dårlig tilkobling bedre; enhetens minne setter fortsatt grensen, så en film med høy bithastighet kan romme mindre enn valgt.</string>
@@ -508,9 +484,7 @@
     <string name="settings_vod_reconnects">Tilkoblingsforsøk</string>
     <string name="settings_vod_reconnects_description">Hvor mange ganger en film eller episode som mister tilkoblingen, åpnes igjen der den stoppet før en feil vises. Ett minutt med stabil avspilling gir forsøkene tilbake.</string>
     <string name="settings_vod_network_auto">Auto</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps inside a live channel's archive. -->
     <string name="settings_live_rewind_step">Spolesteg for direkte</string>
-    <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">Hvor langt tilbake- og fremoverspoling flytter på en direktekanal: i catch-up-arkivet, eller i kopien lagret av Pause og spol tilbake i direkte-TV.</string>
     <string name="settings_resume_playback">Fortsett avspillingen</string>
     <string name="settings_resume_playback_description">Hva som skal gjøres når en film eller episode har en lagret posisjon.</string>
@@ -541,12 +515,15 @@
     <string name="settings_preferred_audio_language">Foretrukket lydspråk</string>
     <string name="settings_audio_sync">Lydsynkronisering</string>
     <string name="settings_audio_sync_description">Forskyv lyden fremover eller bakover for å få den til å samsvare med videoen. Virker i begge avspillerne (mpv og ExoPlayer).</string>
+    <string name="settings_output_audio_delay">Forsinkelse for denne utgangen</string>
+    <string name="settings_output_audio_delay_description">Legges til «Lydsynkronisering» og lagres separat for hver utgang: HDMI, en lydplanke via HDMI ARC, Bluetooth, de innebygde høyttalerne, hodetelefoner. Still den inn mens du lytter via utgangen den gjelder.</string>
+    <string name="settings_audio_output_speaker">Innebygde høyttalere</string>
+    <string name="settings_audio_output_other">Hodetelefoner eller USB</string>
     <string name="settings_live_tv">Direkte-TV</string>
     <string name="settings_live_latency_description">Hvor nær direktesendingen avspillingen skal være. Lavere betyr nærmere direkte, men en mindre buffer, slik at svake strømmer kan hakke eller koble til på nytt oftere. Gjelder den neste kanalen du åpner.</string>
     <string name="settings_live_latency_bitrate_note">På en kanal med svært høy bitrate – særlig 4K – kan bufferen romme kortere tid enn du har bedt om, fordi det finnes en grense for hvor mye video som kan holdes i minnet samtidig.</string>
     <string name="settings_channel_numbers">Kanalnumre</string>
     <string name="settings_channel_numbers_description">Vis leverandørens kanalnummer ved siden av navnet i Direkte-TV-listen, kanallisteoverlegget og avspilleren – og skriv inn et nummer på fjernkontrollen under avspilling i fullskjerm for å gå rett til den kanalen (OK bytter med én gang, Tilbake avbryter). Når dette er av, skjules alle numre, og talltastene ignoreres. Ingenting går tapt, og numrene gjenopprettes når du slår det på igjen.</string>
-    <string name="settings_channel_numbers_description_mobile">Vis leverandørens kanalnummer ved siden av navnet i Direkte-TV-listen og avspilleren. Når dette er av, skjules alle numre. Ingenting går tapt, og numrene gjenopprettes når du slår det på igjen.</string>
     <string name="settings_live_left_right_rewinds">Venstre og høyre spoler direkte-TV</string>
     <string name="settings_live_left_right_rewinds_description">Når kontrollene er skjult, spoler venstre og høyre bakover og fremover på kanaler som kan spoles tilbake (catch-up, eller lagret av Pause og spol tilbake i direkte-TV), i stedet for å åpne kanallisten og loggen.</string>
     <string name="settings_timeshift">Pause og spol tilbake i direkte-TV</string>
@@ -558,7 +535,6 @@
     <string name="settings_diagnostics">Diagnostikk</string>
     <string name="settings_measured_stats">Målt strømstatistikk</string>
     <string name="settings_measured_stats_description">Vis bildefrekvens, bithastighet og tapte bilder i sanntid i strøm informasjons-overlegget (målt mens overlegget er åpent, for strømmer som ikke oppgir disse verdiene). Slå det bare av hvis en enkel TV hakker – det påvirker aldri selve videoen, bare diagnostikktallene.</string>
-    <string name="settings_measured_stats_description_mobile">Vis bildefrekvens, bithastighet og tapte bilder i sanntid i strøm informasjons-overlegget (målt mens overlegget er åpent, for strømmer som ikke oppgir disse verdiene). Slå det bare av hvis en enkel enhet hakker – det påvirker aldri selve videoen, bare diagnostikktallene.</string>
     <string name="settings_none_auto">Ingen / Automatisk</string>
     <string name="settings_view_grid">Rutenett</string>
     <string name="settings_view_list">Liste</string>
@@ -581,7 +557,6 @@
     <string name="settings_movies_player_description">mpv (anbefales) har den bredeste formatstøtten — DTS/TrueHD-lyd, uvanlige filer. På enkelte TV-er spiller ExoPlayer av strømmer mpv ikke klarer, men den kan ikke dekode DTS/TrueHD-lyd. De kombinerte valgene prøver automatisk den andre avspilleren når den første mislykkes; valgene med bare én avspiller gjør det aldri, noe som sparer noen sekunder med svart skjerm hvis den andre avspilleren uansett ikke virker på TV-en din.</string>
     <string name="settings_movies_player_description_mobile">mpv (anbefales) har den bredeste formatstøtten — DTS/TrueHD-lyd, uvanlige filer. På enkelte enheter spiller ExoPlayer av strømmer mpv ikke klarer, men den kan ikke dekode DTS/TrueHD-lyd. De kombinerte valgene prøver automatisk den andre avspilleren når den første mislykkes; valgene med bare én avspiller gjør det aldri, noe som sparer noen sekunder med svart skjerm hvis den andre avspilleren uansett ikke virker på enheten din.</string>
     <string name="settings_live_player_description">ExoPlayer (anbefales) åpner kanaler mye raskere og er den eneste med teksting i direktesendinger. mpv spiller av kanaler ExoPlayer ikke klarer, blant annet noen med uvanlig lyd. De kombinerte valgene prøver automatisk den andre avspilleren når den første mislykkes; valgene med bare én avspiller gjør det aldri, noe som sparer noen sekunder med svart skjerm hvis den andre avspilleren uansett ikke virker på TV-en din. En kanal du bytter manuelt i avspilleren, beholder valget ditt uansett.</string>
-    <string name="settings_live_player_description_mobile">ExoPlayer (anbefales) åpner kanaler mye raskere og er den eneste med teksting i direktesendinger. mpv spiller av kanaler ExoPlayer ikke klarer, blant annet noen med uvanlig lyd. De kombinerte valgene prøver automatisk den andre avspilleren når den første mislykkes; valgene med bare én avspiller gjør det aldri, noe som sparer noen sekunder med svart skjerm hvis den andre avspilleren uansett ikke virker på enheten din. En kanal du bytter manuelt i avspilleren, beholder valget ditt uansett.</string>
     <string name="settings_reset_player_choices_description">Når du bytter en enkelt film eller episode mellom mpv og ExoPlayer i avspilleren, lagres det valget til neste gang. Tilbakestilling gjør at alt følger innstillingen ovenfor igjen. Lagrede valg for direktekanaler beholdes.</string>
     <string name="settings_reset_player_choices_none">Ingen lagret</string>
     <plurals name="settings_reset_player_choices_count">
@@ -594,10 +569,6 @@
     <string name="settings_reset_live_player_choices_description">Når du bytter en kanal mellom ExoPlayer og mpv i avspilleren, lagres det valget for kanalen. Tilbakestilling gjør at alle kanaler følger innstillingen «Avspiller for direkte-TV» igjen. Lagrede valg for filmer og episoder beholdes.</string>
     <string name="settings_reset_live_player_choices_confirm">Tilbakestille lagrede valg av avspiller for direkte-TV?</string>
     <string name="settings_reset_live_player_choices_confirm_description">Alle kanaler følger igjen innstillingen «Avspiller for direkte-TV». Du kan når som helst bytte en enkelt kanal igjen fra avspilleren.</string>
-    <string name="settings_forget_stream_fixes">Glem lærte strømmerettinger</string>
-    <string name="settings_forget_stream_fixes_description">Avspilleren lærer hva hver leverandørs strømmer trenger – mpv i stedet for ExoPlayer, et annet format, programvaredekoding for catch-up. Glem dette hvis en leverandør har rettet strømmene sine. Det som er lært om catch-up, glemmes også av seg selv etter 14 dager.</string>
-    <string name="settings_forget_stream_fixes_confirm">Glemme lærte strømmerettinger?</string>
-    <string name="settings_forget_stream_fixes_confirm_description">Kanaler åpnes på vanlig måte igjen, og avspilleren lærer på nytt det en leverandør fortsatt trenger. Første avspilling av en berørt kanal kan ta noen sekunder lenger.</string>
     <string name="settings_external_player_row_description">Åpne strømmer i en ekstern app (VLC, MX Player) i stedet for i den innebygde avspilleren, med eget valg for hver seksjon. Nyttig for strømmer som denne appen ikke kan dekode, eller hvis du foretrekker en annen avspiller. Fortsettelsesposisjon og forrige/neste er utilgjengelige under ekstern avspilling; strømmer som krever en egendefinert User-Agent eller referer, kan kanskje ikke spilles av.</string>
     <string name="settings_resume_always">Fortsett alltid</string>
     <string name="settings_resume_ask">Spør om avspillingen skal fortsette</string>
@@ -614,7 +585,7 @@
     <string name="settings_delete_all_series">Slett alle for serier</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
     <string name="settings_sync_guide_question">Synkronisere programoversikten nå?</string>
-    <string name="settings_sync_guide_description">Last ned programoversikten (EPG) for «<xliff:g id="source">%1$s</xliff:g>». Du kan også gjøre dette senere under Innstillinger → EPG.</string>
+    <string name="settings_sync_guide_description">Last ned programoversikten (EPG) for «<xliff:g id="source">%1$s</xliff:g>». Du kan også gjøre dette senere under Innstillinger → Kilder og guide → EPG-kilder.</string>
     <string name="settings_not_now">Ikke nå</string>
     <string name="settings_sync_now">Synkroniser nå</string>
     <string name="settings_syncing_guide">Synkroniserer programoversikten…</string>
@@ -629,19 +600,13 @@
     <string name="settings_download_remote_title">Last ned på en annen enhet</string>
     <string name="settings_download_remote_description">På en hvilken som helst enhet med nettleser på samme Wi-Fi – telefon, datamaskin eller en annen TV – skann QR-koden (eller åpne URL-en), skriv inn denne PIN-koden og last ned sikkerhetskopien for å ta vare på den.</string>
     <string name="settings_preparing_backup">Klargjør sikkerhetskopien…</string>
-    <string name="settings_background_on">Bakgrunnsbilde: På</string>
-    <string name="settings_background_off">Bakgrunnsbilde: Av</string>
     <string name="settings_ui_zoom_range">Skaler hele grensesnittet (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Advarsel om lav zoom</string>
     <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% zoom viser mange flere elementer på skjermen samtidig. På enheter med begrenset minne (for eksempel TV-pinner med 2 GB) kan dette gjøre appen ustabil eller føre til krasj, spesielt med store spillelister og EPG-data.\n\nTrykk på OK for å fortsette, eller Tilbake for å beholde <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%% zoom viser mange flere elementer på skjermen samtidig. På enheter med begrenset minne kan dette gjøre appen ustabil eller føre til krasj, spesielt med store spillelister og EPG-data.\n\nVelg Avbryt for å beholde <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">Jeg forstår og godtar risikoen</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">Flater: Alle</string>
-    <plurals name="settings_surface_count">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> av <xliff:g id="total">%2$d</xliff:g> flate</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> av <xliff:g id="total">%2$d</xliff:g> flater</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">Automatisk</string>
     <string name="settings_catchup_timezone_device">Enhet</string>
     <string name="settings_catchup_player_ask">Spør alltid</string>
     <string name="settings_catchup_player_internal">OwnTV-avspiller</string>
@@ -659,35 +624,35 @@
     <string name="settings_history_movies">Filmer</string>
     <string name="settings_history_series">Serier</string>
     <string name="settings_history_all">alle</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">Glasseffekt</string>
-    <string name="settings_glass_effect_description">Gjennomsiktige, frostede paneler over et bakgrunnsbilde eller over appens egen bakgrunn.</string>
-    <string name="settings_transparency_title">Gjennomsiktighet</string>
-    <string name="settings_blur_title">Uskarphet / Frost</string>
-    <string name="settings_blur_description_enabled">Hvor frostet bakgrunnsbildet er (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Bare over et bakgrunnsbilde.</string>
-    <string name="settings_blur_description_disabled">Hvor frostet bakgrunnsbildet er (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Bare over et bakgrunnsbilde. Angi et bakgrunnsbilde for å aktivere dette.</string>
-    <string name="settings_glass_surface_panels">Innholdspaneler</string>
-    <string name="settings_glass_surface_sidebar">Sidefelt</string>
-    <string name="settings_glass_surface_preview">Forhåndsvisningsruter</string>
-    <string name="settings_glass_surface_dialogs">Dialogbokser og sprettoppvinduer</string>
-    <string name="settings_glass_surface_topbar">Topplinje</string>
-    <string name="settings_glass_surface_cards">Kort</string>
-    <string name="settings_glass_surface_miniplayer">Miniavspiller</string>
-    <string name="settings_glass_surface_player_controls">Avspillerkontroller</string>
-    <string name="settings_glass_surface_toasts">Skjermmeldinger</string>
     <string name="settings_browsing_last_category">Husk siste kategori</string>
     <string name="settings_browsing_last_category_description">Åpne delen igjen i kategorien du forlot, ikke Alle.</string>
+    <string name="settings_guide_follows_live">Programoversikten følger Direkte-TV</string>
+    <string name="settings_guide_follows_live_description">Åpne programoversikten i samme kategori som Direkte-TV.</string>
+    <string name="settings_help_guide_follows_live">På: Programoversikten åpnes i kategorien Direkte-TV husker, og en kategori du velger i programoversikten, blir også kategorien til Direkte-TV. Av: Programoversikten har sin egen kategori.</string>
     <string name="settings_browsing_last_item">Husk siste element</string>
     <string name="settings_browsing_last_item_description">Hver kategori beholder sin egen rulleposisjon i stedet for å starte øverst. Direkte-TV gjenoppretter også den sist fokuserte kanalen.</string>
+    <string name="settings_browsing_live_categories">Direkte-TV-kategorier</string>
+    <string name="settings_browsing_live_categories_description">Vises i Direkte-TV, programoversikten, avspilleren og Multivisning. Med Alle kanaler slått av åpner Direkte-TV i den første kategorien din, eller i Favoritter hvis du ikke har noen.</string>
     <string name="settings_catchup_player">Spill av arkiv med</string>
     <string name="settings_customize_title">Tilpass kategorier og elementer</string>
     <string name="settings_customize_pin_locked">Denne skjermen er låst med PIN.</string>
     <string name="settings_customize_wrong_pin">Feil PIN – prøv igjen</string>
     <string name="settings_customize_enter_pin">Skriv inn PIN</string>
-    <string name="settings_customize_set_pin">🔒 Angi PIN</string>
-    <string name="settings_customize_change_pin">🔒 Endre PIN</string>
+    <string name="settings_customize_set_pin">🔒 Angi PIN for kategorilås</string>
+    <string name="settings_customize_change_pin">🔒 Endre PIN for kategorilås</string>
+    <string name="settings_customize_remove_pin">Fjern PIN for kategorilås</string>
     <string name="settings_customize_remove_lock">Fjern låsen</string>
+    <string name="settings_lock">Innstillingslås</string>
+    <string name="settings_lock_description">Innstillinger, Sikkerhetskopiering og gjenoppretting og Lokal synkronisering ber om en egen PIN. Hver profil velger sin egen.</string>
+    <string name="settings_line_settings_lock">En egen PIN for Innstillinger</string>
+    <string name="settings_help_settings_lock">En PIN for denne profilen som Innstillinger, Sikkerhetskopiering og gjenoppretting og Lokal synkronisering ber om før de åpnes. Den er verken profil-PIN-en eller PIN-en for kategorilås: hver lås har sin egen PIN, og ingen av dem åpner en annen. Endre PIN og Slå av ber om gjeldende innstillings-PIN.</string>
+    <string name="settings_lock_menus">Lås også endringer i menyen for langt trykk</string>
+    <string name="settings_lock_menus_description">Skjul, Flytt, Gi nytt navn, låsing av en kategori og Fjern fra seerhistorikken ber også om innstillings-PIN-en. Favoritter og Spill av gjør aldri det.</string>
+    <string name="settings_line_settings_lock_menus">Endringer med langt trykk ber om innstillings-PIN-en</string>
+    <string name="settings_help_settings_lock_menus">Når dette er på, ber endringene med langt trykk (Skjul, Flytt, Gi nytt navn, Lås kategori og Fjern fra seerhistorikken) først om innstillings-PIN-en. Én riktig PIN åpner dem til du forlater appen eller bytter profil. Legg til i favoritter og avspilling ber aldri om den.</string>
+    <string name="settings_lock_change_pin">Endre PIN</string>
+    <string name="settings_lock_turn_off">Slå av</string>
+    <string name="settings_search_keywords_settings_lock">lås pin passord foreldre innstillinger</string>
     <string name="settings_customize_description">Skjul og vis kanaler, filmer og serier, og gi nytt navn til eller endre rekkefølgen på kategorier for denne profilen. Beholdes ved nye synkroniseringer.</string>
     <string name="settings_customize_new_category_behavior">Virkemåte for nye kategorier</string>
     <string name="settings_customize_hide">Skjul</string>
@@ -727,9 +692,12 @@
     <string name="settings_customize_filter_visible">Synlige</string>
     <string name="settings_customize_filter_hidden">Skjulte</string>
     <string name="settings_customize_new_categories_button">Nye kategorier: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">Gjenopprett spillelistenes standard</string>
+    <string name="settings_customize_restore_defaults_title">Gjenopprette <xliff:g id="section">%1$s</xliff:g> i <xliff:g id="playlist">%2$s</xliff:g>\?</string>
+    <string name="settings_customize_restore_defaults_description">Skjulte kategorier og elementer vises igjen, nye navn og egendefinert rekkefølge fjernes, og flyttede elementer kommer tilbake. Kombinerte kategorier, favoritter og programoversikt-koblinger beholdes.</string>
     <string name="settings_customize_rename_hint">Bare for denne profilen. La feltet stå tomt for å gjenopprette «<xliff:g id="name">%1$s</xliff:g>».</string>
-    <string name="settings_customize_remove_pin_title">Fjerne PIN-låsen?</string>
-    <string name="settings_customize_remove_pin_message">Tilpasningsskjermen åpnes uten å be om PIN igjen.</string>
+    <string name="settings_customize_remove_pin_title">Fjerne PIN-koden for kategorilås?</string>
+    <string name="settings_customize_remove_pin_locks">Alle kategorier som er låst med denne PIN-koden, låses også opp.</string>
     <string name="settings_customize_remove">Fjern</string>
     <string name="settings_customize_confirm_pin">Bekreft ny PIN</string>
     <string name="settings_customize_pin_mismatch">PIN-kodene samsvarer ikke – skriv inn på nytt</string>
@@ -748,7 +716,6 @@
     <string name="settings_span_ch_help">CH+ / CH− hopper en side. Hold CH+ / CH− for å hoppe til det siste eller første elementet.</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">Kilder</string>
-    <string name="settings_sources_description">Kilder deles mellom alle profiler.</string>
     <string name="settings_sources_empty">Ingen kilder ennå. Legg til en M3U- eller Xtream-kilde.</string>
     <string name="settings_sources_add">Legg til kilde</string>
     <string name="settings_sources_import_failed">Importeringen mislyktes</string>
@@ -773,7 +740,16 @@
     <string name="settings_sources_test_trial">Prøvekonto</string>
     <string name="settings_sources_test_expiry_none">Ingen utløpsdato oppgitt</string>
     <string name="settings_sources_info">Info</string>
+    <string name="settings_sources_clean_names">Navn</string>
+    <string name="settings_sources_clean_names_title">Kanalnavn i «<xliff:g id="name">%1$s</xliff:g>»</string>
+    <string name="settings_sources_clean_names_description">Kortere kanalnavn på alle skjermer. Guiden matcher fortsatt navnene leverandøren sender, og kanaler du har gitt nytt navn i Tilpass, beholder navnet ditt. Lagring oppdaterer spillelisten.</string>
+    <string name="settings_sources_clean_names_toggle">Rydd i kanalnavn</string>
+    <string name="settings_sources_clean_names_example">Fjerner et landsprefiks og en kvalitetsmerking til slutt: «UK| News One HD» vises som «News One»</string>
+    <string name="settings_sources_clean_names_custom">Fjern også</string>
+    <string name="settings_sources_clean_names_custom_hint">Ord atskilt med ; f.eks. VIP; Backup</string>
     <string name="settings_sources_retest">Test på nytt</string>
+    <string name="settings_sources_ignore_limit">Ignorer tilkoblingsgrensen</string>
+    <string name="settings_sources_ignore_limit_on">Tilkoblingsgrensen ignoreres: Multivisning og opptak kan åpne flere strømmer enn denne spillelisten oppgir. En strøm leverandøren avviser, sier fortsatt ifra.</string>
     <string name="settings_sources_probe_title">Vil du teste denne spillelisten?</string>
     <string name="settings_sources_probe_warning">Mange leverandører sier aldri hvor mange kanaler du kan se samtidig, så OwnTV finner det ut ved å åpne noen og se hvilke som holder. Alt som spilles av nå, stopper, og dette kan ta opptil to minutter.</string>
     <string name="settings_sources_probe_running">Sjekker hvor mange kanaler denne leverandøren tillater… (<xliff:g id="current">%1$d</xliff:g> av <xliff:g id="total">%2$d</xliff:g>)</string>
@@ -828,7 +804,6 @@
     <string name="settings_epg_sources_name_hint">f.eks. britisk programoversikt</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">La stå tomt for standardverdien</string>
-    <string name="settings_epg_sources_description">XMLTV-kilder med programoversikter som fyller programoversikten. De synkroniseres automatisk når de legges til, og slås sammen med kanalene i spillelistene dine.</string>
     <string name="settings_epg_sources_delete_title">Slette «<xliff:g id="name">%1$s</xliff:g>»?</string>
     <string name="settings_epg_sources_delete_message">Fjerner denne EPG-kilden og programdataene fra den. Kanalene dine beholdes.</string>
     <string name="settings_epg_sources_syncing_percent">Synkroniserer <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -840,6 +815,7 @@
     <string name="settings_epg_sources_auto_refresh_title">Automatisk oppdatering</string>
     <string name="settings_epg_sources_auto_refresh_description">Av, ved oppstart eller når dataene er utdaterte</string>
     <string name="settings_epg_sources_not_synced">Ikke synkronisert ennå</string>
+    <string name="settings_epg_sources_priority">Guideprioritet <xliff:g id="position">%1$d</xliff:g> av <xliff:g id="total">%2$d</xliff:g>. Når to kilder har samme kanal, brukes den som står høyest i denne listen.</string>
     <string name="settings_epg_refresh_1h">1 time</string>
     <string name="settings_epg_refresh_3h">3 timer</string>
     <string name="settings_epg_refresh_6h">6 timer</string>
@@ -884,12 +860,9 @@
     <string name="settings_backup_kids_profile">Barneprofil</string>
     <string name="settings_backup_profile_current">«<xliff:g id="name">%1$s</xliff:g>» (gjeldende)</string>
     <string name="settings_backup_profile_locked">«<xliff:g id="name">%1$s</xliff:g>» er låst</string>
-    <string name="settings_backup_profile_pin">Profilens PIN</string>
     <string name="settings_backup_pin_incorrect">Feil PIN.</string>
     <string name="settings_backup_pin_locked">Låst med PIN</string>
     <string name="settings_backup_unlock">Lås opp</string>
-    <string name="settings_backup_export_button">Eksporter sikkerhetskopi</string>
-    <string name="settings_backup_restore_button">Gjenopprett sikkerhetskopi</string>
     <string name="settings_backup_continue">Fortsett</string>
     <string name="settings_backup_encrypt_export">Krypter og eksporter</string>
     <string name="settings_backup_export_unencrypted">Eksporter ukryptert</string>
@@ -899,6 +872,7 @@
     <string name="settings_backup_skip_passwords">Hopp over (ingen passord)</string>
     <string name="settings_backup_section_sources">Kilder</string>
     <string name="settings_backup_section_sources_desc">Spillelister, EPG-kilder og påloggingsopplysninger</string>
+    <string name="settings_backup_no_sources_warning">Uten Kilder får denne enheten ingen spillelister og ingenting å se på.</string>
     <string name="settings_backup_section_customize">Tilpasninger</string>
     <string name="settings_backup_section_customize_desc">Skjulte kategorier og kanaler, kategorier med nye navn eller endret rekkefølge, EPG-samsvar og egendefinerte TMDB-navn</string>
     <string name="settings_backup_section_favorites">Favoritter</string>
@@ -926,12 +900,22 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kilder ble hoppet over fordi spillelistetypene ikke støttes.</item>
     </plurals>
     <string name="settings_backup_export_error">Eksporteringen mislyktes.</string>
+    <string name="settings_backup_no_file_app">Ingen app på denne telefonen kan lagre filen. Bruk Del i stedet.</string>
     <string name="settings_backup_read_error">Kunne ikke lese sikkerhetskopifilen.</string>
     <string name="settings_backup_import_error">Importeringen mislyktes.</string>
     <string name="settings_backup_invalid_locale">Denne sikkerhetskopien inneholdt et appspråk som ikke støttes. Gjenopprettingen var vellykket, men det gjeldende språket ditt ble beholdt.</string>
     <string name="settings_backup_which_profiles">Hvilke profiler som skal sikkerhetskopieres</string>
     <string name="settings_backup_selected_profiles">Sikkerhetskopien vil bare inneholde de valgte profilene og dataene deres. Låste profiler krever PIN-koden sin.</string>
     <string name="settings_backup_profile_pin_description">Dette er ikke den gjeldende profilen din. Skriv inn profilens PIN for å ta den med i sikkerhetskopien – uten PIN-koden blir ikke dataene sikkerhetskopiert.</string>
+    <string name="settings_backup_profile_clash_title">«<xliff:g id="name">%1$s</xliff:g>» finnes allerede på denne enheten</string>
+    <string name="settings_backup_profile_clash_body">Sikkerhetskopien har en profil med samme navn. Hva skal skje med den?</string>
+    <string name="settings_backup_profile_merge">Slå sammen med den</string>
+    <string name="settings_backup_profile_merge_description">Beholder det den har her, og legger til det sikkerhetskopien har med.</string>
+    <string name="settings_backup_profile_replace">Erstatt den</string>
+    <string name="settings_backup_profile_replace_description">Favorittene, seerhistorikken, gjenopptakspunktene, tilpasningene og den manuelle rekkefølgen her tømmes først, for delene som gjenopprettes.</string>
+    <string name="settings_backup_profile_keep_both">Behold begge</string>
+    <string name="settings_backup_profile_keep_both_description">Profilen fra sikkerhetskopien kommer inn som en ny profil: «<xliff:g id="name">%1$s</xliff:g>».</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (gjenopprettet)</string>
     <string name="settings_metadata_optional">valgfritt</string>
     <string name="settings_metadata_test_title">Oppenheimer</string>
     <string name="settings_bulk_rename_title">Endre flere navn</string>
@@ -1018,7 +1002,6 @@
     <string name="settings_move_category_keep">Behold også i «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">Flytt</string>
     <string name="settings_dns_description">Bruk en egendefinert DNS-server for domeneoppslag</string>
-    <string name="settings_dns_custom">Egendefinert DNS</string>
     <string name="settings_dns_toggle_description">Utfør alle domeneoppslag for OwnTV via en egendefinert DNS-server.</string>
     <string name="settings_dns_use_custom">Bruk egendefinert DNS</string>
     <string name="settings_dns_server_missing">Egendefinert DNS er aktivert, men ingen server er konfigurert. Angi en serveradresse og velg Lagre, eller slå av dette.</string>
@@ -1068,13 +1051,9 @@
     <string name="settings_live_tune_timeout_description">Hvis en direktekanal ikke har vist bilde innen dette tidspunktet, slutter OwnTV å prøve og sier fra, i stedet for å la en svart skjerm bli stående mens den går gjennom alle spillerne sine. «Aldri» fortsetter å prøve, noe som på en kanal leverandøren din har fjernet kan ta godt over ett minutt. Ventetid leverandøren selv ber om, telles ikke med.</string>
     <string name="settings_live_preroll_per_playlist">Forhåndsbufring per spilleliste</string>
     <string name="settings_live_preroll_per_playlist_description">Overstyr den ovennevnte innstillingen for én spilleliste mens du holder de andre spillelistene dine raske.</string>
-    <!-- Translators: Title of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist">Avspiller for direkte-TV per spilleliste</string>
-    <!-- Translators: Description of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist_description">Overstyr innstillingen ovenfor for én spilleliste — for en leverandør der bare den ene avspilleren håndterer kanalene godt.</string>
-    <!-- Translators: Title of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist">Direkteforsinkelse per spilleliste</string>
-    <!-- Translators: Description of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist_description">Overstyr innstillingen ovenfor for én spilleliste — for en leverandør som trenger en større eller mindre buffer enn de andre.</string>
     <string name="settings_catchup_timezone_per_playlist">Catch-up-tidssone per spilleliste</string>
     <string name="settings_catchup_timezone_per_playlist_description">Overstyr tidssonen over for én spilleliste – for en leverandør der arkivet går etter en annen klokke.</string>
@@ -1113,7 +1092,6 @@
     <string name="settings_playback_kind_error">Feil</string>
     <string name="settings_playback_kind_event">Hendelse</string>
     <string name="settings_playback_kind_report">Rapport</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">Eksporter</string>
     <string name="settings_detailed_playback_logging_description">Behold et fullstendig spor av hva direktemotoren gjør – hver tuning, fallback og gjentilkobling – i Logcat og i den eksporterte rapporten. La den være av med mindre du jakter på et problem; den endrer aldri avspillingen, bare hvor mye som skrives ned.</string>
     <string name="settings_live_preroll_playlist_picker">Hvilken spilleliste?</string>
@@ -1170,52 +1148,12 @@
     <string name="settings_font_system_sans">System Sans</string>
     <string name="settings_font_monospace">Fast bredde</string>
     <string name="settings_subtitle_font">Skrift for undertekster</string>
-    <string name="settings_glass_preset_title">Utseendeforvalg</string>
-    <string name="settings_glass_preset_clear">Klar</string>
-    <string name="settings_glass_preset_balanced">Balansert</string>
-    <string name="settings_glass_preset_tinted">Tonet</string>
-    <string name="settings_glass_preset_custom">Egendefinert</string>
-    <string name="settings_glass_preset_clear_description">Mer farge fra bakgrunnen med moderat sløring.</string>
-    <string name="settings_glass_preset_balanced_description">Anbefalt klarhet, dybde og lesbarhet.</string>
-    <string name="settings_glass_preset_tinted_description">Sterkere overflatefarge for travle eller lyse bakgrunner.</string>
-    <string name="settings_glass_preset_custom_description">Bruk lagrede verdier for gjennomsiktighet og sløring.</string>
     <string name="settings_ambient_glow">Omgivelsesglød</string>
     <string name="settings_ambient_glow_description">Legger til gløden fra oppsettet i det solide grensesnittet</string>
     <string name="settings_ambient_glow_dialog_description">Legger til en myk aksentglød i grensesnittet uten glass. Langsom puls puster rolig når animasjoner er slått på.</string>
     <string name="settings_ambient_glow_effect">Glød</string>
     <string name="settings_ambient_glow_pulse">Langsom puls</string>
-    <string name="settings_glass_preset_ultra_clear">Ultraklar</string>
-    <string name="settings_glass_preset_opaque">Ugjennomsiktig</string>
-    <string name="settings_glass_preset_ultra_clear_description">Maksimale bakgrunnsdetaljer med lett uskarphet.</string>
-    <string name="settings_glass_preset_opaque_description">Maksimal paneltetthet med den kraftigste uskarpheten.</string>
-    <string name="settings_glass_preset_aurora">Aurora</string>
-    <string name="settings_glass_preset_aurora_description">Tynt glass med den kraftigste frosten – laget for telefon.</string>
-    <string name="settings_glass_highlight_title">Fremhevingsstyrke</string>
-    <string name="settings_glass_highlight_description">Juster lyset og kanten på glass i fokus.</string>
     <string name="settings_glass_live_preview">Direkte forhåndsvisning</string>
-    <string name="settings_glass_screen_description">Gjennomsiktige, frostede paneler, bakgrunnsbilde og transparens</string>
-    <string name="settings_glass_master_description">Gjennomsiktige, frostede paneler over et bakgrunnsbilde eller over appens egen bakgrunn.</string>
-    <string name="settings_glass_background_image">Velg et bakgrunnsbilde</string>
-    <string name="settings_glass_background_blur_title">Uskarphet / Frost</string>
-    <string name="settings_glass_section_appearance">Utseende</string>
-    <string name="settings_glass_section_fine_tuning">Avanserte alternativer</string>
-    <string name="settings_glass_section_behavior">Virkemåte</string>
-    <string name="settings_glass_surface_all">Alle</string>
-    <string name="settings_glass_background_action_description">Velg et bakgrunnsbilde</string>
-    <string name="settings_glass_transparency_short_description">20–100 · 5</string>
-    <string name="settings_glass_blur_short_description">0–100 · 10</string>
-    <string name="settings_glass_highlight_short_description">Juster lyset og kanten på glass i fokus.</string>
-    <string name="settings_glass_full_transparency_short">Tillat full gjennomsiktighet</string>
-    <string name="settings_glass_full_transparency_short_description">Slår av den automatiske lesbarhetsgrensen for klarest mulig glass.</string>
-    <string name="settings_glass_depth_effects_short">Dybde og skygger</string>
-    <string name="settings_glass_depth_effects_short_description">Aktiverer fokuslys, diskret parallakse og dybdebevegelse.</string>
-    <string name="settings_glass_shine_short">Lysstrøk</string>
-    <string name="settings_glass_shine_short_description">En stripe lys stryker over panelet når det vises.</string>
-    <string name="settings_glass_reset_balanced">Tilbakestill: Balansert</string>
-    <string name="settings_glass_full_transparency_title">Tillat full gjennomsiktighet</string>
-    <string name="settings_glass_full_transparency_description">Slår av den automatiske lesbarhetsgrensen for klarest mulig glass.</string>
-    <string name="settings_glass_depth_title">Dybde og skygger</string>
-    <string name="settings_glass_depth_description">Aktiverer fokuslys, diskret parallakse og dybdebevegelse.</string>
     <string name="settings_row_menu_pin">Fest til Hurtig</string>
     <string name="settings_row_menu_unpin">Fjern fra Hurtig</string>
     <string name="settings_row_menu_move_up">Flytt opp</string>
@@ -1223,8 +1161,6 @@
     <string name="settings_quick_empty_title">Ingenting festet ennå</string>
     <string name="settings_quick_empty_hint">Hold inne OK på en innstilling og velg «Fest til Hurtig».</string>
     <string name="settings_quick_empty_hint_touch">Trykk og hold på en innstilling og velg «Fest til Hurtig».</string>
-    <string name="settings_results_title">Resultater</string>
-    <string name="settings_results_summary">Alle treff, uansett hvor de ligger — med stien</string>
     <plurals name="settings_setting_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> innstilling</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> innstillinger</item>
@@ -1239,45 +1175,29 @@
     <string name="settings_guide_width_summary">Kanalliste %1$d%% · EPG-tidslinje %2$d%%</string>
     <string name="settings_guide_width_help">• Kanallisten og EPG-tidslinjen deler én rad, så summen må være 100%%.\n• En bredere kanalliste viser mindre av tidslinjen om gangen; programlengder og tidsskala endres ikke.\n• Begge kolonnene er minst 10%% brede.\n• Tilbakestill setter kanallisten til 10%% og EPG-tidslinjen til 90%%.\n• Når tilpasning slås av, gjenopprettes standardoppsettet uten at verdiene slettes.</string>
     <string name="settings_guide_width_channels">Kanalliste</string>
-    <string name="settings_guide_width_epg">EPG-tidslinje</string>
     <string name="settings_selection_highlight">Merking av valg</string>
     <string name="settings_selection_highlight_description">Farge og tykkelse på rammen rundt det valgte elementet</string>
-    <string name="settings_nav_bar_customization">Tilpasning av navigasjonslinjen</string>
-    <string name="settings_playback_mobile">Mobil</string>
-    <string name="settings_playback_tv_only_note">Direkteforhåndsvisning og fjernkontrollsnarveier er TV-funksjoner – de finnes ikke på en telefon.</string>
     <string name="settings_background_playback">Avspilling i bakgrunnen</string>
     <string name="settings_background_playback_description">Fortsett å spille lyden når du forlater appen</string>
     <string name="settings_pip">Bilde-i-bilde</string>
-    <string name="settings_pip_description">Krymp videoen til et flytende vindu når du forlater appen</string>
     <string name="settings_data_saver">Datasparing</string>
     <string name="settings_data_saver_description">Ikke strøm over mobildata</string>
     <string name="settings_gesture_sensitivity">Følsomhet for bevegelser</string>
-    <string name="settings_gesture_sensitivity_description">Hvor langt du sveiper for å endre volum, lysstyrke eller posisjon</string>
     <string name="settings_downloads_wifi_only">Last ned bare over Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Vent på Wi-Fi i stedet for å bruke mobildata</string>
-    <string name="settings_search_keywords_background_playback">bakgrunn lyd audio forlate app fortsette tjeneste</string>
-    <string name="settings_search_keywords_pip">bilde i bilde flytende vindu overlegg lite</string>
-    <string name="settings_search_keywords_data_saver">datasparing mobildata forbruk roaming spare</string>
-    <string name="settings_search_keywords_gestures">bevegelse sveip folsomhet trykk dra</string>
-    <string name="settings_mini_player_style">Stil på minispilleren</string>
     <string name="settings_mini_player_style_description">Hvordan avspillingen følger deg mens du ser deg rundt</string>
     <string name="settings_mini_player_style_floating">Flytende vindu</string>
     <string name="settings_mini_player_style_docked">Festet rad</string>
     <string name="settings_pip_size">Vindusstørrelse</string>
-    <string name="settings_pip_size_description">Hvor stort det flytende vinduet starter. Knip for å endre det.</string>
     <string name="settings_pip_size_small">Liten</string>
     <string name="settings_pip_size_medium">Middels</string>
     <string name="settings_pip_size_large">Stor</string>
     <string name="settings_pip_snap">Fest til kantene</string>
-    <string name="settings_pip_snap_description">Slipp vinduet, og det legger seg mot nærmeste kant</string>
     <string name="settings_audio_on_screen_off">Bare lyd når skjermen slås av</string>
-    <string name="settings_audio_on_screen_off_description">Slutt å dekode video ingen ser, og spar batteri</string>
     <string name="settings_audio_on_mobile_data">Bare lyd på mobildata</string>
     <string name="settings_audio_on_mobile_data_description">Start uten bilde når det ikke er Wi-Fi</string>
     <string name="settings_audio_per_channel">Husk bare lyd per kanal</string>
-    <string name="settings_audio_per_channel_description">En kanal du så uten bilde, åpnes slik neste gang</string>
     <string name="local_sync_title">Lokal synkronisering</string>
-    <string name="local_sync_description">Del dataene dine med den andre enheten over Wi-Fi</string>
     <string name="local_sync_host_hint">Slå også på Synkroniseringsmodus på den andre enheten, trykk Koble til og velg denne.</string>
     <string name="local_sync_qr_description">QR-kode med adressen til denne enheten</string>
     <string name="local_sync_pin_is">PIN: <xliff:g id="pin">%1$s</xliff:g></string>
@@ -1327,18 +1247,42 @@
     <string name="local_sync_received_items">Mottatte elementer: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">Dataene dine ble sendt</string>
     <string name="local_sync_failed">Synkroniseringen mislyktes</string>
-    <string name="local_sync_error_unreachable">Enheten kunne ikke nås. Åpne OwnTV → Innstillinger → Data → Lokal synkronisering på den og slå på Synkroniseringsmodus. Begge enhetene må være på samme Wi-Fi.</string>
+    <string name="local_sync_error_unreachable">Enheten kunne ikke nås. Åpne OwnTV → Mer → Lokal synkronisering på den og slå på Synkroniseringsmodus. Begge enhetene må være på samme Wi-Fi.</string>
     <string name="local_sync_error_unauthorized">Den andre enheten avviste. PIN-koden kan være feil, eller den kan ha glemt denne enheten.</string>
     <string name="local_sync_error_bad_payload">Det som kom, kunne ikke leses. Hvis du brukte et passord, sjekk at det er likt på begge enhetene.</string>
     <string name="local_sync_error_unknown">Noe gikk galt. Prøv igjen.</string>
     <string name="local_sync_mode">Synkroniseringsmodus</string>
-    <string name="local_sync_mode_description">Lar de andre enhetene dine finne denne. Er på så lenge denne skjermen er åpen.</string>
-    <string name="local_sync_mode_pill">Synkroniseringsmodus på</string>
     <string name="local_sync_connect">Koble til</string>
     <string name="local_sync_connect_description">Finn en annen enhet med Synkroniseringsmodus på</string>
     <string name="local_sync_last_synced">Sist synkronisert: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">Allerede sammenkoblet</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">Bare profilen som er i bruk, synkroniseres: <xliff:g id="profile">%1$s</xliff:g> her, med profilen som er i bruk på den andre enheten.</string>
+    <string name="local_auto_sync_title">Automatisk synkronisering</string>
+    <string name="local_auto_sync_for_device">Hva denne enheten synkroniserer selv med <xliff:g id="device">%1$s</xliff:g>, og hvor ofte.</string>
+    <string name="local_auto_sync_enable">Automatisk synkronisering med denne enheten</string>
+    <string name="local_auto_sync_enable_hint">Åpne Lokal synkronisering på den andre enheten også: den blir spurt om å tillate det.</string>
+    <string name="local_auto_sync_waiting">Venter på at <xliff:g id="device">%1$s</xliff:g> skal tillate det …</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> tillot ikke automatisk synkronisering.</string>
+    <string name="local_auto_sync_accept_title">Tillate automatisk synkronisering?</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g> vil synkronisere selv med denne enheten når OwnTV er åpen på begge. Bare det du tillater på denne enheten, kommer inn, og hvilken som helst av dem kan slå det av.</string>
+    <string name="local_auto_sync_accept">Tillat</string>
+    <string name="local_auto_sync_decline">Ikke tillat</string>
+    <string name="local_auto_sync_what_to_sync">Hva denne enheten synkroniserer</string>
+    <string name="local_auto_sync_when">Hvor ofte</string>
+    <string name="local_auto_sync_timing_immediately">Hver gang en av appene åpnes eller lukkes</string>
+    <string name="local_auto_sync_timing_daily">Daglig</string>
+    <string name="local_auto_sync_timing_weekly">Ukentlig</string>
+    <string name="local_auto_sync_note">Automatisk synkronisering slår sammen begge veier, og det som er slettet, forblir slettet. Hver enhet bestemmer hva den slipper gjennom: spillelister med pålogging og Innstillinger går bare dit de er krysset av.</string>
+    <string name="local_auto_sync_last_run">Siste automatiske synkronisering: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> synkroniserer: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">Profiler: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">Parer denne profilen, <xliff:g id="profile">%1$s</xliff:g>, med profilen som brukes på <xliff:g id="device">%2$s</xliff:g>.</string>
+    <string name="local_auto_sync_turned_off">Automatisk synkronisering slått av på <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_auto_sync_unreachable">Fikk ikke kontakt med <xliff:g id="device">%1$s</xliff:g>, prøver igjen</string>
+    <string name="local_auto_sync_listen">Lytt etter automatisk synkronisering</string>
+    <string name="local_auto_sync_listen_description">På: parede enheter kan synkronisere med denne når OwnTV er åpen her. Av: bare mens synkroniseringsmodus er på.</string>
+    <string name="local_auto_sync_listening">Lytter</string>
     <string name="more_pane_last_backup">Siste sikkerhetskopi</string>
     <string name="more_pane_encrypted">Kryptert</string>
     <string name="more_group_your_things">Dine ting</string>
@@ -1347,13 +1291,18 @@
     <string name="more_fav_movies_series">Filmer og serier</string>
     <string name="more_fav_empty_title">Ingen favoritter ennå</string>
     <string name="more_fav_empty_body">Hold inne OK på en kanal, film eller serie og velg «Legg til i Favoritter».</string>
+    <string name="more_fav_empty_body_mobile">Hold fingeren på en kanal, film eller serie og velg «Legg til i Favoritter».</string>
     <string name="more_history_empty">Ingenting sett ennå</string>
     <string name="more_backup_never_title">Aldri sikkerhetskopiert</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> og alle tilpasninger finnes bare på denne TV-en.</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> og alle tilpasninger finnes bare på denne telefonen.</string>
     <string name="more_backup_now">Sikkerhetskopier nå</string>
     <string name="more_backup_now_body">Lagre en fil på denne TV-en, eller send den eksternt til en annen enhet</string>
+    <string name="more_backup_now_body_mobile">Lagre en fil på denne telefonen, eller send den til en annen enhet</string>
     <string name="more_backup_file_tv">Fil på denne TV-en</string>
+    <string name="more_backup_file_tv_mobile">Fil på denne telefonen</string>
     <string name="more_restore_body">Fra en fil på denne TV-en, eller eksternt fra en annen enhet</string>
+    <string name="more_restore_body_mobile">Fra en fil på denne telefonen, eller eksternt fra en annen enhet</string>
     <string name="more_backup_included">Hva som er med</string>
     <string name="more_about_up_to_date">Oppdatert</string>
     <string name="more_about_checked">Sjekket <xliff:g id="value">%1$s</xliff:g></string>
@@ -1375,7 +1324,9 @@
     <string name="more_sync_unpair">Fjern sammenkobling</string>
     <string name="more_about_license">GPLv3 · gratis og åpen kildekode</string>
     <string name="more_about_description">Din egen IPTV-spiller for Android TV. Den leverer ingen kanaler eller innhold; du legger til dine egne lovlig tilgjengelige kilder.</string>
+    <string name="more_about_description_mobile">Din egen IPTV-spiller for Android. Den leverer ingen kanaler eller innhold; du legger til dine egne lovlig tilgjengelige kilder.</string>
     <string name="more_about_scan">Skann med telefonen.</string>
+    <string name="more_about_scan_mobile">Skann, eller trykk for å åpne</string>
     <plurals name="more_playlist_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> spilleliste</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> spillelister</item>
@@ -1392,6 +1343,14 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> språk</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> språk</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> festet</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> festet</item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> pågår</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> pågår</item>
+    </plurals>
     <string name="settings_backup_location">Plassering</string>
     <string name="settings_multiview">Multivisning</string>
     <string name="settings_multiview_description">Se flere direktekanaler samtidig. Du bestemmer hvor mange hver gang, opp til denne grensen – hver rute bruker én av leverandørens tilkoblinger.</string>
@@ -1403,6 +1362,7 @@
     <string name="settings_multiview_use_anyway">Bruk likevel</string>
     <string name="settings_app_icon">Appikon</string>
     <string name="settings_app_icon_summary">Farge på OwnTV-ikonet og -logoen</string>
+    <string name="settings_app_icon_sheet_mobile">Hvordan OwnTV vises på startskjermen din. Appen starter på nytt én gang.</string>
     <string name="settings_brand_accent">Logo i aksentfarge</string>
     <string name="app_icon_petrol">Petrol</string>
     <string name="app_icon_sunflower">Solsikke</string>
@@ -1426,8 +1386,21 @@
     <string name="settings_nav_hide_after_desc">Bare svevende: hvor lenge linjen venter etter at fokus har forlatt den</string>
     <string name="settings_nav_widen">Utvid ved fokus</string>
     <string name="settings_nav_widen_desc">Festet og kompakt: viser navnene over innholdet mens menyen har fokus</string>
+    <string name="settings_nav_menu_labels">Menyetiketter</string>
+    <string name="settings_nav_menu_labels_desc">Seksjonsnavnene ved siden av ikonene: aldri, mens linjen har fokus, eller alltid</string>
+    <string name="settings_nav_menu_labels_focused">Ved fokus</string>
+    <string name="settings_nav_menu_labels_always">Alltid</string>
+    <string name="settings_nav_menu_labels_summary">Etiketter: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">etiketter, navn, tekst, bare ikoner, linje, sidepanel, meny, utvid, bred</string>
     <string name="settings_nav_menu_items">Menyelementer</string>
     <string name="settings_nav_menu_items_desc">Dynamisk: følger innholdet i spillelisten · Fast: du velger selv</string>
+    <string name="settings_nav_bar">Linje</string>
+    <string name="settings_nav_labels">Navn</string>
+    <string name="settings_nav_icons_only">Bare ikoner</string>
+    <string name="settings_nav_hide_scrolling">Skjul under rulling</string>
+    <string name="settings_nav_hide_scrolling_desc">Linjen glir bort når du ruller ned, og kommer tilbake når du ruller opp</string>
+    <string name="settings_sheet_counts">Vis antall</string>
+    <string name="settings_sheet_counts_desc">Antall kanaler og titler i panelene</string>
     <string name="settings_search_keywords_navigation">linje, sidelinje, meny, navigasjon, skjul, svevende, fast, størrelse, kompakt, bred, lengde, full høyde</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">Kompakt: ikoner · Normal: navn · Bred: navn og antall · Ekstra bred: med detaljer</string>
@@ -1476,7 +1449,6 @@
     <string name="settings_part_guide_catchup">Guide og catch-up</string>
     <string name="settings_vp_cat_controls_resume">Kontroller og gjenoppta</string>
     <string name="settings_pinned_from">Festet fra <xliff:g id="group">%1$s</xliff:g></string>
-    <string name="settings_forget">Glem</string>
     <string name="settings_check_now">Sjekk nå</string>
     <string name="settings_line_epg_offset">Flytt hele guiden når en kildes tider er feil</string>
     <string name="settings_line_reminders">Hva som skjer når en påminnelse inntreffer</string>
@@ -1496,7 +1468,7 @@
     <string name="settings_line_guide_width">Kanalliste og tidslinje</string>
     <string name="settings_line_browsing">Husk siste kategori og element</string>
     <string name="settings_line_home">Velg, sorter og filtrer radene</string>
-    <string name="settings_line_content_menus">Omorganiser handlingene i hver meny</string>
+    <string name="settings_line_content_menus">Omorganiser eller skjul handlingene i hver meny</string>
     <string name="settings_line_remote_shortcuts">Tilordne ledige knapper på fjernkontrollen</string>
     <string name="settings_line_customize">Skjul og vis, gi nytt navn og sorter</string>
     <string name="settings_line_metadata">Plakater, handling, rolleliste og vurderinger for filmer og serier</string>
@@ -1509,14 +1481,14 @@
     <string name="settings_line_dns">En egendefinert DNS-server</string>
     <string name="settings_line_quick_live_preview">Spill av den valgte kanalen i direkte-TV</string>
     <string name="settings_line_preview_sound">Lyd i direkteforhåndsvisningen</string>
+    <string name="settings_line_preview_on_ok">Først forhåndsvisning, så fullskjerm</string>
     <string name="settings_line_quick_channel_numbers">Tast et nummer på fjernkontrollen for å bytte</string>
-    <string name="settings_line_hdr">Høyt dynamisk område på mpv</string>
+    <string name="settings_line_prefer_sdr">SDR når en strøm har begge</string>
     <string name="settings_line_quick_autoplay">Start neste episode av seg selv</string>
     <string name="settings_line_live_engine">Hvilken spiller åpner kanaler, og reserven</string>
     <string name="settings_line_saved_live_choices">Kanaler du har byttet selv</string>
     <string name="settings_line_vod_engine">Hvilken spiller åpner filmer og episoder</string>
     <string name="settings_line_saved_choices">Filmer og episoder du har byttet selv</string>
-    <string name="settings_line_learned_fixes">Hva spilleren har lært om hver leverandør</string>
     <string name="settings_line_external">VLC, MX Player … per del</string>
     <string name="settings_line_vod_buffer">Hvor langt frem filmer lastes</string>
     <string name="settings_line_vod_timeout">Ventetid på en taus server</string>
@@ -1534,6 +1506,7 @@
     <string name="settings_line_night_mode">Høye scener ned, dialog opp</string>
     <string name="settings_line_leveling">Alle kanaler like høyt</string>
     <string name="settings_line_audio_sync">Flytt lyden tidligere eller senere</string>
+    <string name="settings_line_output_audio_delay">Ekstra forsinkelse for gjeldende utgang</string>
     <string name="settings_line_saved_audio_sync">Forsinkelser du har lagret i spilleren</string>
     <string name="settings_line_audio_lang">Spiller dette sporet når strømmen har det</string>
     <string name="settings_line_sub_lang">Slå på undertekster på dette språket</string>
@@ -1541,7 +1514,6 @@
     <string name="settings_title_fonts">Skrifttyper og tekststørrelse</string>
     <string name="settings_title_saved_live_choices">Lagrede valg av spiller for direkte-TV</string>
     <string name="settings_title_saved_choices">Lagrede valg av spiller</string>
-    <string name="settings_title_learned_fixes">Lærte strømrettelser</string>
     <string name="settings_title_tunneled">Tunnelert avspilling</string>
     <string name="settings_title_saved_zoom">Lagret zoom</string>
     <string name="settings_title_saved_volume">Lagret volum</string>
@@ -1560,6 +1532,7 @@
     <string name="settings_line_autoplay">Og videre til neste sesong</string>
     <string name="settings_line_tiles">Hver flis er en ny strøm</string>
     <string name="settings_line_mini">Størrelse og plassering</string>
+    <string name="settings_line_pip">Se videre i et lite vindu</string>
     <string name="settings_line_rec_reserve">Aldri ta opp på alle tilkoblinger</string>
     <string name="settings_line_rec_watching">Ikke en ekstra strøm</string>
     <string name="settings_line_rec_pre_roll">Før programmet begynner</string>
@@ -1570,7 +1543,7 @@
     <string name="settings_help_playlists">Legg til en spilleliste fra en lenke, en Xtream-pålogging, en Stalker-portal eller en fil, synkroniser den på nytt eller fjern den.</string>
     <string name="settings_help_epg_sources">Legg til en XMLTV-guidekilde via lenken, oppdater den eller fjern den. Kildene fyller TV-guiden og programlinjene i direkte-TV.</string>
     <string name="settings_help_guide_days">Hvor mange dager med programmer guiden lagrer framover. Færre dager gir raskere oppdatering og mindre database.</string>
-    <string name="settings_help_catchup">Catch-up spiller programmer fra leverandørens arkiv. De fleste leverandører følger TV-ens egen klokke; velg en fast UTC-forskyvning hvis catch-up starter på feil tidspunkt. Her velger du også hvilken spiller catch-up bruker.</string>
+    <string name="settings_help_catchup_timezone">Catch-up spiller programmer fra leverandørens arkiv. Automatisk bruker tidssonen leverandøren oppgir, eller TV-ens egen klokke hvis den ikke oppgir noen; velg en fast UTC-forskyvning hvis catch-up fortsatt starter på feil tidspunkt. Her velger du også hvilken spiller catch-up bruker.</string>
     <string name="settings_help_theme">OwnTV er laget for mørkt tema. System følger TV-ens egen innstilling hvis den finnes; lyst passer i et lyst rom.</string>
     <string name="settings_help_accent">Farger knapper, fokusglød, fremdriftslinjer og uthevinger overalt. Velg en forhåndsinnstilling, eller trykk OK for paletten og en hvilken som helst heksadesimal kode.</string>
     <string name="settings_help_focus">Ringen rundt det som har fokus. Velg farge og tykkelse så den er lett å følge fra sofaen.</string>
@@ -1589,6 +1562,8 @@
     <string name="settings_help_startup">Hva OwnTV viser ved oppstart: Hjem, kanalen du så sist, favorittene dine eller en kanal du velger.</string>
     <string name="settings_help_check_updates">Ser etter en nyere OwnTV på GitHub nå og tilbyr å installere den. Spillelistene, favorittene og innstillingene dine forblir som de er.</string>
     <string name="settings_help_update_startup">Ser etter en ny versjon hver gang OwnTV starter, og sier fra når det finnes en. Ingenting installeres uten å spørre.</string>
+    <string name="settings_help_auto_start_boot">Åpner OwnTV av seg selv når TV-en har startet, på skjermen som er valgt i Oppstart av appen. Android lar bare en app åpne seg selv hvis den får vises over andre apper, så når du slår på dette, åpnes skjermen for den tillatelsen. Noen TV-er tilbyr den ikke, og der kan automatisk start ikke fungere.</string>
+    <string name="settings_help_auto_start_wake">Åpner OwnTV hver gang TV-en våkner fra hvilemodus, også når du vekket den for en annen app. Hvis Oppstart av appen åpner en kanal, starter hver oppvåkning den strømmen. Så lenge dette er på, holder OwnTV en liten bakgrunnstjeneste i gang med et lydløst varsel. Som automatisk start ved påslag trenger den tillatelse til å vises over andre apper.</string>
     <string name="settings_help_dns">Slår opp leverandørens adresser med en DNS-server du velger i stedet for nettverkets egen — nyttig når nettverket blokkerer eller omdirigerer dem.</string>
     <string name="settings_help_live_engine">ExoPlayer åpner kanaler mye raskere og er den eneste med direkteteksting. mpv spiller kanaler ExoPlayer ikke klarer, også noe uvanlig lyd. De kombinerte valgene prøver den andre spilleren når den første mislykkes.</string>
     <string name="settings_help_hw">Bruker TV-ens maskinvaredekoder: jevn 4K og mindre varme. Slå den bare av hvis noen strømmer hakker eller viser blokker; da gjør programvaredekoderen jobben.</string>
@@ -1599,9 +1574,11 @@
     <string name="settings_help_sub_lang">Undertekster på dette språket slås på av seg selv når strømmen har dem. Ellers forblir de av til du velger et spor i spilleren.</string>
     <string name="settings_help_live_preview">Den valgte kanalen spilles i forhåndsvisningen ved siden av direkte-TV-listen, så du ser hva som går før du åpner den. Krever et oppsett med plass til forhåndsvisningen.</string>
     <string name="settings_help_preview_audio">Spiller forhåndsvisningens lyd i tillegg til bildet. Av holder blaingen stille.</string>
+    <string name="settings_help_preview_on_ok">Velg hvor OK på en kanal først spiller den i forhåndsvisningen, og et nytt OK på samme kanal åpner den i fullskjerm. I direkte-TV blir forhåndsvisningen da stående på den kanalen mens du blar. Der det er av, åpner OK kanalen i fullskjerm med en gang, og forhåndsvisningen følger markeringen.</string>
     <string name="settings_help_timeshift_window">Hvor langt tilbake Sett direkte-TV på pause og spol tilbake kan gå på en kanal uten catch-up. Lengre beholder mer av kanalen på enhetens lagring.</string>
     <string name="settings_help_resume">Spør om å fortsette tilbyr Fortsett eller Start på nytt når en film eller episode har en lagret posisjon. Fortsett alltid går videre der du slapp; Fortsett aldri starter fra begynnelsen.</string>
     <string name="settings_help_mini">Den lille spilleren som holder en kanal i gang i et hjørne mens du blar. Velg størrelse og hjørne.</string>
+    <string name="settings_help_pip">Trykk på Hjem eller åpne en annen app mens en video spilles i fullskjerm eller i miniavspilleren, så fortsetter den i et lite vindu over resten av TV-en. Åpne OwnTV igjen for å få den tilbake i fullskjerm; lukk vinduet for å stoppe avspillingen. Multivisning blir i OwnTV.</string>
     <string name="settings_key_palette">Palett</string>
     <string name="settings_live_preview_note">Endringer vises her mens du blar, før du forlater raden.</string>
     <string name="settings_synced_at">Synkronisert <xliff:g id="when">%1$s</xliff:g></string>
@@ -1684,6 +1661,8 @@
     <string name="settings_remote_scan">Skann eller åpne i en nettleser</string>
     <string name="settings_remote_or_open">eller åpne</string>
     <string name="settings_remote_details_note">Opplysningene vises her; du starter importen med fjernkontrollen.</string>
+    <string name="settings_remote_edit_note">Endringene fyller redigeringsskjermen; du trykker på Lagre med fjernkontrollen.</string>
+    <string name="settings_help_edit_from_phone">Åpner denne spillelisten i en nettleser på en telefon, et nettbrett eller en datamaskin på samme wifi. Passord, MAC-adresser og adresser til M3U-spillelister vises aldri der: la dem stå tomme for å beholde dem. Det du sender, fyller denne skjermen, og ingenting endres før du trykker på Lagre.</string>
     <string name="settings_key_stop_back">Stopp og gå tilbake</string>
     <string name="settings_source_type">Type</string>
     <string name="settings_line_source_type">Xtream, M3U eller Stalker-portal</string>
@@ -1705,6 +1684,8 @@
     <string name="settings_bg_picture">Bilde</string>
     <string name="settings_bg_plain">Ensfarget</string>
     <string name="settings_line_bg_picture_none">Velg et bilde fra denne TV-en eller via Remote</string>
+    <string name="settings_line_bg_picture_none_mobile">Velg et bilde fra denne telefonen</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · fra denne telefonen</string>
     <string name="settings_bg_change">Endre</string>
     <string name="settings_bg_none">Ingen</string>
     <string name="settings_bg_look">Bildeuttrykk</string>
@@ -1725,9 +1706,109 @@
     <string name="settings_line_bg_accent_light">Aksentfargen din lyser i hjørnet</string>
     <string name="settings_glass_section">Glass</string>
     <string name="settings_line_glass_switch">Linje, paneler, menyer og popup-vinduer er matte</string>
+    <string name="settings_line_glass_switch_mobile">Linjer, paneler, menyer og popup-vinduer er matte</string>
     <string name="settings_help_glass_chrome">Gjør de svevende delene matte: linjen, kategoripanelene, menyer, popup-vinduer og knappene øverst. Lister og plakater forblir flate.</string>
     <string name="settings_glass_opacity">Glassets dekkevne</string>
     <string name="settings_line_glass_opacity">Lavere viser mer av bakgrunnen</string>
     <string name="settings_line_glass_reset">Stage-farger, glass på, <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">Direkte-TV med denne bakgrunnen. Endringer vises mens du beveger deg.</string>
+    <string name="settings_root_hint_mobile">Hold på en rad for å feste den til Hurtig</string>
+    <string name="settings_card_layout_mobile">Navigasjon, Hjem, lister, menyer</string>
+    <string name="settings_card_watching_mobile">Hopp, gjenoppta, miniavspiller, opptak</string>
+    <string name="settings_line_live_preview_mobile">Spill av den valgte kanalen øverst i Direkte-TV</string>
+    <string name="settings_line_hw_mobile">Bruk telefonens egen dekoder</string>
+    <string name="settings_line_surround_mobile">5.1 og 7.1 slik telefonen får dem</string>
+    <string name="settings_line_passthrough_mobile">Udekodet til en tilkoblet mottaker</string>
+    <string name="settings_line_navigation_mobile">Linjen nederst: etiketter, skjul ved rulling, elementer</string>
+    <string name="settings_vod_view_mobile">Visning for Filmer og Serier</string>
+    <string name="settings_line_vod_view_mobile">Hvordan en kategori åpnes</string>
+    <string name="settings_guide_size_mobile">Størrelse på programoversikten</string>
+    <string name="settings_line_guide_size_mobile">Hvor mye tid rutenettet viser om gangen</string>
+    <string name="settings_line_download_folder_mobile">Hvor filmer, episoder og opptak lagres</string>
+    <string name="settings_browsing_value_both">Begge</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> rad</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> rader</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> skjult</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> skjulte</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">Tidssone</string>
+    <string name="settings_help_add_from_phone_mobile">Åpne adressen eller skann koden i en nettleser på en hvilken som helst enhet på samme Wi-Fi – datamaskin, nettbrett eller TV – fyll ut spillelisten der, og send den hit. Mye raskere enn å skrive en URL på en telefon.</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U eller Stalker</string>
+    <string name="setup_local_file_hint_mobile">.m3u eller .m3u8 på denne telefonen</string>
+    <plurals name="settings_sources_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kilde</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kilder</item>
+    </plurals>
+    <string name="settings_sources_status_default">Standard</string>
+    <string name="settings_epg_sources_addresses_note">Adresser vises uten brukernavn og passord.</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kategori</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kategorier</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">Hold på en rad: Gi nytt navn · Flytt · Skjul · eller start et utvalg for å endre mange samtidig.</string>
+    <string name="settings_line_quick_channel_numbers_mobile">Tast et nummer for å bytte kanal</string>
+    <string name="settings_line_playlists_mobile">Legg til, synkroniser på nytt eller fjern M3U / Xtream / Stalker</string>
+    <string name="settings_line_accent_mobile">Farger knapper, markeringer og linjer overalt</string>
+    <string name="settings_line_glass_bg_mobile">Frostede linjer og paneler, bakgrunnsbilde</string>
+    <string name="settings_line_popup_size_mobile">Skaler paneler og menyer uten å endre teksten</string>
+    <string name="settings_line_animations_mobile">Av føles raskere på eldre telefoner</string>
+    <string name="settings_line_vod_buffer_mobile">Hvor langt frem filmer og catch-up lastes</string>
+    <string name="settings_line_vod_timeout_mobile">Hvor lenge det ventes på en stille server</string>
+    <string name="settings_line_vod_reconnects_mobile">Hvor mange ganger en tapt strøm åpnes på nytt</string>
+    <string name="settings_line_sw_decode_mobile">Over 1080p i programvare når maskinvaredekoderen svikter</string>
+    <string name="settings_line_rec_mobile_data_mobile">Av: et opptak på mobildata hoppes over</string>
+    <string name="settings_line_pip_mobile">Krymp videoen til et vindu når du forlater appen</string>
+    <string name="settings_line_pip_size_mobile">Hvor stort det flytende vinduet starter</string>
+    <string name="settings_line_pip_snap_mobile">Vinduet legger seg mot nærmeste kant</string>
+    <string name="settings_line_audio_screen_off_mobile">Slutt å dekode video ingen ser</string>
+    <string name="settings_line_audio_per_channel_mobile">Åpnes slik neste gang</string>
+    <string name="settings_line_seek_step_mobile">Hvor langt ett trykk tilbake eller frem hopper</string>
+    <string name="settings_line_rewind_step_mobile">Hvor langt ett trykk hopper på en direktekanal</string>
+    <string name="settings_line_gesture_mobile">Hvor mye et sveip endrer volum, lysstyrke eller posisjon</string>
+    <string name="settings_line_rec_watching_mobile">En opptaksknapp i avspilleren</string>
+    <string name="settings_line_rec_pre_roll_mobile">Start før oppgitt start</string>
+    <string name="settings_line_rec_post_roll_mobile">Fortsett etter oppgitt slutt</string>
+    <string name="settings_line_sub_lang_mobile">Velg dette undertekstsporet automatisk</string>
+    <string name="settings_line_sub_style_mobile">Størrelse, skrift, farge, plassering, bakgrunn</string>
+    <string name="settings_customize_short_mobile">Tilpass</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> program</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> programmer</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="one">catch-up på <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="other">catch-up på <xliff:g id="count">%1$s</xliff:g></item>
+    </plurals>
+    <string name="settings_skip_group">Hopp over intro og rulletekst</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Sammendrag</string>
+    <string name="settings_skip_credits">Rulletekst</string>
+    <string name="settings_skip_preview">Forhåndsvisning</string>
+    <string name="settings_line_skip_part">Av, en knapp eller hopp over automatisk</string>
+    <string name="settings_skip_part_description">Hva som skjer når denne delen spilles. Tidene kommer fra TheIntroDB, delt av seere, for filmer og episoder som er koblet med film- og seriedetaljer.</string>
+    <string name="settings_skip_mode_button">Vis en knapp</string>
+    <string name="settings_skip_mode_auto">Hopp over automatisk</string>
+    <string name="settings_skip_button_show">Hopp over-knapp</string>
+    <string name="settings_line_skip_button_show">Hvor lenge knappen blir på skjermen</string>
+    <string name="settings_skip_button_start">Første 10 sekunder</string>
+    <string name="settings_skip_button_whole">Hele delen</string>
+    <string name="settings_theintrodb_account">TheIntroDB-konto</string>
+    <string name="settings_line_theintrodb">Valgfri nøkkel for flere oppslag</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API-nøkkel</string>
+    <string name="settings_theintrodb_key_steps">Ikke nødvendig: tidene virker uten nøkkel. For å bruke din egen, logg inn på theintrodb.org, åpne «Docs» og kopier «Your API Key».</string>
+    <string name="settings_theintrodb_check">Sjekk nøkkel</string>
+    <string name="settings_theintrodb_connected">Tilkoblet · innsendinger: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Ingen nøkkel · gratiskvoten for dette nettverket</string>
+    <string name="settings_theintrodb_invalid">Nøkkelen ble ikke godtatt</string>
+    <string name="settings_theintrodb_unreachable">Kunne ikke nå TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-nøkkel mottatt</string>
+    <string name="settings_theintrodb_attribution">Tidene leveres av TheIntroDB og fellesskapet. Dette produktet er ikke godkjent av TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadata</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Hopp over intro, sammendrag og rulletekst</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB har ikke alle filmer og serier: tidene legges inn av seere. Mangler en, kan du legge den inn selv – logg inn på theintrodb.org og send inn tidene, så får alle hopp over-knappen.</string>
 </resources>

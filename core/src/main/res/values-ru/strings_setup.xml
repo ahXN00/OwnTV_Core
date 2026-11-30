@@ -26,12 +26,8 @@
     <string name="setup_folder_example">Например, Моё ТВ</string>
     <string name="setup_from_current_folder">..</string>
     <string name="setup_move_indicator">↕</string>
-    <string name="setup_welcome_to">ДОБРО ПОЖАЛОВАТЬ В</string>
-    <string name="setup_welcome_tagline">Ваш собственный IPTV-плеер.</string>
     <string name="setup_get_started">Начать</string>
     <string name="setup_display_size_title">Настройте удобный размер</string>
-    <string name="setup_display_size_description">Задайте размер интерфейса и его текста. Оба параметра можно изменить позже в Настройках.</string>
-    <string name="setup_display_size_preview">Если вы легко читаете это со своего места, размер подходит.</string>
     <string name="setup_before_you_start">Перед началом</string>
     <string name="setup_disclaimer">OwnTV — это только медиаплеер. В нём нет каналов, плейлистов или контента. Вы самостоятельно добавляете собственные легально доступные источники Xtream, M3U или Stalker и несёте за них ответственность.</string>
     <string name="setup_i_understand">Понятно</string>
@@ -39,14 +35,11 @@
     <string name="setup_setup_choice_description">Начните с нуля или восстановите профили, плейлисты и избранное из файла резервной копии или с другого устройства.</string>
     <string name="setup_new_profile">Новый профиль</string>
     <string name="setup_create_profile_add_sources">Создать профиль и добавить источники</string>
-    <string name="setup_restore_backup">Восстановить резервную копию</string>
     <string name="setup_import_profiles_playlists">Импортировать профили и плейлисты из файла</string>
     <string name="setup_sync_device">С другого устройства</string>
     <string name="setup_sync_device_description">Скопируйте всё с другого устройства OwnTV по Wi-Fi</string>
     <string name="setup_add_playlist">Добавить плейлист</string>
     <string name="setup_add_playlist_description">Добавьте источник для этого профиля или настройте его позже.</string>
-    <string name="setup_new">Новый</string>
-    <string name="setup_add_m3u_xtream">Добавить источник M3U, Xtream или Stalker</string>
     <string name="setup_existing">Существующие</string>
     <string name="setup_use_other_profile_playlists">Использовать плейлисты другого профиля</string>
     <string name="setup_import">Импорт</string>
@@ -91,6 +84,8 @@
         <item quantity="other">Восстановлено <xliff:g id="items">%1$d</xliff:g> элементов. Повторно синхронизируйте источники, чтобы загрузить контент.</item>
     </plurals>
     <string name="setup_passwords_omitted">После этого повторно введите все сохранённые пароли.</string>
+    <string name="setup_need_password">Пароль не сохранён, поэтому ещё не загружено: <xliff:g id="names">%1$s</xliff:g>. Откройте плейлист в настройках и введите его пароль.</string>
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one">Источник <xliff:g id="count">%1$d</xliff:g> был пропущен, поскольку эта версия не поддерживает тип его плейлиста.</item>
         <item quantity="few">Источники (<xliff:g id="count">%1$d</xliff:g>) были пропущены, поскольку эта версия не поддерживает типы их плейлистов.</item>
@@ -103,6 +98,7 @@
     <string name="setup_opening">Запуск…</string>
     <string name="setup_add_source">Добавить источник</string>
     <string name="setup_edit_source">Изменить источник</string>
+    <string name="setup_edit_from_phone">Изменить с другого устройства</string>
     <string name="setup_edit_source_description">Обновите данные этого источника или измените настройки его автообновления.</string>
     <string name="setup_byo_source_description">OwnTV — это плеер: добавьте собственный источник Xtream, M3U или Stalker.</string>
     <string name="setup_xtream">Xtream</string>
@@ -170,13 +166,6 @@
     <string name="companion_pin_aria">PIN</string>
     <string name="companion_continue">Продолжить</string>
     <string name="companion_pin_mismatch">PIN не совпадает — повторите попытку.</string>
-    <string name="companion_tmdb_page_title">Отправить ключ TMDB</string>
-    <string name="companion_tmdb_heading">Отправьте свой ключ TMDB</string>
-    <string name="companion_tmdb_description">Войдите в TMDB ниже, скопируйте свой ключ API (v3 auth), вставьте его сюда и отправьте на телевизор. Личный ключ бесплатен и практически не имеет дневного лимита.</string>
-    <string name="companion_tmdb_get_key">Открыть настройки API TMDB</string>
-    <string name="companion_tmdb_invalid">Это не похоже на ключ API TMDB. Скопируйте значение «API Key (v3 auth)».</string>
-    <string name="companion_tmdb_sent_body">Ваш ключ TMDB уже на телевизоре. Нажмите там «Сохранить», чтобы начать им пользоваться.</string>
-    <string name="companion_tmdb_sent_link">Отправить другой ключ</string>
     <string name="companion_service_config_empty">Введите ключ API, URL-адрес Worker или оба значения.</string>
     <string name="companion_service_config_invalid_key">Этот ключ API выглядит недействительным.</string>
     <string name="companion_service_config_invalid_url">Введите корректный URL-адрес Worker с HTTPS.</string>
@@ -196,6 +185,12 @@
     <string name="companion_saved_heading">Отправлено на телевизор ✓</string>
     <string name="companion_saved_source_body">Источник <xliff:g id="name">%1$s</xliff:g> теперь отображается на экране добавления источника на телевизоре. Проверьте там данные и нажмите «Начать импорт» на пульте ДУ.</string>
     <string name="companion_saved_send_another">Отправить другой источник</string>
+    <string name="companion_edit_page_title">OwnTV — Изменить источник</string>
+    <string name="companion_edit_heading">Изменить <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="companion_edit_description">Измените что нужно и нажмите «Отправить на телевизор». Пустое поле сохраняет текущее значение. Изменения появятся на телевизоре — нажмите там «Сохранить» на пульте.</string>
+    <string name="companion_keep_current">Оставьте пустым, чтобы сохранить текущее значение</string>
+    <string name="companion_saved_edit_body">Изменения для <xliff:g id="name">%1$s</xliff:g> уже на экране редактирования телевизора. Проверьте их там и нажмите «Сохранить» на пульте.</string>
+    <string name="companion_saved_edit_again">Изменить что-то ещё</string>
     <string name="companion_saved_backup_body">Резервная копия теперь находится на телевизоре. Возьмите пульт ДУ и выберите, какие данные восстановить.</string>
     <string name="companion_saved_backup_link">Отправить другой файл</string>
     <string name="companion_saved_image_body">Изображение теперь используется как фон на телевизоре.</string>
@@ -235,9 +230,11 @@
     <string name="setup_prefer_hls_live_tv">Предпочитать HLS для прямого эфира</string>
     <string name="setup_hide_new_categories">По умолчанию скрывать новые категории</string>
     <string name="setup_hide_new_categories_description">Для всего профиля: категории, появившиеся при последующих синхронизациях, изначально будут скрыты. Их всегда можно найти на экране «Персонализация».</string>
-    <string name="setup_prefer_hls_description">Приоритет HLS (.m3u8) над MPEG-TS для прямого эфира. Если HLS не работает, используется MPEG-TS. Отложенный просмотр всегда использует MPEG-TS.</string>
-    <string name="setup_prefer_hls_description_supported">Приоритет HLS (.m3u8) над MPEG-TS для прямого эфира. Если HLS не работает, используется MPEG-TS. Отложенный просмотр всегда использует MPEG-TS. Ваш провайдер сообщает о поддержке HLS.</string>
-    <string name="setup_prefer_hls_description_unsupported">Приоритет HLS (.m3u8) над MPEG-TS для прямого эфира. Если HLS не работает, используется MPEG-TS. Отложенный просмотр всегда использует MPEG-TS. Ваш провайдер не сообщает о поддержке HLS — вы всё равно можете попробовать.</string>
+    <string name="setup_prefer_hls_description">Приоритет HLS (.m3u8) над MPEG-TS для прямого эфира. Если HLS не работает, используется MPEG-TS.</string>
+    <string name="setup_prefer_hls_description_supported">Приоритет HLS (.m3u8) над MPEG-TS для прямого эфира. Если HLS не работает, используется MPEG-TS. Ваш провайдер сообщает о поддержке HLS.</string>
+    <string name="setup_prefer_hls_description_unsupported">Приоритет HLS (.m3u8) над MPEG-TS для прямого эфира. Если HLS не работает, используется MPEG-TS. Ваш провайдер не сообщает о поддержке HLS — вы всё равно можете попробовать.</string>
+    <string name="setup_prefer_hls_catchup">Предпочитать HLS для отложенного просмотра</string>
+    <string name="setup_prefer_hls_catchup_description">Запрашивать передачи для отложенного просмотра в HLS (.m3u8) вместо MPEG-TS. Если HLS не работает, используется MPEG-TS. Отложенный просмотр в HLS предлагают лишь некоторые провайдеры.</string>
     <string name="setup_hls_test_support">Проверить поддержку HLS</string>
     <string name="setup_hls_testing">Проверка HLS…</string>
     <string name="setup_hls_test_failed">Тест не удался: <xliff:g id="reason">%1$s</xliff:g></string>
@@ -269,10 +266,18 @@
     <string name="setup_key_previous_step">Предыдущий шаг</string>
     <string name="setup_welcome_title">Добро пожаловать в OwnTV</string>
     <string name="setup_welcome_sub">Ваш собственный IPTV-плеер. Выберите язык, чтобы начать, — его можно изменить позже в настройках.</string>
+    <plurals name="setup_languages_all">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> язык</item>
+        <item quantity="few">Все <xliff:g id="count">%1$d</xliff:g> языка</item>
+        <item quantity="many">Все <xliff:g id="count">%1$d</xliff:g> языков</item>
+        <item quantity="other">Все <xliff:g id="count">%1$d</xliff:g> языков</item>
+    </plurals>
     <string name="setup_display_sub">Насколько крупно интерфейс и текст отображаются на этом телевизоре. Строка ниже меняется по ходу.</string>
+    <string name="setup_display_sub_mobile">Насколько крупно интерфейс и текст отображаются на этом телефоне. Строка ниже меняется по ходу.</string>
     <string name="setup_line_zoom">Всё на экране</string>
     <string name="setup_line_font">Только текст</string>
     <string name="setup_line_app_icon">Как OwnTV выглядит на главном экране телевизора</string>
+    <string name="setup_line_app_icon_mobile">Как OwnTV выглядит на главном экране</string>
     <string name="setup_restore_card_line">Из файла или удалённо с другого устройства</string>
     <string name="setup_device_appear">Здесь появятся устройства с включённым режимом синхронизации</string>
     <string name="setup_device_address_hint">или введите адрес другого устройства</string>

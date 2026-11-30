@@ -39,11 +39,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'   # matches gradle/gradle-daemon-jvm.properties (toolchainVersion=21)
+          java-version: '25'   # matches gradle/gradle-daemon-jvm.properties (toolchainVersion=25)
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
@@ -65,7 +65,7 @@ jobs:
         run: ./gradlew :core:lintDebug :player-core:lintDebug --stacktrace
 
       # Compiles the instrumentation APKs so a broken androidTest source set fails here rather than
-      # silently rotting — that is exactly how Plan 1 Phase 5's breakage went unnoticed for a phase.
+      # silently rotting, unnoticed until someone next runs it.
       - name: Compile instrumentation tests
         if: always()
         run: ./gradlew :core:assembleDebugAndroidTest :player-core:assembleDebugAndroidTest

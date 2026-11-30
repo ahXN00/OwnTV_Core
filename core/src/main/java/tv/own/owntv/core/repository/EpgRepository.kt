@@ -4,26 +4,33 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.room.execSQL
 import androidx.room.immediateTransaction
+import androidx.room.useReaderConnection
 import androidx.room.useWriterConnection
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import tv.own.owntv.core.CorePerf
 import tv.own.owntv.core.database.BulkInsertHelper
 import tv.own.owntv.core.customize.CustomizationStore
+import tv.own.owntv.core.customize.SectionCustomizations
 import tv.own.owntv.core.database.dao.ChannelDao
 import tv.own.owntv.core.database.dao.EpgDao
 import tv.own.owntv.core.model.MediaType
 import tv.own.owntv.core.settings.SettingsRepository
+import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.database.entity.EpgChannelEntity
+import tv.own.owntv.core.epg.ArchiveGuidePlan
 import tv.own.owntv.core.epg.EpgMatcher
 import tv.own.owntv.core.database.entity.EpgProgrammeEntity
 import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.database.entity.computeContentHash
 import tv.own.owntv.core.database.entity.withDetails
 import tv.own.owntv.core.epg.FeedDedupe
-import tv.own.owntv.core.database.transaction
+import tv.own.owntv.core.live.epgKeyOf
 import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.network.HttpClient
 import tv.own.owntv.core.parser.XmltvParser
@@ -56,7 +63,7 @@ class EpgRepository(
     /**
      * Where the download is tee'd *while it runs*. It only becomes [cacheFile] once the parse has
      * completed cleanly, so a guide truncated by a network drop is never left behind under the name
-     * readers trust (E1). The `.tmp` suffix also keeps it out of [storeProgrammesForIdsFromCache]'s
+     * readers trust. The `.tmp` suffix also keeps it out of [storeProgrammesForIdsFromCache]'s
      * `endsWith(".xmltv")` scan while it's being written.
      */
     private fun tempCacheFile(storeId: Long) = java.io.File(context.cacheDir, "epg_$storeId$EPG_CACHE_TEMP_SUFFIX")
@@ -98,10 +105,6 @@ class EpgRepository(
         } catch (e: Exception) {
             Log.w("EpgRepository", "Unable to create EPG guide index", e)
         }
-    }
-
-    suspend fun countProgrammes(storeId: Long): Int = withContext(Dispatchers.IO) {
-        epgDao.countForSources(listOf(storeId))
     }
 
     /**
@@ -162,7 +165,7 @@ class EpgRepository(
      * Resolved through [tv.own.owntv.core.customize.EpgMatchResolver], not the raw map, so a match
      * made before a playlist was deleted and re-added still protects its history.
      */
-    private suspend fun catchupGuideIds(): Set<String>? {
+    internal suspend fun catchupGuideIds(): Set<String>? {
         val ids = HashSet<String>()
         val catchupChannels = runCatching { channelDao.allCatchupChannels() }.getOrElse {
             Log.w("EpgRepository", "Unable to read catch-up channels — keeping all history this run", it)
@@ -273,7 +276,7 @@ class EpgRepository(
         SourceType.M3U -> source.epgUrl?.takeIf { it.isNotBlank() }
         SourceType.LOCAL_BACKUP -> null
         // Stalker: user-pasted XMLTV, or the portal-advertised one adopted into epgUrl at sync
-        // (StalkerSyncer.adoptPortalXmltvUrl, Phase E §5.5) — and failing both, the portal's OWN
+        // (StalkerSyncer.adoptPortalXmltvUrl) — and failing both, the portal's OWN
         // guide, addressed by the marker URL below — unless the user has switched that off for this
         // playlist. A portal that offers no XMLTV is the common case, and it used to mean no guide and
         // no catch-up at all.
@@ -342,6 +345,9 @@ class EpgRepository(
         // must never be mirrored into one giant in-memory map on a low-RAM TV box. Channels beyond the
         // cap degrade to write-through (REPLACE on the natural-key unique index keeps that correct).
         val hashTracker = ProgrammeHashTracker(epgDao, storeId, freshSource, MAX_TRACKED_PROGRAMMES)
+        val preloadStartedAt = SystemClock.elapsedRealtime()
+        hashTracker.preload(db)
+        Log.d("EpgRepository", "EPG hash preload sourceId=$storeId ms=${SystemClock.elapsedRealtime() - preloadStartedAt}")
         var processedCount = 0
         var writtenCount = 0
         var inserted = 0
@@ -350,7 +356,7 @@ class EpgRepository(
         var parseCompleted = false
         var removedProgrammes = 0
         var removedChannels = 0
-        // Phase 0 trace: the download/parse and the DB writes are interleaved, so "write" is summed as
+        // Timing trace: the download/parse and the DB writes are interleaved, so "write" is summed as
         // it happens and "parse" is what is left of the wall clock once it is taken out.
         var writeMs = 0L
         var pruneMs = 0L
@@ -369,9 +375,7 @@ class EpgRepository(
         suspend fun storeProgrammes(batch: List<EpgProgrammeEntity>) {
             if (batch.isEmpty()) return
             val startedAt = SystemClock.elapsedRealtime()
-            db.transaction {
-                epgDao.upsertProgrammes(batch)
-            }
+            writeProgrammes(batch)
             val batchMs = SystemClock.elapsedRealtime() - startedAt
             writeMs += batchMs
             Log.d(
@@ -481,6 +485,9 @@ class EpgRepository(
                 parseCompleted = true
             }
             if (parseCompleted && channels.isNotEmpty() && processedCount == 0) {
+                // Filtered to the playlists' channels and none of the feed's is one of them: the guide
+                // has programmes, just for channels no playlist links to yet.
+                if (needed != null && channels.keys.none { it in needed }) throw GuideMatchesNoChannelException()
                 throw NoProgrammesInWindowException()
             }
         } catch (c: CancellationException) {
@@ -561,8 +568,8 @@ class EpgRepository(
     }
 
     /**
-     * Crawl a Stalker portal's own guide into the tables keyed by [storeId] (Phase E, replacing
-     * "bulk get_epg_info is never used"). Written in batches as it parses, so the payload is never
+     * Crawl a Stalker portal's own guide into the tables keyed by [storeId] (bulk `get_epg_info`
+     * is still never used). Written in batches as it parses, so the payload is never
      * held; rows are keyed by the portal's channel id, which is what `StalkerSyncer` gives a portal
      * channel that has no XMLTV id of its own.
      *
@@ -601,20 +608,18 @@ class EpgRepository(
             // instead of sitting on "Connecting…" until it finishes.
             onProgress = { seenChannels, programmes -> onProgress(seenChannels, programmes) },
         ) { batch ->
-            db.transaction {
-                epgDao.upsertProgrammes(
-                    batch.map {
-                        EpgProgrammeEntity(
-                            sourceId = storeId,
-                            epgChannelId = guideKeys[it.epgChannelId] ?: it.epgChannelId,
-                            startMs = it.startMs,
-                            stopMs = it.stopMs,
-                            title = it.title,
-                            description = it.description,
-                        )
-                    },
-                )
-            }
+            writeProgrammes(
+                batch.map {
+                    EpgProgrammeEntity(
+                        sourceId = storeId,
+                        epgChannelId = guideKeys[it.epgChannelId] ?: it.epgChannelId,
+                        startMs = it.startMs,
+                        stopMs = it.stopMs,
+                        title = it.title,
+                        description = it.description,
+                    )
+                },
+            )
             written += batch.size
             batch.forEach { channels.add(guideKeys[it.epgChannelId] ?: it.epgChannelId) }
         }
@@ -662,7 +667,18 @@ class EpgRepository(
      * have none at all, which left the EPG screen with nothing to show and the row reading "Not
      * synced yet" as though the sync had never run.
      */
-    class NoProgrammesInWindowException : java.io.IOException("Guide has no programmes in the guide window")
+    open class NoProgrammesInWindowException(
+        message: String = "Guide has no programmes in the guide window",
+    ) : java.io.IOException(message)
+
+    /**
+     * The feed carried channels, but not one of them is a channel the playlists use (by tvg-id or a
+     * saved match), so the sync kept none of its programmes. Not an empty guide: Auto-match pairs the
+     * channels by name, and the next sync keeps theirs. Still definitive, like its parent — syncing
+     * again unchanged gives the same answer. The message is a stable comparison key, as above.
+     */
+    class GuideMatchesNoChannelException :
+        NoProgrammesInWindowException("Guide channels match no playlist channel")
 
     /**
      * A portal guide whose playlist has since been deleted. Definitive for the same reason — the
@@ -670,6 +686,38 @@ class EpgRepository(
      */
     class PortalGuideSourceGoneException(portalSourceId: Long) :
         java.io.IOException("Portal guide source $portalSourceId no longer exists")
+
+    /**
+     * Writes [batch] in one plain transaction through one statement, rather than the DAO's insert inside
+     * [tv.own.owntv.core.database.transaction]: that nests Room's own transaction as a SAVEPOINT, and the
+     * bundled SQLite then re-walks the savepoint's whole in-memory journal after every row — 7 ms a row on
+     * a TV for a 10,000-row batch, against microseconds without it. Same SQL as the generated insert.
+     */
+    private suspend fun writeProgrammes(batch: List<EpgProgrammeEntity>) {
+        db.useWriterConnection { connection ->
+            connection.immediateTransaction {
+                usePrepared(UPSERT_PROGRAMME_SQL) { statement ->
+                    for (p in batch) {
+                        statement.bindLong(1, p.id)
+                        statement.bindLong(2, p.sourceId)
+                        statement.bindText(3, p.epgChannelId)
+                        statement.bindLong(4, p.startMs)
+                        statement.bindLong(5, p.stopMs)
+                        statement.bindText(6, p.title)
+                        p.description?.let { statement.bindText(7, it) } ?: statement.bindNull(7)
+                        statement.bindLong(8, p.contentHash.toLong())
+                        p.categories?.let { statement.bindText(9, it) } ?: statement.bindNull(9)
+                        p.year?.let { statement.bindLong(10, it.toLong()) } ?: statement.bindNull(10)
+                        p.rating?.let { statement.bindText(11, it) } ?: statement.bindNull(11)
+                        p.lengthMin?.let { statement.bindLong(12, it.toLong()) } ?: statement.bindNull(12)
+                        p.episode?.let { statement.bindText(13, it) } ?: statement.bindNull(13)
+                        statement.step()
+                        statement.reset()
+                    }
+                }
+            }
+        }
+    }
 
     private suspend fun pruneRemovedProgrammes(sourceId: Long, tracker: ProgrammeHashTracker): Int {
         val startedAt = SystemClock.elapsedRealtime()
@@ -708,18 +756,26 @@ class EpgRepository(
      * have, so a freshly-matched id wasn't stored). Parses each cache file ONCE for the whole id set. Returns
      * false if there's no fresh (≤24h) cache to read — the caller then does a full network re-sync.
      */
-    suspend fun storeProgrammesForIdsFromCache(epgIds: Set<String>): Boolean = withContext(Dispatchers.IO) {
+    suspend fun storeProgrammesForIdsFromCache(epgIds: Set<String>): Boolean {
         val keys = epgIds.map { it.trim().lowercase() }.filterTo(HashSet()) { it.isNotBlank() }
-        if (keys.isEmpty()) return@withContext true
+        return keys.isEmpty() || fillFromCache(keys).isNotEmpty()
+    }
+
+    /**
+     * [storeProgrammesForIdsFromCache] for normalized [keys], returning the ids the cache actually gave
+     * programmes for — empty when there is no fresh cache or it carries none of them.
+     */
+    internal suspend fun fillFromCache(keys: Set<String>): Set<String> = withContext(Dispatchers.IO) {
+        if (keys.isEmpty()) return@withContext emptySet()
         val now = System.currentTimeMillis()
         val from = now - WINDOW_BACK_MS; val to = now + guideAheadMs()
         val pastCutoffFor = pastCutoff(now, from)
         // Only promoted (complete) caches are eligible — an in-flight or abandoned `.xmltv.tmp` is
-        // excluded by name, so a truncated download can't be mistaken for the whole feed (E1).
+        // excluded by name, so a truncated download can't be mistaken for the whole feed.
         val files = context.cacheDir.listFiles()
             ?.filter { isUsableEpgCache(it.name, it.length(), it.lastModified(), now, CACHE_TTL_MS) }
             ?: emptyList<java.io.File>()
-        if (files.isEmpty()) return@withContext false // no fresh cache → caller falls back to a network re-sync
+        if (files.isEmpty()) return@withContext emptySet() // no fresh cache → the caller falls back to a network re-sync
         Log.d("EpgRepository", "Cached EPG channel filter ids=${keys.size} files=${files.size}")
 
         val storeFiles = files.mapNotNull { f ->
@@ -749,23 +805,23 @@ class EpgRepository(
             }.onFailure { Log.w("EpgRepository", "cacheFill parse failed storeId=$storeId (other sources unaffected)", it) }
         }
 
-        var insertedTotal = 0
+        val filled = HashSet<String>()
         for ((key, rows) in collected) {
             if (rows.isEmpty()) continue
             epgDao.clearChannelForSources(key, storeIds)
             rows.chunked(QUERY_CHUNK).forEach { epgDao.upsertProgrammes(it) }
-            insertedTotal += rows.size
+            filled += key
         }
-        // Report handled ONLY if the cache actually yielded programmes for a requested id. A fresh cache
-        // that contains none of them (stale file, or a channel whose programmes weren't in the earlier
-        // tee'd download) must fall through to a network re-sync — the match is now persisted, so the
-        // re-sync's channel filter includes it and will fetch the missing schedule. Returning true here
-        // used to leave a just-matched channel permanently empty with no fallback.
-        insertedTotal > 0
+        // Only the ids the cache actually yielded programmes for count as handled. A fresh cache that
+        // contains none of them (stale file, or a channel whose programmes weren't in the earlier tee'd
+        // download) must fall through to a network re-sync — the match is now persisted, so the
+        // re-sync's channel filter includes it and will fetch the missing schedule. Reporting those as
+        // handled used to leave a just-matched channel permanently empty with no fallback.
+        filled
     }
 
     /**
-     * Fill guide gaps left by a catalog sync that finished after the guide sync started (S9).
+     * Fill guide gaps left by a catalog sync that finished after the guide sync started.
      *
      * [refreshUrl] filters the feed down to the channels the user owns, and reads that set **once**,
      * at the start. Sync a playlist and a guide at the same time and every channel the playlist
@@ -815,6 +871,86 @@ class EpgRepository(
 
     /** Per-source fingerprint of the last gap fill that found nothing — see [fillGuideGapsForSource]. */
     private val futileGapFills = java.util.concurrent.ConcurrentHashMap<Long, String>()
+
+    /** When each channel's archive schedule was last asked for — see [fillArchiveGuide]. Memory only. */
+    private val archiveTries = java.util.concurrent.ConcurrentHashMap<Long, Long>()
+
+    // Room for a whole queue of fills (ArchiveGuideFiller), so a slow collector misses no channel.
+    private val _archiveGuideAdded = MutableSharedFlow<Long>(extraBufferCapacity = 32)
+
+    /** Ids of channels whose past programmes [fillArchiveGuide] just changed, so an open guide can re-read them. */
+    internal val archiveGuideAdded: SharedFlow<Long> = _archiveGuideAdded.asSharedFlow()
+
+    /**
+     * Add the past of a catch-up Xtream [channel] that its guide feed does not carry, from the
+     * provider's own schedule of that channel ([XtreamClient.getArchiveSchedule]).
+     *
+     * Many `xmltv.php` feeds stop about a day back while the archive keeps up to a week, so most of
+     * what catch-up could replay never shows in the guide. One API call for one channel, at most once
+     * every few hours per channel ([ArchiveGuidePlan]). The rows only fill the finished stretches the
+     * feeds' own rows leave empty, and are stored under a guide store of their own ([ArchiveGuidePlan.storeId]): not
+     * the playlist's id, whose guide sync would delete them as missing from its feed. Being no EPG
+     * source, that store ranks below all of them ([tv.own.owntv.core.epg.GuidePriority]). Each fill
+     * replaces the channel's rows there as a whole. Retention keeps them, as the past of every
+     * catch-up channel is kept.
+     *
+     * Returns how many programmes the channel now has from its archive when they changed, 0 when
+     * they did not (or the request failed), and null when the provider was not asked at all (not a
+     * catch-up Xtream channel, or asked too recently), so a caller pacing its requests can skip ahead.
+     */
+    internal suspend fun fillArchiveGuide(channel: ChannelEntity, cust: SectionCustomizations): Int? = withContext(Dispatchers.IO) {
+        if (!channel.catchup) return@withContext null
+        val streamId = channel.remoteId?.takeIf { it.isNotBlank() } ?: return@withContext null
+        // Trimmed and lower-cased, the way the guide stores and reads its ids.
+        val key = epgKeyOf(channel, cust) ?: return@withContext null
+        val now = System.currentTimeMillis()
+        synchronized(archiveTries) {
+            if (!ArchiveGuidePlan.due(archiveTries[channel.id], now)) return@withContext null
+            archiveTries[channel.id] = now
+        }
+        val stored = try {
+            val source = sourceDao.getById(channel.sourceId)?.takeIf { it.type == SourceType.XTREAM }
+                ?: return@withContext null
+            val listings = xtream.getArchiveSchedule(source, streamId)
+            val from = ArchiveGuidePlan.windowStart(now, channel.catchupDays, WINDOW_BACK_MS)
+            val store = ArchiveGuidePlan.storeId(channel.sourceId)
+            val (own, feeds) = epgDao.programmeSummariesForChannel(key, from, Long.MAX_VALUE)
+                .partition { it.sourceId == store }
+            val keep = ArchiveGuidePlan.toStore(
+                listings,
+                feedRows = feeds.map { it.startMs to it.stopMs },
+                windowStartMs = from,
+                nowMs = now,
+            )
+            val changed = ArchiveGuidePlan.changed(keep, own.map { it.startMs })
+            if (changed) {
+                own.map { it.id }.chunked(QUERY_CHUNK).forEach { epgDao.deleteProgrammesByIds(it) }
+                writeProgrammes(
+                    keep.map {
+                        EpgProgrammeEntity(
+                            sourceId = store,
+                            epgChannelId = key,
+                            startMs = it.startMs,
+                            stopMs = it.stopMs,
+                            title = it.title,
+                            description = it.description,
+                        ).let { p -> p.copy(contentHash = p.computeContentHash()) }
+                    },
+                )
+            }
+            Log.i("EpgRepository", "archive guide channelId=${channel.id} listed=${listings.size} kept=${keep.size} changed=$changed")
+            if (changed) _archiveGuideAdded.tryEmit(channel.id)
+            if (changed) keep.size else 0
+        } catch (c: CancellationException) {
+            throw c
+        } catch (e: Exception) {
+            // A provider that hiccuped is asked again sooner than one that answered.
+            archiveTries[channel.id] = ArchiveGuidePlan.failedAt(now)
+            Log.w("EpgRepository", "archive guide failed channelId=${channel.id}: ${e.javaClass.simpleName}")
+            0
+        }
+        stored
+    }
 
     /** Identifies the current set of usable cache files, so a new/refreshed guide invalidates a skip. */
     private fun cacheFingerprint(): String {
@@ -876,6 +1012,9 @@ class EpgRepository(
         // because two days was throwing away most of what providers actually send: the grid could only
         // scroll two days, and two days after a sync the guide was empty. See [guideAheadMs].
         private const val QUERY_CHUNK = 500
+        private const val UPSERT_PROGRAMME_SQL =
+            "INSERT OR REPLACE INTO `epg_programmes` (`id`,`sourceId`,`epgChannelId`,`startMs`,`stopMs`,`title`,`description`," +
+                "`contentHash`,`categories`,`year`,`rating`,`lengthMin`,`episode`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?)"
         private const val CACHE_TTL_MS = 24L * 60 * 60 * 1000 // reuse a cached XMLTV for incremental matches up to 24h
         private const val PROGRESS_PROGRAMME_STEP = 500
         private const val EPG_DOWNLOAD_ATTEMPTS = 3
@@ -917,6 +1056,8 @@ private class ProgrammeHashTracker(
         val seen = BooleanArray(starts.size)
         /** Start times first met in this run (new rows) — a repeat of one is the feed's own duplicate. */
         val added = HashSet<Long>()
+        /** The feed delivered at least one programme for this channel this run. */
+        var reached = false
     }
 
     private val byChannel = HashMap<String, ChannelState>()
@@ -924,6 +1065,52 @@ private class ProgrammeHashTracker(
     private var entries = 0
     var overflowed = false
         private set
+
+    /**
+     * Loads the source's stored rows in one ordered read, straight into the per-channel arrays.
+     * Asking channel by channel as the feed reaches each one was thousands of queries — on a TV about
+     * ten seconds of a re-sync. Stops before [maxEntries]; a channel it did not reach is still loaded
+     * on its own by [observe].
+     */
+    suspend fun preload(db: tv.own.owntv.core.database.OwnTVDatabase) {
+        if (freshSource) return
+        db.useReaderConnection { connection ->
+            connection.usePrepared(
+                "SELECT epgChannelId, startMs, id, contentHash FROM epg_programmes WHERE sourceId = ? ORDER BY epgChannelId, startMs",
+            ) { statement ->
+                statement.bindLong(1, sourceId)
+                var channel: String? = null
+                var starts = LongArray(64)
+                var ids = LongArray(64)
+                var hashes = IntArray(64)
+                var n = 0
+                fun flush() {
+                    val key = channel ?: return
+                    byChannel[key] = ChannelState(starts.copyOf(n), ids.copyOf(n), hashes.copyOf(n))
+                    entries += n
+                    n = 0
+                }
+                while (statement.step()) {
+                    val key = statement.getText(0)
+                    if (key != channel) {
+                        flush()
+                        if (entries >= maxEntries) return@usePrepared
+                        channel = key
+                    }
+                    if (n == starts.size) {
+                        starts = starts.copyOf(n * 2)
+                        ids = ids.copyOf(n * 2)
+                        hashes = hashes.copyOf(n * 2)
+                    }
+                    starts[n] = statement.getLong(1)
+                    ids[n] = statement.getLong(2)
+                    hashes[n] = statement.getLong(3).toInt()
+                    n++
+                }
+                flush()
+            }
+        }
+    }
 
     suspend fun observe(channel: String, startMs: Long, hash: Int): ProgrammeDecision {
         if (channel in untrackedChannels) return ProgrammeDecision.WriteThrough
@@ -946,6 +1133,7 @@ private class ProgrammeHashTracker(
                 byChannel[channel] = it
             }
         }
+        state.reached = true
         // A second programme at the same start on the same channel in THIS feed (feeds list e.g.
         // "Mass" and "Live: Mass" at one start time): the first wins. Letting the later one overwrite
         // it made the stored row alternate between the two, so it was rewritten on every sync.
@@ -960,11 +1148,16 @@ private class ProgrammeHashTracker(
         return if (state.hashes[i] == hash) ProgrammeDecision.Unchanged else ProgrammeDecision.Changed(state.ids[i])
     }
 
-    /** Row ids of tracked programmes that existed before this run but never appeared in the feed. */
+    /**
+     * Row ids of tracked programmes that existed before this run but never appeared in the feed. Only
+     * channels the feed reached: a preloaded channel it sent nothing for keeps its guide, as it did when
+     * channels were only loaded on arrival.
+     */
     fun staleTrackedIds(): List<Long> {
         if (freshSource) return emptyList()
         val stale = ArrayList<Long>()
         for (state in byChannel.values) {
+            if (!state.reached) continue
             for (i in state.starts.indices) if (!state.seen[i]) stale.add(state.ids[i])
         }
         return stale

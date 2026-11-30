@@ -10,7 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Night mode (N9) and volume levelling (N10) on the ExoPlayer path, and the passthrough rule. */
+/** Night mode and volume levelling on the ExoPlayer path, and the passthrough rule. */
 class AudioDynamicsTest {
 
     private val rate = 48_000
@@ -85,11 +85,11 @@ class AudioDynamicsTest {
         assertEquals("", AudioDynamics.mpvFilter(night = false, levelling = false))
         assertEquals(
             "lavfi=[dynaudnorm=f=250:g=15:p=0.95:m=3.9811:r=0.1000," +
-                "acompressor=threshold=0.0316:ratio=3:attack=5:release=200:makeup=2.5119,alimiter=limit=0.98]",
+                "acompressor=threshold=0.0316:ratio=3:attack=5:release=200:makeup=2.5119,alimiter=limit=0.98:level=0]",
             AudioDynamics.mpvFilter(night = true, levelling = true),
         )
         assertEquals(
-            "lavfi=[acompressor=threshold=0.0316:ratio=3:attack=5:release=200:makeup=2.5119,alimiter=limit=0.98]",
+            "lavfi=[acompressor=threshold=0.0316:ratio=3:attack=5:release=200:makeup=2.5119,alimiter=limit=0.98:level=0]",
             AudioDynamics.mpvFilter(night = true, levelling = false),
         )
         assertTrue(AudioDynamics.mpvFilter(night = false, levelling = true).startsWith("lavfi=[dynaudnorm="))

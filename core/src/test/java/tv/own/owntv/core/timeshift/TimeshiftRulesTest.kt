@@ -5,7 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** P16a — the storage rules: at least the window, never under 1 GB free, never the newest pieces. */
+/** The storage rules: at least the window, never under 1 GB free, never the newest pieces. */
 class TimeshiftRulesTest {
 
     private val gb = 1024L * 1024 * 1024
@@ -47,5 +47,25 @@ class TimeshiftRulesTest {
     @Test
     fun `reconnect waits double up to eight seconds`() {
         assertEquals(listOf(1_000L, 2_000L, 4_000L, 8_000L, 8_000L), (1..5).map { TimeshiftRules.reconnectDelayMs(it) })
+    }
+
+    @Test
+    fun `no network waits the outage out, a provider that drops the stream spends the budget`() {
+        assertTrue(TimeshiftRules.isOffline(java.net.UnknownHostException("cf.example")))
+        assertTrue(TimeshiftRules.isOffline(java.io.IOException("call failed", java.net.NoRouteToHostException())))
+        assertTrue(TimeshiftRules.isOffline(java.net.ConnectException("connect failed: ENETUNREACH (Network is unreachable)")))
+        assertFalse(TimeshiftRules.isOffline(java.net.SocketException("Software caused connection abort")))
+        assertFalse(TimeshiftRules.isOffline(java.net.ConnectException("Connection refused")))
+        assertFalse(TimeshiftRules.isOffline(java.io.IOException("unexpected end of stream")))
+    }
+
+    @Test
+    fun `a first connection refused for a session still in use is worth waiting for`() {
+        assertTrue(TimeshiftRules.isSessionLimit("Received HTTP_PROXY_AUTH (407) code while not using proxy"))
+        assertTrue(TimeshiftRules.isSessionLimit("HTTP 458"))
+        assertTrue(TimeshiftRules.isSessionLimit("HTTP 460"))
+        assertFalse(TimeshiftRules.isSessionLimit("HTTP 404"))
+        assertFalse(TimeshiftRules.isSessionLimit("HTTP 403"))
+        assertFalse(TimeshiftRules.isSessionLimit("timeout after 4580ms"))
     }
 }

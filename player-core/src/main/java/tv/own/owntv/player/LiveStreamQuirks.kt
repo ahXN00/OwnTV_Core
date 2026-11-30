@@ -1,16 +1,20 @@
 package tv.own.owntv.player
 
 import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Per-provider live-stream quirks learned at runtime, shared by both engines.
  *
- * Everything here is **in-memory for the session only** — so a provider that fixes its panel is back
- * to stock behaviour after the next app start. The one exception is the archive-decode quirk, which
- * is also written to [tv.own.owntv.core.player.ArchiveDecodeStore] because re-learning it costs a
- * failed archive open rather than a few seconds. Keyed by `host:port` so a
- * lesson learned on one channel applies immediately to every other channel of the same panel
- * (these faults are panel-wide, not per-channel).
+ * Keyed by `host:port` so a lesson learned on one channel applies immediately to every other channel of
+ * the same panel (these faults are panel-wide, not per-channel). The panel-wide lessons listed in
+ * [ProviderLessons] are also **kept across app starts for up to a week** ([startPersisting]), so the first
+ * tune after a restart goes straight to the path that works instead of paying for the failure again.
+ * Everything else here is in-memory for the session only.
  *
  * Three quirks are tracked:
  *
@@ -71,9 +75,13 @@ object LiveStreamQuirks {
      * twenty seconds with zero dropped frames, then burned all eight reconnects on `407` in six
      * seconds and gave up. The stream was never the problem: the previous socket had not finished
      * closing. Waiting once is the answer here exactly as it is for `458`.
+     *
+     * `460` is the same answer from another panel family: an empty `text/html` body from a Cloudflare
+     * front, measured for about a minute after a phone lost its network mid-play, until the panel let go
+     * of the connection the outage had killed.
      */
     fun isSessionLimit(responseCode: Int): Boolean =
-        responseCode == 458 || responseCode == PlayerErrors.HTTP_PROXY_AUTH
+        responseCode == 458 || responseCode == 460 || responseCode == PlayerErrors.HTTP_PROXY_AUTH
 
     /**
      * Statuses a WAF uses to refuse a request on *who is asking* rather than what was asked for — worth
@@ -124,6 +132,7 @@ object LiveStreamQuirks {
     )
 
     private val hlsRedirectHosts = ConcurrentHashMap.newKeySet<String>()
+    private val hlsRedirectStreams = urlLessonSet()
     private val mixedHlsHosts = ConcurrentHashMap.newKeySet<String>()
     private val dashRedirectHosts = ConcurrentHashMap.newKeySet<String>()
     private val segmentRefusingHosts = ConcurrentHashMap.newKeySet<String>()
@@ -135,27 +144,178 @@ object LiveStreamQuirks {
     private val prerollDefeatedStreams = urlLessonSet()
     private val softwareArchiveHosts = ConcurrentHashMap.newKeySet<String>()
     private val uaBlockingHosts = ConcurrentHashMap.newKeySet<String>()
+    private val untrustedCertificateHosts = ConcurrentHashMap.newKeySet<String>()
     private val providerMessages = ConcurrentHashMap<String, Pair<Int, String>>()
 
-    /** Record that [url]'s host serves HLS even when its advertised URL says `.ts`. */
-    fun rememberHlsRedirect(url: String) {
-        val key = hostKey(url)
-        if (key !in mixedHlsHosts) hlsRedirectHosts += key
+    // --- kept across app starts ---------------------------------------------------------------------
+
+    /** When each panel-wide lesson held now was first learned (wall clock), for its expiry. */
+    private val learnedAt = ConcurrentHashMap<ProviderLessons.Lesson, Long>()
+
+    private fun hostSet(kind: ProviderLessons.Kind): MutableSet<String> = when (kind) {
+        ProviderLessons.Kind.HLS_REDIRECT -> hlsRedirectHosts
+        ProviderLessons.Kind.DASH_REDIRECT -> dashRedirectHosts
+        ProviderLessons.Kind.REFUSES_SEGMENTS -> segmentRefusingHosts
+        ProviderLessons.Kind.SINGLE_SESSION -> singleSessionHosts
+        ProviderLessons.Kind.BLOCKS_DEFAULT_UA -> uaBlockingHosts
+        ProviderLessons.Kind.UNTRUSTED_CERTIFICATE -> untrustedCertificateHosts
     }
 
-    fun isKnownHlsHost(url: String): Boolean = hostKey(url) in hlsRedirectHosts
+    internal var clock: () -> Long = System::currentTimeMillis
+
+    /** Completes once the stored lessons are in; already complete when nothing is stored (tests). */
+    @Volatile private var loaded = CompletableDeferred(Unit)
+
+    /** Writes the current lessons to storage; null when nothing is kept (tests, before start-up). */
+    @Volatile private var saveLessons: (() -> Unit)? = null
 
     /**
-     * Bug 8 — [url]'s panel serves plain TS on some channels and redirects others to a manifest, so the
-     * host-wide lesson is wrong there: drop it and never learn it again this session. Without this one
-     * redirecting channel sent every plain one through a failed HLS open and a failed `.m3u8` retry
-     * before mpv played it.
+     * Load the lessons kept by earlier runs, and keep every later change. Called once per process, at
+     * start-up, before anything can tune: [awaitPersisted] holds a tune until the load is done.
+     *
+     * A lesson learned meanwhile is kept, never overwritten by the load; a write waits for the load, so
+     * it cannot replace the stored lessons with this run's alone.
+     */
+    fun startPersisting(scope: CoroutineScope, read: suspend () -> String, write: suspend (String) -> Unit) {
+        val done = CompletableDeferred<Unit>()
+        loaded = done
+        val writing = Mutex()
+        saveLessons = {
+            scope.launch {
+                done.await()
+                // The snapshot is taken under the lock, so the last write always carries the newest set.
+                writing.withLock { runCatching { write(ProviderLessons.encode(learnedAt.toMap())) } }
+            }
+        }
+        scope.launch {
+            try {
+                val stored = runCatching { read() }.getOrDefault("")
+                val kept = ProviderLessons.decode(stored, clock())
+                kept.forEach { (lesson, at) ->
+                    if (learnedAt.putIfAbsent(lesson, at) == null) hostSet(lesson.kind) += lesson.host
+                }
+                if (kept.isNotEmpty()) {
+                    android.util.Log.i("LiveEngine", "provider lessons kept from earlier runs: ${kept.keys.joinToString { "${it.kind.name.lowercase()} ${it.host}" }}")
+                }
+            } finally {
+                done.complete(Unit)
+            }
+        }
+    }
+
+    /** Wait until the lessons kept by earlier runs are loaded (see [startPersisting]). */
+    suspend fun awaitPersisted() = loaded.await()
+
+    private fun learn(kind: ProviderLessons.Kind, url: String) {
+        val host = hostKey(url)
+        if (!hostSet(kind).add(host)) return
+        learnedAt[ProviderLessons.Lesson(kind, host)] = clock()
+        saveLessons?.invoke()
+    }
+
+    private fun forget(kind: ProviderLessons.Kind, host: String) {
+        hostSet(kind) -= host
+        if (learnedAt.remove(ProviderLessons.Lesson(kind, host)) != null) saveLessons?.invoke()
+    }
+
+    /**
+     * Record that [url] — and, unless its panel is known to be mixed, every channel on its host — serves
+     * HLS even though the advertised URL says `.ts`.
+     *
+     * Two tiers. The channel itself is always remembered, so on a mixed panel the channels that do
+     * redirect still open as HLS first time instead of each paying a failed TS open again. The host is
+     * remembered only while nothing has proved the panel mixed.
+     */
+    fun rememberHlsRedirect(url: String) {
+        hlsRedirectStreams += url
+        if (hostKey(url) !in mixedHlsHosts) learn(ProviderLessons.Kind.HLS_REDIRECT, url)
+    }
+
+    /** Whether [url] should open as HLS on what was learned: its own redirect, or its panel's. */
+    fun isKnownHls(url: String): Boolean = url in hlsRedirectStreams || hostKey(url) in hlsRedirectHosts
+
+    /**
+     * [url] was proved to be plain TS — it played as TS after the learned HLS route failed — so its
+     * panel serves plain TS on some channels and redirects others to a manifest, and the host-wide lesson
+     * is wrong there: drop it and never learn it again this session. Without this one redirecting
+     * channel sent every plain one through a failed HLS open and a failed `.m3u8` retry before mpv played
+     * it. The redirecting channels keep their own lesson. The kept copy goes too.
      */
     fun forgetHlsRedirect(url: String) {
         val key = hostKey(url)
         mixedHlsHosts += key
-        hlsRedirectHosts -= key
+        forget(ProviderLessons.Kind.HLS_REDIRECT, key)
+        hlsRedirectStreams -= url
     }
+
+    /**
+     * Whether a first frame proves the panel mixed: only when this load deliberately ignored the learned
+     * HLS route and played on the progressive (plain TS) route. A retry that never shows a picture — a
+     * dead channel, an HTML error page — proves nothing about the panel and must not mark it.
+     */
+    fun firstFrameProvesMixed(lessonIgnored: Boolean, progressiveRoute: Boolean): Boolean =
+        lessonIgnored && progressiveRoute
+
+    /**
+     * Whether a failed HLS open (one chosen because of a learned lesson) suggests *this* channel is plain
+     * TS, so it is worth reopening as TS. Only a response that arrived and would not parse says that. An
+     * HTTP status says nothing about the format: an offline channel on a redirecting panel 404s on its
+     * manifest whatever it is asked for, and taking that as "plain TS" put the panel on the mixed list for
+     * the rest of the session — after which mpv opened every redirected `.ts` with `reconnect_at_eof` and
+     * re-read the same playlist until its open timed out, on every channel. Even then the panel is marked
+     * mixed only once the TS reopen shows a picture ([firstFrameProvesMixed]).
+     */
+    fun disprovesHlsLesson(isFormatFailure: Boolean, httpStatus: Int?): Boolean =
+        isFormatFailure && httpStatus == null
+
+    /**
+     * The offset in FFmpeg's `reconnect_at_eof` line, or null for any other line. Both wordings FFmpeg
+     * has used: "Will reconnect at 222 in 0 second(s), error=End of file." and "Will retry at …".
+     *
+     * A live `.ts` that the panel redirects to a manifest is a short, finite response. Opened as raw TS,
+     * `reconnect_at_eof` re-reads the same few hundred bytes, and FFmpeg resets its retry count on every
+     * read, so nothing ends the loop but the 10 s open timeout. Only ExoPlayer used to learn such a panel,
+     * so on mpv alone every channel there failed. Offsets of 0 and above [MAX_EOF_PROBE_OFFSET] are
+     * ignored: nothing was read, or a feed that delivered that much was a stream that dropped.
+     */
+    fun eofReconnectOffset(line: String): Long? {
+        val offset = EOF_RECONNECT_RX.find(line)?.groupValues?.get(1)?.toLongOrNull() ?: return null
+        return offset.takeIf { it in 1..MAX_EOF_PROBE_OFFSET }
+    }
+
+    private const val MAX_EOF_PROBE_OFFSET = 64L * 1024
+    private val EOF_RECONNECT_RX =
+        Regex("""Will (?:reconnect|retry) at (\d+) in .*End of file""", RegexOption.IGNORE_CASE)
+
+    /** What the first bytes of a live response are, read once to decide what an early EOF meant. */
+    enum class ResponseStart { HLS_PLAYLIST, MPEG_TS, OTHER }
+
+    /**
+     * Classify the first bytes of a response. A playlist only when the body itself starts with `#EXTM3U`
+     * (after an optional byte-order mark and whitespace) — a content type or a URL that says "mpegurl"
+     * is not enough, panels label HTML error pages that way. `0x47` is the MPEG-TS sync byte.
+     */
+    fun classifyResponseStart(bytes: ByteArray): ResponseStart {
+        var i = 0
+        if (bytes.size >= 3 && bytes[0] == 0xEF.toByte() && bytes[1] == 0xBB.toByte() && bytes[2] == 0xBF.toByte()) i = 3
+        if (i == 0 && bytes.isNotEmpty() && bytes[0] == 0x47.toByte()) return ResponseStart.MPEG_TS
+        while (i < bytes.size && bytes[i].toInt().toChar().isWhitespace()) i++
+        val tag = "#EXTM3U".toByteArray(Charsets.US_ASCII)
+        if (bytes.size - i >= tag.size && tag.indices.all { bytes[i + it] == tag[it] }) return ResponseStart.HLS_PLAYLIST
+        return ResponseStart.OTHER
+    }
+
+    /**
+     * Whether an early-EOF line during a live open is worth checking what the response really is: only
+     * while the open is still pending, only for a load that mpv opened as raw `.ts` with
+     * `reconnect_at_eof` (that option is what loops), and once per channel.
+     */
+    fun eofCheckWanted(
+        live: Boolean,
+        opening: Boolean,
+        loopingTsOpen: Boolean,
+        alreadyChecked: Boolean,
+    ): Boolean = live && opening && loopingTsOpen && !alreadyChecked
 
     /**
      * Record that [url]'s host serves DASH manifests from URLs that do not say `.mpd` (v43).
@@ -165,7 +325,7 @@ object LiveStreamQuirks {
      * without a panel-wide lesson EVERY channel on it pays its own failed progressive attempt and
      * retry before playing.
      */
-    fun rememberDashRedirect(url: String) { dashRedirectHosts += hostKey(url) }
+    fun rememberDashRedirect(url: String) = learn(ProviderLessons.Kind.DASH_REDIRECT, url)
 
     fun isKnownDashHost(url: String): Boolean = hostKey(url) in dashRedirectHosts
 
@@ -182,9 +342,9 @@ object LiveStreamQuirks {
 
     /**
      * True when [url] should be treated as HLS regardless of its extension: either it already ends in
-     * `.m3u8`, or its panel has been caught redirecting `.ts` to a manifest.
+     * `.m3u8`, or it or its panel has been caught redirecting `.ts` to a manifest.
      */
-    fun isHlsUrl(url: String): Boolean = isExplicitHlsUrl(url) || isKnownHlsHost(url)
+    fun isHlsUrl(url: String): Boolean = isExplicitHlsUrl(url) || isKnownHls(url)
 
     /** Rewrite an Xtream-style `.ts` live URL to its `.m3u8` sibling; other URLs are returned as-is. */
     fun toHlsUrl(url: String): String {
@@ -236,7 +396,7 @@ object LiveStreamQuirks {
      * straight on mpv instead of repeating ExoPlayer's dead spinner. Panel-wide because the signing
      * scheme is a property of the panel, not of one channel.
      */
-    fun rememberSegmentRefusal(url: String) { segmentRefusingHosts += hostKey(url) }
+    fun rememberSegmentRefusal(url: String) = learn(ProviderLessons.Kind.REFUSES_SEGMENTS, url)
 
     fun refusesSegments(url: String): Boolean = hostKey(url) in segmentRefusingHosts
 
@@ -248,7 +408,7 @@ object LiveStreamQuirks {
      * whole "mpv works but ExoPlayer doesn't" (and the reverse) symptom. Panel-wide, because the limit is
      * on the *account*, not the channel.
      */
-    fun rememberSessionLimit(url: String) { singleSessionHosts += hostKey(url) }
+    fun rememberSessionLimit(url: String) = learn(ProviderLessons.Kind.SINGLE_SESSION, url)
 
     fun isSingleSession(url: String): Boolean = hostKey(url) in singleSessionHosts
 
@@ -352,28 +512,10 @@ object LiveStreamQuirks {
      * panel that does fail is one silent retry on the session's first catch-up.
      *
      * Panel-wide, because the mid-GOP archive mux is a property of the panel's timeshift server, not of
-     * one channel. Unlike every other quirk here this one is also **persisted** (see
-     * [installArchivePersistence]): re-learning it costs a whole failed archive open — audio with no
-     * picture until the watchdog fires — which is too expensive to repeat every app start.
+     * one channel. Session-only like the rest: one stalled open must not cost every later app start its
+     * hardware decoder, and the stall does not reproduce on every open of the same panel.
      */
-    fun rememberArchiveNeedsSoftware(url: String) {
-        val host = hostKey(url)
-        if (softwareArchiveHosts.add(host)) archivePersistence?.invoke(host)
-    }
-
-    /**
-     * Seed the archive-decode quirk from the previous run and start persisting new ones.
-     *
-     * Called once at startup off the main thread. [known] hosts are applied immediately; [save] is
-     * invoked only for a host learned *now* that wasn't already remembered, so the store is written
-     * at most once per panel per install.
-     */
-    fun installArchivePersistence(known: Set<String>, save: (String) -> Unit) {
-        softwareArchiveHosts += known
-        archivePersistence = save
-    }
-
-    @Volatile private var archivePersistence: ((String) -> Unit)? = null
+    fun rememberArchiveNeedsSoftware(url: String) { softwareArchiveHosts += hostKey(url) }
 
     fun archiveNeedsSoftware(url: String): Boolean = hostKey(url) in softwareArchiveHosts
 
@@ -381,16 +523,36 @@ object LiveStreamQuirks {
      * Record that this panel refuses [tv.own.owntv.core.network.HttpClient.DEFAULT_USER_AGENT], so every
      * later request to it — either engine, any channel — starts on the fallback identity.
      *
-     * Panel-wide, because a WAF rule is configured for the site, not per stream. Session-only like the
-     * rest: a provider that drops the rule is back to the default identity after the next app start,
+     * Panel-wide, because a WAF rule is configured for the site, not per stream. Kept for a week at most
+     * ([ProviderLessons]): a provider that drops the rule is back to the default identity after that,
      * which matters because the default is the one most panels actually want.
      *
      * Only ever recorded when the user has NOT configured a User-Agent for the source. An explicit
      * setting is the user's decision and is never second-guessed or overwritten.
      */
-    fun rememberBlocksDefaultUserAgent(url: String) { uaBlockingHosts += hostKey(url) }
+    fun rememberBlocksDefaultUserAgent(url: String) = learn(ProviderLessons.Kind.BLOCKS_DEFAULT_UA, url)
 
     fun blocksDefaultUserAgent(url: String): Boolean = hostKey(url) in uaBlockingHosts
+
+    /**
+     * Record that ExoPlayer refused this panel's TLS certificate (self-signed, expired, or for another
+     * name), so later tunes of its channels start on mpv, which plays them, instead of failing each
+     * ExoPlayer rung first. Routing only: "ExoPlayer only" still keeps them on ExoPlayer.
+     */
+    fun rememberUntrustedCertificate(url: String) = learn(ProviderLessons.Kind.UNTRUSTED_CERTIFICATE, url)
+
+    fun distrustsCertificate(url: String): Boolean = hostKey(url) in untrustedCertificateHosts
+
+    /**
+     * Whether [error] — anywhere in its cause chain — is the platform refusing the server's certificate,
+     * rather than a TLS failure of the connection itself (a reset during the handshake says nothing about
+     * the certificate, and must not move a panel's channels to the other engine for a week).
+     */
+    fun isUntrustedCertificate(error: Throwable): Boolean = generateSequence(error) { it.cause }.take(16).any {
+        it is java.security.cert.CertificateException ||
+            it is java.security.cert.CertPathValidatorException ||
+            it is javax.net.ssl.SSLPeerUnverifiedException
+    }
 
     /**
      * Keep the panel's own explanation of a refusal, so an error screen can quote it verbatim.
@@ -412,25 +574,17 @@ object LiveStreamQuirks {
     fun providerMessage(url: String, responseCode: Int): String? =
         providerMessages[hostKey(url)]?.takeIf { it.first == responseCode }?.second
 
-    /**
-     * N15 — Settings → "Forget learned stream fixes": drop every lesson of this session and the stored
-     * catch-up decode list, so channels open the standard way again and relearn only what a provider
-     * still needs. The persistence hook stays installed, so a lesson learned afterwards is saved again.
-     */
-    suspend fun forgetLearned(archiveStore: tv.own.owntv.core.player.ArchiveDecodeStore) {
-        hlsRedirectHosts.clear(); mixedHlsHosts.clear(); dashRedirectHosts.clear(); segmentRefusingHosts.clear(); singleSessionHosts.clear()
-        brokenTimestampStreams.clear(); noHlsVariantStreams.clear(); noHlsVariantMpvStreams.clear()
-        tolerantDemuxStreams.clear(); prerollDefeatedStreams.clear(); softwareArchiveHosts.clear()
-        uaBlockingHosts.clear(); providerMessages.clear()
-        archiveStore.clear()
-    }
-
-    /** Test hook — clears everything including the persistence hook. */
+    /** Test hook — clears everything. */
     internal fun clearForTest() {
-        hlsRedirectHosts.clear(); mixedHlsHosts.clear(); segmentRefusingHosts.clear(); singleSessionHosts.clear()
-        brokenTimestampStreams.clear(); softwareArchiveHosts.clear(); archivePersistence = null
+        hlsRedirectHosts.clear(); hlsRedirectStreams.clear(); mixedHlsHosts.clear(); segmentRefusingHosts.clear(); singleSessionHosts.clear()
+        dashRedirectHosts.clear()
+        brokenTimestampStreams.clear(); softwareArchiveHosts.clear()
         noHlsVariantStreams.clear(); noHlsVariantMpvStreams.clear(); prerollDefeatedStreams.clear()
         tolerantDemuxStreams.clear()
         uaBlockingHosts.clear(); providerMessages.clear()
+        untrustedCertificateHosts.clear(); learnedAt.clear()
+        saveLessons = null
+        loaded = CompletableDeferred(Unit)
+        clock = System::currentTimeMillis
     }
 }

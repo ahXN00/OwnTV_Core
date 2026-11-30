@@ -7,7 +7,7 @@
 package tv.own.owntv.core.i18n
 
 /**
- * One supported locale, as consumed by the in-app language picker (Phase 2) and the locale
+ * One supported locale, as consumed by the in-app language picker and the locale
  * runtime. Mirrors ``tools/i18n/locales.json`` exactly; ``coverage`` is computed from the
  * actual resource files by the generator, never stored.
  */
@@ -74,7 +74,7 @@ object SupportedLocales {
             tier = 0,
             packaged = true,
             pickerVisible = false,
-            coverage = 7,
+            coverage = 6,
         ),
         SupportedLocale(
             id = "ar",
@@ -645,10 +645,10 @@ object SupportedLocales {
             endonym = "Українська",
             script = "Cyrl",
             rtl = false,
-            tier = 2,
-            packaged = false,
-            pickerVisible = false,
-            coverage = 0,
+            tier = 1,
+            packaged = true,
+            pickerVisible = true,
+            coverage = 100,
         ),
         SupportedLocale(
             id = "vi",
@@ -663,6 +663,34 @@ object SupportedLocales {
             packaged = false,
             pickerVisible = false,
             coverage = 0,
+        ),
+        SupportedLocale(
+            id = "eu",
+            languageTag = "eu",
+            resourceQualifier = "eu",
+            weblateCode = "eu",
+            englishName = "Basque",
+            endonym = "Euskara",
+            script = "Latn",
+            rtl = false,
+            tier = 1,
+            packaged = true,
+            pickerVisible = true,
+            coverage = 100,
+        ),
+        SupportedLocale(
+            id = "ckb",
+            languageTag = "ckb",
+            resourceQualifier = "ckb",
+            weblateCode = "ckb",
+            englishName = "Central Kurdish",
+            endonym = "کوردیی ناوەندی",
+            script = "Arab",
+            rtl = true,
+            tier = 1,
+            packaged = true,
+            pickerVisible = true,
+            coverage = 100,
         ),
     )
 

@@ -26,22 +26,23 @@ import tv.own.owntv.core.database.entity.ChannelEntity
 class LiveTimeshift(
     private val scope: CoroutineScope,
     private val playback: Playback,
-    /** Open [ChannelEntity]'s archive starting at the given wall-clock instant. Returns false when the
-     *  URL could not be built, or the user returned to live while it was being resolved. A false ends
-     *  the rewind — see [scheduleLoad]. */
-    private val loadArchive: suspend (ChannelEntity, Long, Int) -> Boolean,
+    /** Open [ChannelEntity]'s archive starting at the given wall-clock instant, and return the instant
+     *  it really starts at (an Xtream archive starts on the minute). Returns null when the URL
+     *  could not be built, or the user returned to live while it was being resolved. A null ends the
+     *  rewind — see [scheduleLoad]. */
+    private val loadArchive: suspend (ChannelEntity, Long, Int) -> Long?,
     /** Scrubbing forward reached the live edge — or an archive could not be opened at all: the caller
      *  puts the real-time stream back on screen. */
     private val onLiveEdge: () -> Unit,
     private val nowMs: () -> Long = { System.currentTimeMillis() },
     private val coalesceMs: Long = 350,
     private val tickMs: Long = 1_000,
-    /** N4 — the channel's own saved copy, for a channel with no provider archive; null where there is none. */
+    /** The channel's own saved copy, for a channel with no provider archive; null where there is none. */
     private val local: Local? = null,
 ) {
 
     /**
-     * N4 — a copy of the channel saved on this device while it is watched (see
+     * A copy of the channel saved on this device while it is watched (see
      * `tv.own.owntv.player.LiveTuneController`), rewound instead of the provider's archive when the
      * channel has none. Everything here is the copy of the channel on screen, so the answers are null
      * for any other channel and whenever there is no copy.
@@ -85,7 +86,7 @@ class LiveTimeshift(
      *  playback position, so one field serves the rewind and the guide catch-up paths alike. */
     private var archiveBaseWall: Long? = null
 
-    /** Whether [ch] can be rewound at all: a provider archive, or its own saved copy (N4). */
+    /** Whether [ch] can be rewound at all: a provider archive, or its own saved copy. */
     fun canRewind(ch: ChannelEntity): Boolean = ch.catchup || local?.windowSec(ch) != null
 
     /** How deep [ch]'s archive is, in seconds — the bound every jump and scrub is clamped to. A saved
@@ -107,7 +108,7 @@ class LiveTimeshift(
      */
     fun beginAt(ch: ChannelEntity, offsetSec: Int) {
         if (!canRewind(ch)) return
-        val off = offsetSec.coerceIn(1, reachSec(ch).coerceAtLeast(1))
+        val off = archiveFloor(ch, offsetSec.coerceIn(1, reachSec(ch).coerceAtLeast(1)), towardLive = false)
         _offsetSec.value = off
         scheduleLoad(ch, off)
     }
@@ -119,7 +120,7 @@ class LiveTimeshift(
      */
     fun scrub(ch: ChannelEntity, deltaSec: Int) {
         if (!canRewind(ch)) return
-        val next = ((_offsetSec.value ?: 0) + deltaSec).coerceIn(0, reachSec(ch))
+        val next = archiveFloor(ch, ((_offsetSec.value ?: 0) + deltaSec).coerceIn(0, reachSec(ch)), towardLive = deltaSec < 0)
         if (next == 0) { onLiveEdge(); return }
         _offsetSec.value = next
         scheduleLoad(ch, next)
@@ -155,6 +156,18 @@ class LiveTimeshift(
         _watchingWallMs.value = null
     }
 
+    /**
+     * A provider archive is never asked for less than [CatchupJumps.MIN_OFFSET_SEC] behind live: one 30 s
+     * rewind, floored to the current minute, asked the panel for a recording not yet written — a stream
+     * that starts with no picture. Inside that last minute a step back lands on the minimum and a
+     * step forward goes live, so the forward key always reaches the edge. The saved copy has no such gap.
+     */
+    private fun archiveFloor(ch: ChannelEntity, offsetSec: Int, towardLive: Boolean): Int = when {
+        !ch.catchup || offsetSec == 0 || offsetSec >= CatchupJumps.MIN_OFFSET_SEC -> offsetSec
+        towardLive -> 0
+        else -> CatchupJumps.MIN_OFFSET_SEC
+    }
+
     /** How far back a jump or scrub may go: the archive's depth, or what the saved copy holds now. */
     private fun reachSec(ch: ChannelEntity): Int =
         if (ch.catchup) windowSec(ch) else local?.takeIf { it.windowSec(ch) != null }?.depthSec() ?: 0
@@ -174,8 +187,8 @@ class LiveTimeshift(
         }
         loadJob = scope.launch {
             delay(coalesceMs) // coalesce rapid rewind/forward presses into one archive load
-            val startMs = nowMs() - offsetSec * 1000L
-            if (!loadArchive(ch, startMs, offsetSec)) {
+            val startMs = loadArchive(ch, nowMs() - offsetSec * 1000L, offsetSec)
+            if (startMs == null) {
                 // No archive opened — the provider has no recording, or the URL could not be built.
                 // The offset used to survive that, so the HUD went on claiming the viewer was ten
                 // minutes behind live over a picture that had never left the live edge, and the engine
@@ -183,7 +196,7 @@ class LiveTimeshift(
                 // live instead: it is the one state that is honest whichever way the rewind was entered
                 // — including from the browse list, where the channel was never tuned at all.
                 //
-                // Skipped when the offset is already null, which is the other reason for a false: the
+                // Skipped when the offset is already null, which is the other reason for a null: the
                 // user reached the live edge while this load was being resolved, and re-tuning would
                 // interrupt the stream they are already watching.
                 if (_offsetSec.value != null) {
@@ -192,13 +205,14 @@ class LiveTimeshift(
                 }
                 return@launch
             }
+            // The archive's real start, not the asked-for one: both counters are measured from it.
             archiveBaseWall = startMs
             startTick(rewinding = true)
         }
     }
 
     /**
-     * The one 1 Hz ticker (P-F2). There used to be two — one for the rewind counter, one for the
+     * The one 1 Hz ticker. There used to be two — one for the rewind counter, one for the
      * watching clock — and they were not exclusive: jumping into a rewind from a catch-up programme
      * left the clock's loop running alongside the new one, both writing the same value every second.
      *
@@ -245,7 +259,7 @@ class LiveTimeshift(
         _watchingWallMs.value = archiveBaseWall?.let { it + playback.positionMs }
     }
 
-    // --- The saved copy (N4) -----------------------------------------------------------------------
+    // --- The saved copy -----------------------------------------------------------------------
 
     /** Until then a re-opened copy is still starting, so its position says nothing yet. */
     private var localSettleUntil = 0L

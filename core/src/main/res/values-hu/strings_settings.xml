@@ -28,11 +28,8 @@
     <string name="settings_done_check">Kész ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">Rejtett</string>
-    <string name="settings_nav_dynamic_description">Dinamikus — az ikonok ahhoz igazodnak, amit az aktív lejátszási listád kínál. A Kezdőlap és a Beállítások mindig látszik.</string>
-    <string name="settings_nav_static_description">Rögzített — alább kézzel választod ki, mely ikonok látszanak.</string>
     <string name="settings_static">Rögzített</string>
     <string name="settings_dynamic">Dinamikus</string>
-    <string name="settings_http_proxy">HTTP-proxy</string>
     <string name="settings_use_proxy">Proxy használata</string>
     <string name="settings_proxy_description">Az OwnTV teljes forgalmát és lejátszását HTTP-proxyn keresztül küldi.</string>
     <string name="settings_host">Kiszolgáló</string>
@@ -73,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">Hosszú nyomás</string>
     <string name="settings_remote_shortcuts_unknown_button">Távirányítógomb: <xliff:g id="number">%1$d</xliff:g></string>
     <string name="settings_remote_shortcuts_help">• Alapból a CH+/CH− és a vissza-/előretekerés lapoz a böngészőlistákban; lenyomva tartva az első vagy az utolsó elemre ugrik.\n• A rövid és a hosszú nyomás külön rendelhető hozzá.\n• Az ugrás az utolsóra a nagyon nagy „Összes” listákon kikapcsolva marad.\n• A hosszú Vissza nyomás mindig a Most játszott elemre fókuszál, és nem rendelhető át.\n• A jellemzően hozzárendelhető gombok: piros/zöld/sárga/kék, számok, CH+/CH− és vissza-/előretekerés.\n• A Vissza, az iránygombok, az OK, a hangerő, a Kezdőlap és a bekapcsológomb védett marad.\n• A számgombos gyorsbillentyűk böngészés közben működnek; teljes képernyőn a számbevitel a csatornaváltást élvezi elsőbbségben.</string>
+    <string name="settings_player_buttons">Lejátszó gombjai</string>
+    <string name="settings_player_hold_ok">OK nyomva tartása a lejátszóban</string>
+    <string name="settings_player_hold_ok_description">Mit nyit meg az OK nyomva tartása, amíg a vezérlők rejtve vannak</string>
+    <string name="settings_help_player_hold_ok">Tartsa nyomva az OK gombot a teljes képernyős élő lejátszóban, rejtett vezérlőkkel, és megnyílik a csatornalista, a műsor vagy a műsorinfó. A Ki meghagyja az OK-t a megszokottnak. Amíg ez be van kapcsolva, a rövid OK felengedéskor hat. A filmeknél és epizódoknál marad a megszokott OK.</string>
+    <string name="settings_player_short_ok">OK rejtett vezérlőkkel</string>
+    <string name="settings_player_short_ok_description">Mit tesz egy rövid OK a teljes képernyős lejátszóban</string>
+    <string name="settings_help_player_short_ok">Egy rövid OK a teljes képernyős lejátszóban megjeleníti a vezérlőket. Válassza a Csatornalista vagy a Műsor lehetőséget, hogy élő csatornákon inkább azt nyissa meg; minden más gomb, amelyet a lejátszó nem használ, továbbra is a vezérlőket jeleníti meg. Filmeknél és epizódoknál mindig a vezérlők jelennek meg.</string>
+    <string name="settings_player_swap_channel_keys">Csatorna fel/le felcserélése</string>
+    <string name="settings_player_swap_channel_keys_description">A CH+ és a Fel az előző csatornára vált</string>
+    <string name="settings_help_player_swap_channel_keys">Általában a CH+ és a Fel a következő csatornára, a CH− és a Le az előzőre vált. Kapcsolja be, hogy nézés közben felcserélje őket, teljes képernyőn és a mini lejátszóban is. A böngészési listák nem változnak.</string>
+    <string name="settings_player_number_keys_tune">Számgombok csatornát váltanak</string>
+    <string name="settings_player_number_keys_tune_description">Csatornaszám beírása az élő lejátszóban</string>
+    <string name="settings_help_player_number_keys_tune">Írjon be egy csatornaszámot a távirányítón a teljes képernyős élő lejátszóban, és arra a csatornára ugrik. Kapcsolja ki, hogy a számgombok szabadon maradjanak a távirányító-gyorsbillentyűknek. A szám beírásához a Csatornaszámok beállításnak is bekapcsolva kell lennie az Élő TV beállításaiban.</string>
+    <string name="settings_player_dpad_up_down">Iránygomb Fel/Le</string>
+    <string name="settings_player_dpad_up_down_description">Mit csinál a Fel és a Le az élő lejátszóban</string>
+    <string name="settings_help_player_dpad_up_down">A teljes képernyős élő lejátszóban a Fel és a Le csatornát vált. Válaszd a Vezérlők és nemrég nézettek lehetőséget, hogy a Le megjelenítse a vezérlőket, a Fel pedig megnyissa a nemrég nézett csatornákat, vagy a Ki lehetőséget, hogy egyik gomb se csináljon semmit. A CH+ és a CH− mindig csatornát vált.</string>
+    <string name="settings_player_dpad_zap">Csatornaváltás</string>
+    <string name="settings_player_dpad_controls_history">Vezérlők és nemrég nézettek</string>
+    <string name="settings_player_ok_channel_list">Csatornalista</string>
+    <string name="settings_player_ok_guide">Műsor</string>
+    <string name="settings_player_ok_programme_info">Műsorinfó</string>
+    <string name="settings_player_ok_show_controls">Vezérlők megjelenítése</string>
     <string name="settings_remote_button_channel_up">Csatorna +</string>
     <string name="settings_remote_button_channel_down">Csatorna −</string>
     <string name="settings_remote_button_rewind">Visszatekerés</string>
@@ -94,14 +113,14 @@
     <string name="settings_remote_action_page_last">Lapozás az utolsó elemek felé</string>
     <string name="settings_remote_action_jump_first">Ugrás az első elemre</string>
     <string name="settings_remote_action_jump_last">Ugrás az utolsó elemre</string>
+    <string name="settings_remote_action_toggle_favorite">Kedvenc hozzáadása vagy eltávolítása</string>
+    <string name="settings_remote_action_record_or_download">Felvétel vagy letöltés</string>
     <string name="settings_large_skips_warning">A nagy ugrások túllőnek a rövid listákon, és gyengébb TV-ken akadozónak tűnhetnek.</string>
     <string name="settings_weather">Időjárás</string>
     <string name="settings_show_weather">Időjárás megjelenítése</string>
     <string name="settings_show_weather_description">A jelenlegi időjárás megjelenítése a felső sávban.</string>
     <string name="settings_custom_location">Egyéni helyszín</string>
     <string name="settings_custom_location_description">Felülírja az időjáráshoz használt várost. Hagyd üresen az automatikus felismeréshez, vagy adj meg egy várost (pl. Budapest) vagy „szél,hossz” értéket (pl. 47.5,19.05). Hasznos VPN esetén, ahol az automatikus felismerés a kiszolgáló városát adja.</string>
-    <string name="settings_use_device_location">Az eszköz helyének használata</string>
-    <string name="settings_use_device_location_description">Az időjárás a telefon helyét követi. Kapcsolja ki, ha saját várost szeretne megadni.</string>
     <string name="settings_temperature_unit">Hőmérséklet mértékegysége</string>
     <string name="settings_temperature_description">A hőmérséklet megjelenítése Celsiusban vagy Fahrenheitben.</string>
     <string name="settings_auto">Automatikus</string>
@@ -121,6 +140,7 @@
     <string name="settings_allowance_minute">Perc</string>
     <string name="settings_allowance_hour">Óra</string>
     <string name="settings_allowance_day">Nap</string>
+    <string name="settings_allowance_unlimited">Nincs napi korlát</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> maradt</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> maradt</item>
@@ -176,10 +196,9 @@
     <string name="settings_quick_live_preview">Élő előnézet</string>
     <string name="settings_quick_preview_sound">Előnézet hangja</string>
     <string name="settings_quick_channel_numbers">Csatornaszámok</string>
-    <string name="settings_quick_hdr">HDR (csak mpv)</string>
+    <string name="settings_quick_prefer_sdr">SDR előnyben</string>
     <string name="settings_quick_autoplay">Automatikus lejátszás</string>
     <string name="settings_quick_check_update">Frissítés keresése</string>
-    <string name="settings_search_hint">Beállítások keresése…</string>
     <string name="settings_row_menu_pin">Kitűzés a Gyors közé</string>
     <string name="settings_row_menu_unpin">Eltávolítás a Gyors közül</string>
     <string name="settings_row_menu_move_up">Mozgatás felfelé</string>
@@ -187,8 +206,6 @@
     <string name="settings_quick_empty_title">Még nincs kitűzve semmi</string>
     <string name="settings_quick_empty_hint">Tartsd lenyomva az OK-t bármelyik beállításon, és válaszd a „Kitűzés a Gyors közé” lehetőséget.</string>
     <string name="settings_quick_empty_hint_touch">Tartsd nyomva bármelyik beállítást, és válaszd a „Kitűzés a Gyors közé” lehetőséget.</string>
-    <string name="settings_results_title">Találatok</string>
-    <string name="settings_results_summary">Minden találat, bárhol is legyen — az útvonalával együtt</string>
     <plurals name="settings_setting_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> beállítás</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> beállítás</item>
@@ -211,12 +228,12 @@
     <string name="settings_epg_sources_nav_description">XMLTV-műsorforrások hozzáadása a műsorújsághoz</string>
     <string name="settings_customize">Kategóriák és elemek testreszabása</string>
     <string name="settings_customize_nav_description">Elemek elrejtése és megjelenítése, kategóriák átnevezése és átrendezése</string>
-    <string name="settings_sidebar_description_root">Az oldalsó ikonok automatikus igazítása a lejátszási listádhoz, vagy egyesek elrejtése</string>
     <string name="settings_ch_paging">Távirányító-gyorsbillentyűk</string>
     <string name="settings_ch_paging_description">Rendelj műveleteket a szabad távirányítógombokhoz, miközben a fontos navigáció védett marad</string>
     <string name="settings_content_menus_title">Hosszú nyomásos menük</string>
-    <string name="settings_content_menus_description">Rendezd át a műveleteket a csatorna-, film-, sorozat- és epizódmenükben</string>
-    <string name="settings_content_menus_hint">Tartsd lenyomva az OK-t egy műveleten a felvételéhez, majd a Fel és Le gombokkal mozgasd. Az OK ismételt megnyomásával leteszed.</string>
+    <string name="settings_content_menus_description">Rendezd át vagy rejtsd el a műveleteket a csatorna-, film-, sorozat- és epizódmenükben</string>
+    <string name="settings_content_menus_hint">Egy műveleten az OK megnyomásával megjelenítheted vagy elrejtheted. Az OK lenyomva tartásával felveszed, a Fel és Le gombokkal mozgatod, az OK ismételt megnyomásával leteszed.</string>
+    <string name="settings_content_menus_note">Egyes műveletek csak ott jelennek meg, ahol értelmük van.</string>
     <string name="settings_browsing_lists">Böngészés és listák</string>
     <string name="settings_browsing_description">Az utolsó kategória és az utolsó elem megjegyzése az Élő TV-ben, a Filmekben és a Sorozatokban</string>
     <string name="settings_home_root">Kezdőképernyő</string>
@@ -224,7 +241,6 @@
     <string name="settings_metadata_root_description">Poszterek, tartalomleírások, szereplők, műfajok, értékelések és háttérképek a Filmekhez és Sorozatokhoz.</string>
     <string name="settings_download_folder">Letöltési mappa</string>
     <string name="settings_backup_restore">Mentés és visszaállítás</string>
-    <string name="settings_backup_restore_description">Profilok és források exportálása vagy visszaállítása</string>
     <string name="settings_clear_history">Megtekintési előzmények törlése</string>
     <string name="settings_appearance_group">Megjelenés</string>
     <string name="settings_theme">Téma</string>
@@ -240,8 +256,6 @@
     <string name="settings_focus_width_thick">Vastag</string>
     <string name="settings_focus_width_extra">Extra vastag</string>
     <string name="settings_focus_highlight_sample">Fókuszban</string>
-    <string name="settings_glass_effect">Üveghatás</string>
-    <string name="settings_glass_description">Áttetsző, mattított felületek, háttérkép és átlátszóság</string>
     <string name="settings_ui_zoom">Felület nagyítása</string>
     <string name="settings_ui_zoom_description">A teljes felület méretezése</string>
     <string name="settings_font_customization">Betűtípus testreszabása</string>
@@ -263,19 +277,22 @@
     <string name="settings_subtitle_font">Felirat betűtípusa</string>
     <string name="settings_animations">Animációk</string>
     <string name="settings_animations_description">A felület mozgásának be- vagy kikapcsolása — kikapcsolva gyorsabbnak hat a gyengébb TV-boxokon</string>
-    <string name="settings_animations_description_mobile">A felület mozgásának be- vagy kikapcsolása — kikapcsolva gyorsabbnak hat a régebbi telefonokon és táblagépeken</string>
     <string name="settings_weather_description_root">Időjárásjelző a felső sávban: megjelenítés vagy elrejtés, egyéni helyszín, Celsius / Fahrenheit.</string>
     <string name="settings_playback_group">Lejátszás</string>
     <string name="settings_live_preview_description">Csatorna automatikus lejátszása, amikor ráfókuszálsz</string>
     <string name="settings_preview_audio">Előnézet hangja</string>
     <string name="settings_preview_audio_description">Hang lejátszása az élő előnézetben</string>
+    <string name="settings_preview_on_ok">Az OK először előnézetet mutat</string>
+    <string name="settings_preview_on_ok_description">Az OK az előnézetben játssza le a csatornát, egy újabb OK teljes képernyőn nyitja meg</string>
     <string name="settings_mini_player_root">Mini lejátszó</string>
     <string name="settings_mini_player_root_description">A dokkolt mini lejátszó mérete és pozíciója</string>
-    <string name="settings_hdr_description">HDR-kimenet használata, ha a videó és a TV is támogatja. Csak mpv: az ExoPlayer motor nem támogatja ezt a beállítást, és a stream HDR-jét mindig változatlanul továbbítja.</string>
-    <string name="settings_hdr_description_mobile">HDR-kimenet használata, ha a videó és a kijelző is támogatja. Csak mpv: az ExoPlayer motor nem támogatja ezt a beállítást, és a stream HDR-jét mindig változatlanul továbbítja.</string>
-    <string name="settings_auto_frame_rate">Automatikus képkockasebesség</string>
-    <string name="settings_auto_frame_rate_description">Teljes képernyőn a TV frissítési frekvenciáját a videóhoz igazítja (24/25/50/60 fps) élő TV és VOD esetén is, kilépéskor pedig visszaállítja. Kapcsold ki, ha a TV-d vagy a vevőd minden csatornaváltásnál zajosan újraegyezteti a HDMI-t.</string>
-    <string name="settings_auto_frame_rate_description_mobile">Teljes képernyőn a kijelző frissítési frekvenciáját a videóhoz igazítja (24/25/50/60 fps) élő TV és VOD esetén is, kilépéskor pedig visszaállítja. Kapcsold ki, ha a kijelző villog vagy elsötétül, amikor egy videó elindul.</string>
+    <string name="settings_pip_on_leave">Kép a képben az alkalmazás elhagyásakor</string>
+    <string name="settings_pip_on_leave_description">A videó egy kis ablakban folytatódik, ha megnyomod a Kezdőlap gombot</string>
+    <string name="settings_prefer_sdr_description">Ha egy stream SDR és HDR képet is kínál, az SDR kép játszódik le: olyan tévéhez, amelyen a HDR fakónak vagy túl sötétnek tűnik. A csak HDR-es stream HDR marad. Csak ExoPlayer.</string>
+    <string name="settings_auto_frame_rate_films">Automatikus képkockasebesség filmekhez és sorozatokhoz</string>
+    <string name="settings_auto_frame_rate_films_description">Teljes képernyőn a TV frissítési frekvenciáját a filmhez vagy epizódhoz igazítja (24/25/50/60 fps), kilépéskor pedig visszaállítja.</string>
+    <string name="settings_auto_frame_rate_live">Automatikus képkockasebesség élő TV-hez</string>
+    <string name="settings_auto_frame_rate_live_description">Teljes képernyőn a TV frissítési frekvenciáját a csatornához igazítja (25/50/60 fps), kilépéskor pedig visszaállítja. Kapcsold ki, ha a TV-d vagy a vevőd minden csatornaváltásnál zajosan újraegyezteti a HDMI-t.</string>
     <string name="settings_afr_pause">Szünet a kijelzőváltás alatt</string>
     <string name="settings_afr_pause_description">Csak filmeknél. Ha a tévének újra kell szinkronizálnia egy új kijelzőmódra, a film ennyit vár, hogy az eleje ne vesszen el a fekete képben. Zökkenőmentes váltásnál sosem áll meg.</string>
     <string name="settings_afr_resolution">Felbontás igazítása</string>
@@ -291,7 +308,10 @@
     <string name="settings_surround_description_mobile">A Dolby/DTS térhangzásra (5.1/7.1) dekódolása egy ehhez az eszközhöz csatlakoztatott igazi 5.1/7.1 vevőhöz. A beépített hangszóróhoz, fejhallgatóhoz vagy sztereó hangprojektorhoz hagyd KI — a többcsatornás hang a kép mögé csúszhat. Ha elcsúszik, igazíts a lejátszó Hang menü → A/V szinkron beállításán.</string>
     <string name="settings_audio_passthrough">Dolby és DTS továbbítás</string>
     <string name="settings_audio_passthrough_description">Be: a Dolby és a DTS dekódolatlanul jut a tévéhez, hangprojektorhoz vagy erősítőhöz, ha az jelzi, hogy le tudja játszani (ExoPlayer). Ki: az alkalmazás dekódolja, továbbra is térhangként, ahol a(z) Térhatású hang megengedi. Az mpv mindig dekódol. Nem használatos, amíg a(z) Éjszakai mód vagy a(z) Hangerő-kiegyenlítés be van kapcsolva.</string>
-    <string name="settings_audio_passthrough_description_mobile">Be: a Dolby és a DTS dekódolatlanul jut egy csatlakoztatott tévéhez vagy erősítőhöz, ha az jelzi, hogy le tudja játszani (ExoPlayer). Ki: az alkalmazás dekódolja, továbbra is térhangként, ahol a(z) Térhatású hang megengedi. Az mpv mindig dekódol. Nem használatos, amíg a(z) Éjszakai mód vagy a(z) Hangerő-kiegyenlítés be van kapcsolva.</string>
+    <string name="settings_ffmpeg_audio">FFmpeg hang az ExoPlayerhez</string>
+    <string name="settings_ffmpeg_audio_description">Be: az ExoPlayer olyan hangot is dekódolhat, amelyhez az eszköznek nincs dekódere, például DTS, TrueHD vagy MP2. Az eszköz saját dekóderei továbbra is elsőbbséget élveznek. Ki: az ExoPlayer csak az eszköz dekódereit használja. Az mpv mindig FFmpeggel dekódol. A módosítás újraindítja az OwnTV-t.</string>
+    <string name="settings_line_ffmpeg_audio">Az eszköz által nem dekódolható hanghoz</string>
+    <string name="settings_ffmpeg_audio_restart_message">A hangdekóder az OwnTV újraindítása után vált.</string>
     <string name="settings_night_mode">Éjszakai mód</string>
     <string name="settings_night_mode_description">Lehalkítja a hangos jeleneteket és felhangosítja a halk párbeszédet, hogy kis hangerőn is lehessen nézni.</string>
     <string name="settings_volume_leveling">Hangerő-kiegyenlítés</string>
@@ -302,7 +322,6 @@
     <string name="settings_mobile_data_quality_description">Forgalomkorlátos kapcsolaton legfeljebb ezt a minőséget játssza le. Ki: ugyanaz, mint Wi-Fin.</string>
     <string name="settings_tunneled_playback">Alagutas lejátszás (kísérleti)</string>
     <string name="settings_tunneled_playback_description">Élő TV ExoPlayerrel: a tévé saját hardvere tartja együtt a képet és a hangot, kisebb processzorterheléssel. Csak egyes tévéken működik, és kikapcsol, ha egy csatorna hibát ad vele. Közben a hangszinkron nem állítható.</string>
-    <string name="settings_tunneled_playback_description_mobile">Élő TV ExoPlayerrel: az eszköz saját hardvere tartja együtt a képet és a hangot, kisebb processzorterheléssel. Csak egyes eszközökön működik, és kikapcsol, ha egy csatorna hibát ad vele. Közben a hangszinkron nem állítható.</string>
     <string name="settings_tunneled_playback_failed">Kikapcsolva, miután egy csatorna hibát adott vele ezen az eszközön.</string>
     <string name="settings_autoplay_next">Következő epizód automatikus lejátszása</string>
     <string name="settings_autoplay_next_description">Amikor egy epizód véget ér, automatikusan elindítja a következőt — és átvált a következő évadra is. A visszanézés is továbbfut a következő műsorra.</string>
@@ -313,13 +332,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">Ezen a lejátszási listán nincs visszanézhető csatorna</string>
     <string name="settings_device">Eszköz</string>
-    <string name="settings_video_player">Videolejátszó beállításai</string>
-    <string name="settings_video_player_description">Dekóder, feliratok, szinkron</string>
     <string name="settings_playback_error_log">Hibanapló</string>
     <string name="settings_playback_speed">Lejátszási sebesség</string>
     <string name="settings_player_zoom">Lejátszó nagyítása</string>
-    <string name="settings_playback_error_description">Összeomlások és lejátszási hibák — részletek elolvasáshoz vagy bejelentéshez</string>
-    <string name="settings_network_group">Hálózat</string>
     <string name="settings_app_group">Alkalmazás</string>
     <string name="settings_app_startup">Alkalmazás indulása</string>
     <string name="settings_app_startup_description">Mit nyit meg az OwnTV induláskor</string>
@@ -327,13 +342,20 @@
     <string name="settings_check_updates_description">Szerezd meg a legújabb verziót a GitHub Releases oldalról</string>
     <string name="settings_update_startup">Frissítés keresése induláskor</string>
     <string name="settings_update_startup_description">Új verzió keresése az alkalmazás megnyitásakor</string>
+    <string name="settings_auto_start_boot">Automatikus indítás bekapcsoláskor</string>
+    <string name="settings_auto_start_boot_description">Az OwnTV megnyitása a tévé bekapcsolásakor</string>
+    <string name="settings_auto_start_wake">Automatikus indítás ébredéskor</string>
+    <string name="settings_auto_start_wake_description">Az OwnTV megnyitása, amikor a tévé felébred alvó módból</string>
+    <string name="settings_auto_start_needs_overlay">Szükséges: „Megjelenítés más alkalmazások felett”</string>
     <string name="settings_about">Névjegy</string>
-    <string name="settings_about_description">Verzió, licenc és projektinformációk</string>
     <string name="settings_live_latency">Élő késleltetés</string>
     <string name="settings_no_settings_match">Egyetlen beállítás sem egyezik ezzel: „<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="settings_search_empty_hint">Írd be egy beállítás nevét</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">Kezdőlap</string>
     <string name="settings_startup_last_channel">Utolsó csatorna</string>
+    <string name="settings_startup_last_channel_guide">Utolsó csatorna · Műsorújság</string>
+    <string name="settings_startup_last_channel_live">Utolsó csatorna · Élő TV</string>
     <string name="settings_startup_favorites">Élő · Kedvencek</string>
     <string name="settings_startup_specific_channel">Adott csatorna</string>
     <string name="settings_startup_channel_unavailable">Az indítási csatorna nem érhető el. A kezdőlap nyílt meg.</string>
@@ -350,11 +372,8 @@
     <string name="settings_color_picker">Színválasztó</string>
     <string name="settings_use_color">Ezt a színt használom</string>
     <string name="settings_about_version"><xliff:g id="version">%1$s</xliff:g> verzió</string>
-    <string name="settings_about_description_full_mobile">A saját IPTV-lejátszód Android-hez — ingyenes, nyílt forráskódú, kizárólag lejátszó alkalmazás. Nem kínál csatornákat vagy tartalmat; a saját, legálisan elérhető forrásaidat hozod.</string>
-    <string name="settings_about_license">© 2026 OwnTV · GPLv3 licenc</string>
     <string name="settings_join_telegram">Csatlakozz hozzánk a Telegramon</string>
     <string name="settings_telegram_qr">A Telegram-csoport QR-kódja</string>
-    <string name="settings_telegram_scan">Olvasd be a QR-kódot a telefonoddal a csatlakozáshoz, vagy nyisd meg a fenti hivatkozást.</string>
     <string name="settings_contributions">A hozzájárulásokat, hibabejelentéseket és csillagokat szívesen fogadjuk a GitHubon.</string>
     <string name="settings_playback_error_description_full">A legutóbbi összeomlás és a legfrissebb lejátszási hibák (a legújabbal kezdve). Csatold ezeket a részleteket, amikor problémát jelentesz.</string>
     <string name="settings_loading">Betöltés…</string>
@@ -362,15 +381,8 @@
     <string name="settings_live">Élő</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">Napló törlése</string>
-    <string name="settings_browsing_title">Böngészés és listák</string>
     <string name="settings_browsing_description_full">Mihez tér vissza az Élő TV, a Filmek és a Sorozatok, amikor visszalépsz.</string>
-    <string name="settings_glass_surfaces">Üvegfelületek</string>
-    <string name="settings_glass_surfaces_description">Válaszd ki, az alkalmazás mely részei jelenjenek meg üvegként. Ha minden felületet kikapcsolsz, az üveghatás kikapcsol.</string>
-    <string name="settings_all_surfaces_on">Minden felület: Be</string>
-    <string name="settings_all_surfaces_off">Minden felület: Ki</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>: <xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">Mennyi látszik át a felületeken (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). A magasabb érték tömörebb.</string>
-    <string name="settings_catchup_description">Hogyan küldjük a visszanézési időbélyegeket. Használd az eszközöd időzónáját, vagy add meg az eltolást, amit a szolgáltatód kiszolgálója vár.</string>
+    <string name="settings_catchup_timezone_description">Hogyan küldjük a visszanézési időbélyegeket. Az Automatikus a szolgáltatód kiszolgálója által jelzett időzónát használja, ha pedig az nem jelez semmit, az eszközödét. Választhatod az Eszköz lehetőséget is, vagy magad is megadhatod az eltolást.</string>
     <string name="settings_manual">Kézi</string>
     <string name="settings_theme_dark">Sötét</string>
     <string name="settings_theme_light">Világos</string>
@@ -393,31 +405,16 @@
     <string name="settings_group_summary_appearance">Téma, kiemelőszín, üveg, mozgás és szövegméret</string>
     <string name="settings_group_summary_layout">Oldalsáv, panelek, listák és a kezdőképernyő</string>
     <string name="settings_group_summary_content_metadata">Elnevezés, borítók és feliratszolgáltatások</string>
-    <string name="settings_group_summary_playback">A videolejátszó és a hibanaplója</string>
     <string name="settings_vp_section_sound">Hang</string>
-    <string name="settings_vp_section_subtitles_summary">Méret, szín, pozíció</string>
-    <string name="settings_vp_section_diagnostics_summary">Részletes lejátszónaplók</string>
     <string name="settings_vp_cat_player">Lejátszó</string>
-    <string name="settings_vp_cat_player_summary">Melyik lejátszó, lejátszási listánként, külső alkalmazások</string>
     <string name="settings_vp_cat_picture">Kép</string>
-    <string name="settings_vp_cat_picture_summary">Dekóder, HDR, minőség, nagyítás</string>
     <string name="settings_vp_cat_frame_rate">Képkockasebesség</string>
     <string name="settings_vp_cat_frame_rate_summary">A képernyő igazítása a videóhoz</string>
     <string name="settings_vp_cat_streaming">Streamelés</string>
-    <string name="settings_vp_cat_streaming_summary">Puffer, időkorlát, újracsatlakozás</string>
-    <string name="settings_vp_cat_live_summary">Csatornaszámok, szünet és visszatekerés</string>
     <string name="settings_vp_cat_live_tuning">Élő hangolás</string>
-    <string name="settings_vp_cat_live_tuning_summary">Késleltetés, előpuffer, indulási idő</string>
-    <string name="settings_vp_cat_controls">Vezérlés</string>
-    <string name="settings_vp_cat_controls_summary">Ugrás és visszatekerés lépései</string>
     <string name="settings_vp_cat_multiview">Multiview és minilejátszó</string>
     <string name="settings_vp_cat_multiview_summary_mobile">Több élő csatorna egyszerre</string>
-    <string name="settings_vp_cat_sound_summary">Hangerő, térhatás, éjszakai mód, szinkron</string>
     <string name="settings_vp_cat_languages">Nyelvek és feliratok</string>
-    <string name="settings_vp_cat_languages_summary">Hang- és feliratnyelv, feliratstílus</string>
-    <string name="settings_vp_cat_resume">Folytatás és automatikus lejátszás</string>
-    <string name="settings_vp_cat_resume_summary">Hol induljon, a következő rész</string>
-    <string name="settings_group_summary_network">Proxy és DNS az adatfolyam-kapcsolatokhoz</string>
     <string name="settings_group_summary_app">Nyelv, indulás, frissítések és alkalmazásinformációk</string>
     <string name="settings_group_quick">Gyors</string>
     <string name="settings_group_summary_quick">A leggyakrabban használt kapcsolóid</string>
@@ -429,7 +426,6 @@
     <string name="settings_search_keywords_epg">xmltv műsorújság forrás program</string>
     <string name="settings_search_keywords_logos">csatorna logó ikon xmltv műsorújság picon lejátszási lista</string>
     <string name="settings_search_keywords_customize">elrejtés megjelenítés átnevezés átrendezés kategóriák</string>
-    <string name="settings_search_keywords_sidebar">oldalsáv sáv ikonok dinamikus rögzített elrejtés megjelenítés igazítás lejátszási lista</string>
     <string name="settings_search_keywords_ch">csatorna fel le ugrás lapozás lista kategória</string>
     <string name="settings_search_keywords_browsing">megjegyzés pozíció görgetés kategória utolsó elem élő filmek sorozatok visszaállítás eleje</string>
     <string name="settings_search_keywords_home">sorok kiemelt átrendezés szűrés</string>
@@ -446,7 +442,7 @@
     <string name="settings_search_keywords_audio">hangerő hangos halk szájszinkron késleltetés hangsáv nyelv</string>
     <string name="settings_search_keywords_channel_numbers">csatornaszám közvetlen hangolás számjegyek billentyűzet numerikus zapping lcn</string>
     <string name="settings_search_keywords_mini">dokkolt pip mini lejátszó méret pozíció méretezés százalék sarok mozgatás</string>
-    <string name="settings_search_keywords_hdr">nagy dinamikatartomány kimenet</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr normál dinamikatartomány fakó sötét kép</string>
     <string name="settings_search_keywords_afr">afr frissítési frekvencia hz remegés 24fps 25fps 50hz 60hz megjelenítési mód igazítás</string>
     <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 vevő hang</string>
     <string name="settings_search_keywords_autoplay">automatikus lejátszás sorozat évad</string>
@@ -460,6 +456,7 @@
     <string name="settings_search_keywords_startup">indítás megnyitás nyitóképernyő</string>
     <string name="settings_search_keywords_updates">github kiadás verzió</string>
     <string name="settings_search_keywords_update_auto">automatikus frissítés új verzió</string>
+    <string name="settings_search_keywords_auto_start">indítás bekapcsolás ébredés alvás készenlét automatikus megnyitás</string>
     <string name="settings_language_default">Alapértelmezett (angol)</string>
     <string name="settings_language_device">Eszköz nyelve</string>
     <string name="settings_language_arabic">Arab</string>
@@ -505,7 +502,8 @@
     <string name="settings_language_vietnamese">Vietnami</string>
     <string name="settings_hardware_decoding">Hardveres dekódolás</string>
     <string name="settings_hardware_decoding_description">A TV hardveres dekóderének használata. Kapcsold ki, ha egyes adatfolyamok akadoznak vagy képhibásak.</string>
-    <string name="settings_hardware_decoding_description_mobile">Az eszköz hardveres dekóderének használata. Kapcsold ki, ha egyes adatfolyamok akadoznak vagy képhibásak.</string>
+    <string name="settings_software_decode_above_1080p">Szoftveres dekódolás 1080p felett</string>
+    <string name="settings_software_decode_above_1080p_description">A 4K-s és más, 1080p feletti videókat szoftveresen játssza le, ha a TV hardveres dekódere ki van kapcsolva vagy hibázik. Gyors processzor kell hozzá: a legtöbb TV-n akadozik.</string>
     <string name="settings_movies_series_player">Filmek és sorozatok lejátszója</string>
     <string name="settings_live_tv_player">Élő TV lejátszója</string>
     <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>, majd <xliff:g id="second">%2$s</xliff:g></string>
@@ -556,12 +554,15 @@
     <string name="settings_preferred_audio_language">Előnyben részesített hangnyelv</string>
     <string name="settings_audio_sync">Hangszinkron</string>
     <string name="settings_audio_sync_description">A hang előre- vagy hátracsúsztatása a képhez igazításhoz. Mindkét lejátszóval működik (mpv és ExoPlayer).</string>
+    <string name="settings_output_audio_delay">Késleltetés ehhez a kimenethez</string>
+    <string name="settings_output_audio_delay_description">Hozzáadódik a(z) „Hangszinkron” beállításhoz, és kimenetenként külön tárolódik: HDMI, HDMI ARC-n csatlakozó hangprojektor, Bluetooth, beépített hangszórók, fejhallgató. Akkor állítsd be, amikor azon a kimeneten hallgatod.</string>
+    <string name="settings_audio_output_speaker">Beépített hangszórók</string>
+    <string name="settings_audio_output_other">Fejhallgató vagy USB</string>
     <string name="settings_live_tv">Élő TV</string>
     <string name="settings_live_latency_description">Milyen közel az élő adáshoz játsszon. Az alacsonyabb közelebb van az élőhöz, de kisebb a puffer, így a gyenge adatfolyamok akadozhatnak vagy többször újracsatlakozhatnak. A legközelebb megnyitott csatornától él.</string>
     <string name="settings_live_latency_bitrate_note">Nagyon nagy bitsebességű csatornán — különösen 4K esetén — a puffer kevesebb időt tárolhat a kértnél, mert korlátozott, mennyi videó tartható egyszerre a memóriában.</string>
     <string name="settings_channel_numbers">Csatornaszámok</string>
     <string name="settings_channel_numbers_description">A szolgáltatód csatornaszámának megjelenítése a név mellett az Élő TV listában, a csatornalista-átfedésben és a lejátszóban — teljes képernyős lejátszás közben pedig beírhatsz egy számot a távirányítón, hogy egyből arra a csatornára ugorj (az OK azonnal hangol, a Vissza megszakít). Kikapcsolva minden szám eltűnik, és a számgombokat is figyelmen kívül hagyja; semmi nem vész el, és visszakapcsolva minden visszatér.</string>
-    <string name="settings_channel_numbers_description_mobile">A szolgáltatód csatornaszámának megjelenítése a név mellett az Élő TV listában és a lejátszóban. Kikapcsolva minden szám eltűnik; semmi nem vész el, és visszakapcsolva minden visszatér.</string>
     <string name="settings_live_left_right_rewinds">Balra és jobbra tekeri az élő adást</string>
     <string name="settings_live_left_right_rewinds_description">Rejtett vezérlőknél a balra és jobbra gomb visszatekeri és előretekeri a visszatekerhető csatornákat (visszanézés, vagy az Élő adás szüneteltetése és visszatekerése által mentve), ahelyett hogy megnyitná a csatornalistát és az előzményeket.</string>
     <string name="settings_timeshift">Élő adás szüneteltetése és visszatekerése</string>
@@ -573,7 +574,6 @@
     <string name="settings_diagnostics">Diagnosztika</string>
     <string name="settings_measured_stats">Mért adatfolyam-statisztikák</string>
     <string name="settings_measured_stats_description">Élő fps, bitsebesség és eldobott képkockák megjelenítése az adatfolyam-információs átfedésben (az átfedés nyitva tartása alatt mérve, azokhoz az adatfolyamokhoz, amelyek nem közlik ezeket az értékeket). Csak akkor kapcsold ki, ha egy gyengébb TV akadozik — a tényleges videót sosem befolyásolja, csak a diagnosztikai számokat.</string>
-    <string name="settings_measured_stats_description_mobile">Élő fps, bitsebesség és eldobott képkockák megjelenítése az adatfolyam-információs átfedésben (az átfedés nyitva tartása alatt mérve, azokhoz az adatfolyamokhoz, amelyek nem közlik ezeket az értékeket). Csak akkor kapcsold ki, ha egy gyengébb eszköz akadozik — a tényleges videót sosem befolyásolja, csak a diagnosztikai számokat.</string>
     <string name="settings_none_auto">Nincs / Automatikus</string>
     <string name="settings_view_grid">Rács</string>
     <string name="settings_view_list">Lista</string>
@@ -596,7 +596,6 @@
     <string name="settings_movies_player_description">Az mpv (ajánlott) támogatja a legtöbb formátumot — DTS/TrueHD hang, szokatlan fájlok. Az ExoPlayer egyes TV-ken lejátszik olyan adatfolyamokat, amiket az mpv nem, viszont nem tud DTS/TrueHD hangot dekódolni. A kombinált beállítások automatikusan megpróbálják a másik lejátszót, ha az első nem működik; az egy lejátszós beállítások soha, ami néhány másodpernyi fekete képernyőt spórol, ha a másik lejátszó a TV-den sosem működik.</string>
     <string name="settings_movies_player_description_mobile">Az mpv (ajánlott) támogatja a legtöbb formátumot — DTS/TrueHD hang, szokatlan fájlok. Az ExoPlayer egyes eszközökön lejátszik olyan adatfolyamokat, amiket az mpv nem, viszont nem tud DTS/TrueHD hangot dekódolni. A kombinált beállítások automatikusan megpróbálják a másik lejátszót, ha az első nem működik; az egy lejátszós beállítások soha, ami néhány másodpernyi fekete képernyőt spórol, ha a másik lejátszó az eszközödön sosem működik.</string>
     <string name="settings_live_player_description">Az ExoPlayer (ajánlott) sokkal gyorsabban nyitja a csatornákat, és egyedül ez tud élő feliratot. Az mpv olyan csatornákat is lejátszik, amiket az ExoPlayer nem, köztük szokatlan hangúakat is. A kombinált beállítások automatikusan megpróbálják a másik lejátszót, ha az első nem működik; az egy lejátszós beállítások soha, ami néhány másodpernyi fekete képernyőt spórol, ha a másik lejátszó a TV-den sosem működik. Ha a lejátszóban kézzel váltasz egy csatornán, az a választásod mindkét esetben megmarad.</string>
-    <string name="settings_live_player_description_mobile">Az ExoPlayer (ajánlott) sokkal gyorsabban nyitja a csatornákat, és egyedül ez tud élő feliratot. Az mpv olyan csatornákat is lejátszik, amiket az ExoPlayer nem, köztük szokatlan hangúakat is. A kombinált beállítások automatikusan megpróbálják a másik lejátszót, ha az első nem működik; az egy lejátszós beállítások soha, ami néhány másodpernyi fekete képernyőt spórol, ha a másik lejátszó az eszközödön sosem működik. Ha a lejátszóban kézzel váltasz egy csatornán, az a választásod mindkét esetben megmarad.</string>
     <string name="settings_reset_player_choices_description">Ha a lejátszóban egyetlen filmnél vagy epizódnál mpv és ExoPlayer között váltasz, a választás elmentődik a következő alkalomra. A visszaállítás után minden újra a fenti beállítást követi. Az élő csatornákhoz mentett választások megmaradnak.</string>
     <string name="settings_reset_player_choices_none">Nincs mentve</string>
     <plurals name="settings_reset_player_choices_count">
@@ -609,10 +608,6 @@
     <string name="settings_reset_live_player_choices_description">Ha a lejátszóban egy csatornánál ExoPlayer és mpv között váltasz, a választás elmentődik a csatornához. A visszaállítás után minden csatorna újra az „Élő TV lejátszója” beállítást követi. A filmekhez és epizódokhoz mentett választások megmaradnak.</string>
     <string name="settings_reset_live_player_choices_confirm">Visszaállítod az élő TV mentett lejátszóválasztásait?</string>
     <string name="settings_reset_live_player_choices_confirm_description">Minden csatorna visszatér az „Élő TV lejátszója” beállításhoz. Bármikor válthatsz újra egy csatornát a lejátszóból.</string>
-    <string name="settings_forget_stream_fixes">Tanult streamjavítások elfelejtése</string>
-    <string name="settings_forget_stream_fixes_description">A lejátszó megtanulja, mire van szükségük az egyes szolgáltatók streamjeinek – mpv az ExoPlayer helyett, más formátum, szoftveres dekódolás a visszanézéshez. Felejtsd el, ha egy szolgáltató kijavította a streamjeit. A visszanézéssel kapcsolatos tanulságokat 14 nap után magától is elfelejti.</string>
-    <string name="settings_forget_stream_fixes_confirm">Elfelejted a tanult streamjavításokat?</string>
-    <string name="settings_forget_stream_fixes_confirm_description">A csatornák újra a szokásos módon nyílnak meg, és a lejátszó újra megtanulja, amire egy szolgáltatónak még szüksége van. Egy érintett csatorna első indítása néhány másodperccel tovább tarthat.</string>
     <string name="settings_external_player_row_description">Az adatfolyamok megnyitása külső alkalmazásban (VLC, MX Player) a beépített lejátszó helyett, szakaszonként választva. Hasznos olyan adatfolyamokhoz, amiket ez az alkalmazás nem tud dekódolni, vagy ha másik lejátszót szeretsz. Külső lejátszás közben a folytatási pozíció és az előző/következő nem érhető el; az egyéni User-Agentet vagy hivatkozót igénylő adatfolyamok esetleg nem indulnak el.</string>
     <string name="settings_resume_always">Mindig folytassa</string>
     <string name="settings_resume_ask">Kérdezzen rá</string>
@@ -629,7 +624,7 @@
     <string name="settings_delete_all_series">Összes sorozat törlése</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
     <string name="settings_sync_guide_question">Szinkronizáljuk most a műsorújságot?</string>
-    <string name="settings_sync_guide_description">A műsorújság (EPG) letöltése ehhez: „<xliff:g id="source">%1$s</xliff:g>”. Ezt később is megteheted a Beállítások → EPG alatt.</string>
+    <string name="settings_sync_guide_description">A műsorújság (EPG) letöltése ehhez: „<xliff:g id="source">%1$s</xliff:g>”. Ezt később is megteheted a Beállítások → Források és műsorújság → EPG-források alatt.</string>
     <string name="settings_not_now">Most nem</string>
     <string name="settings_sync_now">Szinkronizálás most</string>
     <string name="settings_syncing_guide">Műsorújság szinkronizálása…</string>
@@ -644,19 +639,13 @@
     <string name="settings_download_remote_title">Letöltés másik eszközre</string>
     <string name="settings_download_remote_description">Bármelyik böngészős eszközön ugyanazon a Wi-Fin – telefonon, számítógépen vagy egy másik tévén – olvasd be a QR-kódot (vagy nyisd meg az URL-t), add meg ezt a PIN-t, és töltsd le a mentésfájlt, hogy biztonságban legyen.</string>
     <string name="settings_preparing_backup">Mentés előkészítése…</string>
-    <string name="settings_background_on">Háttérkép: Be</string>
-    <string name="settings_background_off">Háttérkép: Ki</string>
     <string name="settings_ui_zoom_range">A teljes felület méretezése (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Figyelmeztetés alacsony nagyításnál</string>
     <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%%-os nagyítás mellett sokkal több elem fér ki egyszerre a képernyőre. Korlátozott memóriájú eszközökön (például 2 GB-os TV-sticken) ettől instabillá válhat vagy összeomolhat az alkalmazás, különösen nagy lejátszási listákkal és EPG-adatokkal.\n\nNyomd meg az OK-t a folytatáshoz, vagy a Vissza gombot, hogy <xliff:g id="safe_zoom">%2$d</xliff:g>%%-on maradj.</string>
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%%-os nagyítás mellett sokkal több elem fér ki egyszerre a képernyőre. Korlátozott memóriájú eszközökön ettől instabillá válhat vagy összeomolhat az alkalmazás, különösen nagy lejátszási listákkal és EPG-adatokkal.\n\nVálaszd a Mégse lehetőséget, hogy <xliff:g id="safe_zoom">%2$d</xliff:g>%%-on maradj.</string>
     <string name="settings_low_zoom_accept">Megértettem, és vállalom a kockázatot</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">Felületek: Mind</string>
-    <plurals name="settings_surface_count">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> / <xliff:g id="total">%2$d</xliff:g> felület</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> / <xliff:g id="total">%2$d</xliff:g> felület</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">Automatikus</string>
     <string name="settings_catchup_timezone_device">Eszköz</string>
     <string name="settings_catchup_player_ask">Mindig kérdezzen</string>
     <string name="settings_catchup_player_internal">OwnTV lejátszó</string>
@@ -674,44 +663,35 @@
     <string name="settings_history_movies">Filmek</string>
     <string name="settings_history_series">Sorozatok</string>
     <string name="settings_history_all">összes</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">Üveghatás</string>
-    <string name="settings_glass_effect_description">Áttetsző, mattított felületek egy háttérfotó vagy az alkalmazás saját háttere fölött.</string>
-    <string name="settings_glass_preset_title">Megjelenési előbeállítás</string>
-    <string name="settings_glass_preset_clear">Tiszta</string>
-    <string name="settings_glass_preset_balanced">Kiegyensúlyozott</string>
-    <string name="settings_glass_preset_tinted">Színezett</string>
-    <string name="settings_glass_preset_custom">Egyéni</string>
-    <string name="settings_glass_preset_clear_description">Több háttérszín, mérsékelt mattítással.</string>
-    <string name="settings_glass_preset_balanced_description">Ajánlott tisztaság, mélység és olvashatóság.</string>
-    <string name="settings_glass_preset_tinted_description">Erősebb felületszín zsúfolt vagy világos háttérhez.</string>
-    <string name="settings_glass_preset_custom_description">A mentett átlátszóság- és elmosás/mattítás-értékeidet használja.</string>
-    <string name="settings_transparency_title">Átlátszóság</string>
-    <string name="settings_blur_title">Elmosás / mattítás</string>
-    <string name="settings_blur_description_enabled">Mennyire mattított a háttér (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Csak háttérkép fölött.</string>
-    <string name="settings_blur_description_disabled">Mennyire mattított a háttér (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Csak háttérkép fölött. Állíts be háttérképet az engedélyezéshez.</string>
-    <string name="settings_glass_surface_panels">Tartalompanelek</string>
-    <string name="settings_glass_surface_sidebar">Oldalsáv</string>
-    <string name="settings_glass_surface_preview">Előnézeti panelek</string>
-    <string name="settings_glass_surface_dialogs">Párbeszédpanelek és felugró ablakok</string>
-    <string name="settings_glass_surface_topbar">Felső sáv</string>
-    <string name="settings_glass_surface_cards">Kártyák</string>
-    <string name="settings_glass_surface_miniplayer">Mini lejátszó</string>
-    <string name="settings_glass_surface_player_controls">Lejátszóvezérlők</string>
-    <string name="settings_glass_surface_toasts">Képernyőüzenetek</string>
     <string name="settings_browsing_last_category">Utolsó kategória megjegyzése</string>
     <string name="settings_browsing_last_category_description">A szakasz azon a kategórián nyíljon meg, ahol elhagytad, ne az Összesen.</string>
+    <string name="settings_guide_follows_live">A Műsorújság követi az Élő TV-t</string>
+    <string name="settings_guide_follows_live_description">A Műsorújság az Élő TV kategóriájában nyíljon meg.</string>
+    <string name="settings_help_guide_follows_live">Be: a Műsorújság az Élő TV által megjegyzett kategóriában nyílik meg, és a Műsorújságban választott kategória az Élő TV kategóriája is lesz. Ki: a Műsorújság saját kategóriát tart meg.</string>
     <string name="settings_browsing_last_item">Utolsó elem megjegyzése</string>
     <string name="settings_browsing_last_item_description">Minden kategória megőrzi a saját görgetési pozícióját ahelyett, hogy a tetejéről indulna. Az Élő TV az utoljára fókuszált csatornát is visszaállítja.</string>
+    <string name="settings_browsing_live_categories">Élő TV-kategóriák</string>
+    <string name="settings_browsing_live_categories_description">Megjelennek az Élő TV-ben, a műsorújságban, a lejátszóban és a Többnézetben. Ha az Összes csatorna ki van kapcsolva, az Élő TV az első kategóriádon nyílik meg, vagy a Kedvencekben, ha nincs kategóriád.</string>
     <string name="settings_catchup_player">Visszanézés lejátszása ebben</string>
     <string name="settings_customize_title">Kategóriák és elemek testreszabása</string>
     <string name="settings_customize_pin_locked">Ez a képernyő PIN-kóddal védett.</string>
     <string name="settings_customize_wrong_pin">Hibás PIN — próbáld újra</string>
     <string name="settings_customize_enter_pin">Add meg a PIN-kódot</string>
-    <string name="settings_customize_set_pin">🔒 PIN beállítása</string>
-    <string name="settings_customize_change_pin">🔒 PIN módosítása</string>
+    <string name="settings_customize_set_pin">🔒 Kategóriazár PIN-kódjának beállítása</string>
+    <string name="settings_customize_change_pin">🔒 Kategóriazár PIN-kódjának módosítása</string>
+    <string name="settings_customize_remove_pin">Kategóriazár PIN-kódjának eltávolítása</string>
     <string name="settings_customize_remove_lock">Zár eltávolítása</string>
+    <string name="settings_lock">Beállítások zárolása</string>
+    <string name="settings_lock_description">A Beállítások, a Mentés és visszaállítás és a Helyi szinkronizálás saját PIN-kódot kér. Minden profil a sajátját állítja be.</string>
+    <string name="settings_line_settings_lock">Saját PIN-kód a Beállításokhoz</string>
+    <string name="settings_help_settings_lock">A profil PIN-kódja, amelyet a Beállítások, a Mentés és visszaállítás és a Helyi szinkronizálás kér megnyitás előtt. Nem azonos a profil PIN-kódjával és a kategóriazár PIN-kódjával sem: minden zárnak saját PIN-kódja van, és egyik sem nyit meg egy másikat. A PIN módosítása és a Kikapcsolás a jelenlegi beállítási PIN-kódot kéri.</string>
+    <string name="settings_lock_menus">A hosszan nyomott menü módosításainak zárolása is</string>
+    <string name="settings_lock_menus_description">Az Elrejtés, Áthelyezés, Átnevezés, egy kategória zárolása és az Eltávolítás az előzményekből szintén a beállítási PIN-kódot kéri. A Kedvencek és a Lejátszás soha.</string>
+    <string name="settings_line_settings_lock_menus">A hosszan nyomott módosítások a beállítási PIN-kódot kérik</string>
+    <string name="settings_help_settings_lock_menus">Ha be van kapcsolva, a hosszan nyomott módosítások (Elrejtés, Áthelyezés, Átnevezés, Kategória zárolása és Eltávolítás az előzményekből) először a beállítási PIN-kódot kérik. Egy helyes PIN-kód feloldja őket, amíg ki nem lépsz az alkalmazásból vagy profilt nem váltasz. A kedvencekhez adás és a lejátszás soha nem kéri.</string>
+    <string name="settings_lock_change_pin">PIN módosítása</string>
+    <string name="settings_lock_turn_off">Kikapcsolás</string>
+    <string name="settings_search_keywords_settings_lock">zár pin jelszó szülői beállítások</string>
     <string name="settings_customize_description">Csatornák, filmek és sorozatok elrejtése és megjelenítése, valamint kategóriák átnevezése vagy átrendezése ehhez a profilhoz. Az újraszinkronizálást is túléli.</string>
     <string name="settings_customize_new_category_behavior">Új kategóriák kezelése</string>
     <string name="settings_customize_hide">Elrejtés</string>
@@ -751,9 +731,12 @@
     <string name="settings_customize_filter_visible">Látható</string>
     <string name="settings_customize_filter_hidden">Rejtett</string>
     <string name="settings_customize_new_categories_button">Új kategóriák: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">Lejátszási lista alapértelmezéseinek visszaállítása</string>
+    <string name="settings_customize_restore_defaults_title"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="playlist">%2$s</xliff:g>) visszaállítása?</string>
+    <string name="settings_customize_restore_defaults_description">A rejtett kategóriák és elemek újra megjelennek, az átnevezések és az egyéni sorrend törlődnek, az áthelyezett elemek pedig visszakerülnek. A vegyes kategóriák, a kedvencek és a műsorújság-párosítások megmaradnak.</string>
     <string name="settings_customize_rename_hint">Csak ehhez a profilhoz. Hagyd üresen a(z) „<xliff:g id="name">%1$s</xliff:g>” visszaállításához.</string>
-    <string name="settings_customize_remove_pin_title">Eltávolítod a PIN-zárat?</string>
-    <string name="settings_customize_remove_pin_message">A Testreszabás képernyő ezután PIN-kód kérése nélkül nyílik meg.</string>
+    <string name="settings_customize_remove_pin_title">Eltávolítod a kategóriazár PIN-kódját?</string>
+    <string name="settings_customize_remove_pin_locks">Az ezzel a PIN-kóddal zárolt összes kategória zárolása is feloldódik.</string>
     <string name="settings_customize_remove">Eltávolítás</string>
     <string name="settings_customize_confirm_pin">Erősítsd meg az új PIN-kódot</string>
     <string name="settings_customize_pin_mismatch">A PIN-kódok nem egyeznek — add meg újra</string>
@@ -772,7 +755,6 @@
     <string name="settings_span_ch_help">A CH+ / CH− egy oldalt ugrik. A CH+ / CH− nyomva tartásával az utolsó vagy az első elemre ugorhat.</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">Források</string>
-    <string name="settings_sources_description">A források minden profil között megosztottak.</string>
     <string name="settings_sources_empty">Még nincs forrás. Adj hozzá egy M3U- vagy Xtream-forrást.</string>
     <string name="settings_sources_add">Forrás hozzáadása</string>
     <string name="settings_sources_import_failed">Az importálás nem sikerült</string>
@@ -797,7 +779,16 @@
     <string name="settings_sources_test_trial">Próbafiók</string>
     <string name="settings_sources_test_expiry_none">Nincs megadva lejárati dátum</string>
     <string name="settings_sources_info">Információ</string>
+    <string name="settings_sources_clean_names">Nevek</string>
+    <string name="settings_sources_clean_names_title">Csatornanevek itt: „<xliff:g id="name">%1$s</xliff:g>”</string>
+    <string name="settings_sources_clean_names_description">Rövidebb csatornanevek minden képernyőn. A műsorújság továbbra is a szolgáltató által küldött nevekkel párosít, a Testreszabásban átnevezett csatornák pedig megtartják az általad adott nevet. A mentés frissíti a lejátszási listát.</string>
+    <string name="settings_sources_clean_names_toggle">Csatornanevek tisztítása</string>
+    <string name="settings_sources_clean_names_example">Eltávolítja az országelőtagot és a végén lévő minőségjelölést: „UK| News One HD” így jelenik meg: „News One”</string>
+    <string name="settings_sources_clean_names_custom">Ezeket is törölje</string>
+    <string name="settings_sources_clean_names_custom_hint">Pontosvesszővel (;) elválasztott szavak, pl. VIP; Backup</string>
     <string name="settings_sources_retest">Újratesztelés</string>
+    <string name="settings_sources_ignore_limit">Kapcsolatkorlát figyelmen kívül hagyása</string>
+    <string name="settings_sources_ignore_limit_on">A kapcsolatkorlát figyelmen kívül marad: a Többnézet és a felvételek több streamet nyithatnak, mint amennyit ez a lejátszási lista jelez. Ha a szolgáltató elutasít egy streamet, azt továbbra is jelezzük.</string>
     <string name="settings_sources_probe_title">Teszteli ezt a lejátszási listát?</string>
     <string name="settings_sources_probe_warning">Sok szolgáltató soha nem árulja el, hány csatornát nézhet egyszerre, ezért az OwnTV úgy deríti ki, hogy megnyit néhányat, és megnézi, melyik marad életben. Minden, ami most szól, le fog állni, és ez akár két percig is eltarthat.</string>
     <string name="settings_sources_probe_running">Annak ellenőrzése, hány csatornát enged ez a szolgáltató… (<xliff:g id="current">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g>)</string>
@@ -852,7 +843,6 @@
     <string name="settings_epg_sources_name_hint">pl. Magyar műsorújság</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">Hagyd üresen az alapértelmezetthez</string>
-    <string name="settings_epg_sources_description">XMLTV-műsorforrások, amelyek feltöltik a műsorújságot. Hozzáadáskor automatikusan szinkronizálódnak, és összeolvadnak a lejátszási listáid csatornáival.</string>
     <string name="settings_epg_sources_delete_title">Törlöd ezt: „<xliff:g id="name">%1$s</xliff:g>”?</string>
     <string name="settings_epg_sources_delete_message">Eltávolítja ezt az EPG-forrást és a műsoradatait. A csatornáid megmaradnak.</string>
     <string name="settings_epg_sources_syncing_percent">Szinkronizálás: <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -864,6 +854,7 @@
     <string name="settings_epg_sources_auto_refresh_title">Automatikus frissítés</string>
     <string name="settings_epg_sources_auto_refresh_description">Ki, induláskor, vagy ha az adatok elavultak</string>
     <string name="settings_epg_sources_not_synced">Még nincs szinkronizálva</string>
+    <string name="settings_epg_sources_priority">Műsorújság-prioritás: <xliff:g id="position">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g>. Ha két forrás ugyanazt a csatornát tartalmazza, a listában feljebb lévő lesz használva.</string>
     <string name="settings_epg_refresh_1h">1 óra</string>
     <string name="settings_epg_refresh_3h">3 óra</string>
     <string name="settings_epg_refresh_6h">6 óra</string>
@@ -908,12 +899,9 @@
     <string name="settings_backup_kids_profile">Gyerekprofil</string>
     <string name="settings_backup_profile_current">„<xliff:g id="name">%1$s</xliff:g>” (jelenlegi)</string>
     <string name="settings_backup_profile_locked">A(z) „<xliff:g id="name">%1$s</xliff:g>” zárolva van</string>
-    <string name="settings_backup_profile_pin">Profil PIN-kódja</string>
     <string name="settings_backup_pin_incorrect">Hibás PIN-kód.</string>
     <string name="settings_backup_pin_locked">PIN-kóddal zárolva</string>
     <string name="settings_backup_unlock">Feloldás</string>
-    <string name="settings_backup_export_button">Mentés exportálása</string>
-    <string name="settings_backup_restore_button">Mentés visszaállítása</string>
     <string name="settings_backup_continue">Tovább</string>
     <string name="settings_backup_encrypt_export">Titkosítás és exportálás</string>
     <string name="settings_backup_export_unencrypted">Exportálás titkosítás nélkül</string>
@@ -923,6 +911,7 @@
     <string name="settings_backup_skip_passwords">Kihagyás (jelszavak nélkül)</string>
     <string name="settings_backup_section_sources">Források</string>
     <string name="settings_backup_section_sources_desc">Lejátszási listák, EPG-hírcsatornák és hitelesítő adatok</string>
+    <string name="settings_backup_no_sources_warning">Források nélkül ez az eszköz nem kap lejátszási listákat, és nem lesz mit nézni.</string>
     <string name="settings_backup_section_customize">Testreszabások</string>
     <string name="settings_backup_section_customize_desc">Rejtett/átnevezett/átrendezett kategóriák, csatornák, EPG-párosítások és egyéni TMDB-nevek</string>
     <string name="settings_backup_section_favorites">Kedvencek</string>
@@ -950,12 +939,22 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> forrás kimaradt, mert a lejátszásilista-típusuk nem támogatott.</item>
     </plurals>
     <string name="settings_backup_export_error">Az exportálás nem sikerült.</string>
+    <string name="settings_backup_no_file_app">Ezen a telefonon egyik alkalmazás sem tudja menteni a fájlt. Használd inkább a Megosztást.</string>
     <string name="settings_backup_read_error">A mentésfájl nem olvasható.</string>
     <string name="settings_backup_import_error">Az importálás nem sikerült.</string>
     <string name="settings_backup_invalid_locale">Ez a mentés nem támogatott alkalmazásnyelvet tartalmazott. A visszaállítás sikerült, de a jelenlegi nyelved megmaradt.</string>
     <string name="settings_backup_which_profiles">Mely profilokat mentse</string>
     <string name="settings_backup_selected_profiles">A mentés csak a kijelölt profilokat és azok adatait fogja tartalmazni. A zárolt profilokhoz szükséges a PIN-kódjuk.</string>
     <string name="settings_backup_profile_pin_description">Ez nem a jelenlegi profilod. Add meg a PIN-kódját, hogy bekerüljön a mentésbe — PIN nélkül az adatai nem lesznek elmentve.</string>
+    <string name="settings_backup_profile_clash_title">„<xliff:g id="name">%1$s</xliff:g>” már szerepel ezen az eszközön</string>
+    <string name="settings_backup_profile_clash_body">A mentésben van egy ugyanilyen nevű profil. Mi történjen vele?</string>
+    <string name="settings_backup_profile_merge">Összefésülés vele</string>
+    <string name="settings_backup_profile_merge_description">Megtartja, ami itt van, és hozzáadja, amit a mentés hoz.</string>
+    <string name="settings_backup_profile_replace">Csere</string>
+    <string name="settings_backup_profile_replace_description">Itteni kedvencei, előzményei, folytatási pontjai, testreszabásai és kézi sorrendje előbb törlődnek a visszaállított részekre.</string>
+    <string name="settings_backup_profile_keep_both">Mindkettő megtartása</string>
+    <string name="settings_backup_profile_keep_both_description">A mentés profilja új profilként érkezik: „<xliff:g id="name">%1$s</xliff:g>”.</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (visszaállított)</string>
     <string name="settings_metadata_optional">nem kötelező</string>
     <string name="settings_metadata_test_title">Oppenheimer</string>
     <string name="settings_bulk_rename_title">Tömeges átnevezés</string>
@@ -1042,7 +1041,6 @@
     <string name="settings_move_category_keep">Maradjon a(z) „<xliff:g id="name">%1$s</xliff:g>” kategóriában is</string>
     <string name="settings_move_category_action">Áthelyezés</string>
     <string name="settings_dns_description">Egyéni DNS-kiszolgáló használata a domainek feloldásához</string>
-    <string name="settings_dns_custom">Egyéni DNS</string>
     <string name="settings_dns_toggle_description">Az OwnTV összes domainfeloldása egyéni DNS-kiszolgálón keresztül történjen.</string>
     <string name="settings_dns_use_custom">Egyéni DNS használata</string>
     <string name="settings_dns_server_missing">Az egyéni DNS be van kapcsolva, de nincs beállítva kiszolgáló. Adj meg egy kiszolgálócímet és válaszd a Mentést, vagy kapcsold ki ezt.</string>
@@ -1131,7 +1129,6 @@
     <string name="settings_guide_width_summary">Csatornalista <xliff:g id="channels">%1$d</xliff:g>%% · EPG-idővonal <xliff:g id="epg">%2$d</xliff:g>%%</string>
     <string name="settings_guide_width_help">• A csatornalista és az EPG-idővonal egy sorban osztozik, ezért a százalékaiknak 100%%-ot kell kiadniuk.\n• A csatornalista szélesítésével kevesebb látszik egyszerre az idővonalból; a műsorhosszak és az időskála változatlan marad.\n• Mindkét oszlop legalább 10%% marad.\n• A Visszaállítás 10%% csatornalistára és 90%% EPG-idővonalra állít vissza.\n• A testreszabás kikapcsolása visszaadja a szokásos műsorújság-elrendezést az értékeid elvesztése nélkül.</string>
     <string name="settings_guide_width_channels">Csatornalista</string>
-    <string name="settings_guide_width_epg">EPG-idővonal</string>
     <string name="settings_search_keywords_epg_offset">epg műsorújság idő eltolás eltolás időzóna kelet nyugat óra</string>
     <string name="settings_search_keywords_panel_width">panel szélesség méret átméretezés kategória lista előnézet poszter oszlop elrendezés élő filmek sorozatok</string>
     <string name="settings_search_keywords_live_preroll">előpuffer preroll pufferelés puffer lejátszás előtt újrapufferelés akadozás fagyás lejátszási listánként</string>
@@ -1140,7 +1137,6 @@
     <string name="settings_playback_kind_error">Hiba</string>
     <string name="settings_playback_kind_event">Esemény</string>
     <string name="settings_playback_kind_report">Jelentés</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">Exportálás</string>
     <string name="settings_detailed_playback_logging_description">Teljes nyomvonalat őriz meg arról, mit csinál az élő motor — minden hangolást, tartalékváltást és újracsatlakozást — a Logcatben és az exportált jelentésben. Hagyd kikapcsolva, hacsak nem egy problémát üldözöl; sosem változtat a lejátszáson, csak azon, mennyi kerül feljegyzésre.</string>
     <string name="settings_live_preroll_playlist_picker">Melyik lejátszási lista?</string>
@@ -1178,76 +1174,30 @@
     <string name="settings_ambient_glow_dialog_description">Lágy kiemelőszín-aurát ad a nem üveges felülethez. A lassú pulzálás finoman lélegzik, ha az animációk be vannak kapcsolva.</string>
     <string name="settings_ambient_glow_effect">Ragyogás</string>
     <string name="settings_ambient_glow_pulse">Lassú pulzálás</string>
-    <string name="settings_glass_preset_ultra_clear">Ultratiszta</string>
-    <string name="settings_glass_preset_opaque">Átlátszatlan</string>
-    <string name="settings_glass_preset_ultra_clear_description">Maximális háttérkép-részletesség enyhe mattítással.</string>
-    <string name="settings_glass_preset_opaque_description">Maximális paneltömörség a legerősebb mattítással.</string>
-    <string name="settings_glass_preset_aurora">Aurora</string>
-    <string name="settings_glass_preset_aurora_description">Vékony üveg a legerősebb dérrel – telefonra tervezve.</string>
-    <string name="settings_glass_highlight_title">Kiemelés erőssége</string>
-    <string name="settings_glass_highlight_description">A fókuszált üveg fényének és peremének beállítása.</string>
     <string name="settings_glass_live_preview">Élő előnézet</string>
-    <string name="settings_glass_screen_description">Hangold az áttetsző felületeket, és lásd azonnal minden változást.</string>
-    <string name="settings_glass_master_description">Áttetsző, mattított felületek használata az egész OwnTV-ben.</string>
-    <string name="settings_glass_background_image">Háttérkép</string>
-    <string name="settings_glass_background_blur_title">Háttér elmosása</string>
-    <string name="settings_glass_section_appearance">Megjelenés</string>
-    <string name="settings_glass_section_fine_tuning">Finomhangolás</string>
-    <string name="settings_glass_section_behavior">Viselkedés</string>
-    <string name="settings_glass_surface_all">Mind</string>
-    <string name="settings_glass_background_action_description">Válassz helyit, távolit, vagy töröld</string>
-    <string name="settings_glass_transparency_short_description">20–100 százalék, 5-ös lépésekben</string>
-    <string name="settings_glass_blur_short_description">0–100 százalék, 10-es lépésekben</string>
-    <string name="settings_glass_highlight_short_description">A fókuszált üveg pereme és ragyogása</string>
-    <string name="settings_glass_full_transparency_short">Teljes átlátszóság</string>
-    <string name="settings_glass_full_transparency_short_description">Teljesen tiszta felületek engedélyezése.</string>
-    <string name="settings_glass_depth_effects_short">Mélységhatások</string>
-    <string name="settings_glass_depth_effects_short_description">Kiemelkedés, árnyék és fókuszmozgás használata.</string>
-    <string name="settings_glass_shine_short">Fénycsík</string>
-    <string name="settings_glass_shine_short_description">Egy fénysáv suhan át a panelen, amikor megjelenik.</string>
-    <string name="settings_glass_reset_balanced">Visszaállítás Kiegyensúlyozottra</string>
-    <string name="settings_glass_full_transparency_title">Teljes átlátszóság engedélyezése</string>
-    <string name="settings_glass_full_transparency_description">Kikapcsolja az automatikus olvashatósági alsó határt a lehető legtisztább üvegért.</string>
-    <string name="settings_glass_depth_title">Mélység és árnyékok</string>
-    <string name="settings_glass_depth_description">Bekapcsolja a fókuszkövető megvilágítást, a finom parallaxist és a mélységi mozgást.</string>
     <string name="settings_selection_highlight">Kijelölés kiemelése</string>
     <string name="settings_selection_highlight_description">A kijelölt elem körüli keret színe és vastagsága</string>
-    <string name="settings_nav_bar_customization">Navigációs sáv testreszabása</string>
-    <string name="settings_playback_mobile">Mobil</string>
-    <string name="settings_playback_tv_only_note">Az élő előnézet és a távirányító gyorsbillentyűi televíziós funkciók – telefonon nem érhetők el.</string>
     <string name="settings_background_playback">Lejátszás a háttérben</string>
     <string name="settings_background_playback_description">A hang akkor is szóljon, ha kilépsz az alkalmazásból</string>
     <string name="settings_pip">Kép a képben</string>
-    <string name="settings_pip_description">A videó lebegő ablakká zsugorodik, ha kilépsz az alkalmazásból</string>
     <string name="settings_data_saver">Adatforgalom-csökkentés</string>
     <string name="settings_data_saver_description">Ne játssz le mobiladaton</string>
     <string name="settings_gesture_sensitivity">Mozdulatok érzékenysége</string>
-    <string name="settings_gesture_sensitivity_description">Mekkorát kell húznod a hangerő, a fényerő vagy a pozíció módosításához</string>
     <string name="settings_downloads_wifi_only">Letöltés csak Wi-Fin</string>
     <string name="settings_downloads_wifi_only_description">Várj a Wi-Fire mobiladat helyett</string>
-    <string name="settings_search_keywords_background_playback">hatter hang audio kilepes alkalmazas folytatas szolgaltatas</string>
-    <string name="settings_search_keywords_pip">kep a kepben lebego ablak atfedes kicsi</string>
-    <string name="settings_search_keywords_data_saver">adatforgalom mobiladat csokkentes roaming sporolas</string>
-    <string name="settings_search_keywords_gestures">mozdulat huzas erzekenyseg erintes csuszas</string>
-    <string name="settings_mini_player_style">Minilejátszó stílusa</string>
     <string name="settings_mini_player_style_description">Hogyan követ a lejátszás, amíg böngészel</string>
     <string name="settings_mini_player_style_floating">Lebegő ablak</string>
     <string name="settings_mini_player_style_docked">Rögzített sáv</string>
     <string name="settings_pip_size">Ablak mérete</string>
-    <string name="settings_pip_size_description">Milyen nagy a lebegő ablak induláskor. Csippentéssel átméretezhető.</string>
     <string name="settings_pip_size_small">Kicsi</string>
     <string name="settings_pip_size_medium">Közepes</string>
     <string name="settings_pip_size_large">Nagy</string>
     <string name="settings_pip_snap">Illesztés a szélekhez</string>
-    <string name="settings_pip_snap_description">Engedd el az ablakot, és a legközelebbi szélhez simul</string>
     <string name="settings_audio_on_screen_off">Csak hang, ha kikapcsol a kijelző</string>
-    <string name="settings_audio_on_screen_off_description">Ne dekódolja a képet, amit senki sem lát, és kímélje az akkumulátort</string>
     <string name="settings_audio_on_mobile_data">Csak hang mobiladaton</string>
     <string name="settings_audio_on_mobile_data_description">Kép nélkül induljon, ha nincs Wi-Fi</string>
     <string name="settings_audio_per_channel">Csak hang megjegyzése csatornánként</string>
-    <string name="settings_audio_per_channel_description">A kép nélkül nézett csatorna legközelebb is úgy nyílik meg</string>
     <string name="local_sync_title">Helyi szinkronizálás</string>
-    <string name="local_sync_description">Ossza meg adatait a másik eszközével Wi-Fin keresztül</string>
     <string name="local_sync_host_hint">A másik eszközén is kapcsolja be a Szinkronizálási módot, koppintson a Csatlakozás gombra, és válassza ki ezt.</string>
     <string name="local_sync_qr_description">QR-kód az eszköz címével</string>
     <string name="local_sync_pin_is">PIN: <xliff:g id="pin">%1$s</xliff:g></string>
@@ -1297,18 +1247,42 @@
     <string name="local_sync_received_items">Fogadott elemek: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">Az adatai elküldve</string>
     <string name="local_sync_failed">A szinkronizálás sikertelen</string>
-    <string name="local_sync_error_unreachable">Ez az eszköz nem érhető el. Nyissa meg rajta az OwnTV → Beállítások → Adatok → Helyi szinkronizálás menüpontot, és kapcsolja be a Szinkronizálási módot. Mindkét eszköznek ugyanazon a Wi-Fi-n kell lennie.</string>
+    <string name="local_sync_error_unreachable">Ez az eszköz nem érhető el. Nyissa meg rajta az OwnTV → Továbbiak → Helyi szinkronizálás menüpontot, és kapcsolja be a Szinkronizálási módot. Mindkét eszköznek ugyanazon a Wi-Fi-n kell lennie.</string>
     <string name="local_sync_error_unauthorized">A másik eszköz elutasította. Lehet, hogy a PIN hibás, vagy elfelejtette ezt az eszközt.</string>
     <string name="local_sync_error_bad_payload">A beérkezett adatokat nem sikerült beolvasni. Ha jelszót használt, ellenőrizze, hogy mindkét eszközön ugyanaz-e.</string>
     <string name="local_sync_error_unknown">Valami hiba történt. Próbálja újra.</string>
     <string name="local_sync_mode">Szinkronizálási mód</string>
-    <string name="local_sync_mode_description">Lehetővé teszi, hogy a többi eszköze megtalálja ezt. Amíg ez a képernyő nyitva van, bekapcsolva marad.</string>
-    <string name="local_sync_mode_pill">Szinkronizálási mód bekapcsolva</string>
     <string name="local_sync_connect">Csatlakozás</string>
     <string name="local_sync_connect_description">Keressen másik eszközt, amelyen a Szinkronizálási mód be van kapcsolva</string>
     <string name="local_sync_last_synced">Utolsó szinkronizálás: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">Már párosítva</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">Csak a használt profil szinkronizálódik: itt <xliff:g id="profile">%1$s</xliff:g>, a másik eszközön használt profillal.</string>
+    <string name="local_auto_sync_title">Automatikus szinkronizálás</string>
+    <string name="local_auto_sync_for_device">Mit szinkronizál ez az eszköz magától ezzel: <xliff:g id="device">%1$s</xliff:g>, és milyen gyakran.</string>
+    <string name="local_auto_sync_enable">Automatikus szinkronizálás ezzel az eszközzel</string>
+    <string name="local_auto_sync_enable_hint">Nyisd meg a Helyi szinkronizálást a másik eszközön is: ott engedélyt kér.</string>
+    <string name="local_auto_sync_waiting">Várakozás, hogy <xliff:g id="device">%1$s</xliff:g> engedélyezze…</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> nem engedélyezte az automatikus szinkronizálást.</string>
+    <string name="local_auto_sync_accept_title">Engedélyezed az automatikus szinkronizálást?</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g> magától szeretne szinkronizálni ezzel az eszközzel, amikor az OwnTV mindkettőn nyitva van. Csak az jön be, amit ezen az eszközön engedélyezel, és bármelyikük kikapcsolhatja.</string>
+    <string name="local_auto_sync_accept">Engedélyezés</string>
+    <string name="local_auto_sync_decline">Elutasítás</string>
+    <string name="local_auto_sync_what_to_sync">Mit szinkronizál ez az eszköz</string>
+    <string name="local_auto_sync_when">Milyen gyakran</string>
+    <string name="local_auto_sync_timing_immediately">Minden alkalommal, amikor valamelyik alkalmazás megnyílik vagy bezárul</string>
+    <string name="local_auto_sync_timing_daily">Naponta</string>
+    <string name="local_auto_sync_timing_weekly">Hetente</string>
+    <string name="local_auto_sync_note">Az automatikus szinkronizálás mindkét irányban összefésül, és ami törölve lett, törölve marad. Minden eszköz maga dönti el, mit enged át: a lejátszási listák a belépési adataikkal és a Beállítások csak oda kerülnek, ahol be vannak jelölve.</string>
+    <string name="local_auto_sync_last_run">Utolsó automatikus szinkronizálás: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> ezt szinkronizálja: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">Profilok: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">Összekapcsolja ezt a profilt (<xliff:g id="profile">%1$s</xliff:g>) a(z) <xliff:g id="device">%2$s</xliff:g> eszközön használt profillal.</string>
+    <string name="local_auto_sync_turned_off">Az automatikus szinkronizálás kikapcsolva itt: <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_auto_sync_unreachable"><xliff:g id="device">%1$s</xliff:g> nem érhető el, később újra próbálja</string>
+    <string name="local_auto_sync_listen">Automatikus szinkronizálás figyelése</string>
+    <string name="local_auto_sync_listen_description">Be: a párosított eszközök szinkronizálhatnak ezzel, amikor az OwnTV itt nyitva van. Ki: csak bekapcsolt szinkronizálási módban.</string>
+    <string name="local_auto_sync_listening">Figyel</string>
     <string name="more_pane_last_backup">Legutóbbi mentés</string>
     <string name="more_pane_encrypted">Titkosítva</string>
     <string name="more_group_your_things">Saját dolgaid</string>
@@ -1317,13 +1291,18 @@
     <string name="more_fav_movies_series">Filmek és sorozatok</string>
     <string name="more_fav_empty_title">Még nincsenek kedvencek</string>
     <string name="more_fav_empty_body">Tartsd lenyomva az OK gombot egy csatornán, filmen vagy sorozaton, és válaszd ezt: „Hozzáadás a kedvencekhez”.</string>
+    <string name="more_fav_empty_body_mobile">Tarts nyomva egy csatornát, filmet vagy sorozatot, és válaszd ezt: „Hozzáadás a kedvencekhez”.</string>
     <string name="more_history_empty">Még nem néztél semmit</string>
     <string name="more_backup_never_title">Még soha nem készült mentés</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> és minden testreszabás csak ezen a tévén van meg.</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> és minden testreszabás csak ezen a telefonon van meg.</string>
     <string name="more_backup_now">Mentés most</string>
     <string name="more_backup_now_body">Ments egy fájlt erre a tévére, vagy küldd el távolról egy másik eszközre</string>
+    <string name="more_backup_now_body_mobile">Ments egy fájlt erre a telefonra, vagy küldd el egy másik eszközre</string>
     <string name="more_backup_file_tv">Fájl ezen a tévén</string>
+    <string name="more_backup_file_tv_mobile">Fájl ezen a telefonon</string>
     <string name="more_restore_body">Fájlból ezen a tévén, vagy távolról egy másik eszközről</string>
+    <string name="more_restore_body_mobile">Fájlból ezen a telefonon, vagy távolról egy másik eszközről</string>
     <string name="more_backup_included">Mit tartalmaz</string>
     <string name="more_about_up_to_date">Naprakész</string>
     <string name="more_about_checked">Ellenőrizve: <xliff:g id="value">%1$s</xliff:g></string>
@@ -1345,7 +1324,9 @@
     <string name="more_sync_unpair">Párosítás bontása</string>
     <string name="more_about_license">GPLv3 · ingyenes és nyílt forráskódú</string>
     <string name="more_about_description">Saját IPTV-lejátszód Android TV-re. Nem ad csatornákat vagy tartalmat; a saját, jogszerűen elérhető forrásaidat használod.</string>
+    <string name="more_about_description_mobile">Saját IPTV-lejátszód Androidra. Nem ad csatornákat vagy tartalmat; a saját, jogszerűen elérhető forrásaidat használod.</string>
     <string name="more_about_scan">Olvasd be a telefonoddal.</string>
+    <string name="more_about_scan_mobile">Olvasd be, vagy koppints a megnyitáshoz</string>
     <plurals name="more_playlist_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> lejátszási lista</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> lejátszási lista</item>
@@ -1362,6 +1343,14 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> nyelv</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> nyelv</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kitűzve</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kitűzve</item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> folyamatban</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> folyamatban</item>
+    </plurals>
     <string name="settings_backup_location">Hely</string>
     <string name="settings_multiview">Többnézet</string>
     <string name="settings_multiview_description">Nézzen több élő csatornát egyszerre. Hogy hányat, azt minden alkalommal Ön dönti el, legfeljebb eddig a határig – minden mező a szolgáltató egy kapcsolatát használja.</string>
@@ -1373,6 +1362,7 @@
     <string name="settings_multiview_use_anyway">Mégis ennyi legyen</string>
     <string name="settings_app_icon">Alkalmazásikon</string>
     <string name="settings_app_icon_summary">Az OwnTV ikonjának és logójának színe</string>
+    <string name="settings_app_icon_sheet_mobile">Így jelenik meg az OwnTV a kezdőképernyődön. Az alkalmazás egyszer újraindul.</string>
     <string name="settings_brand_accent">Kiemelőszínű logó</string>
     <string name="app_icon_petrol">Petrolkék</string>
     <string name="app_icon_sunflower">Napraforgó</string>
@@ -1396,8 +1386,21 @@
     <string name="settings_nav_hide_after_desc">Csak lebegő: mennyit vár a sáv, miután a fókusz elhagyta</string>
     <string name="settings_nav_widen">Szélesítés fókuszkor</string>
     <string name="settings_nav_widen_desc">Rögzített és kompakt: fókuszkor a nevek a tartalom fölött jelennek meg</string>
+    <string name="settings_nav_menu_labels">Menüfeliratok</string>
+    <string name="settings_nav_menu_labels_desc">A szakaszok nevei az ikonok mellett: soha, amíg a sáv fókuszban van, vagy mindig</string>
+    <string name="settings_nav_menu_labels_focused">Fókuszkor</string>
+    <string name="settings_nav_menu_labels_always">Mindig</string>
+    <string name="settings_nav_menu_labels_summary">Feliratok: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">feliratok, nevek, szöveg, csak ikonok, sáv, oldalsáv, menü, szélesítés, széles</string>
     <string name="settings_nav_menu_items">Menüelemek</string>
     <string name="settings_nav_menu_items_desc">Dinamikus: a lejátszási lista tartalmát követi · Statikus: te választod ki</string>
+    <string name="settings_nav_bar">Sáv</string>
+    <string name="settings_nav_labels">Feliratok</string>
+    <string name="settings_nav_icons_only">Csak ikonok</string>
+    <string name="settings_nav_hide_scrolling">Elrejtés görgetéskor</string>
+    <string name="settings_nav_hide_scrolling_desc">A sáv lefelé görgetéskor eltűnik, felfelé görgetéskor visszatér</string>
+    <string name="settings_sheet_counts">Számok mutatása</string>
+    <string name="settings_sheet_counts_desc">Csatornák és címek száma a panelekben</string>
     <string name="settings_search_keywords_navigation">sáv, oldalsáv, menü, navigáció, elrejtés, lebegő, rögzített, méret, kompakt, széles, hossz, teljes magasság</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">Kompakt: ikonok · Normál: nevek · Széles: nevek és számok · Extra széles: részletekkel</string>
@@ -1446,7 +1449,6 @@
     <string name="settings_part_guide_catchup">Műsorújság és visszanézés</string>
     <string name="settings_vp_cat_controls_resume">Vezérlés és folytatás</string>
     <string name="settings_pinned_from">Rögzítve innen: <xliff:g id="group">%1$s</xliff:g></string>
-    <string name="settings_forget">Elfelejtés</string>
     <string name="settings_check_now">Ellenőrzés most</string>
     <string name="settings_line_epg_offset">Az egész műsorújság eltolása, ha egy forrás ideje hibás</string>
     <string name="settings_line_reminders">Mi történjen, amikor egy emlékeztető esedékes</string>
@@ -1466,7 +1468,7 @@
     <string name="settings_line_guide_width">Csatornalista és idővonal</string>
     <string name="settings_line_browsing">Az utolsó kategória és elem megjegyzése</string>
     <string name="settings_line_home">Sorok kiválasztása, sorrendje és szűrése</string>
-    <string name="settings_line_content_menus">Az egyes menük műveleteinek átrendezése</string>
+    <string name="settings_line_content_menus">Az egyes menük műveleteinek átrendezése vagy elrejtése</string>
     <string name="settings_line_remote_shortcuts">Szabad távirányító-gombok kiosztása</string>
     <string name="settings_line_customize">Elrejtés és megjelenítés, átnevezés és sorrend</string>
     <string name="settings_line_metadata">Plakátok, cselekmény, szereplők és értékelések filmekhez és sorozatokhoz</string>
@@ -1479,14 +1481,14 @@
     <string name="settings_line_dns">Egyéni DNS-kiszolgáló</string>
     <string name="settings_line_quick_live_preview">A kijelölt csatorna lejátszása az élő tévében</string>
     <string name="settings_line_preview_sound">Hang az élő előnézetben</string>
+    <string name="settings_line_preview_on_ok">Előbb előnézet, aztán teljes képernyő</string>
     <string name="settings_line_quick_channel_numbers">Hangoláshoz írjon be egy számot a távirányítón</string>
-    <string name="settings_line_hdr">Nagy dinamikatartomány mpv-n</string>
+    <string name="settings_line_prefer_sdr">SDR, ha a stream mindkettőt kínálja</string>
     <string name="settings_line_quick_autoplay">A következő rész magától indul</string>
     <string name="settings_line_live_engine">Melyik lejátszó nyitja a csatornákat, és a tartalék</string>
     <string name="settings_line_saved_live_choices">Kézzel átállított csatornák</string>
     <string name="settings_line_vod_engine">Melyik lejátszó nyitja a filmeket és részeket</string>
     <string name="settings_line_saved_choices">Kézzel átállított filmek és részek</string>
-    <string name="settings_line_learned_fixes">Amit a lejátszó az egyes szolgáltatókról tanult</string>
     <string name="settings_line_external">VLC, MX Player… szakaszonként</string>
     <string name="settings_line_vod_buffer">Mennyit tölt előre a filmekből</string>
     <string name="settings_line_vod_timeout">Várakozás egy nem válaszoló szerverre</string>
@@ -1504,6 +1506,7 @@
     <string name="settings_line_night_mode">Hangos jelenetek halkabban, párbeszéd hangosabban</string>
     <string name="settings_line_leveling">Minden csatorna ugyanolyan hangos</string>
     <string name="settings_line_audio_sync">A hang előbbre vagy későbbre tolása</string>
+    <string name="settings_line_output_audio_delay">Extra késleltetés az aktuális kimenethez</string>
     <string name="settings_line_saved_audio_sync">A lejátszóban megjegyzett késleltetések</string>
     <string name="settings_line_audio_lang">Ezt a sávot játssza, ha az adásban van</string>
     <string name="settings_line_sub_lang">Feliratok bekapcsolása ezen a nyelven</string>
@@ -1511,7 +1514,6 @@
     <string name="settings_title_fonts">Betűtípusok és szövegméret</string>
     <string name="settings_title_saved_live_choices">Mentett élő tévés lejátszóválasztások</string>
     <string name="settings_title_saved_choices">Mentett lejátszóválasztások</string>
-    <string name="settings_title_learned_fixes">Megtanult adásjavítások</string>
     <string name="settings_title_tunneled">Alagutas lejátszás</string>
     <string name="settings_title_saved_zoom">Mentett nagyítás</string>
     <string name="settings_title_saved_volume">Mentett hangerő</string>
@@ -1530,6 +1532,7 @@
     <string name="settings_line_autoplay">És tovább a következő évadba</string>
     <string name="settings_line_tiles">Minden csempe egy újabb adás</string>
     <string name="settings_line_mini">Méret és pozíció</string>
+    <string name="settings_line_pip">Nézd tovább egy kis ablakban</string>
     <string name="settings_line_rec_reserve">Soha ne rögzítsen minden kapcsolaton</string>
     <string name="settings_line_rec_watching">Nem egy második adás</string>
     <string name="settings_line_rec_pre_roll">A műsor kezdete előtt</string>
@@ -1540,7 +1543,7 @@
     <string name="settings_help_playlists">Adjon hozzá lejátszási listát hivatkozásból, Xtream-bejelentkezésből, Stalker-portálról vagy fájlból, szinkronizálja újra, vagy távolítsa el.</string>
     <string name="settings_help_epg_sources">Adjon hozzá XMLTV-műsorforrást a hivatkozásával, frissítse vagy távolítsa el. A források töltik meg a tévéműsort és az élő tévé műsorsorait.</string>
     <string name="settings_help_guide_days">Hány nap műsorát tárolja előre a műsorújság. Kevesebb nap gyorsabb frissítést és kisebb adatbázist jelent.</string>
-    <string name="settings_help_catchup">A visszanézés a szolgáltató archívumából játssza le a műsorokat. A legtöbb szolgáltató a tévé saját óráját követi; ha a visszanézés rossz időben indul, válasszon rögzített UTC-eltolást. Itt választhatja ki azt is, melyik lejátszót használja.</string>
+    <string name="settings_help_catchup_timezone">A visszanézés a szolgáltató archívumából játssza le a műsorokat. Az Automatikus a szolgáltató által jelzett időzónát használja, ha pedig az nem jelez semmit, a tévé saját óráját; ha a visszanézés így is rossz időben indul, válasszon rögzített UTC-eltolást. Itt választhatja ki azt is, melyik lejátszót használja.</string>
     <string name="settings_help_theme">Az OwnTV sötét témára készült. A Rendszer a tévé saját beállítását követi, ha van ilyen; a Világos világos szobába való.</string>
     <string name="settings_help_accent">Mindenhol színezi a gombokat, a kijelölés fényét, a folyamatjelzőket és a kiemeléseket. Válasszon előre beállított színt, vagy nyomja meg az OK gombot a palettához és bármilyen hexakódhoz.</string>
     <string name="settings_help_focus">A kijelölt elem körüli keret. Válassza ki a színét és vastagságát, hogy a kanapéról is könnyen követhető legyen.</string>
@@ -1559,6 +1562,8 @@
     <string name="settings_help_startup">Amit az OwnTV induláskor mutat: a kezdőlap, a legutóbb nézett csatorna, a kedvencek vagy egy választott csatorna.</string>
     <string name="settings_help_check_updates">Most megkeresi a GitHubon az OwnTV újabb verzióját, és felajánlja a telepítését. A lejátszási listák, kedvencek és beállítások változatlanok maradnak.</string>
     <string name="settings_help_update_startup">Az OwnTV minden indításakor új verziót keres, és szól, ha van. Kérdezés nélkül semmi sem települ.</string>
+    <string name="settings_help_auto_start_boot">Magától megnyitja az OwnTV-t, amint a tévé elindult, az Alkalmazás indulása beállításban választott képernyőn. Az Android csak akkor engedi, hogy egy alkalmazás magától megnyíljon, ha megjelenhet más alkalmazások felett, ezért bekapcsoláskor megnyílik ennek az engedélynek a képernyője. Egyes tévék nem kínálják, és ott az automatikus indítás nem működhet.</string>
+    <string name="settings_help_auto_start_wake">Megnyitja az OwnTV-t minden alkalommal, amikor a tévé felébred alvó módból, akkor is, ha egy másik alkalmazás miatt ébresztetted fel. Ha az Alkalmazás indulása egy csatornát nyit meg, minden ébredés elindítja azt az adást. Amíg ez be van kapcsolva, az OwnTV egy kis háttérszolgáltatást futtat néma értesítéssel. Ahogy a bekapcsoláskori indításnak, ennek is engedély kell a más alkalmazások feletti megjelenítéshez.</string>
     <string name="settings_help_dns">A szolgáltató címeit a választott DNS-kiszolgálóval keresi fel a hálózat saját kiszolgálója helyett — hasznos, ha a hálózat letiltja vagy átirányítja őket.</string>
     <string name="settings_help_live_engine">Az ExoPlayer sokkal gyorsabban nyitja meg a csatornákat, és csak ez tud élő feliratot. Az mpv lejátssza azokat a csatornákat is, amelyeket az ExoPlayer nem, néhány szokatlan hanggal együtt. A kombinált lehetőségek a másik lejátszót próbálják, ha az első elakad.</string>
     <string name="settings_help_hw">A tévé hardveres dekóderét használja: akadásmentes 4K és kevesebb hő. Csak akkor kapcsolja ki, ha egyes adások akadoznak vagy kockásodnak; ekkor a szoftveres dekóder végzi a munkát.</string>
@@ -1569,9 +1574,11 @@
     <string name="settings_help_sub_lang">Az ezen a nyelven elérhető feliratok maguktól bekapcsolnak, ha az adásban vannak. Ellenkező esetben kikapcsolva maradnak, amíg nem választ sávot a lejátszóban.</string>
     <string name="settings_help_live_preview">A kijelölt csatorna az élő tévé listája melletti előnézetben megy, így megnyitás előtt látja, mi megy rajta. Olyan elrendezés kell hozzá, amelyben van hely az előnézetnek.</string>
     <string name="settings_help_preview_audio">Az előnézet képe mellett a hangját is lejátssza. Kikapcsolva csendes marad a böngészés.</string>
+    <string name="settings_help_preview_on_ok">Válassza ki, hol játssza le az OK a csatornát először az előnézetben, és hol nyitja meg ugyanazon a csatornán egy újabb OK teljes képernyőn. Az élő tévében az előnézet ekkor ezen a csatornán marad, amíg böngészik. Ahol ki van kapcsolva, az OK azonnal teljes képernyőn nyitja meg a csatornát, és az előnézet követi a kijelölést.</string>
     <string name="settings_help_timeshift_window">Mennyit tud visszamenni az Élő tévé szüneteltetése és visszatekerése visszanézés nélküli csatornán. A hosszabb több tartalmat tárol a készüléken.</string>
     <string name="settings_help_resume">A Kérdezzen felajánlja a Folytatást vagy az Elölről kezdést, ha a filmnek vagy résznek van mentett pozíciója. A Mindig folytassa ott folytatja, ahol abbahagyta; a Soha ne folytassa az elejéről indít.</string>
     <string name="settings_help_mini">A kis lejátszó, amely böngészés közben egy sarokban tovább viszi a csatornát. Válassza ki a méretét és a sarkot.</string>
+    <string name="settings_help_pip">Nyomd meg a Kezdőlap gombot, vagy nyiss meg egy másik alkalmazást, miközben egy videó teljes képernyőn vagy a mini lejátszóban fut, és egy kis ablakban folytatódik a tévé többi része fölött. Nyisd meg újra az OwnTV-t, hogy visszakerüljön teljes képernyőre; zárd be az ablakot a lejátszás leállításához. A Többnézet az OwnTV-ben marad.</string>
     <string name="settings_key_palette">Paletta</string>
     <string name="settings_live_preview_note">A változások itt látszanak, még mielőtt elhagyná a sort.</string>
     <string name="settings_synced_at">Szinkronizálva: <xliff:g id="when">%1$s</xliff:g></string>
@@ -1654,6 +1661,8 @@
     <string name="settings_remote_scan">Olvasd be vagy nyisd meg böngészőben</string>
     <string name="settings_remote_or_open">vagy nyisd meg</string>
     <string name="settings_remote_details_note">Az adatok itt jelennek meg; az importálást a távirányítóval indítod.</string>
+    <string name="settings_remote_edit_note">A módosítások kitöltik a szerkesztőképernyőt; a Mentés gombot a távirányítóval nyomod meg.</string>
+    <string name="settings_help_edit_from_phone">Megnyitja ezt a lejátszási listát egy böngészőben egy telefonon, táblagépen vagy számítógépen ugyanazon a Wi-Fi-n. A jelszavak, MAC-címek és M3U-listacímek ott soha nem jelennek meg: hagyd őket üresen a megtartásukhoz. Amit elküldesz, kitölti ezt a képernyőt, és semmi sem változik, amíg meg nem nyomod a Mentés gombot.</string>
     <string name="settings_key_stop_back">Leállítás és vissza</string>
     <string name="settings_source_type">Típus</string>
     <string name="settings_line_source_type">Xtream, M3U vagy Stalker-portál</string>
@@ -1675,6 +1684,8 @@
     <string name="settings_bg_picture">Kép</string>
     <string name="settings_bg_plain">Egyszerű</string>
     <string name="settings_line_bg_picture_none">Válassz képet erről a tévéről vagy a Remote-tal</string>
+    <string name="settings_line_bg_picture_none_mobile">Válassz képet erről a telefonról</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · erről a telefonról</string>
     <string name="settings_bg_change">Módosítás</string>
     <string name="settings_bg_none">Nincs</string>
     <string name="settings_bg_look">Képhatás</string>
@@ -1695,9 +1706,109 @@
     <string name="settings_line_bg_accent_light">A kiemelő színed világít a sarokban</string>
     <string name="settings_glass_section">Üveg</string>
     <string name="settings_line_glass_switch">A sáv, a panelek, a menük és a felugrók matt üvegből vannak</string>
+    <string name="settings_line_glass_switch_mobile">A sávok, a panelek, a menük és a felugrók matt üvegből vannak</string>
     <string name="settings_help_glass_chrome">Mattá teszi a lebegő részeket: a sávot, a kategóriapaneleket, a menüket, a felugrókat és a fenti gombokat. A listák és a plakátok laposak maradnak.</string>
     <string name="settings_glass_opacity">Üveg fedettsége</string>
     <string name="settings_line_glass_opacity">Kisebb érték többet mutat a háttérből</string>
     <string name="settings_line_glass_reset">Stage-színek, üveg be, <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">Élő tévé ezzel a háttérrel. A változások mozgás közben látszanak.</string>
+    <string name="settings_root_hint_mobile">Tarts lenyomva egy sort a Gyors közé tűzéshez</string>
+    <string name="settings_card_layout_mobile">Navigáció, Kezdőlap, listák, menük</string>
+    <string name="settings_card_watching_mobile">Ugrás, folytatás, mini lejátszó, felvétel</string>
+    <string name="settings_line_live_preview_mobile">A választott csatorna lejátszása az Élő TV tetején</string>
+    <string name="settings_line_hw_mobile">A telefon saját dekóderének használata</string>
+    <string name="settings_line_surround_mobile">5.1 és 7.1, ahogy a telefon kapja</string>
+    <string name="settings_line_passthrough_mobile">Dekódolás nélkül egy csatlakoztatott vevőre</string>
+    <string name="settings_line_navigation_mobile">Az alsó sáv: feliratok, elrejtés görgetéskor, elemek</string>
+    <string name="settings_vod_view_mobile">Filmek és Sorozatok nézete</string>
+    <string name="settings_line_vod_view_mobile">Hogyan nyílik meg egy kategória</string>
+    <string name="settings_guide_size_mobile">A Műsorújság mérete</string>
+    <string name="settings_line_guide_size_mobile">Mennyi időt mutat egyszerre a rács</string>
+    <string name="settings_line_download_folder_mobile">Hová kerülnek a filmek, epizódok és felvételek</string>
+    <string name="settings_browsing_value_both">Mindkettő</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> sor</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> sor</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> rejtett</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> rejtett</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">Időzóna</string>
+    <string name="settings_help_add_from_phone_mobile">Nyisd meg a címet vagy olvasd be a kódot bármelyik eszköz böngészőjében ugyanazon a Wi-Fin – számítógépen, táblagépen vagy tévén –, töltsd ki ott a lejátszási listát, és küldd ide. Sokkal gyorsabb, mint telefonon URL-t gépelni.</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U vagy Stalker</string>
+    <string name="setup_local_file_hint_mobile">.m3u vagy .m3u8 ezen a telefonon</string>
+    <plurals name="settings_sources_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> forrás</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> forrás</item>
+    </plurals>
+    <string name="settings_sources_status_default">Alapértelmezett</string>
+    <string name="settings_epg_sources_addresses_note">A címek felhasználónév és jelszó nélkül jelennek meg.</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kategória</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kategória</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">Tarts lenyomva egy sort: Átnevezés · Áthelyezés · Elrejtés · vagy kezdj egy tartományt, hogy egyszerre többet módosíts.</string>
+    <string name="settings_line_quick_channel_numbers_mobile">Írj be egy számot a csatornaváltáshoz</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker hozzáadása, újraszinkronizálása vagy törlése</string>
+    <string name="settings_line_accent_mobile">Mindenhol színezi a gombokat, kiemeléseket és sávokat</string>
+    <string name="settings_line_glass_bg_mobile">Matt sávok és lapok, háttérkép</string>
+    <string name="settings_line_popup_size_mobile">Lapok és menük méretezése a szöveg módosítása nélkül</string>
+    <string name="settings_line_animations_mobile">Kikapcsolva gyorsabbnak hat régebbi telefonokon</string>
+    <string name="settings_line_vod_buffer_mobile">Mennyire előre töltődnek a filmek és a visszanézés</string>
+    <string name="settings_line_vod_timeout_mobile">Meddig vár egy néma szerverre</string>
+    <string name="settings_line_vod_reconnects_mobile">Hányszor nyílik újra egy megszakadt adás</string>
+    <string name="settings_line_sw_decode_mobile">1080p felett szoftveresen, ha a hardveres dekóder elakad</string>
+    <string name="settings_line_rec_mobile_data_mobile">Ki: a mobilnetes felvétel kimarad</string>
+    <string name="settings_line_pip_mobile">A videó kis ablakká zsugorítása az alkalmazás elhagyásakor</string>
+    <string name="settings_line_pip_size_mobile">Mekkora a lebegő ablak induláskor</string>
+    <string name="settings_line_pip_snap_mobile">Az ablak a legközelebbi szélhez igazodik</string>
+    <string name="settings_line_audio_screen_off_mobile">Ne dekódoljon olyan videót, amit senki sem lát</string>
+    <string name="settings_line_audio_per_channel_mobile">Legközelebb így nyílik meg</string>
+    <string name="settings_line_seek_step_mobile">Mennyit ugrik egy koppintás vissza vagy előre</string>
+    <string name="settings_line_rewind_step_mobile">Mennyit ugrik egy koppintás élő csatornán</string>
+    <string name="settings_line_gesture_mobile">Mennyit változtat egy csúsztatás a hangerőn, fényerőn vagy pozíción</string>
+    <string name="settings_line_rec_watching_mobile">Felvétel gomb a lejátszóban</string>
+    <string name="settings_line_rec_pre_roll_mobile">Kezdés a megadott kezdés előtt</string>
+    <string name="settings_line_rec_post_roll_mobile">Folytatás a megadott vég után</string>
+    <string name="settings_line_sub_lang_mobile">Ennek a feliratsávnak az automatikus kiválasztása</string>
+    <string name="settings_line_sub_style_mobile">Méret, betűtípus, szín, pozíció, háttér</string>
+    <string name="settings_customize_short_mobile">Testreszabás</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> műsor</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> műsor</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="one">visszanézés <xliff:g id="count">%1$s</xliff:g> csatornán</item>
+        <item quantity="other">visszanézés <xliff:g id="count">%1$s</xliff:g> csatornán</item>
+    </plurals>
+    <string name="settings_skip_group">Intró és stáblista kihagyása</string>
+    <string name="settings_skip_intro">Intró</string>
+    <string name="settings_skip_recap">Összefoglaló</string>
+    <string name="settings_skip_credits">Stáblista</string>
+    <string name="settings_skip_preview">Előzetes</string>
+    <string name="settings_line_skip_part">Ki, gomb vagy automatikus kihagyás</string>
+    <string name="settings_skip_part_description">Mi történjen, amikor ez a rész megy. Az időpontok a TheIntroDB-ből származnak, nézők osztják meg őket, a film- és sorozatadatokkal párosított filmekhez és epizódokhoz.</string>
+    <string name="settings_skip_mode_button">Gomb megjelenítése</string>
+    <string name="settings_skip_mode_auto">Automatikus kihagyás</string>
+    <string name="settings_skip_button_show">Kihagyás gomb</string>
+    <string name="settings_line_skip_button_show">Meddig marad a gomb a képernyőn</string>
+    <string name="settings_skip_button_start">Első 10 másodperc</string>
+    <string name="settings_skip_button_whole">Az egész rész</string>
+    <string name="settings_theintrodb_account">TheIntroDB-fiók</string>
+    <string name="settings_line_theintrodb">Opcionális kulcs több lekérdezéshez</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API-kulcs</string>
+    <string name="settings_theintrodb_key_steps">Nem szükséges: az időpontok kulcs nélkül is működnek. Saját kulcshoz jelentkezzen be a theintrodb.org oldalon, nyissa meg a „Docs” részt, és másolja ki a „Your API Key” értéket.</string>
+    <string name="settings_theintrodb_check">Kulcs ellenőrzése</string>
+    <string name="settings_theintrodb_connected">Csatlakozva · beküldések: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Nincs kulcs · a hálózat ingyenes kerete</string>
+    <string name="settings_theintrodb_invalid">A kulcsot nem fogadta el</string>
+    <string name="settings_theintrodb_unreachable">A TheIntroDB nem érhető el</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-kulcs megérkezett</string>
+    <string name="settings_theintrodb_attribution">A kihagyási időpontokat a TheIntroDB és közössége biztosítja. Ezt a terméket a TheIntroDB nem támogatja.</string>
+    <string name="settings_heading_metadata">Metaadatok</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Intró, összefoglaló és stáblista kihagyása</string>
+    <string name="settings_theintrodb_contribute">A TheIntroDB nem tartalmaz minden filmet és sorozatot: az időpontokat nézők adják hozzá. Ha valami hiányzik, te is hozzáadhatod – jelentkezz be a theintrodb.org oldalon és küldd be az időpontokat, így mindenki megkapja a kihagyás gombot.</string>
 </resources>

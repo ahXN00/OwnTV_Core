@@ -26,12 +26,8 @@
     <string name="setup_folder_example">ör. Televizyonum</string>
     <string name="setup_from_current_folder">..</string>
     <string name="setup_move_indicator">↕</string>
-    <string name="setup_welcome_to">HOŞ GELDİNİZ</string>
-    <string name="setup_welcome_tagline">Size ait IPTV oynatıcısı.</string>
     <string name="setup_get_started">Başlayın</string>
     <string name="setup_display_size_title">Rahat okunacak boyutu seçin</string>
-    <string name="setup_display_size_description">Arayüzün ve yazısının boyutunu ayarlayın. İkisini de sonradan Ayarlar\'dan değiştirebilirsiniz.</string>
-    <string name="setup_display_size_preview">Bunu oturduğunuz yerden rahatça okuyabiliyorsanız boyut doğrudur.</string>
     <string name="setup_before_you_start">Başlamadan önce</string>
     <string name="setup_disclaimer">OwnTV yalnızca bir medya oynatıcısıdır. Hiçbir kanal, oynatma listesi veya içerik içermez. Yasal olarak erişebildiğiniz kendi Xtream, M3U veya Stalker kaynaklarınızı eklemek sizin sorumluluğunuzdadır.</string>
     <string name="setup_i_understand">Anladım</string>
@@ -39,14 +35,11 @@
     <string name="setup_setup_choice_description">Sıfırdan başlayın veya profillerinizi, oynatma listelerinizi ve favorilerinizi bir yedekleme dosyasından ya da başka bir cihazdan geri getirin.</string>
     <string name="setup_new_profile">Yeni profil</string>
     <string name="setup_create_profile_add_sources">Bir profil oluşturun ve kaynak ekleyin</string>
-    <string name="setup_restore_backup">Yedeklemeyi geri yükle</string>
     <string name="setup_import_profiles_playlists">Profilleri ve oynatma listelerini bir dosyadan içe aktarın</string>
     <string name="setup_sync_device">Başka bir cihazdan</string>
     <string name="setup_sync_device_description">Diğer OwnTV cihazınızdaki her şeyi Wi-Fi üzerinden kopyalayın</string>
     <string name="setup_add_playlist">Oynatma listesi ekle</string>
     <string name="setup_add_playlist_description">Bu profil için bir kaynak ekleyin veya daha sonra kurun.</string>
-    <string name="setup_new">Yeni</string>
-    <string name="setup_add_m3u_xtream">M3U, Xtream veya Stalker kaynağı ekleyin</string>
     <string name="setup_existing">Mevcut</string>
     <string name="setup_use_other_profile_playlists">Başka bir profilin oynatma listelerini kullanın</string>
     <string name="setup_import">İçe aktar</string>
@@ -87,6 +80,8 @@
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> öğe geri yüklendi. İçeriği yüklemek için kaynaklarınızı yeniden eşitleyin.</item>
     </plurals>
     <string name="setup_passwords_omitted">Kayıtlı parolaları daha sonra yeniden girin.</string>
+    <string name="setup_need_password">Kayıtlı parola yok, bu yüzden henüz yüklenmedi: <xliff:g id="names">%1$s</xliff:g>. Oynatma listesini Ayarlar\'da açın ve parolasını girin.</string>
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one">Bu sürüm oynatma listesi türünü desteklemediği için <xliff:g id="count">%1$d</xliff:g> kaynak atlandı.</item>
         <item quantity="other">Bu sürüm oynatma listesi türlerini desteklemediği için <xliff:g id="count">%1$d</xliff:g> kaynak atlandı.</item>
@@ -97,6 +92,7 @@
     <string name="setup_opening">Açılıyor…</string>
     <string name="setup_add_source">Kaynak ekle</string>
     <string name="setup_edit_source">Kaynağı düzenle</string>
+    <string name="setup_edit_from_phone">Başka bir cihazdan düzenle</string>
     <string name="setup_edit_source_description">Bu kaynağın bilgilerini güncelleyin veya otomatik yenileme ayarını değiştirin.</string>
     <string name="setup_byo_source_description">OwnTV bir oynatıcıdır — kendi Xtream, M3U veya Stalker kaynağınızı ekleyin.</string>
     <string name="setup_xtream">Xtream</string>
@@ -164,13 +160,6 @@
     <string name="companion_pin_aria">PIN</string>
     <string name="companion_continue">Devam et</string>
     <string name="companion_pin_mismatch">Bu PIN eşleşmedi — tekrar deneyin.</string>
-    <string name="companion_tmdb_page_title">TMDB anahtarı gönder</string>
-    <string name="companion_tmdb_heading">TMDB anahtarınızı gönderin</string>
-    <string name="companion_tmdb_description">Aşağıdan TMDB’ye giriş yapın, API anahtarınızı (v3 auth) kopyalayın, buraya yapıştırın ve TV’ye gönderin. Kişisel anahtar ücretsizdir ve neredeyse hiç günlük sınırı yoktur.</string>
-    <string name="companion_tmdb_get_key">TMDB API ayarlarını aç</string>
-    <string name="companion_tmdb_invalid">Bu bir TMDB API anahtarına benzemiyor. \"API Key (v3 auth)\" değerini kopyalayın.</string>
-    <string name="companion_tmdb_sent_body">TMDB anahtarınız artık TV’de. Kullanmaya başlamak için orada Kaydet’e basın.</string>
-    <string name="companion_tmdb_sent_link">Farklı bir anahtar gönder</string>
     <string name="companion_service_config_empty">Bir API anahtarı, bir Worker URL’si ya da ikisini girin.</string>
     <string name="companion_service_config_invalid_key">Bu API anahtarı geçerli görünmüyor.</string>
     <string name="companion_service_config_invalid_url">Geçerli bir HTTPS Worker URL’si girin.</string>
@@ -190,6 +179,12 @@
     <string name="companion_saved_heading">TV\'nize gönderildi ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> artık TV\'deki Kaynak ekle ekranında. Bilgileri orada kontrol edin ve uzaktan kumandayla İçe Aktarmayı Başlat düğmesine basın.</string>
     <string name="companion_saved_send_another">Başka bir kaynak gönder</string>
+    <string name="companion_edit_page_title">OwnTV — Kaynağı düzenle</string>
+    <string name="companion_edit_heading">Düzenle: <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="companion_edit_description">Gerekeni değiştirin ve TV’ye Gönder’e basın. Boş bırakılan alan mevcut değerini korur. Değişiklikler TV’de görünür — orada kumandayla Kaydet’e basın.</string>
+    <string name="companion_keep_current">Mevcut değeri korumak için boş bırakın</string>
+    <string name="companion_saved_edit_body"><xliff:g id="name">%1$s</xliff:g> için yapılan değişiklikler artık TV’nin düzenleme ekranında. Orada kontrol edin ve kumandayla Kaydet’e basın.</string>
+    <string name="companion_saved_edit_again">Başka bir şeyi değiştir</string>
     <string name="companion_saved_backup_body">Yedeklemeniz artık TV\'de. Uzaktan kumandayı alın ve hangi bölümlerin geri yükleneceğini seçin.</string>
     <string name="companion_saved_backup_link">Farklı bir dosya gönder</string>
     <string name="companion_saved_image_body">Görseliniz artık TV\'nin arka planı.</string>
@@ -229,9 +224,11 @@
     <string name="setup_prefer_hls_live_tv">Canlı TV için HLS\'yi tercih et</string>
     <string name="setup_hide_new_categories">Yeni kategorileri varsayılan olarak gizle</string>
     <string name="setup_hide_new_categories_description">Profil genelinde: gelecekteki eşitlemelerde görünen kategoriler başlangıçta gizli olur. Bunları istediğiniz zaman Özelleştirme ekranında görebilirsiniz.</string>
-    <string name="setup_prefer_hls_description">Canlı TV için HLS\'yi (.m3u8) MPEG-TS\'ye tercih et. HLS başarısız olursa MPEG-TS\'ye geri döner. Geri izleme her zaman MPEG-TS kullanır.</string>
-    <string name="setup_prefer_hls_description_supported">Canlı TV için HLS\'yi (.m3u8) MPEG-TS\'ye tercih et. HLS başarısız olursa MPEG-TS\'ye geri döner. Geri izleme her zaman MPEG-TS kullanır. Sağlayıcın HLS desteklediğini bildiriyor.</string>
-    <string name="setup_prefer_hls_description_unsupported">Canlı TV için HLS\'yi (.m3u8) MPEG-TS\'ye tercih et. HLS başarısız olursa MPEG-TS\'ye geri döner. Geri izleme her zaman MPEG-TS kullanır. Sağlayıcın HLS desteklediğini bildirmiyor — yine de deneyebilirsin.</string>
+    <string name="setup_prefer_hls_description">Canlı TV için HLS\'yi (.m3u8) MPEG-TS\'ye tercih et. HLS başarısız olursa MPEG-TS\'ye geri döner.</string>
+    <string name="setup_prefer_hls_description_supported">Canlı TV için HLS\'yi (.m3u8) MPEG-TS\'ye tercih et. HLS başarısız olursa MPEG-TS\'ye geri döner. Sağlayıcın HLS desteklediğini bildiriyor.</string>
+    <string name="setup_prefer_hls_description_unsupported">Canlı TV için HLS\'yi (.m3u8) MPEG-TS\'ye tercih et. HLS başarısız olursa MPEG-TS\'ye geri döner. Sağlayıcın HLS desteklediğini bildirmiyor — yine de deneyebilirsin.</string>
+    <string name="setup_prefer_hls_catchup">Geri izlemede HLS\'yi tercih et</string>
+    <string name="setup_prefer_hls_catchup_description">Geri izleme programlarını MPEG-TS yerine HLS (.m3u8) olarak iste. HLS başarısız olursa MPEG-TS\'ye geri döner. Geri izlemeyi HLS olarak yalnızca bazı sağlayıcılar sunar.</string>
     <string name="setup_hls_test_support">HLS desteğini test et</string>
     <string name="setup_hls_testing">HLS test ediliyor…</string>
     <string name="setup_hls_test_failed">Test başarısız oldu: <xliff:g id="reason">%1$s</xliff:g></string>
@@ -263,10 +260,16 @@
     <string name="setup_key_previous_step">Önceki adım</string>
     <string name="setup_welcome_title">OwnTV’ye hoş geldiniz</string>
     <string name="setup_welcome_sub">Kendi IPTV oynatıcınız. Başlamak için bir dil seçin; daha sonra Ayarlar’dan değiştirebilirsiniz.</string>
+    <plurals name="setup_languages_all">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> dil</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> dilin tümü</item>
+    </plurals>
     <string name="setup_display_sub">Bu TV’de arayüzün ve metnin ne kadar büyük olduğu. Aşağıdaki satır siz ayarladıkça değişir.</string>
+    <string name="setup_display_sub_mobile">Bu telefonda arayüzün ve metnin ne kadar büyük olduğu. Aşağıdaki satır siz ayarladıkça değişir.</string>
     <string name="setup_line_zoom">Ekrandaki her şey</string>
     <string name="setup_line_font">Yalnızca metin</string>
     <string name="setup_line_app_icon">OwnTV’nin TV’nin ana ekranında nasıl göründüğü</string>
+    <string name="setup_line_app_icon_mobile">OwnTV’nin ana ekranınızda nasıl göründüğü</string>
     <string name="setup_restore_card_line">Bir dosyadan veya uzaktan başka bir cihazdan</string>
     <string name="setup_device_appear">Eşitleme modu açık olan cihazlar burada görünür</string>
     <string name="setup_device_address_hint">veya diğer cihazın adresini yazın</string>

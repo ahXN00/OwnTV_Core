@@ -26,12 +26,8 @@
     <string name="setup_folder_example">f.eks. Min TV</string>
     <string name="setup_from_current_folder">..</string>
     <string name="setup_move_indicator">↕</string>
-    <string name="setup_welcome_to">VELKOMMEN TIL</string>
-    <string name="setup_welcome_tagline">Din egen IPTV-avspiller.</string>
     <string name="setup_get_started">Kom i gang</string>
     <string name="setup_display_size_title">Gjør det behagelig å lese</string>
-    <string name="setup_display_size_description">Velg størrelsen på grensesnittet og teksten. Du kan endre begge senere i Innstillinger.</string>
-    <string name="setup_display_size_preview">Hvis du leser dette uten anstrengelse fra plassen din, er størrelsen riktig.</string>
     <string name="setup_before_you_start">Før du begynner</string>
     <string name="setup_disclaimer">OwnTV er bare en medieavspiller. Appen inneholder ingen kanaler, spillelister eller noe innhold. Du er selv ansvarlig for å legge til egne Xtream-, M3U- eller Stalker-kilder som du har lovlig tilgang til.</string>
     <string name="setup_i_understand">Jeg forstår</string>
@@ -39,14 +35,11 @@
     <string name="setup_setup_choice_description">Start fra bunnen av, eller hent tilbake profiler, spillelister og favoritter fra en sikkerhetskopifil eller en annen enhet.</string>
     <string name="setup_new_profile">Ny profil</string>
     <string name="setup_create_profile_add_sources">Opprett en profil og legg til kilder</string>
-    <string name="setup_restore_backup">Gjenopprett sikkerhetskopi</string>
     <string name="setup_import_profiles_playlists">Importer profiler og spillelister fra en fil</string>
     <string name="setup_sync_device">Fra en annen enhet</string>
     <string name="setup_sync_device_description">Kopier alt fra den andre OwnTV-enheten din over Wi-Fi</string>
     <string name="setup_add_playlist">Legg til en spilleliste</string>
     <string name="setup_add_playlist_description">Legg til en kilde for denne profilen, eller konfigurer en senere.</string>
-    <string name="setup_new">Ny</string>
-    <string name="setup_add_m3u_xtream">Legg til en M3U-, Xtream- eller Stalker-kilde</string>
     <string name="setup_existing">Eksisterende</string>
     <string name="setup_use_other_profile_playlists">Bruk spillelister fra en annen profil</string>
     <string name="setup_import">Importer</string>
@@ -87,6 +80,8 @@
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> elementer er gjenopprettet. Synkroniser kildene på nytt for å laste inn innhold.</item>
     </plurals>
     <string name="setup_passwords_omitted">Skriv inn eventuelle lagrede passord på nytt etterpå.</string>
+    <string name="setup_need_password">Ingen lagret passord, så ikke lastet inn ennå: <xliff:g id="names">%1$s</xliff:g>. Åpne spillelisten i Innstillinger og skriv inn passordet.</string>
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kilde ble hoppet over fordi denne versjonen ikke støtter spillelistetypen.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kilder ble hoppet over fordi denne versjonen ikke støtter spillelistetypene deres.</item>
@@ -97,6 +92,7 @@
     <string name="setup_opening">Åpner…</string>
     <string name="setup_add_source">Legg til en kilde</string>
     <string name="setup_edit_source">Rediger kilde</string>
+    <string name="setup_edit_from_phone">Rediger fra en annen enhet</string>
     <string name="setup_edit_source_description">Oppdater opplysningene for denne kilden, eller endre innstillingen for automatisk oppdatering.</string>
     <string name="setup_byo_source_description">OwnTV er en avspiller – bruk din egen Xtream-, M3U- eller Stalker-kilde.</string>
     <string name="setup_xtream">Xtream</string>
@@ -164,13 +160,6 @@
     <string name="companion_pin_aria">PIN</string>
     <string name="companion_continue">Fortsett</string>
     <string name="companion_pin_mismatch">PIN-koden var ikke riktig – prøv igjen.</string>
-    <string name="companion_tmdb_page_title">Send TMDB-nøkkel</string>
-    <string name="companion_tmdb_heading">Send TMDB-nøkkelen din</string>
-    <string name="companion_tmdb_description">Logg inn på TMDB nedenfor, kopier API-nøkkelen din (v3 auth), lim den inn her og send den til TV-en. En personlig nøkkel er gratis og har praktisk talt ingen daglig grense.</string>
-    <string name="companion_tmdb_get_key">Åpne TMDBs API-innstillinger</string>
-    <string name="companion_tmdb_invalid">Det ser ikke ut som en TMDB API-nøkkel. Kopier verdien «API Key (v3 auth)».</string>
-    <string name="companion_tmdb_sent_body">TMDB-nøkkelen din er nå på TV-en. Trykk Lagre der for å ta den i bruk.</string>
-    <string name="companion_tmdb_sent_link">Send en annen nøkkel</string>
     <string name="companion_service_config_empty">Skriv inn en API-nøkkel, en Worker-URL eller begge.</string>
     <string name="companion_service_config_invalid_key">Den API-nøkkelen ser ikke gyldig ut.</string>
     <string name="companion_service_config_invalid_url">Skriv inn en gyldig HTTPS Worker-URL.</string>
@@ -190,6 +179,12 @@
     <string name="companion_saved_heading">Sendt til TV-en ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> er nå på skjermbildet «Legg til kilde» på TV-en. Kontroller opplysningene der, og trykk på Importer med fjernkontrollen.</string>
     <string name="companion_saved_send_another">Send en annen kilde</string>
+    <string name="companion_edit_page_title">OwnTV — Rediger kilde</string>
+    <string name="companion_edit_heading">Rediger <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="companion_edit_description">Endre det du trenger, og trykk på Send til TV. Et tomt felt beholder den nåværende verdien. Endringene vises på TV-en — trykk på Lagre der med fjernkontrollen.</string>
+    <string name="companion_keep_current">La stå tomt for å beholde nåværende verdi</string>
+    <string name="companion_saved_edit_body">Endringene i <xliff:g id="name">%1$s</xliff:g> er nå på redigeringsskjermen på TV-en. Sjekk dem der, og trykk på Lagre med fjernkontrollen.</string>
+    <string name="companion_saved_edit_again">Endre noe annet</string>
     <string name="companion_saved_backup_body">Sikkerhetskopien er nå på TV-en. Ta fjernkontrollen og velg hvilke deler som skal gjenopprettes.</string>
     <string name="companion_saved_backup_link">Send en annen fil</string>
     <string name="companion_saved_image_body">Bildet er nå TV-ens bakgrunnsbilde.</string>
@@ -229,9 +224,11 @@
     <string name="setup_prefer_hls_live_tv">Foretrekk HLS for Direkte-TV</string>
     <string name="setup_hide_new_categories">Skjul nye kategorier som standard</string>
     <string name="setup_hide_new_categories_description">For hele profilen: Kategorier som dukker opp ved fremtidige synkroniseringer, er skjult fra start. Du finner dem når som helst under Tilpasning.</string>
-    <string name="setup_prefer_hls_description">Prioriter HLS (.m3u8) fremfor MPEG-TS for Direkte-TV. Faller tilbake til MPEG-TS hvis HLS feiler. Catch-up bruker alltid MPEG-TS.</string>
-    <string name="setup_prefer_hls_description_supported">Prioriter HLS (.m3u8) fremfor MPEG-TS for Direkte-TV. Faller tilbake til MPEG-TS hvis HLS feiler. Catch-up bruker alltid MPEG-TS. Leverandøren din rapporterer HLS-støtte.</string>
-    <string name="setup_prefer_hls_description_unsupported">Prioriter HLS (.m3u8) fremfor MPEG-TS for Direkte-TV. Faller tilbake til MPEG-TS hvis HLS feiler. Catch-up bruker alltid MPEG-TS. Leverandøren din rapporterer ikke HLS-støtte – du kan likevel prøve det.</string>
+    <string name="setup_prefer_hls_description">Prioriter HLS (.m3u8) fremfor MPEG-TS for Direkte-TV. Faller tilbake til MPEG-TS hvis HLS feiler.</string>
+    <string name="setup_prefer_hls_description_supported">Prioriter HLS (.m3u8) fremfor MPEG-TS for Direkte-TV. Faller tilbake til MPEG-TS hvis HLS feiler. Leverandøren din rapporterer HLS-støtte.</string>
+    <string name="setup_prefer_hls_description_unsupported">Prioriter HLS (.m3u8) fremfor MPEG-TS for Direkte-TV. Faller tilbake til MPEG-TS hvis HLS feiler. Leverandøren din rapporterer ikke HLS-støtte – du kan likevel prøve det.</string>
+    <string name="setup_prefer_hls_catchup">Foretrekk HLS for catch-up</string>
+    <string name="setup_prefer_hls_catchup_description">Be om catch-up-programmer som HLS (.m3u8) i stedet for MPEG-TS. Faller tilbake til MPEG-TS hvis HLS feiler. Bare noen leverandører tilbyr catch-up som HLS.</string>
     <string name="setup_hls_test_support">Test HLS-støtte</string>
     <string name="setup_hls_testing">Tester HLS…</string>
     <string name="setup_hls_test_failed">Testen feilet: <xliff:g id="reason">%1$s</xliff:g></string>
@@ -263,10 +260,16 @@
     <string name="setup_key_previous_step">Forrige trinn</string>
     <string name="setup_welcome_title">Velkommen til OwnTV</string>
     <string name="setup_welcome_sub">Din egen IPTV-spiller. Velg et språk for å begynne – du kan endre det senere i Innstillinger.</string>
+    <plurals name="setup_languages_all">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> språk</item>
+        <item quantity="other">Alle <xliff:g id="count">%1$d</xliff:g> språk</item>
+    </plurals>
     <string name="setup_display_sub">Hvor stort grensesnittet og teksten er på denne TV-en. Raden nedenfor endres underveis.</string>
+    <string name="setup_display_sub_mobile">Hvor stort grensesnittet og teksten er på denne telefonen. Raden nedenfor endres underveis.</string>
     <string name="setup_line_zoom">Alt på skjermen</string>
     <string name="setup_line_font">Bare tekst</string>
     <string name="setup_line_app_icon">Hvordan OwnTV vises på TV-ens startskjerm</string>
+    <string name="setup_line_app_icon_mobile">Hvordan OwnTV vises på startskjermen din</string>
     <string name="setup_restore_card_line">Fra en fil, eller eksternt fra en annen enhet</string>
     <string name="setup_device_appear">Enheter med synkroniseringsmodus på vises her</string>
     <string name="setup_device_address_hint">eller skriv inn adressen til den andre enheten</string>

@@ -8,6 +8,7 @@
     <string name="player_zoom_original">원본 (1:1)</string>
     <string name="player_zoom_force_16_9">16:9 강제 적용</string>
     <string name="player_zoom_force_4_3">4:3 강제 적용</string>
+    <string name="player_zoom_force_20_9">20:9 강제 적용</string>
     <string name="player_mini_top_left">왼쪽 상단</string>
     <string name="player_mini_top_center">상단 중앙</string>
     <string name="player_mini_top_right">오른쪽 상단</string>
@@ -22,38 +23,26 @@
     <string name="player_timeshift_resume_title">보던 곳부터 이어서 볼까요?</string>
     <string name="player_timeshift_resume_message">자리를 비운 동안 이 채널이 저장되었습니다.</string>
     <string name="player_previous_channel">이전 채널</string>
-    <!-- Translators: The bubble above the live scrub bar while rewinding a channel: the clock time being scrubbed to, then the name of the programme on air then. Placeholders are the time and the programme title. -->
+    <string name="player_tool_sources">소스</string>
+    <string name="player_sources_none">이 채널의 다른 버전을 찾지 못했습니다.</string>
+    <string name="player_next_channel_in_list">다음 채널</string>
+    <string name="player_previous_channel_in_list">목록의 이전 채널</string>
     <string name="player_live_scrub_at"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g></string>
-    <!-- Translators: Label under the volume button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_volume">볼륨</string>
-    <!-- Translators: Label under the brightness button on the phone player's control bar, and the label on the slider a vertical swipe on the left of the picture shows. Keep this very short (14 characters maximum) — it sits inside a small button. -->
     <string name="player_tool_brightness">밝기</string>
-    <!-- Translators: Spoken label for the phone player's skip-backwards button, which jumps back by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_back">뒤로 건너뛰기</string>
-    <!-- Translators: Spoken label for the phone player's skip-forwards button, which jumps forward by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_forward">앞으로 건너뛰기</string>
-    <!-- Translators: Label under the audio-track button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio">오디오</string>
-    <!-- Translators: Label under the subtitles button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_subtitles">자막</string>
-    <!-- Translators: Label under the favourite button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_favorite">즐겨찾기</string>
-    <!-- Translators: Label under the catch-up button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_catchup">다시보기</string>
-    <!-- Translators: Label under the playback-speed button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_speed">속도</string>
-    <!-- Translators: Label under the aspect-ratio/zoom button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_aspect">화면비</string>
     <string name="player_tool_quality">화질</string>
-    <!-- Translators: Label under the mini-player button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_mini">미니</string>
-    <!-- Translators: Label under the audio-only button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio_only">오디오만</string>
-    <!-- Translators: Label under the playback-engine button on the player control bar, shown when it has focus. The engine name (MPV/EXO) is shown beside it as the value, so this is just the word for the player itself. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_engine">플레이어</string>
-    <!-- Translators: Label under the stream-info button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_info">정보</string>
-    <!-- Translators: Label under the report-stream button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_report">보고서</string>
     <string name="player_channel_not_found">채널을 찾을 수 없음</string>
     <string name="player_channel_number_entry">채널 번호</string>
@@ -68,10 +57,16 @@
     <string name="player_adjust">조정</string>
     <string name="player_search_subtitles">OpenSubtitles 검색</string>
     <string name="player_select_local_subtitle">로컬 자막 파일 선택</string>
+    <string name="player_subtitle_find_in_folder">폴더에서 찾기</string>
+    <string name="player_subtitle_folder_title">폴더의 자막</string>
+    <string name="player_subtitle_folder_choose">자막 폴더 선택</string>
+    <string name="player_subtitle_folder_change">폴더 변경</string>
+    <string name="player_subtitle_folder_empty">이 폴더에 자막 파일이 없습니다</string>
+    <string name="player_subtitle_folder_auto">일치하는 자막 자동으로 불러오기</string>
+    <string name="player_subtitle_folder_auto_description">자체 자막이 없는 영화나 에피소드에는 이름이 일치하는 이 폴더의 파일 하나를 불러옵니다. 여러 파일이 일치하면 아무것도 불러오지 않습니다.</string>
     <string name="player_no_tracks">사용 가능한 트랙이 없습니다.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · 이미지</string>
     <string name="player_av_sync">A/V 동기화</string>
-    <!-- Translators: Player audio menu action that stores the current A/V-sync offset for this item. -->
     <string name="player_av_sync_remember">이 지연 시간 기억</string>
     <string name="player_no_offset">지연 없음</string>
     <string name="player_subtitles_later">자막을 나중에 표시</string>
@@ -101,6 +96,7 @@
     <string name="player_time_remaining">−<xliff:g id="time">%1$s</xliff:g></string>
     <string name="player_switch_exo">ExoPlayer로 전환했습니다</string>
     <string name="player_switch_mpv">mpv로 전환했습니다</string>
+    <string name="player_smoothness_hint">이 채널에서 프레임이 누락되고 있습니다. 플레이어를 mpv로 전환하면 더 부드럽게 재생될 수 있습니다.</string>
     <string name="player_error_image_subtitle_audio">이 동영상의 오디오 형식에서는 이미지 자막을 사용할 수 없습니다.</string>
     <string name="player_error_both_engines_exo_first">두 비디오 엔진 모두에서 재생하지 못했습니다(ExoPlayer, mpv 순서). 파일이 손상되었거나 이 TV에서 재생할 수 없는 형식일 수 있습니다.</string>
     <string name="player_error_both_engines_mpv_first">두 비디오 엔진 모두에서 재생하지 못했습니다(mpv, ExoPlayer 순서). 파일이 손상되었거나 이 TV에서 재생할 수 없는 형식일 수 있습니다. (<xliff:g id="error">%1$s</xliff:g>)</string>
@@ -113,8 +109,6 @@
     <string name="player_error_image_format">이 파일 형식에서는 이미지 자막을 사용할 수 없습니다.</string>
     <string name="player_error_image_show">이 파일의 이미지 자막을 표시하지 못했습니다.</string>
     <string name="player_external_could_not_open">이 스트림을 열지 못했습니다.</string>
-    <string name="player_external_play_with">재생 앱 선택</string>
-    <string name="player_external_play_with_item">“<xliff:g id="channel">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g>” 재생 앱 선택…</string>
     <string name="player_external_not_found">외부 플레이어를 찾을 수 없습니다. VLC 또는 MX Player를 설치하세요.</string>
     <string name="player_error_audio_no_video">오디오는 재생 중이지만 이 기기에서 영상을 표시하지 못했습니다.</string>
     <string name="player_error_file_corrupt">이 동영상 파일은 형식이 잘못되었거나 손상되어 재생할 수 없습니다.</string>
@@ -122,8 +116,10 @@
     <string name="player_error_decoder_busy">이 TV의 비디오 디코더가 사용 중입니다. 잠시 후 다시 시도하세요.</string>
     <string name="player_error_no_internet">인터넷에 연결되어 있지 않습니다. 네트워크를 확인하고 다시 시도하세요.</string>
     <string name="player_error_stream_unavailable">이 스트림을 재생하지 못했습니다. 소스가 오프라인 상태이거나 지원되지 않는 형식을 사용할 수 있습니다. <xliff:g id="hint">%1$s</xliff:g></string>
+    <string name="player_error_account_in_use">이 계정은 이미 다른 기기나 앱에서 재생 중입니다. 그곳에서 중지한 다음 다시 시도를 누르세요.</string>
     <string name="player_error_mpv_open_decode">mpv가 이 파일을 열거나 디코딩하지 못했습니다.</string>
     <string name="player_error_mpv_stream_never_started">여러 번 다시 시도했지만 mpv에서 스트림이 시작되지 않았습니다.</string>
+    <string name="player_error_fairplay">이 스트림은 Apple FairPlay로 보호되어 있어 Android 기기에서 재생할 수 없습니다. 이 재생목록은 Apple 기기용입니다.</string>
     <string name="player_error_surround">이 오디오 출력은 서라운드를 지원하지 않아 스테레오로 전환했습니다.</string>
     <string name="player_error_hardware_fallback">이 TV에서 이 스트림 형식을 하드웨어로 디코딩하지 못해 소프트웨어 디코딩으로 전환했습니다. 하지만 TV에 과부하를 주지 않고 <xliff:g id="resolution">%1$s</xliff:g> 해상도를 처리할 수 없습니다. 이 TV에서 다른 4K 콘텐츠는 정상적으로 재생될 수 있으며, 문제는 이 스트림의 특정 형식입니다.</string>
     <string name="player_error_hardware_disabled">하드웨어 디코딩이 꺼져 있어 소프트웨어 디코딩으로는 <xliff:g id="resolution">%1$s</xliff:g> 동영상을 처리할 수 없습니다. 설정 → 비디오 플레이어에서 하드웨어 디코딩을 사용 설정하세요.</string>
@@ -172,9 +168,7 @@
     <string name="player_stream_khz"><xliff:g id="value">%1$s</xliff:g> kHz</string>
     <string name="player_stream_kbps"><xliff:g id="value">%1$s</xliff:g> kbps</string>
     <string name="player_stream_seconds"><xliff:g id="value">%1$s</xliff:g>초 버퍼링됨</string>
-    <!-- Translators: Heading of the plate shown over the black video area when the item being played has no video track at all (a radio channel, a music-only file). This is NOT an error - playback is working. -->
     <string name="player_audio_only_title">오디오 전용</string>
-    <!-- Translators: Body of the "Audio only" plate. Reassures the user that nothing is broken: the item simply contains no picture. -->
     <string name="player_audio_only_body">이 항목에는 소리만 있고 영상은 없습니다. 문제가 아니라 정상적으로 재생되고 있습니다.</string>
     <string name="player_audio_mono">모노</string>
     <string name="player_audio_stereo">스테레오</string>
@@ -247,7 +241,6 @@
     <string name="player_subtitles_enter_credentials">OpenSubtitles 사용자 이름과 비밀번호를 입력하세요.</string>
     <string name="player_subtitles_invalid_credentials">해당 계정 정보로 OpenSubtitles에 로그인하지 못했습니다.</string>
     <string name="player_subtitles_sign_in_network_error">OpenSubtitles에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.</string>
-    <!-- Translators: Error when OpenSubtitles answers the sign-in with an HTTP error code (e.g. 403, 429, 500). The placeholder is that code. -->
     <string name="player_subtitles_sign_in_server_error">OpenSubtitles에서 요청을 거부했습니다(오류 <xliff:g id="code">%1$d</xliff:g>). 인터넷 연결에는 문제가 없습니다. 나중에 다시 시도하고, 문제를 신고할 때 이 번호를 알려 주세요.</string>
     <string name="player_subtitles_refresh_network_error">OpenSubtitles를 새로고침하지 못했습니다. 인터넷 연결을 확인하세요.</string>
     <string name="player_subtitles_no_matches_all_languages">일치하는 자막을 찾지 못했습니다. 검색 제목을 수정해 보세요.</string>
@@ -279,12 +272,13 @@
     <string name="player_subtitles_search_language_description">이 언어의 자막만 검색 결과에 표시됩니다. 검색 결과에서 “모든 언어”를 누르면 한 번의 검색에 대한 모든 결과를 계속 볼 수 있습니다.</string>
     <string name="player_subtitles_language_not_set">설정되지 않음</string>
     <string name="player_frame_rate_prompt_title">이 채널은 화면이 버벅일 수 있습니다.</string>
-    <string name="player_frame_rate_prompt_description">이 채널은 <xliff:g id="fps">%1$d</xliff:g>fps로 재생되는데, TV가 <xliff:g id="current_hz">%2$d</xliff:g>Hz로 동작 중이라 이 프레임들을 고르게 표시할 수 없습니다. 그래서 움직임이 약간 버벅거려 보입니다.\n\n자동 프레임 레이트는 시청하는 동안 TV를 <xliff:g id="target_hz">%3$d</xliff:g>Hz로 전환했다가 시청이 끝나면 다시 되돌립니다. 일부 TV는 레이트가 변경될 때 잠시 화면이 꺼질 수 있습니다. 설정 → 비디오 플레이어에서 다시 끌 수 있습니다.</string>
+    <string name="player_frame_rate_prompt_description">이 채널은 <xliff:g id="fps">%1$d</xliff:g>fps로 재생되는데, TV가 <xliff:g id="current_hz">%2$d</xliff:g>Hz로 동작 중이라 이 프레임들을 고르게 표시할 수 없습니다. 그래서 움직임이 약간 버벅거려 보입니다.\n\n자동 프레임 레이트는 시청하는 동안 TV를 <xliff:g id="target_hz">%3$d</xliff:g>Hz로 전환했다가 시청이 끝나면 다시 되돌립니다. 일부 TV는 레이트가 변경될 때 잠시 화면이 꺼질 수 있습니다. 설정 → 화면 → 프레임 레이트에서 다시 끌 수 있습니다.</string>
     <string name="player_frame_rate_turn_on">켜기</string>
     <string name="player_reason_live_fallback">실시간 재생이 대체 방식으로 전환되었습니다</string>
     <string name="player_reason_live_no_fallback">실시간 재생 실패 — 남은 대체 방식이 없습니다</string>
     <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> <xliff:g id="seconds">%3$d</xliff:g>초 후 다시 시도합니다.</string>
     <string name="player_provider_busy">제공업체가 사용 중입니다.</string>
+    <string name="player_reconnecting">스트림이 중단되었습니다. 다시 연결하는 중…</string>
     <string name="player_error_data_saver">데이터 절약이 켜져 있어 모바일 데이터로는 재생하지 않습니다. Wi-Fi에 연결하거나 설정에서 데이터 절약을 끄세요.</string>
     <string name="player_sleep_timer">취침 예약</string>
     <string name="player_sleep_timer_end_of_programme">프로그램 종료</string>
@@ -323,4 +317,17 @@
     <string name="player_trailer_blocked_title">이 예고편은 OwnTV에서 재생할 수 없습니다</string>
     <string name="player_trailer_blocked_body">소유자가 YouTube에서만 재생을 허용합니다.</string>
     <string name="player_trailer_open_youtube">YouTube에서 열기</string>
+    <string name="player_lock_screen">화면 잠금</string>
+    <string name="player_hold_to_unlock">길게 눌러 잠금 해제</string>
+    <string name="player_skip_intro">인트로 건너뛰기</string>
+    <string name="player_skip_recap">요약 건너뛰기</string>
+    <string name="player_skip_credits">크레딧 건너뛰기</string>
+    <string name="player_skip_preview">예고 건너뛰기</string>
+    <string name="player_skipped_intro">인트로를 건너뛰었습니다</string>
+    <string name="player_skipped_recap">요약을 건너뛰었습니다</string>
+    <string name="player_skipped_credits">크레딧을 건너뛰었습니다</string>
+    <string name="player_skipped_preview">예고를 건너뛰었습니다</string>
+    <string name="player_watch_credits">크레딧 보기</string>
+    <string name="player_keep_credits">크레딧을 보려면 아무 키나 누르세요</string>
+    <string name="player_keep_credits_mobile">크레딧을 보려면 탭하세요</string>
 </resources>

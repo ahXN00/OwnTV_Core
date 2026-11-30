@@ -12,10 +12,6 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ഇനം താൽക്കാലികമായി നിർത്തി</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ഇനങ്ങൾ താൽക്കാലികമായി നിർത്തി</item>
     </plurals>
-    <plurals name="content_downloads_failed">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ഡൗൺലോഡ് പരാജയപ്പെട്ടു</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ഡൗൺലോഡുകൾ പരാജയപ്പെട്ടു</item>
-    </plurals>
     <string name="content_genre_action">ആക്ഷൻ</string>
     <string name="content_genre_adult">മുതിർന്നവർക്കുള്ളത്</string>
     <string name="content_genre_anime">അനിമെ</string>
@@ -39,48 +35,61 @@
     <string name="content_restore_incomplete_title">ഒരു പുനഃസ്ഥാപിക്കൽ പൂർത്തിയായില്ല</string>
     <string name="content_restore_incomplete_message"><xliff:g id="description">%1$s</xliff:g> പുനഃസ്ഥാപിക്കുന്നതിനിടെ ആപ്പ് അടഞ്ഞതിനാൽ, അതിലെ ചിലത് നഷ്ടമായിരിക്കാം. ഒന്നും ഇല്ലാതാക്കിയിട്ടില്ല — ബാക്കിയുള്ളവ പൂരിപ്പിക്കാൻ ക്രമീകരണങ്ങൾ → ബാക്കപ്പ് &amp; പുനഃസ്ഥാപിക്കൽ എന്നതിൽ നിന്ന് അതേ പുനഃസ്ഥാപിക്കൽ വീണ്ടും പ്രവർത്തിപ്പിക്കുക.</string>
     <string name="content_playlist_picker_title">പ്ലേലിസ്റ്റ് കാണിക്കുക</string>
-    <string name="content_playlist_picker_description">ബ്രൗസ് ചെയ്യേണ്ട പ്ലേലിസ്റ്റ് തിരഞ്ഞെടുക്കുക. ഇത് എല്ലായിടത്തും ബാധകമാകും, കൂടാതെ ഓർത്തുവയ്ക്കുകയും ചെയ്യും.</string>
     <string name="content_avatar_picker_title">നിങ്ങളുടെ അവതാർ തിരഞ്ഞെടുക്കുക</string>
     <string name="content_category_browser_title">വിഭാഗങ്ങൾ</string>
     <string name="content_channel_overlay_title">ചാനലുകൾ</string>
     <string name="content_live_now">ലൈവ് ഇപ്പോൾ</string>
     <string name="content_live_next">ലൈവ് അടുത്തത്</string>
-    <!-- Translators: Slot label for the archived programme currently being replayed (catch-up), beside the live card. -->
     <string name="content_archive_playing">പ്ലേ ചെയ്യുന്നു</string>
-    <!-- Translators: Slot label for the programme that aired immediately after the one being replayed. Reads as "and then this was on". -->
     <string name="content_archive_then">പിന്നീട്</string>
-    <!-- Translators: Label above the player clock showing the date and time the programme being replayed originally aired, as opposed to the real time now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_programme">പരിപാടിയുടെ സമയം</string>
-    <!-- Translators: Label above the player clock showing the real time and date now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_current">നിലവിലെ സമയം</string>
     <string name="content_media_overview">അവലോകനം</string>
     <string name="content_media_cast">അഭിനേതാക്കൾ</string>
     <string name="content_media_press_back">അടയ്ക്കാൻ Back അമർത്തുക</string>
     <string name="content_add_favourite">പ്രിയപ്പെട്ടവയിലേക്ക് ചേർക്കുക</string>
     <string name="content_remove_favourite">പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കുക</string>
+    <string name="content_favourite_added_named">പ്രിയപ്പെട്ടവയിലേക്ക് ചേർത്തു: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കി: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">കണ്ടതായി അടയാളപ്പെടുത്തുക</string>
     <string name="content_mark_unwatched">കാണാത്തതായി അടയാളപ്പെടുത്തുക</string>
     <string name="content_move">നീക്കുക</string>
+    <string name="content_category_restore_playlist">ഡിഫോൾട്ട് പുനഃസ്ഥാപിക്കുക</string>
+    <string name="content_category_restore_custom">ഡിഫോൾട്ട് പുനഃസ്ഥാപിക്കുക</string>
+    <string name="content_category_restore_question">ഇത് ചെയ്യുന്നത്:</string>
+    <plurals name="content_category_restore_hidden">
+        <item quantity="one">മറച്ച <xliff:g id="count">%1$d</xliff:g> ഇനം വീണ്ടും കാണിക്കും</item>
+        <item quantity="other">മറച്ച <xliff:g id="count">%1$d</xliff:g> ഇനങ്ങൾ വീണ്ടും കാണിക്കും</item>
+    </plurals>
+    <plurals name="content_category_restore_moved">
+        <item quantity="one">മാറ്റിയ <xliff:g id="count">%1$d</xliff:g> ഇനം തിരികെ വരും</item>
+        <item quantity="other">മാറ്റിയ <xliff:g id="count">%1$d</xliff:g> ഇനങ്ങൾ തിരികെ വരും</item>
+    </plurals>
+    <string name="content_category_restore_order">ഇഷ്ടാനുസൃത ക്രമം നീക്കം ചെയ്യും</string>
+    <string name="content_category_restore_nothing">വിഭാഗം ഇതിനകം പ്ലേലിസ്റ്റ് ഡിഫോൾട്ടിലാണ്</string>
+    <string name="content_category_lock">PIN ഉപയോഗിച്ച് ലോക്ക് ചെയ്യുക</string>
+    <string name="content_category_locked_placeholder">ഈ വിഭാഗം ലോക്ക് ചെയ്തിരിക്കുന്നു</string>
+    <plurals name="content_category_pin_wait">
+        <item quantity="one">തെറ്റായ PIN വളരെയധികം തവണ നൽകി. <xliff:g id="count">%1$d</xliff:g> സെക്കൻഡിന് ശേഷം വീണ്ടും ശ്രമിക്കുക</item>
+        <item quantity="other">തെറ്റായ PIN വളരെയധികം തവണ നൽകി. <xliff:g id="count">%1$d</xliff:g> സെക്കൻഡിന് ശേഷം വീണ്ടും ശ്രമിക്കുക</item>
+    </plurals>
     <string name="content_move_to_category">വിഭാഗത്തിലേക്ക് നീക്കുക…</string>
     <string name="content_remove_from_category">ഈ വിഭാഗത്തിൽ നിന്ന് നീക്കുക</string>
     <string name="content_download">ഡൗൺലോഡ് ചെയ്യുക</string>
     <string name="content_download_all_episodes">എല്ലാ എപ്പിസോഡുകളും ഡൗൺലോഡ് ചെയ്യുക</string>
+    <plurals name="content_download_episodes_confirm">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> എപ്പിസോഡ് ഡൗൺലോഡ് ചെയ്യണോ?</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> എപ്പിസോഡുകൾ ഡൗൺലോഡ് ചെയ്യണോ?</item>
+    </plurals>
+    <string name="content_download_episodes_confirm_message">അവ ഈ ഉപകരണത്തിൽ സംരക്ഷിക്കപ്പെടുകയും സ്റ്റോറേജ് ഇടം എടുക്കുകയും ചെയ്യും.</string>
     <string name="content_play">പ്ലേ ചെയ്യുക</string>
-    <string name="content_next_up">അടുത്തതായി</string>
     <string name="content_favorited">പ്രിയപ്പെട്ടവയിൽ ചേർത്തു</string>
     <string name="content_favorite">പ്രിയപ്പെട്ടതാക്കുക</string>
-    <string name="content_show_watched">കണ്ടവ കാണിക്കുക</string>
-    <string name="content_hide_watched">കണ്ടവ മറയ്ക്കുക</string>
-    <string name="content_sorting">ക്രമീകരിക്കൽ</string>
-    <string name="content_episode_options">എപ്പിസോഡ് ഓപ്ഷനുകൾ</string>
     <string name="content_seasons">സീസണുകൾ</string>
     <string name="content_episodes">എപ്പിസോഡുകൾ</string>
     <string name="content_oldest_first">പഴയവ ആദ്യം</string>
     <string name="content_newest_first">പുതിയവ ആദ്യം</string>
-    <string name="content_last_watched">അവസാനം കണ്ടത്</string>
-    <string name="content_play_external">ബാഹ്യ പ്ലെയർ ഉപയോഗിച്ച് പ്ലേ ചെയ്യുക</string>
     <string name="content_delete_subtitles">OpenSub സബ്‌ടൈറ്റിലുകൾ ഇല്ലാതാക്കുക</string>
-    <string name="content_tmdb_details">TMDB വിശദാംശങ്ങൾ</string>
     <string name="content_play_trailer">ട്രെയിലർ പ്ലേ ചെയ്യുക</string>
     <string name="content_refetch_tmdb">TMDB വിശദാംശങ്ങൾ വീണ്ടും ലഭ്യമാക്കുക</string>
     <string name="content_set_tmdb_name">TMDB പേര് സജ്ജമാക്കുക</string>
@@ -89,14 +98,11 @@
     <string name="content_no_movies_here">ഇവിടെ സിനിമകളൊന്നുമില്ല.</string>
     <string name="content_no_series_here">ഇവിടെ സീരീസുകളൊന്നുമില്ല.</string>
     <string name="content_no_episodes">എപ്പിസോഡുകളൊന്നും ലഭ്യമല്ല.</string>
+    <string name="content_episodes_load_failed">ദാതാവിൽ നിന്ന് എപ്പിസോഡുകൾ ലോഡ് ചെയ്യാനായില്ല (<xliff:g id="reason">%1$s</xliff:g>).</string>
     <string name="content_no_movies_found">“<xliff:g id="query">%1$s</xliff:g>” എന്നതിനായി സിനിമകളൊന്നും കണ്ടെത്തിയില്ല</string>
     <plurals name="content_count_movies">
         <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> സിനിമ)</item>
         <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> സിനിമകൾ)</item>
-    </plurals>
-    <plurals name="content_count_series">
-        <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> സീരീസ്)</item>
-        <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> സീരീസ്)</item>
     </plurals>
     <string name="content_provider">സേവനദാതാവ്</string>
     <string name="content_provider_name">സേവനദാതാവ്: %1$s</string>
@@ -106,20 +112,17 @@
     <string name="content_already_downloaded">ഇതിനകം ഡൗൺലോഡ് ചെയ്തിട്ടുണ്ട് — ഡൗൺലോഡുകൾ മെനു പരിശോധിക്കുക.</string>
     <string name="content_refetching_tmdb">TMDB വിശദാംശങ്ങൾ വീണ്ടും ലഭ്യമാക്കുന്നു…</string>
     <string name="content_researching_tmdb">TMDB-യിൽ വീണ്ടും തിരയുന്നു…</string>
-    <string name="content_resume_at"><xliff:g id="position">%1$s</xliff:g> മുതൽ തുടരുക</string>
     <string name="content_duration_hours"><xliff:g id="hours">%1$d</xliff:g> മണിക്കൂർ <xliff:g id="minutes">%2$d</xliff:g> മിനിറ്റ്</string>
     <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g> മിനിറ്റ്</string>
     <string name="content_rating">★ <xliff:g id="rating">%1$.1f</xliff:g></string>
     <string name="content_metadata_separator">"  •  "</string>
-    <string name="content_genres_separator">" · "</string>
     <string name="content_season_episode">S<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g></string>
     <string name="content_season_episode_title">S<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g> <xliff:g id="title">%3$s</xliff:g></string>
     <string name="content_season">സീസൺ <xliff:g id="season">%1$d</xliff:g></string>
-    <string name="content_season_progress">സീസൺ <xliff:g id="season">%1$d</xliff:g> · <xliff:g id="completed">%2$d</xliff:g>/<xliff:g id="total">%3$d</xliff:g></string>
     <string name="content_no_epg">EPG ഇല്ല</string>
-    <string name="content_epg">EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">ക്യാച്ച്-അപ്പ്</string>
+    <string name="content_channel_archive">ആർക്കൈവ്</string>
     <string name="content_play_external_short">ബാഹ്യ പ്ലെയറിൽ പ്ലേ ചെയ്യുക</string>
     <string name="content_rename">പേര് മാറ്റുക</string>
     <string name="content_rename_channel">ചാനലിന്റെ പേര് മാറ്റുക</string>
@@ -133,68 +136,40 @@
     <string name="content_rewind_at">പിന്നോട്ട് · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_catchup_prompt">ആദ്യം മുതൽ വീണ്ടും പ്ലേ ചെയ്യാൻ അടുത്തിടെയുള്ള ഒരു പരിപാടി തിരഞ്ഞെടുക്കുക.</string>
     <string name="content_catchup_empty">ഈ ചാനലിനായി അടുത്തിടെയുള്ള ഗൈഡ് ഡാറ്റ ഇതുവരെ ലഭ്യമല്ല — ഇതിന്റെ EPG പൊരുത്തപ്പെടുത്തിയിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക (അതിൽ ദീർഘമായി അമർത്തുക, അല്ലെങ്കിൽ EPG പൊരുത്തപ്പെടുത്തുക ഉപയോഗിക്കുക).</string>
-    <!-- Translators: Title of the list that jumps a live channel back to a chosen time in its catch-up archive. Also the label of the player button that opens it. Keep it short: it is a button label on a TV remote UI. -->
     <string name="content_catchup_jump">തിരികെ പോകുക…</string>
-    <!-- Translators: Instructional text above the list of times to jump back to in a live channel's catch-up archive. -->
     <string name="content_catchup_jump_prompt">കാണാൻ തുടങ്ങേണ്ട സമയം തിരഞ്ഞെടുക്കുക. ഗൈഡ് ആവശ്യമില്ല.</string>
-    <!-- Translators: Last row of the catch-up time list, and the title of the picker it opens, where the user enters any day and time within the archive instead of picking a suggested one. -->
     <string name="content_catchup_jump_exact">കൃത്യമായ സമയം തിരഞ്ഞെടുക്കുക…</string>
-    <!-- Translators: TV remote instructions in the exact-time picker. "OK" is the select/enter button on the remote; keep whatever name that button is given elsewhere in this app. -->
     <string name="content_catchup_jump_hint">ദിവസം, മണിക്കൂർ അല്ലെങ്കിൽ മിനിറ്റിൽ OK അമർത്തുക, മുകളിലേക്കും താഴേക്കും ഉപയോഗിച്ച് മാറ്റുക, പിന്നെ വീണ്ടും OK അമർത്തുക.</string>
+    <string name="content_catchup_jump_programme_start">“<xliff:g id="title">%1$s</xliff:g>” ന്റെ തുടക്കം</string>
+    <string name="content_catchup_jump_programme_start_untitled">പരിപാടിയുടെ തുടക്കം</string>
+    <string name="content_catchup_jump_programme_start_at"><xliff:g id="time">%1$s</xliff:g>-ന് ആരംഭിച്ചു</string>
     <string name="content_epg_match_prompt">“<xliff:g id="channel">%1$s</xliff:g>” എന്നതിനായി പരിപാടികളുടെ ഗൈഡിലെ ചാനൽ തിരഞ്ഞെടുക്കുക.</string>
     <string name="content_epg_match_prompt_current">“<xliff:g id="channel">%1$s</xliff:g>” എന്നതിനായി പരിപാടികളുടെ ഗൈഡിലെ ചാനൽ തിരഞ്ഞെടുക്കുക. നിലവിലുള്ളത്: <xliff:g id="match">%2$s</xliff:g></string>
     <string name="content_search_guide_channels">ഗൈഡ് ചാനലുകൾ തിരയുക…</string>
     <string name="content_no_epg_data">EPG ഡാറ്റ ഇതുവരെ ലഭ്യമല്ല — ക്രമീകരണങ്ങളിൽ ഒരു EPG ഉറവിടം ചേർക്കുക.</string>
     <string name="content_no_guide_channels">“<xliff:g id="query">%1$s</xliff:g>” എന്നതിനോട് പൊരുത്തപ്പെടുന്ന പരിപാടികളുടെ ഗൈഡിലെ ചാനലുകളൊന്നുമില്ല.</string>
     <string name="content_clear_match">പൊരുത്തം മായ്ക്കുക</string>
-    <string name="content_live_now_label">ഇപ്പോൾ</string>
-    <string name="content_live_next_label">അടുത്തത് · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_live_time_range_plain"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="stop">%2$s</xliff:g></string>
     <string name="content_category_favorites">പ്രിയപ്പെട്ടവ</string>
     <string name="content_category_history">കണ്ടവയുടെ ചരിത്രം</string>
     <string name="content_category_all_channels">എല്ലാ ചാനലുകളും</string>
-    <string name="content_category_united_kingdom">യുണൈറ്റഡ് കിംഗ്ഡം</string>
-    <string name="content_category_united_states">യുണൈറ്റഡ് സ്റ്റേറ്റ്സ്</string>
-    <string name="content_category_germany">ജർമനി</string>
-    <string name="content_category_sports">കായികം</string>
     <string name="content_category_all_movies">എല്ലാ സിനിമകളും</string>
-    <string name="content_category_action">ആക്ഷൻ</string>
-    <string name="content_category_drama">നാടകം</string>
-    <string name="content_category_comedy">ഹാസ്യം</string>
-    <string name="content_category_horror">ഹൊറർ</string>
     <string name="content_category_all_series">എല്ലാ സീരീസുകളും</string>
-    <string name="content_category_animation">ആനിമേഷൻ</string>
-    <string name="content_category_documentary">ഡോക്യുമെന്ററി</string>
-    <string name="content_category_all_downloads">എല്ലാ ഡൗൺലോഡുകളും</string>
-    <string name="content_category_movies">സിനിമകൾ</string>
-    <string name="content_category_series">സീരീസ്</string>
-    <string name="content_zero_channels">0 ചാനലുകൾ</string>
-    <string name="content_zero_movies">0 സിനിമകൾ</string>
-    <string name="content_zero_series">0 സീരീസുകൾ</string>
-    <string name="content_zero_downloads">0 ഡൗൺലോഡുകൾ</string>
-    <string name="content_nothing_here">ഇവിടെ ഇതുവരെ ഒന്നുമില്ല</string>
     <string name="content_add_source">ഒരു ഉറവിടം ചേർക്കുക</string>
     <string name="content_preview_select_channel">ഇവിടെ പ്രിവ്യൂ കാണാൻ ഒരു ചാനൽ തിരഞ്ഞെടുക്കുക.</string>
     <string name="content_offline_banner">നിങ്ങൾ ഓഫ്‌ലൈൻ ആണ് — വീണ്ടും കണക്റ്റ് ചെയ്യുന്നതുവരെ പ്ലേബാക്കും അപ്‌ഡേറ്റുകളും പ്രവർത്തിക്കില്ല.</string>
     <string name="content_subtitle_select_file">ലോക്കൽ സബ്‌ടൈറ്റിൽ ഫയൽ തിരഞ്ഞെടുക്കുക</string>
     <string name="content_subtitle_load_failed">സബ്‌ടൈറ്റിൽ ഫയൽ ലോഡ് ചെയ്യാനായില്ല.</string>
-    <string name="content_history">കണ്ടവയുടെ ചരിത്രം</string>
     <string name="content_all_playlists">എല്ലാ പ്ലേലിസ്റ്റുകളും</string>
     <string name="content_search_categories">വിഭാഗങ്ങൾ തിരയുക…</string>
-    <string name="content_no_categories_match">പൊരുത്തപ്പെടുന്ന വിഭാഗങ്ങളൊന്നുമില്ല</string>
     <string name="content_action_resume">തുടരുക</string>
     <string name="content_action_play">പ്ലേ ചെയ്യുക</string>
-    <string name="content_action_next_up">അടുത്തതായി</string>
     <string name="content_action_last_channel">അവസാന ചാനൽ</string>
-    <string name="content_empty_section"><xliff:g id="section">%1$s</xliff:g> പിന്നീടുള്ള ഘട്ടത്തിൽ ലഭ്യമാകും. ഈ പട്ടികയിൽ ഉള്ളടക്കം ചേർക്കാൻ ഒരു M3U അല്ലെങ്കിൽ Xtream ഉറവിടം ചേർക്കുക.</string>
     <string name="content_progress_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="content_section_category"><xliff:g id="section">%1$s</xliff:g> / <xliff:g id="category">%2$s</xliff:g></string>
-    <string name="content_preview_player">നിങ്ങളുടെ സ്വന്തം IPTV പ്ലെയർ.</string>
     <string name="content_live_time_range"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="end">%2$s</xliff:g></string>
     <string name="content_live_time_remaining"><xliff:g id="end">%1$s</xliff:g> · <xliff:g id="minutes">%2$d</xliff:g> മിനിറ്റ് ശേഷിക്കുന്നു</string>
     <string name="content_downloads_title">ഡൗൺലോഡുകൾ</string>
     <string name="content_downloads_empty">ഇതുവരെ ഡൗൺലോഡുകളൊന്നുമില്ല. ഒരു സിനിമയോ എപ്പിസോഡോ തുറന്ന് ഡൗൺലോഡ് ചെയ്യുക അമർത്തുക.</string>
-    <string name="content_downloads_storage">സ്റ്റോറേജ്</string>
     <string name="content_downloads_options">ഡൗൺലോഡ് ഓപ്ഷനുകൾ</string>
     <string name="content_downloads_storage_free"><xliff:g id="free">%1$s</xliff:g> GB ഒഴിവ്, ആകെ <xliff:g id="total">%2$s</xliff:g> GB</string>
     <string name="content_storage_internal">ഇന്റേണൽ സ്റ്റോറേജ്</string>
@@ -204,51 +179,54 @@
     <string name="content_storage_chosen_folder">തിരഞ്ഞെടുത്ത ഫോൾഡർ</string>
     <string name="content_storage_folder_lost">ആ ഫോൾഡർ ഇനി ലഭ്യമല്ല. അത് വീണ്ടും തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</string>
     <string name="content_storage_folder_fallback">നിങ്ങളുടെ ഡൗൺലോഡ് ഫോൾഡർ ഇപ്പോൾ ലഭ്യമല്ല, അതിനാൽ അത് തിരികെ വരുന്നതുവരെ ഡൗൺലോഡുകൾ OwnTV-യുടെ സ്വന്തം ഫോൾഡറിൽ സംരക്ഷിക്കുന്നു.</string>
-    <string name="content_downloads_completed"><xliff:g id="size">%1$s</xliff:g> ഡൗൺലോഡ് ചെയ്തു</string>
-    <string name="content_downloads_failure_message">ഡൗൺലോഡ് പരാജയപ്പെട്ടു — ഉറവിടവുമായി ബന്ധപ്പെടാനായില്ല. വീണ്ടും ശ്രമിക്കുക അമർത്തുക.</string>
     <string name="content_downloads_queued">നിരയിലുണ്ട്…</string>
-    <string name="content_downloads_count"><xliff:g id="count">%1$d</xliff:g></string>
-    <string name="content_downloads_active">സജീവം</string>
-    <string name="content_downloads_completed_group">പൂർത്തിയായവ</string>
     <string name="content_downloads_failed_group">പരാജയപ്പെട്ടവ</string>
-    <string name="content_downloads_progress"><xliff:g id="percent">%1$d</xliff:g>%% · <xliff:g id="downloaded">%2$s</xliff:g> / <xliff:g id="total">%3$s</xliff:g></string>
-    <string name="content_downloads_progress_unknown">ഡൗൺലോഡ് ചെയ്യുന്നു… <xliff:g id="downloaded">%1$s</xliff:g></string>
-    <string name="content_downloads_folder_separator">" › "</string>
     <string name="content_downloads_play">പ്ലേ ചെയ്യുക</string>
     <string name="content_downloads_external">ബാഹ്യ പ്ലെയർ</string>
     <string name="content_downloads_pause">താൽക്കാലികമായി നിർത്തുക</string>
-    <string name="content_downloads_unknown_size">—</string>
     <string name="content_downloads_group_downloading">ഡൗൺലോഡ് ചെയ്യുന്നു</string>
     <string name="content_downloads_group_on_tv">ഈ ടിവിയിൽ</string>
+    <string name="content_downloads_group_on_phone">ഈ ഫോണിൽ</string>
+    <string name="content_downloads_ready_short">തയ്യാർ</string>
     <string name="content_downloads_ready">കാണാൻ തയ്യാർ</string>
     <string name="content_downloads_paused">താൽക്കാലികമായി നിർത്തി</string>
+    <string name="content_downloads_file_missing">ഫയൽ കാണുന്നില്ല: ഇത് ഇനി ഡ്രൈവിൽ ഇല്ല</string>
+    <string name="content_downloads_delete_title">“<xliff:g id="name">%1$s</xliff:g>” ഇല്ലാതാക്കണോ?</string>
+    <string name="content_downloads_delete_message">ഈ ഉപകരണത്തിൽ നിന്ന് ഫയൽ നീക്കംചെയ്യും. പിന്നീട് വീണ്ടും ഡൗൺലോഡ് ചെയ്യാം.</string>
+    <string name="content_downloads_reason_account_busy">അക്കൗണ്ട് തിരക്കിലാണ്: മറ്റൊരു സ്ട്രീം കണക്ഷൻ ഉപയോഗിക്കുന്നു</string>
+    <string name="content_downloads_reason_refused">സെർവർ ലിങ്ക് നിരസിച്ചു</string>
+    <string name="content_downloads_reason_not_found">ഈ ഫയൽ ഇനി സെർവറിൽ ഇല്ല</string>
+    <string name="content_downloads_reason_server_error">സെർവർ പിശക്</string>
+    <string name="content_downloads_reason_http">സെർവർ ഫയൽ അയച്ചില്ല</string>
+    <string name="content_downloads_reason_connection_lost">കണക്ഷൻ നഷ്ടപ്പെട്ടു</string>
+    <string name="content_downloads_reason_folder">ഡൗൺലോഡ് ഫോൾഡർ ലഭ്യമല്ല</string>
+    <string name="content_downloads_reason_no_space">മതിയായ സ്ഥലമില്ല</string>
+    <string name="content_downloads_reason_too_large">ഈ ഡ്രൈവിന് വളരെ വലുതാണ്: 4 GB-യിൽ കൂടുതലുള്ള ഫയലുകൾ ഇതിൽ സംഭരിക്കാനാവില്ല. മറ്റൊരു ഡൗൺലോഡ് ഫോൾഡർ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ഡ്രൈവ് exFAT ആയി ഫോർമാറ്റ് ചെയ്യുക</string>
+    <string name="content_downloads_reason_waiting_watching">കാത്തിരിക്കുന്നു: നിങ്ങൾ കാണുന്നത് നിർത്തുമ്പോൾ ആരംഭിക്കും</string>
+    <string name="content_downloads_reason_paused_watching">നിങ്ങൾ കാണുമ്പോൾ താൽക്കാലികമായി നിർത്തി</string>
+    <string name="content_downloads_reason_with_code"><xliff:g id="reason">%1$s</xliff:g> (HTTP <xliff:g id="code">%2$d</xliff:g>)</string>
+    <string name="content_download_watch_title">ഈ പ്ലേലിസ്റ്റ് ഒരു സ്ട്രീം മാത്രമേ അനുവദിക്കൂ</string>
+    <string name="content_download_watch_body"><xliff:g id="playlist">%1$s</xliff:g>-ൽ നിന്നുള്ള ഒരു ഡൗൺലോഡ് ഇത് ഉപയോഗിക്കുകയായിരുന്നു, അതിനാൽ അത് ഇപ്പോൾ താൽക്കാലികമായി നിർത്തി. കാണണോ, അതോ പ്ലെയർ അടച്ച് ഡൗൺലോഡ് തുടരണോ?</string>
+    <string name="content_download_watch_watch">ഡൗൺലോഡ് നിർത്തി കാണുക</string>
+    <string name="content_download_watch_keep">ഡൗൺലോഡ് തുടരുക</string>
+    <string name="content_download_watch_remember">വീണ്ടും ചോദിക്കരുത്</string>
+    <string name="content_download_watch_setting">ഡൗൺലോഡ് ചെയ്യുമ്പോൾ കാണൽ</string>
+    <string name="content_download_watch_setting_description">ഒരു സ്ട്രീം മാത്രം അനുവദിക്കുന്ന പ്ലേലിസ്റ്റുകൾക്ക്: പ്ലേ ചെയ്യാൻ തുടങ്ങുമ്പോൾ ഡൗൺലോഡിന് എന്ത് സംഭവിക്കും.</string>
+    <string name="content_download_watch_ask">ഓരോ തവണയും ചോദിക്കുക</string>
+    <string name="content_download_watch_pause">ഡൗൺലോഡ് താൽക്കാലികമായി നിർത്തുക</string>
     <string name="content_downloads_starts_after">ക്യൂവിൽ · <xliff:g id="title">%1$s</xliff:g> കഴിഞ്ഞ് ആരംഭിക്കും</string>
     <string name="content_downloads_speed"><xliff:g id="size">%1$s</xliff:g> MB/s</string>
     <string name="content_epg_create_profile">ഗൈഡ് കാണാൻ ഒരു പ്രൊഫൈൽ സൃഷ്ടിക്കുക.</string>
     <string name="content_epg_filter_hides_all">നിലവിലെ ഫിൽട്ടർ എല്ലാ ചാനലുകളും മറയ്ക്കുന്നു. ഗൈഡ് കാണാൻ ക്രമം മാറ്റുക.</string>
     <string name="content_epg_add_playlist">ഗൈഡ് കാണാൻ ഒരു പ്ലേലിസ്റ്റ് ചേർക്കുക.</string>
     <string name="content_epg_no_channels_query">“<xliff:g id="query">%1$s</xliff:g>” എന്നതിനായി പരിപാടികളുടെ ഗൈഡിലെ ചാനലുകളൊന്നും കണ്ടെത്തിയില്ല.</string>
-    <string name="content_epg_mismatched_ids">ഗൈഡ് ഡാറ്റ സംഭരിച്ചിട്ടുണ്ട്, എന്നാൽ അതിലെ ചാനൽ ഐഡികൾ നിങ്ങളുടെ ചാനലുകളുടെ EPG ഐഡികളുമായി പൊരുത്തപ്പെടുന്നില്ല — ഈ EPG ഫീഡ് മറ്റൊരു സേവനദാതാവിന്റെ ചാനൽ നിരയുടേതായിരിക്കാം.</string>
+    <string name="content_epg_mismatched_ids">ഗൈഡ് ഡാറ്റ സംഭരിച്ചിട്ടുണ്ട്, എന്നാൽ അതിലെ ചാനൽ ഐഡികൾ നിങ്ങളുടെ ചാനലുകളുടെ EPG ഐഡികളുമായി പൊരുത്തപ്പെടുന്നില്ല. “EPG സ്വയമേവ പൊരുത്തപ്പെടുത്തുക” ഉപയോഗിക്കുക, തുടർന്ന് ഇപ്പോഴും ഗൈഡ് ഇല്ലാത്ത ചാനലുകൾ അവയുടെ മെനുവിലെ “EPG പൊരുത്തപ്പെടുത്തുക” ഉപയോഗിച്ച് പൊരുത്തപ്പെടുത്തുക.</string>
     <string name="content_epg_catchup_unavailable">ഈ ചാനലിൽ ക്യാച്ച്-അപ്പ് ലഭ്യമല്ല.</string>
     <string name="content_epg_matched_no_programmes">പൊരുത്തപ്പെടുത്തി — എന്നാൽ ഈ ഗൈഡ് ചാനലിനായി നിലവിലെ പരിപാടികളൊന്നും EPG ഫീഡിൽ ഇതുവരെ ലഭ്യമല്ല.</string>
     <string name="content_epg_add_playlist_first">ആദ്യം ഒരു പ്ലേലിസ്റ്റ് ചേർക്കുക.</string>
     <string name="content_epg_no_match_data">പൊരുത്തപ്പെടുത്താൻ EPG ഡാറ്റ ഇതുവരെ ലഭ്യമല്ല.</string>
     <string name="content_epg_all_matched">എല്ലാം ഇതിനകം പൊരുത്തപ്പെടുത്തിയിട്ടുണ്ട്.</string>
     <string name="content_epg_no_match">“<xliff:g id="channel">%1$s</xliff:g>”-ന് EPG പൊരുത്തമൊന്നും കണ്ടെത്തിയില്ല — സ്വയം തിരഞ്ഞെടുത്ത് നോക്കുക.</string>
-    <plurals name="content_epg_stats_channels">
-        <item quantity="one">പരിപാടികളുടെ ഗൈഡ് ലോഡ് ചെയ്തു: <xliff:g id="channels">%1$d</xliff:g> ചാനൽ.</item>
-        <item quantity="other">പരിപാടികളുടെ ഗൈഡ് ലോഡ് ചെയ്തു: <xliff:g id="channels">%1$d</xliff:g> ചാനലുകൾ.</item>
-    </plurals>
-    <plurals name="content_epg_stats_programmes">
-        <item quantity="one">പരിപാടികളുടെ ഗൈഡിൽ <xliff:g id="programmes">%1$d</xliff:g> പരിപാടിയുണ്ട്.</item>
-        <item quantity="other">പരിപാടികളുടെ ഗൈഡിൽ <xliff:g id="programmes">%1$d</xliff:g> പരിപാടികളുണ്ട്.</item>
-    </plurals>
-    <string name="content_epg_stats_loaded"><xliff:g id="channels">%1$s</xliff:g> <xliff:g id="programmes">%2$s</xliff:g> <xliff:g id="catchup">%3$s</xliff:g></string>
-    <string name="content_epg_stats_no_catchup">ക്യാച്ച്-അപ്പ് ചാനലുകളൊന്നും ലഭ്യമല്ല.</string>
-    <plurals name="content_epg_stats_catchup_available">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ചാനലിൽ ക്യാച്ച്-അപ്പ് ലഭ്യമാണ്.</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ചാനലുകളിൽ ക്യാച്ച്-അപ്പ് ലഭ്യമാണ്.</item>
-    </plurals>
     <plurals name="content_epg_auto_matched_applied">
         <item quantity="one"><xliff:g id="applied">%1$d</xliff:g> ചാനൽ സ്വയമേവ പൊരുത്തപ്പെടുത്തി.</item>
         <item quantity="other"><xliff:g id="applied">%1$d</xliff:g> ചാനലുകൾ സ്വയമേവ പൊരുത്തപ്പെടുത്തി.</item>
@@ -269,13 +247,11 @@
     <string name="content_epg_no_programme">ഈ സമയത്ത് പരിപാടിയൊന്നുമില്ല.</string>
     <string name="content_epg_add_description">ഗൈഡിൽ പരിപാടികൾ ലഭ്യമാക്കാൻ ഒരു EPG (XMLTV) ഉറവിടം ചേർക്കുക.</string>
     <string name="content_epg_guide_category">ഗൈഡ് വിഭാഗം</string>
-    <string name="content_epg_all_categories">എല്ലാ വിഭാഗങ്ങളും</string>
     <string name="content_epg_search_hint">ഗൈഡ് ചാനലുകൾ തിരയുക…</string>
     <string name="content_epg_add">EPG ചേർക്കുക</string>
     <string name="content_epg_add_favourite">പ്രിയപ്പെട്ടവയിലേക്ക് ചേർക്കുക</string>
     <string name="content_epg_remove_favourite">പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കുക</string>
     <string name="content_epg_jump_now">ഇപ്പോഴത്തെ സമയത്തിലേക്ക് പോകുക</string>
-    <string name="content_epg_review_matches">EPG പൊരുത്തങ്ങൾ അവലോകനം ചെയ്യുക</string>
     <string name="content_epg_include_logos">ഗൈഡ് ലോഗോകൾ ഉൾപ്പെടുത്തുക</string>
     <string name="content_epg_review_description">ഈ ചാനലുകൾ പേരനുസരിച്ച് പൊരുത്തപ്പെടുത്തിയെങ്കിലും പൊരുത്തം ഉറപ്പുള്ളതായിരുന്നില്ല. ശരിയായവ സ്വീകരിക്കുക; ശേഷിക്കുന്നവ ഒഴിവാക്കുക.</string>
     <string name="content_epg_accept">സ്വീകരിക്കുക</string>
@@ -287,7 +263,6 @@
     <string name="content_epg_all">എല്ലാം</string>
     <string name="content_epg_sort_alpha">A–Z</string>
     <string name="content_epg_sort_provider">സേവനദാതാവ്</string>
-    <string name="content_epg_sort_live">തത്സമയ ടിവി</string>
     <string name="content_epg_sort_catchup">ക്യാച്ച്-അപ്പ്</string>
     <string name="content_epg_sort_favorites">പ്രിയപ്പെട്ടവ</string>
     <string name="content_epg_sort_button">ക്രമം: <xliff:g id="label">%1$s</xliff:g></string>
@@ -311,11 +286,11 @@
     <string name="content_epg_offset_use_global">ആഗോള ഓഫ്സെറ്റ് ഉപയോഗിക്കുക</string>
     <string name="content_preview_single_stream">പ്രിവ്യൂ ഓഫ് — നിങ്ങളുടെ പ്രൊവൈഡർ ഒരു സമയം ഒരു സ്ട്രീം മാത്രമേ അനുവദിക്കൂ</string>
     <string name="content_playlist_picker_subtitle">എല്ലായിടത്തും ബാധകം, ഓർമ്മിച്ചുവയ്ക്കും</string>
+    <string name="content_playlist_marks_note">എല്ലാ പ്ലേലിസ്റ്റുകളും ഓണായിരിക്കുമ്പോൾ ഓരോ വരിയും അത് വന്ന പ്ലേലിസ്റ്റിന്റെ അടയാളം കാണിക്കുന്നു.</string>
     <string name="content_action_next_episode">അടുത്ത എപ്പിസോഡ്</string>
     <string name="content_search_in"><xliff:g id="name">%1$s</xliff:g>-ൽ തിരയുക</string>
     <string name="content_live_guide_view">ഗൈഡ് കാഴ്ച</string>
     <string name="content_key_watch">കാണുക</string>
-    <string name="content_key_schedule">ഷെഡ്യൂൾ</string>
     <string name="content_key_options">ഓപ്ഷനുകൾ</string>
     <string name="content_live_groups">ഗ്രൂപ്പുകൾ</string>
     <string name="content_menu_group_watch">കാണുക</string>
@@ -361,9 +336,15 @@
     <string name="content_key_menu">മെനു</string>
     <string name="content_key_enter">തുറക്കുക</string>
     <string name="content_key_select">തിരഞ്ഞെടുക്കുക</string>
+    <string name="content_key_unselect">ഒഴിവാക്കുക</string>
+    <string name="content_key_page">പേജ്</string>
+    <string name="content_history_overlay_hint">നിങ്ങൾ അടുത്തിടെ കണ്ട ചാനലുകൾ, പുതിയത് ആദ്യം</string>
     <string name="content_watched_duration"><xliff:g id="value">%1$s</xliff:g> കണ്ടു</string>
     <string name="content_menu_group_show">കാണിക്കുക</string>
     <string name="content_epg_show_empty">ഗൈഡില്ലാത്ത ചാനലുകൾ</string>
+    <string name="content_epg_show_preview">വീഡിയോ പ്രിവ്യൂ</string>
+    <string name="content_epg_view_timeline">ടൈംലൈൻ</string>
+    <string name="content_menu_group_view">കാഴ്ച</string>
     <string name="content_vod_providers">ദാതാക്കൾ</string>
     <string name="content_sort_movies_title">സിനിമകൾ ക്രമീകരിക്കുക</string>
     <string name="content_sort_series_title">സീരീസുകൾ ക്രമീകരിക്കുക</string>
@@ -374,6 +355,9 @@
     <string name="content_sort_date_added_hint">പുതിയത് ആദ്യം</string>
     <string name="content_menu_group_library">ലൈബ്രറി</string>
     <string name="content_menu_group_details">വിശദാംശങ്ങൾ</string>
+    <string name="content_programme_details">പരിപാടിയുടെ വിശദാംശങ്ങൾ</string>
+    <string name="content_programmes_earlier">നേരത്തെ</string>
+    <string name="content_programmes_later">പിന്നീട്</string>
     <string name="content_movie_details">സിനിമയുടെ വിശദാംശങ്ങൾ</string>
     <string name="content_series_details">സീരീസിന്റെ വിശദാംശങ്ങൾ</string>
     <plurals name="content_vod_title_count">
@@ -394,4 +378,12 @@
     <string name="content_play_from_start">ആദ്യം മുതൽ പ്ലേ ചെയ്യുക</string>
     <string name="content_episode_details">എപ്പിസോഡ് വിശദാംശങ്ങൾ</string>
     <string name="content_season_specials">പ്രത്യേക എപ്പിസോഡുകൾ</string>
+    <string name="content_poster_size">പോസ്റ്റർ വലുപ്പം</string>
+    <string name="content_vod_more_in"><xliff:g id="category">%1$s</xliff:g>-ൽ കൂടുതൽ</string>
+    <string name="content_check_theintrodb">TheIntroDB പരിശോധിക്കുക</string>
+    <string name="theintrodb_check_found">TheIntroDB-ൽ ഇവയുടെ സമയം ഉണ്ട്: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB-ക്ക് ഈ ശീർഷകം അറിയാം, പക്ഷേ ഇതുവരെ സമയമില്ല.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB-ൽ ഈ ശീർഷകം ഇതുവരെ ഇല്ല.</string>
+    <string name="theintrodb_check_no_tmdb">ഈ ശീർഷകം TMDB-യുമായി പൊരുത്തപ്പെടുത്തിയിട്ടില്ല, അതിനാൽ TheIntroDB പരിശോധിക്കാനാവില്ല. “TMDB പേര് സജ്ജീകരിക്കുക” ഇത് ശരിയാക്കാം.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB ID <xliff:g id="id">%1$d</xliff:g></string>
 </resources>

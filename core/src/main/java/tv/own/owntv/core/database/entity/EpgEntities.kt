@@ -28,7 +28,8 @@ data class EpgChannelEntity(
     val epgChannelId: String,
     val displayName: String? = null,
     /** The feed's own `<icon src>` logo, used instead of the provider logo when the user turns
-     *  Settings → EPG → "Prefer EPG logos" on. Null when the feed carries no usable icon. */
+     *  Settings → EPG Sources → "Use this guide's channel logos" on for this feed. Null when the feed
+     *  carries no usable icon. */
     val iconUrl: String? = null,
     /**
      * [displayName] and [epgChannelId] through `EpgMatcher.normalizeForEpg`, stored at sync time.
@@ -54,14 +55,12 @@ data class EpgChannelEntity(
     tableName = "epg_programmes",
     indices = [
         Index(value = ["epgChannelId", "startMs"]),
-        Index("sourceId"),
         Index("stopMs"),
         // Time-bounded reads (a rail, an "on now" list) seek a range of start times rather than
         // walking the table. Without it a bounded window still examined every row in the database.
         Index(value = ["startMs", "stopMs"]),
-        // Guide read-index (v4.0.0 EPG-perf): also created at runtime by EpgRepository.ensureEpgIndexes()
-        // and in MIGRATION_3_4 — declared here so Room's schema validation expects it.
-        Index(value = ["sourceId", "epgChannelId"]),
+        // Also serves every read by source, or by source and channel: no separate index for either
+        // (v50 dropped both — each costs every guide write, on a TV several milliseconds a row).
         Index(value = ["sourceId", "epgChannelId", "startMs"], unique = true, name = "index_epg_programmes_natural_key"),
     ],
 )
@@ -74,7 +73,7 @@ data class EpgProgrammeEntity(
     val title: String,
     val description: String? = null,
     @ColumnInfo(defaultValue = "0") val contentHash: Int = 0,
-    // The details line (v47, Stage G1), from XMLTV only; null when the feed does not carry it.
+    // The details line (v47), from XMLTV only; null when the feed does not carry it.
     // See tv.own.owntv.core.parser.EpgDetails — [categories] is joined by its separator.
     val categories: String? = null,
     val year: Int? = null,
@@ -94,7 +93,7 @@ fun EpgProgrammeEntity.withDetails(details: EpgDetails): EpgProgrammeEntity = if
     episode = details.episode,
 )
 
-/** Projection for the "Prefer EPG logos" override: one EPG channel id → its feed icon. */
+/** Projection for the "Use this guide's channel logos" override: one EPG channel id → its feed icon. */
 data class EpgChannelIcon(
     val epgChannelId: String,
     val iconUrl: String,
@@ -112,16 +111,30 @@ data class EpgChannelName(
     val normId: String?,
 )
 
+/**
+ * A programme as the Sports hub's matcher reads it: what it is called and how the feed files it, never
+ * its synopsis — see [tv.own.owntv.core.database.dao.EpgDao.sportsProgrammes].
+ */
+data class EpgProgrammeLite(
+    val id: Long,
+    val epgChannelId: String,
+    val startMs: Long,
+    val stopMs: Long,
+    val title: String,
+    val categories: String?,
+)
+
+/** One programme's synopsis, read only for the programmes the title alone did not match. */
+data class EpgProgrammeText(val id: Long, val description: String?)
+
+/** One programme's title, for the guide title search's case-folded pass — see [tv.own.owntv.core.database.dao.EpgDao.searchTitles]. */
+data class EpgProgrammeTitle(val id: Long, val title: String)
+
 data class EpgHashProjection(
     val id: Long,
     val epgChannelId: String,
     val startMs: Long,
     val contentHash: Int,
-)
-
-data class EpgProgrammeKey(
-    val epgChannelId: String,
-    val startMs: Long,
 )
 
 // The details are part of the hash, so a feed that starts sending them (or the first sync after v47)

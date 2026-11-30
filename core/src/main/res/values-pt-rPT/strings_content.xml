@@ -15,11 +15,6 @@
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> itens em pausa</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> itens em pausa</item>
     </plurals>
-    <plurals name="content_downloads_failed">
-        <item quantity="one">Falhou <xliff:g id="count">%1$d</xliff:g> transferência</item>
-        <item quantity="many">Falharam <xliff:g id="count">%1$d</xliff:g> transferências</item>
-        <item quantity="other">Falharam <xliff:g id="count">%1$d</xliff:g> transferências</item>
-    </plurals>
     <string name="content_genre_action">Ação</string>
     <string name="content_genre_adult">Adulto</string>
     <string name="content_genre_anime">Anime</string>
@@ -43,48 +38,65 @@
     <string name="content_restore_incomplete_title">Um restauro não foi concluído</string>
     <string name="content_restore_incomplete_message">A aplicação fechou enquanto restaurava <xliff:g id="description">%1$s</xliff:g>, pelo que parte do conteúdo poderá estar em falta. Nada foi eliminado — execute novamente o mesmo restauro em Definições → Cópia de segurança e restauro para repor o restante.</string>
     <string name="content_playlist_picker_title">Mostrar lista de reprodução</string>
-    <string name="content_playlist_picker_description">Escolha a lista de reprodução que pretende explorar. Esta escolha aplica-se em toda a aplicação e fica guardada.</string>
     <string name="content_avatar_picker_title">Escolha o seu avatar</string>
     <string name="content_category_browser_title">Categorias</string>
     <string name="content_channel_overlay_title">Canais</string>
     <string name="content_live_now">Em direto agora</string>
     <string name="content_live_next">Em direto depois</string>
-    <!-- Translators: Slot label for the archived programme currently being replayed (catch-up), beside the live card. -->
     <string name="content_archive_playing">A reproduzir</string>
-    <!-- Translators: Slot label for the programme that aired immediately after the one being replayed. Reads as "and then this was on". -->
     <string name="content_archive_then">Depois</string>
-    <!-- Translators: Label above the player clock showing the date and time the programme being replayed originally aired, as opposed to the real time now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_programme">Hora do programa</string>
-    <!-- Translators: Label above the player clock showing the real time and date now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_current">Hora atual</string>
     <string name="content_media_overview">Descrição geral</string>
     <string name="content_media_cast">Elenco</string>
     <string name="content_media_press_back">Prima Voltar para fechar</string>
     <string name="content_add_favourite">Adicionar aos favoritos</string>
     <string name="content_remove_favourite">Remover dos favoritos</string>
+    <string name="content_favourite_added_named">Adicionado aos favoritos: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Removido dos favoritos: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Marcar como visto</string>
     <string name="content_mark_unwatched">Marcar como não visto</string>
     <string name="content_move">Mover</string>
+    <string name="content_category_restore_playlist">Repor predefinição da lista</string>
+    <string name="content_category_restore_custom">Repor predefinição</string>
+    <string name="content_category_restore_question">Isto irá:</string>
+    <plurals name="content_category_restore_hidden">
+        <item quantity="one">mostrar novamente <xliff:g id="count">%1$d</xliff:g> item oculto</item>
+        <item quantity="many">mostrar novamente <xliff:g id="count">%1$d</xliff:g> itens ocultos</item>
+        <item quantity="other">mostrar novamente <xliff:g id="count">%1$d</xliff:g> itens ocultos</item>
+    </plurals>
+    <plurals name="content_category_restore_moved">
+        <item quantity="one">devolver <xliff:g id="count">%1$d</xliff:g> item movido</item>
+        <item quantity="many">devolver <xliff:g id="count">%1$d</xliff:g> itens movidos</item>
+        <item quantity="other">devolver <xliff:g id="count">%1$d</xliff:g> itens movidos</item>
+    </plurals>
+    <string name="content_category_restore_order">limpar a ordem personalizada</string>
+    <string name="content_category_restore_nothing">A categoria já está na predefinição da lista</string>
+    <string name="content_category_lock">Bloquear com PIN</string>
+    <string name="content_category_locked_placeholder">Esta categoria está bloqueada</string>
+    <plurals name="content_category_pin_wait">
+        <item quantity="one">Demasiados PIN errados. Tente novamente dentro de <xliff:g id="count">%1$d</xliff:g> segundo</item>
+        <item quantity="many">Demasiados PIN errados. Tente novamente dentro de <xliff:g id="count">%1$d</xliff:g> segundos</item>
+        <item quantity="other">Demasiados PIN errados. Tente novamente dentro de <xliff:g id="count">%1$d</xliff:g> segundos</item>
+    </plurals>
     <string name="content_move_to_category">Mover para categoria…</string>
     <string name="content_remove_from_category">Remover desta categoria</string>
     <string name="content_download">Transferir</string>
     <string name="content_download_all_episodes">Transferir todos os episódios</string>
+    <plurals name="content_download_episodes_confirm">
+        <item quantity="one">Transferir <xliff:g id="count">%1$d</xliff:g> episódio?</item>
+        <item quantity="many">Transferir <xliff:g id="count">%1$d</xliff:g> de episódios?</item>
+        <item quantity="other">Transferir <xliff:g id="count">%1$d</xliff:g> episódios?</item>
+    </plurals>
+    <string name="content_download_episodes_confirm_message">São guardados neste dispositivo e ocupam espaço de armazenamento.</string>
     <string name="content_play">Reproduzir</string>
-    <string name="content_next_up">A seguir</string>
     <string name="content_favorited">Nos favoritos</string>
     <string name="content_favorite">Adicionar aos favoritos</string>
-    <string name="content_show_watched">Mostrar vistos</string>
-    <string name="content_hide_watched">Ocultar vistos</string>
-    <string name="content_sorting">Ordenação</string>
-    <string name="content_episode_options">Opções de episódios</string>
     <string name="content_seasons">Temporadas</string>
     <string name="content_episodes">Episódios</string>
     <string name="content_oldest_first">Mais antigos primeiro</string>
     <string name="content_newest_first">Mais recentes primeiro</string>
-    <string name="content_last_watched">Última visualização</string>
-    <string name="content_play_external">Reproduzir com um leitor externo</string>
     <string name="content_delete_subtitles">Eliminar legendas OpenSub</string>
-    <string name="content_tmdb_details">Detalhes do TMDB</string>
     <string name="content_play_trailer">Reproduzir trailer</string>
     <string name="content_refetch_tmdb">Voltar a obter detalhes do TMDB</string>
     <string name="content_set_tmdb_name">Definir nome no TMDB</string>
@@ -93,16 +105,12 @@
     <string name="content_no_movies_here">Não há filmes aqui.</string>
     <string name="content_no_series_here">Não há séries aqui.</string>
     <string name="content_no_episodes">Não há episódios disponíveis.</string>
+    <string name="content_episodes_load_failed">Não foi possível carregar os episódios do fornecedor (<xliff:g id="reason">%1$s</xliff:g>).</string>
     <string name="content_no_movies_found">Não foram encontrados filmes para “<xliff:g id="query">%1$s</xliff:g>”</string>
     <plurals name="content_count_movies">
         <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> filme)</item>
         <item quantity="many"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> filmes)</item>
         <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> filmes)</item>
-    </plurals>
-    <plurals name="content_count_series">
-        <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> série)</item>
-        <item quantity="many"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> séries)</item>
-        <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> séries)</item>
     </plurals>
     <string name="content_provider">Fornecedor</string>
     <string name="content_provider_name">Fornecedor: %1$s</string>
@@ -112,20 +120,17 @@
     <string name="content_already_downloaded">Já foi transferido — consulte o menu Transferências.</string>
     <string name="content_refetching_tmdb">A voltar a obter detalhes do TMDB…</string>
     <string name="content_researching_tmdb">A voltar a pesquisar no TMDB…</string>
-    <string name="content_resume_at">Retomar em <xliff:g id="position">%1$s</xliff:g></string>
     <string name="content_duration_hours"><xliff:g id="hours">%1$d</xliff:g> h <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="content_rating">★ <xliff:g id="rating">%1$.1f</xliff:g></string>
     <string name="content_metadata_separator">"  •  "</string>
-    <string name="content_genres_separator">" · "</string>
     <string name="content_season_episode">T<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g></string>
     <string name="content_season_episode_title">T<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g> <xliff:g id="title">%3$s</xliff:g></string>
     <string name="content_season">Temporada <xliff:g id="season">%1$d</xliff:g></string>
-    <string name="content_season_progress">Temporada <xliff:g id="season">%1$d</xliff:g> · <xliff:g id="completed">%2$d</xliff:g>/<xliff:g id="total">%3$d</xliff:g></string>
     <string name="content_no_epg">Sem EPG</string>
-    <string name="content_epg">EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Programas em diferido</string>
+    <string name="content_channel_archive">Arquivo</string>
     <string name="content_play_external_short">Reproduzir num leitor externo</string>
     <string name="content_rename">Mudar o nome</string>
     <string name="content_rename_channel">Mudar o nome do canal</string>
@@ -139,68 +144,40 @@
     <string name="content_rewind_at">Recuar · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_catchup_prompt">Escolha um programa recente para o voltar a ver desde o início.</string>
     <string name="content_catchup_empty">Ainda não há dados recentes do guia para este canal — certifique-se de que o respetivo EPG está associado (mantenha-o premido ou utilize Associar EPG).</string>
-    <!-- Translators: Title of the list that jumps a live channel back to a chosen time in its catch-up archive. Also the label of the player button that opens it. Keep it short: it is a button label on a TV remote UI. -->
     <string name="content_catchup_jump">Voltar para…</string>
-    <!-- Translators: Instructional text above the list of times to jump back to in a live channel's catch-up archive. -->
     <string name="content_catchup_jump_prompt">Escolha uma hora para começar a ver. Não é preciso guia.</string>
-    <!-- Translators: Last row of the catch-up time list, and the title of the picker it opens, where the user enters any day and time within the archive instead of picking a suggested one. -->
     <string name="content_catchup_jump_exact">Escolher hora exata…</string>
-    <!-- Translators: TV remote instructions in the exact-time picker. "OK" is the select/enter button on the remote; keep whatever name that button is given elsewhere in this app. -->
     <string name="content_catchup_jump_hint">Prima OK no dia, na hora ou no minuto, altere com cima e baixo e prima OK novamente.</string>
+    <string name="content_catchup_jump_programme_start">Início de “<xliff:g id="title">%1$s</xliff:g>”</string>
+    <string name="content_catchup_jump_programme_start_untitled">Início do programa</string>
+    <string name="content_catchup_jump_programme_start_at">Começou às <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_epg_match_prompt">Escolha o canal do guia para “<xliff:g id="channel">%1$s</xliff:g>”.</string>
     <string name="content_epg_match_prompt_current">Escolha o canal do guia para “<xliff:g id="channel">%1$s</xliff:g>”. Atual: <xliff:g id="match">%2$s</xliff:g></string>
     <string name="content_search_guide_channels">Pesquisar canais do guia…</string>
     <string name="content_no_epg_data">Ainda não há dados de EPG — adicione uma origem de EPG nas Definições.</string>
     <string name="content_no_guide_channels">Nenhum canal do guia corresponde a “<xliff:g id="query">%1$s</xliff:g>”.</string>
     <string name="content_clear_match">Limpar associação</string>
-    <string name="content_live_now_label">AGORA</string>
-    <string name="content_live_next_label">SEGUINTE · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_live_time_range_plain"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="stop">%2$s</xliff:g></string>
     <string name="content_category_favorites">Favoritos</string>
     <string name="content_category_history">Histórico</string>
     <string name="content_category_all_channels">Todos os canais</string>
-    <string name="content_category_united_kingdom">Reino Unido</string>
-    <string name="content_category_united_states">Estados Unidos</string>
-    <string name="content_category_germany">Alemanha</string>
-    <string name="content_category_sports">Desporto</string>
     <string name="content_category_all_movies">Todos os filmes</string>
-    <string name="content_category_action">Ação</string>
-    <string name="content_category_drama">Drama</string>
-    <string name="content_category_comedy">Comédia</string>
-    <string name="content_category_horror">Terror</string>
     <string name="content_category_all_series">Todas as séries</string>
-    <string name="content_category_animation">Animação</string>
-    <string name="content_category_documentary">Documentário</string>
-    <string name="content_category_all_downloads">Todas as transferências</string>
-    <string name="content_category_movies">Filmes</string>
-    <string name="content_category_series">Séries</string>
-    <string name="content_zero_channels">0 canais</string>
-    <string name="content_zero_movies">0 filmes</string>
-    <string name="content_zero_series">0 séries</string>
-    <string name="content_zero_downloads">0 transferências</string>
-    <string name="content_nothing_here">Ainda não há nada aqui</string>
     <string name="content_add_source">Adicionar uma origem</string>
     <string name="content_preview_select_channel">Selecione um canal para o pré-visualizar aqui.</string>
     <string name="content_offline_banner">Está sem ligação — a reprodução e as atualizações não funcionarão até voltar a estabelecer ligação.</string>
     <string name="content_subtitle_select_file">Selecionar ficheiro de legendas local</string>
     <string name="content_subtitle_load_failed">Não foi possível carregar o ficheiro de legendas.</string>
-    <string name="content_history">Histórico</string>
     <string name="content_all_playlists">Todas as listas de reprodução</string>
     <string name="content_search_categories">Pesquisar categorias…</string>
-    <string name="content_no_categories_match">Nenhuma categoria corresponde à pesquisa</string>
     <string name="content_action_resume">Retomar</string>
     <string name="content_action_play">Reproduzir</string>
-    <string name="content_action_next_up">A seguir</string>
     <string name="content_action_last_channel">Último canal</string>
-    <string name="content_empty_section"><xliff:g id="section">%1$s</xliff:g> chegará numa fase posterior. Adicione uma origem M3U ou Xtream para preencher esta lista.</string>
     <string name="content_progress_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="content_section_category"><xliff:g id="section">%1$s</xliff:g> / <xliff:g id="category">%2$s</xliff:g></string>
-    <string name="content_preview_player">O seu próprio leitor de IPTV.</string>
     <string name="content_live_time_range"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="end">%2$s</xliff:g></string>
     <string name="content_live_time_remaining"><xliff:g id="end">%1$s</xliff:g> · faltam <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="content_downloads_title">Transferências</string>
     <string name="content_downloads_empty">Ainda não há transferências. Abra um filme ou episódio e prima Transferir.</string>
-    <string name="content_downloads_storage">Armazenamento</string>
     <string name="content_downloads_options">Opções de transferência</string>
     <string name="content_downloads_storage_free"><xliff:g id="free">%1$s</xliff:g> GB livres de <xliff:g id="total">%2$s</xliff:g> GB</string>
     <string name="content_storage_internal">Armazenamento interno</string>
@@ -210,54 +187,54 @@
     <string name="content_storage_chosen_folder">Pasta escolhida</string>
     <string name="content_storage_folder_lost">Essa pasta já não está disponível. Escolha-a novamente ou selecione outra.</string>
     <string name="content_storage_folder_fallback">A sua pasta de transferências não está disponível de momento, por isso as transferências estão a ser guardadas na pasta do OwnTV até ela voltar.</string>
-    <string name="content_downloads_completed"><xliff:g id="size">%1$s</xliff:g> transferidos</string>
-    <string name="content_downloads_failure_message">A transferência falhou — não foi possível aceder à origem. Prima Tentar novamente.</string>
     <string name="content_downloads_queued">Em fila…</string>
-    <string name="content_downloads_count"><xliff:g id="count">%1$d</xliff:g></string>
-    <string name="content_downloads_active">Ativas</string>
-    <string name="content_downloads_completed_group">Concluídas</string>
     <string name="content_downloads_failed_group">Falhadas</string>
-    <string name="content_downloads_progress"><xliff:g id="percent">%1$d</xliff:g>%% · <xliff:g id="downloaded">%2$s</xliff:g> / <xliff:g id="total">%3$s</xliff:g></string>
-    <string name="content_downloads_progress_unknown">A transferir… <xliff:g id="downloaded">%1$s</xliff:g></string>
-    <string name="content_downloads_folder_separator">" › "</string>
     <string name="content_downloads_play">Reproduzir</string>
     <string name="content_downloads_external">Externo</string>
     <string name="content_downloads_pause">Pausar</string>
-    <string name="content_downloads_unknown_size">—</string>
     <string name="content_downloads_group_downloading">A transferir</string>
     <string name="content_downloads_group_on_tv">Nesta TV</string>
+    <string name="content_downloads_group_on_phone">Neste telemóvel</string>
+    <string name="content_downloads_ready_short">Pronto</string>
     <string name="content_downloads_ready">Pronto a ver</string>
     <string name="content_downloads_paused">Em pausa</string>
+    <string name="content_downloads_file_missing">Ficheiro em falta: já não está na unidade</string>
+    <string name="content_downloads_delete_title">Eliminar “<xliff:g id="name">%1$s</xliff:g>”?</string>
+    <string name="content_downloads_delete_message">Remove o ficheiro deste dispositivo. Pode ser transferido novamente mais tarde.</string>
+    <string name="content_downloads_reason_account_busy">Conta ocupada: outra transmissão está a usar a ligação</string>
+    <string name="content_downloads_reason_refused">O servidor recusou a ligação</string>
+    <string name="content_downloads_reason_not_found">O servidor já não tem este ficheiro</string>
+    <string name="content_downloads_reason_server_error">Erro do servidor</string>
+    <string name="content_downloads_reason_http">O servidor não enviou o ficheiro</string>
+    <string name="content_downloads_reason_connection_lost">Ligação perdida</string>
+    <string name="content_downloads_reason_folder">Pasta de transferências indisponível</string>
+    <string name="content_downloads_reason_no_space">Espaço insuficiente</string>
+    <string name="content_downloads_reason_too_large">Demasiado grande para esta unidade: não consegue guardar ficheiros acima de 4 GB. Escolha outra pasta de transferências ou formate a unidade em exFAT</string>
+    <string name="content_downloads_reason_waiting_watching">Em espera: começa quando deixar de ver</string>
+    <string name="content_downloads_reason_paused_watching">Em pausa enquanto vê</string>
+    <string name="content_downloads_reason_with_code"><xliff:g id="reason">%1$s</xliff:g> (HTTP <xliff:g id="code">%2$d</xliff:g>)</string>
+    <string name="content_download_watch_title">Esta lista permite apenas uma transmissão</string>
+    <string name="content_download_watch_body">Uma transferência de <xliff:g id="playlist">%1$s</xliff:g> estava a usá-la, por isso está em pausa por agora. Ver, ou fechar o leitor e continuar a transferência?</string>
+    <string name="content_download_watch_watch">Pausar transferência e ver</string>
+    <string name="content_download_watch_keep">Continuar a transferência</string>
+    <string name="content_download_watch_remember">Não voltar a perguntar</string>
+    <string name="content_download_watch_setting">Ver durante uma transferência</string>
+    <string name="content_download_watch_setting_description">Em listas que permitem apenas uma transmissão: o que acontece a uma transferência quando começa a reprodução.</string>
+    <string name="content_download_watch_ask">Perguntar sempre</string>
+    <string name="content_download_watch_pause">Pausar transferência</string>
     <string name="content_downloads_starts_after">Em fila · começa depois de <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_downloads_speed"><xliff:g id="size">%1$s</xliff:g> MB/s</string>
     <string name="content_epg_create_profile">Crie um perfil para ver o guia de programação.</string>
     <string name="content_epg_filter_hides_all">Todos os canais estão ocultos pelo filtro atual. Altere a ordenação para ver o guia.</string>
     <string name="content_epg_add_playlist">Adicione uma lista de reprodução para ver o guia de programação.</string>
     <string name="content_epg_no_channels_query">Não foram encontrados canais do guia para “<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Os dados do guia estão guardados, mas os respetivos IDs de canal não correspondem aos IDs de EPG dos seus canais — esta fonte de EPG poderá pertencer à grelha de outro fornecedor.</string>
+    <string name="content_epg_mismatched_ids">Os dados do guia estão guardados, mas os respetivos IDs de canal não correspondem aos IDs de EPG dos seus canais. Use “Associar EPG automaticamente” e, depois, associe cada canal que continue sem guia com “Associar EPG” no respetivo menu.</string>
     <string name="content_epg_catchup_unavailable">Os programas em diferido não estão disponíveis neste canal.</string>
     <string name="content_epg_matched_no_programmes">Associado — mas este canal do guia ainda não tem programas atuais na fonte de EPG.</string>
     <string name="content_epg_add_playlist_first">Adicione primeiro uma lista de reprodução.</string>
     <string name="content_epg_no_match_data">Ainda não há dados de EPG para efetuar a associação.</string>
     <string name="content_epg_all_matched">Já está tudo associado.</string>
     <string name="content_epg_no_match">Não foi encontrada uma associação de EPG para “<xliff:g id="channel">%1$s</xliff:g>” — tente escolher manualmente.</string>
-    <plurals name="content_epg_stats_channels">
-        <item quantity="one">Guia carregado: <xliff:g id="channels">%1$d</xliff:g> canal.</item>
-        <item quantity="many">Guia carregado: <xliff:g id="channels">%1$d</xliff:g> canais.</item>
-        <item quantity="other">Guia carregado: <xliff:g id="channels">%1$d</xliff:g> canais.</item>
-    </plurals>
-    <plurals name="content_epg_stats_programmes">
-        <item quantity="one">O guia contém <xliff:g id="programmes">%1$d</xliff:g> programa.</item>
-        <item quantity="many">O guia contém <xliff:g id="programmes">%1$d</xliff:g> programas.</item>
-        <item quantity="other">O guia contém <xliff:g id="programmes">%1$d</xliff:g> programas.</item>
-    </plurals>
-    <string name="content_epg_stats_loaded"><xliff:g id="channels">%1$s</xliff:g> <xliff:g id="programmes">%2$s</xliff:g> <xliff:g id="catchup">%3$s</xliff:g></string>
-    <string name="content_epg_stats_no_catchup">Não há canais com programas em diferido disponíveis.</string>
-    <plurals name="content_epg_stats_catchup_available">
-        <item quantity="one">Os programas em diferido estão disponíveis em <xliff:g id="count">%1$d</xliff:g> canal.</item>
-        <item quantity="many">Os programas em diferido estão disponíveis em <xliff:g id="count">%1$d</xliff:g> canais.</item>
-        <item quantity="other">Os programas em diferido estão disponíveis em <xliff:g id="count">%1$d</xliff:g> canais.</item>
-    </plurals>
     <plurals name="content_epg_auto_matched_applied">
         <item quantity="one">Associação automática concluída para <xliff:g id="applied">%1$d</xliff:g> canal.</item>
         <item quantity="many">Associação automática concluída para <xliff:g id="applied">%1$d</xliff:g> canais.</item>
@@ -281,13 +258,11 @@
     <string name="content_epg_no_programme">Não há nenhum programa a esta hora.</string>
     <string name="content_epg_add_description">Adicione uma origem de EPG (XMLTV) para preencher o guia com programas.</string>
     <string name="content_epg_guide_category">Categoria do guia</string>
-    <string name="content_epg_all_categories">Todas as categorias</string>
     <string name="content_epg_search_hint">Pesquisar canais do guia…</string>
     <string name="content_epg_add">Adicionar EPG</string>
     <string name="content_epg_add_favourite">Adicionar aos favoritos</string>
     <string name="content_epg_remove_favourite">Remover dos favoritos</string>
     <string name="content_epg_jump_now">Ir para agora</string>
-    <string name="content_epg_review_matches">Rever associações de EPG</string>
     <string name="content_epg_include_logos">Incluir logótipos do guia</string>
     <string name="content_epg_review_description">Estes canais foram associados pelo nome, mas a correspondência não é suficientemente segura. Aceite as associações corretas; ignore as restantes.</string>
     <string name="content_epg_accept">Aceitar</string>
@@ -299,7 +274,6 @@
     <string name="content_epg_all">Todas</string>
     <string name="content_epg_sort_alpha">A–Z</string>
     <string name="content_epg_sort_provider">Fornecedor</string>
-    <string name="content_epg_sort_live">TV em direto</string>
     <string name="content_epg_sort_catchup">Programas em diferido</string>
     <string name="content_epg_sort_favorites">Favoritos</string>
     <string name="content_epg_sort_button">Ordenar: <xliff:g id="label">%1$s</xliff:g></string>
@@ -323,11 +297,11 @@
     <string name="content_epg_offset_use_global">Usar o desvio global</string>
     <string name="content_preview_single_stream">Pré-visualização desativada — o seu fornecedor permite apenas uma transmissão de cada vez.</string>
     <string name="content_playlist_picker_subtitle">Aplica-se em todo o lado e é memorizado</string>
+    <string name="content_playlist_marks_note">Com «Todas as playlists», cada linha mostra a marca da playlist de onde vem.</string>
     <string name="content_action_next_episode">Próximo episódio</string>
     <string name="content_search_in">Pesquisar em <xliff:g id="name">%1$s</xliff:g></string>
     <string name="content_live_guide_view">Vista do guia</string>
     <string name="content_key_watch">Ver</string>
-    <string name="content_key_schedule">Programação</string>
     <string name="content_key_options">Opções</string>
     <string name="content_live_groups">Grupos</string>
     <string name="content_menu_group_watch">Ver</string>
@@ -376,9 +350,15 @@
     <string name="content_key_menu">Menu</string>
     <string name="content_key_enter">Entrar</string>
     <string name="content_key_select">Selecionar</string>
+    <string name="content_key_unselect">Desmarcar</string>
+    <string name="content_key_page">Página</string>
+    <string name="content_history_overlay_hint">Os canais que viu por último, os mais recentes primeiro</string>
     <string name="content_watched_duration"><xliff:g id="value">%1$s</xliff:g> vistos</string>
     <string name="content_menu_group_show">Mostrar</string>
     <string name="content_epg_show_empty">Canais sem guia</string>
+    <string name="content_epg_show_preview">Pré-visualização de vídeo</string>
+    <string name="content_epg_view_timeline">Cronologia</string>
+    <string name="content_menu_group_view">Vista</string>
     <string name="content_vod_providers">Fornecedores</string>
     <string name="content_sort_movies_title">Ordenar filmes</string>
     <string name="content_sort_series_title">Ordenar séries</string>
@@ -389,6 +369,9 @@
     <string name="content_sort_date_added_hint">Mais recentes primeiro</string>
     <string name="content_menu_group_library">Biblioteca</string>
     <string name="content_menu_group_details">Detalhes</string>
+    <string name="content_programme_details">Detalhes do programa</string>
+    <string name="content_programmes_earlier">Antes</string>
+    <string name="content_programmes_later">Depois</string>
     <string name="content_movie_details">Detalhes do filme</string>
     <string name="content_series_details">Detalhes da série</string>
     <plurals name="content_vod_title_count">
@@ -411,4 +394,12 @@
     <string name="content_play_from_start">Reproduzir desde o início</string>
     <string name="content_episode_details">Detalhes do episódio</string>
     <string name="content_season_specials">Especiais</string>
+    <string name="content_poster_size">Tamanho dos cartazes</string>
+    <string name="content_vod_more_in">Mais em <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Verificar TheIntroDB</string>
+    <string name="theintrodb_check_found">O TheIntroDB tem tempos para: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">O TheIntroDB conhece este título, mas ainda não tem tempos.</string>
+    <string name="theintrodb_check_unlisted">O TheIntroDB ainda não inclui este título.</string>
+    <string name="theintrodb_check_no_tmdb">Este título não está associado ao TMDB, por isso o TheIntroDB não pode ser verificado. «Definir nome TMDB» pode corrigir isso.</string>
+    <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
 </resources>

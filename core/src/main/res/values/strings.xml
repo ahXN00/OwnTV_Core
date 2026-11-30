@@ -27,6 +27,8 @@
     <string name="common_on">On</string>
     <!-- Translators: Compact state label for "disabled" used in settings toggles and chips. This is a state, not a command. -->
     <string name="common_off">Off</string>
+    <!-- Translators: Button that opens the system share sheet (e.g. to send a backup file to another app). -->
+    <string name="common_share">Share</string>
     <!-- Translators: Compact label for an option that switches a time limit off entirely, i.e. "wait forever". Used as a choice alongside durations such as "15 seconds". -->
     <string name="common_never">Never</string>
     <!-- Translators: Generic exit action or button label. -->
@@ -39,7 +41,6 @@
     <string name="common_name">Name</string>
     <!-- Translators: Default user display name placeholder. -->
     <string name="common_own_tv_user">OwnTV User</string>
-    <!-- Translators: Button or action to switch to a different profile. -->
     <!-- Translators: Short label for proxy settings or status. -->
     <string name="common_proxy">Proxy</string>
     <!-- Translators: Text-field label for a title input. -->
@@ -48,12 +49,6 @@
     <string name="common_search_hint">Search\u2026</string>
     <!-- Translators: Generic search button or section label. -->
     <string name="common_search">Search</string>
-    <!-- Translators: Temperature display in Fahrenheit. "temperature" is the numeric value. The degree symbol and F are part of the format. -->
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>\u00b0F</string>
-    <!-- Translators: Temperature display in Celsius. "temperature" is the numeric value. -->
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>\u00b0C</string>
-    <!-- Translators: Weather display with temperature and city. "temperature" is the formatted temperature, "city" is the city name. The dot is a separator. -->
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> \u00b7 <xliff:g id="city">%2$s</xliff:g></string>
     <!-- Translators: Navigation label for the Search screen in the sidebar. -->
     <string name="common_nav_search">Search</string>
     <!-- Translators: Navigation label for the Home screen in the sidebar. -->
@@ -68,6 +63,8 @@
     <string name="common_nav_downloads">Downloads</string>
     <!-- Translators: Navigation label for the TV Guide screen in the sidebar. -->
     <string name="common_nav_guide">TV Guide</string>
+    <!-- Translators: The TV Guide place in the phone's bottom bar, a fifth of the screen wide. Keep it one short word if the full name is long (German: "Programm"). -->
+    <string name="common_nav_guide_short">TV Guide</string>
     <!-- Translators: Navigation label for the Library tab (Movies and Series together) on phones. -->
     <string name="common_nav_library">Library</string>
     <!-- Translators: Navigation label for the More tab on phones, which holds the items that do not fit the bottom bar. -->
@@ -80,13 +77,8 @@
     <string name="shell_no_source">No source</string>
     <!-- Translators: Label of the sidebar item that jumps to the docked mini player or the audio session. -->
     <string name="shell_now_playing">Now playing</string>
-    <!-- Translators: Generic error message for unexpected failures. -->
-    <string name="common_something_went_wrong">Something went wrong</string>
-    <!-- Translators: Instructional text shown during reorder mode. The arrows are visual direction indicators. -->
-    <string name="common_move_instructions">\u25b2/\u25bc to move \u00b7 OK to save \u00b7 Back to cancel</string>
     <!-- Translators: Formatted number with locale-specific grouping. "count" is the number to format. Used for large counts like channel or movie totals. -->
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
-    <!-- Translators: Formatted rating display. "rating" is a decimal number such as 7.5. -->
     <!-- Translators: Formatted percentage display. The double percent (%%) is an XML escape for a literal %. -->
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <!-- Translators: Time format for durations under one hour (mm:ss). "minutes" and "seconds" are integers. -->
@@ -168,6 +160,10 @@
     <string name="sync_status_download">Downloading <xliff:g id="title">%1$s</xliff:g></string>
     <!-- Translators: The same download line once a size is known. "percent" is 0-100; the double percent (%%) is an XML escape. -->
     <string name="sync_status_download_with_progress">Downloading <xliff:g id="title">%1$s</xliff:g> \u00b7 <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <!-- Translators: Status pill line while a film or episode from a category locked with the PIN is downloading; its name stays hidden until the PIN opens the category. -->
+    <string name="sync_status_download_locked">Downloading from a locked category</string>
+    <!-- Translators: The same locked download line once a size is known. "percent" is 0-100; the double percent (%%) is an XML escape. -->
+    <string name="sync_status_download_locked_with_progress">Downloading from a locked category \u00b7 <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_status_trending_starting">Sync complete \u00b7 <xliff:g id="source">%1$s</xliff:g> \u00b7 Building Now Trending</string>
     <string name="sync_status_trending_detail_waiting">Waiting for TMDB candidate response</string>
     <string name="sync_status_trending_detail_received">TMDB candidates · Movies: <xliff:g id="movies">%1$d</xliff:g> · Series: <xliff:g id="series">%2$d</xliff:g></string>
@@ -259,8 +255,9 @@
     <string name="sync_error_malformed_guide">The guide data from the server was malformed. Some of it may still have loaded \u2014 please try again, or check the EPG URL.</string>
     <!-- Translators: shown on a guide source that fetched successfully but contained no programmes at all - usually the provider has not published this week's guide yet. -->
     <string name="sync_error_guide_empty">This guide is empty right now. The provider may not have published it yet \u2014 please try again later.</string>
+    <!-- Translators: shown on a guide source that fetched successfully and has programmes, but none of its channels is one of the playlist's channels, so nothing was kept. "TV Guide" and "Auto-match EPG" are the screen and button names used elsewhere in the app. -->
+    <string name="sync_error_guide_no_matching_channels">None of this guide\'s channels match your playlist\'s yet. Open the TV Guide and use Auto-match EPG to pair them by name.</string>
 
-    <!-- Translators: Label for the CH+ key skip count setting. "Items per skip" describes how many items one CH+ press jumps. -->
     <!-- Translators: Label above the number field in a minutes input dialog, e.g. the recording start-early and run-over times. -->
     <string name="common_minutes">Minutes</string>
     <!-- Translators: A size in megabytes, e.g. "120.5 MB". %1$s is the number, already formatted for the locale. Translate the unit if your language uses its own (French "Mo", Russian "МБ"); keep "MB" where it is the usual written form. -->
@@ -302,4 +299,12 @@
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <!-- Translators: Button that closes a prompt without acting on it, e.g. a programme reminder. -->
     <string name="common_dismiss">Dismiss</string>
+    <!-- Translators: Title of the full-screen notice shown once, while the app converts its internal database to a new version's format after an app update. This is NOT a playlist sync or download: do not translate it as updating, syncing or refreshing the library. -->
+    <string name="database_migration_title">Performing database migration</string>
+    <!-- Translators: Explanation under the database migration title. A one-time internal database conversion after an app update, not a playlist sync. -->
+    <string name="database_migration_body">This version stores your channels, movies and series in a new database format. This happens only once and can take up to 2 minutes on large playlists.</string>
+    <!-- Translators: Last line of the database migration notice on a TV. -->
+    <string name="database_migration_keep">Your playlists, favourites and history are kept. Nothing is downloaded again. Please don\'t turn off the TV or close the app.</string>
+    <!-- Translators: Last line of the database migration notice on a phone or tablet. -->
+    <string name="database_migration_keep_mobile">Your playlists, favourites and history are kept. Nothing is downloaded again. Please keep the app open.</string>
 </resources>

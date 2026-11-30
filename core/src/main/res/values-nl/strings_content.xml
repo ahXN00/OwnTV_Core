@@ -12,10 +12,6 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> item gepauzeerd</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> items gepauzeerd</item>
     </plurals>
-    <plurals name="content_downloads_failed">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> download mislukt</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> downloads mislukt</item>
-    </plurals>
     <string name="content_genre_action">Actie</string>
     <string name="content_genre_adult">Volwassenen</string>
     <string name="content_genre_anime">Anime</string>
@@ -39,48 +35,61 @@
     <string name="content_restore_incomplete_title">Een herstelbewerking is niet voltooid</string>
     <string name="content_restore_incomplete_message">De app is gesloten tijdens het herstellen van <xliff:g id="description">%1$s</xliff:g>, waardoor er mogelijk een deel ontbreekt. Er is niets verwijderd — voer dezelfde herstelbewerking opnieuw uit via Instellingen → Back-up en herstellen om de rest aan te vullen.</string>
     <string name="content_playlist_picker_title">Afspeellijst weergeven</string>
-    <string name="content_playlist_picker_description">Kies in welke afspeellijst je wilt bladeren. Dit geldt overal en wordt onthouden.</string>
     <string name="content_avatar_picker_title">Kies je avatar</string>
     <string name="content_category_browser_title">Categorieën</string>
     <string name="content_channel_overlay_title">Zenders</string>
     <string name="content_live_now">Live nu</string>
     <string name="content_live_next">Live hierna</string>
-    <!-- Translators: Slot label for the archived programme currently being replayed (catch-up), beside the live card. -->
     <string name="content_archive_playing">Speelt af</string>
-    <!-- Translators: Slot label for the programme that aired immediately after the one being replayed. Reads as "and then this was on". -->
     <string name="content_archive_then">Daarna</string>
-    <!-- Translators: Label above the player clock showing the date and time the programme being replayed originally aired, as opposed to the real time now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_programme">Programmatijd</string>
-    <!-- Translators: Label above the player clock showing the real time and date now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_current">Huidige tijd</string>
     <string name="content_media_overview">Overzicht</string>
     <string name="content_media_cast">Rolverdeling</string>
     <string name="content_media_press_back">Druk op Terug om te sluiten</string>
     <string name="content_add_favourite">Toevoegen aan favorieten</string>
     <string name="content_remove_favourite">Uit favorieten verwijderen</string>
+    <string name="content_favourite_added_named">Toegevoegd aan favorieten: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Uit favorieten verwijderd: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Markeren als bekeken</string>
     <string name="content_mark_unwatched">Markeren als niet bekeken</string>
     <string name="content_move">Verplaatsen</string>
+    <string name="content_category_restore_playlist">Standaard herstellen</string>
+    <string name="content_category_restore_custom">Standaard herstellen</string>
+    <string name="content_category_restore_question">Dit zorgt ervoor dat:</string>
+    <plurals name="content_category_restore_hidden">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> verborgen item weer zichtbaar wordt</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> verborgen items weer zichtbaar worden</item>
+    </plurals>
+    <plurals name="content_category_restore_moved">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> verplaatst item terugkomt</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> verplaatste items terugkomen</item>
+    </plurals>
+    <string name="content_category_restore_order">je eigen volgorde wordt gewist</string>
+    <string name="content_category_restore_nothing">De categorie staat al op de standaard van de afspeellijst</string>
+    <string name="content_category_lock">Vergrendelen met PIN</string>
+    <string name="content_category_locked_placeholder">Deze categorie is vergrendeld</string>
+    <plurals name="content_category_pin_wait">
+        <item quantity="one">Te vaak een onjuiste PIN. Probeer het over <xliff:g id="count">%1$d</xliff:g> seconde opnieuw</item>
+        <item quantity="other">Te vaak een onjuiste PIN. Probeer het over <xliff:g id="count">%1$d</xliff:g> seconden opnieuw</item>
+    </plurals>
     <string name="content_move_to_category">Verplaatsen naar categorie…</string>
     <string name="content_remove_from_category">Uit deze categorie verwijderen</string>
     <string name="content_download">Downloaden</string>
     <string name="content_download_all_episodes">Alle afleveringen downloaden</string>
+    <plurals name="content_download_episodes_confirm">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> aflevering downloaden?</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> afleveringen downloaden?</item>
+    </plurals>
+    <string name="content_download_episodes_confirm_message">Ze worden op dit apparaat opgeslagen en nemen opslagruimte in.</string>
     <string name="content_play">Afspelen</string>
-    <string name="content_next_up">Hierna</string>
     <string name="content_favorited">Favoriet</string>
     <string name="content_favorite">Favoriet maken</string>
-    <string name="content_show_watched">Bekeken weergeven</string>
-    <string name="content_hide_watched">Bekeken verbergen</string>
-    <string name="content_sorting">Sortering</string>
-    <string name="content_episode_options">Afleveringsopties</string>
     <string name="content_seasons">Seizoenen</string>
     <string name="content_episodes">Afleveringen</string>
     <string name="content_oldest_first">Oudste eerst</string>
     <string name="content_newest_first">Nieuwste eerst</string>
-    <string name="content_last_watched">Laatst bekeken</string>
-    <string name="content_play_external">Afspelen met externe speler</string>
     <string name="content_delete_subtitles">OpenSub-ondertiteling verwijderen</string>
-    <string name="content_tmdb_details">TMDB-details</string>
     <string name="content_play_trailer">Trailer afspelen</string>
     <string name="content_refetch_tmdb">TMDB-details opnieuw ophalen</string>
     <string name="content_set_tmdb_name">TMDB-naam instellen</string>
@@ -89,14 +98,11 @@
     <string name="content_no_movies_here">Hier zijn geen films.</string>
     <string name="content_no_series_here">Hier zijn geen series.</string>
     <string name="content_no_episodes">Geen afleveringen beschikbaar.</string>
+    <string name="content_episodes_load_failed">De afleveringen konden niet van de provider worden geladen (<xliff:g id="reason">%1$s</xliff:g>).</string>
     <string name="content_no_movies_found">Geen films gevonden voor “<xliff:g id="query">%1$s</xliff:g>”</string>
     <plurals name="content_count_movies">
         <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> film)</item>
         <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> films)</item>
-    </plurals>
-    <plurals name="content_count_series">
-        <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> serie)</item>
-        <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> series)</item>
     </plurals>
     <string name="content_provider">Aanbieder</string>
     <string name="content_provider_name">Aanbieder: %1$s</string>
@@ -106,20 +112,17 @@
     <string name="content_already_downloaded">Al gedownload — kijk in het menu Downloads.</string>
     <string name="content_refetching_tmdb">TMDB-details opnieuw ophalen…</string>
     <string name="content_researching_tmdb">Opnieuw zoeken in TMDB…</string>
-    <string name="content_resume_at">Hervatten vanaf <xliff:g id="position">%1$s</xliff:g></string>
     <string name="content_duration_hours"><xliff:g id="hours">%1$d</xliff:g> u <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g> min</string>
     <string name="content_rating">★ <xliff:g id="rating">%1$.1f</xliff:g></string>
     <string name="content_metadata_separator">"  •  "</string>
-    <string name="content_genres_separator">" · "</string>
     <string name="content_season_episode">S<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g></string>
     <string name="content_season_episode_title">S<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g> <xliff:g id="title">%3$s</xliff:g></string>
     <string name="content_season">Seizoen <xliff:g id="season">%1$d</xliff:g></string>
-    <string name="content_season_progress">Seizoen <xliff:g id="season">%1$d</xliff:g> · <xliff:g id="completed">%2$d</xliff:g>/<xliff:g id="total">%3$d</xliff:g></string>
     <string name="content_no_epg">Geen EPG</string>
-    <string name="content_epg">EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Terugkijken</string>
+    <string name="content_channel_archive">Archief</string>
     <string name="content_play_external_short">Afspelen in externe speler</string>
     <string name="content_rename">Naam wijzigen</string>
     <string name="content_rename_channel">Naam van zender wijzigen</string>
@@ -133,68 +136,40 @@
     <string name="content_rewind_at">Terugspoelen · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_catchup_prompt">Kies een recent programma om het vanaf het begin opnieuw af te spelen.</string>
     <string name="content_catchup_empty">Nog geen recente gidsgegevens voor deze zender — controleer of de EPG is gekoppeld (houd de zender ingedrukt of gebruik EPG koppelen).</string>
-    <!-- Translators: Title of the list that jumps a live channel back to a chosen time in its catch-up archive. Also the label of the player button that opens it. Keep it short: it is a button label on a TV remote UI. -->
     <string name="content_catchup_jump">Terug naar…</string>
-    <!-- Translators: Instructional text above the list of times to jump back to in a live channel's catch-up archive. -->
     <string name="content_catchup_jump_prompt">Kies een tijd om vanaf te kijken. Geen gids nodig.</string>
-    <!-- Translators: Last row of the catch-up time list, and the title of the picker it opens, where the user enters any day and time within the archive instead of picking a suggested one. -->
     <string name="content_catchup_jump_exact">Exacte tijd kiezen…</string>
-    <!-- Translators: TV remote instructions in the exact-time picker. "OK" is the select/enter button on the remote; keep whatever name that button is given elsewhere in this app. -->
     <string name="content_catchup_jump_hint">Druk op OK op de dag, het uur of de minuut, wijzig het met omhoog en omlaag en druk opnieuw op OK.</string>
+    <string name="content_catchup_jump_programme_start">Begin van “<xliff:g id="title">%1$s</xliff:g>”</string>
+    <string name="content_catchup_jump_programme_start_untitled">Begin van het programma</string>
+    <string name="content_catchup_jump_programme_start_at">Begonnen om <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_epg_match_prompt">Kies de gidszender voor “<xliff:g id="channel">%1$s</xliff:g>”.</string>
     <string name="content_epg_match_prompt_current">Kies de gidszender voor “<xliff:g id="channel">%1$s</xliff:g>”. Huidig: <xliff:g id="match">%2$s</xliff:g></string>
     <string name="content_search_guide_channels">Gidszenders zoeken…</string>
     <string name="content_no_epg_data">Nog geen EPG-gegevens — voeg een EPG-bron toe in Instellingen.</string>
     <string name="content_no_guide_channels">Geen gidszenders komen overeen met “<xliff:g id="query">%1$s</xliff:g>”.</string>
     <string name="content_clear_match">Koppeling wissen</string>
-    <string name="content_live_now_label">NU</string>
-    <string name="content_live_next_label">HIERNA · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_live_time_range_plain"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="stop">%2$s</xliff:g></string>
     <string name="content_category_favorites">Favorieten</string>
     <string name="content_category_history">Kijkgeschiedenis</string>
     <string name="content_category_all_channels">Alle zenders</string>
-    <string name="content_category_united_kingdom">Verenigd Koninkrijk</string>
-    <string name="content_category_united_states">Verenigde Staten</string>
-    <string name="content_category_germany">Duitsland</string>
-    <string name="content_category_sports">Sport</string>
     <string name="content_category_all_movies">Alle films</string>
-    <string name="content_category_action">Actie</string>
-    <string name="content_category_drama">Drama</string>
-    <string name="content_category_comedy">Komedie</string>
-    <string name="content_category_horror">Horror</string>
     <string name="content_category_all_series">Alle series</string>
-    <string name="content_category_animation">Animatie</string>
-    <string name="content_category_documentary">Documentaire</string>
-    <string name="content_category_all_downloads">Alle downloads</string>
-    <string name="content_category_movies">Films</string>
-    <string name="content_category_series">Series</string>
-    <string name="content_zero_channels">0 zenders</string>
-    <string name="content_zero_movies">0 films</string>
-    <string name="content_zero_series">0 series</string>
-    <string name="content_zero_downloads">0 downloads</string>
-    <string name="content_nothing_here">Hier is nog niets</string>
     <string name="content_add_source">Bron toevoegen</string>
     <string name="content_preview_select_channel">Selecteer een zender om hier een voorvertoning te bekijken.</string>
     <string name="content_offline_banner">Je bent offline — afspelen en updates werken pas weer nadat je opnieuw verbinding hebt gemaakt.</string>
     <string name="content_subtitle_select_file">Lokaal ondertitelingsbestand selecteren</string>
     <string name="content_subtitle_load_failed">Kan het ondertitelingsbestand niet laden.</string>
-    <string name="content_history">Kijkgeschiedenis</string>
     <string name="content_all_playlists">Alle afspeellijsten</string>
     <string name="content_search_categories">Categorieën zoeken…</string>
-    <string name="content_no_categories_match">Geen overeenkomende categorieën</string>
     <string name="content_action_resume">Hervatten</string>
     <string name="content_action_play">Afspelen</string>
-    <string name="content_action_next_up">Hierna</string>
     <string name="content_action_last_channel">Laatste zender</string>
-    <string name="content_empty_section"><xliff:g id="section">%1$s</xliff:g> komt in een latere fase. Voeg een M3U- of Xtream-bron toe om deze lijst te vullen.</string>
     <string name="content_progress_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="content_section_category"><xliff:g id="section">%1$s</xliff:g> / <xliff:g id="category">%2$s</xliff:g></string>
-    <string name="content_preview_player">Je eigen IPTV-speler.</string>
     <string name="content_live_time_range"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="end">%2$s</xliff:g></string>
     <string name="content_live_time_remaining"><xliff:g id="end">%1$s</xliff:g> · nog <xliff:g id="minutes">%2$d</xliff:g> min</string>
     <string name="content_downloads_title">Downloads</string>
     <string name="content_downloads_empty">Nog geen downloads. Open een film of aflevering en druk op Downloaden.</string>
-    <string name="content_downloads_storage">Opslag</string>
     <string name="content_downloads_options">Downloadopties</string>
     <string name="content_downloads_storage_free"><xliff:g id="free">%1$s</xliff:g> GB vrij van <xliff:g id="total">%2$s</xliff:g> GB</string>
     <string name="content_storage_internal">Interne opslag</string>
@@ -204,51 +179,54 @@
     <string name="content_storage_chosen_folder">Gekozen map</string>
     <string name="content_storage_folder_lost">Die map is niet meer beschikbaar. Kies de map opnieuw of selecteer een andere.</string>
     <string name="content_storage_folder_fallback">Je downloadmap is nu niet beschikbaar, dus downloads worden in de eigen map van OwnTV opgeslagen tot hij terug is.</string>
-    <string name="content_downloads_completed"><xliff:g id="size">%1$s</xliff:g> gedownload</string>
-    <string name="content_downloads_failure_message">Download mislukt — de bron kon niet worden bereikt. Druk op Opnieuw proberen.</string>
     <string name="content_downloads_queued">In wachtrij…</string>
-    <string name="content_downloads_count"><xliff:g id="count">%1$d</xliff:g></string>
-    <string name="content_downloads_active">Actief</string>
-    <string name="content_downloads_completed_group">Voltooid</string>
     <string name="content_downloads_failed_group">Mislukt</string>
-    <string name="content_downloads_progress"><xliff:g id="percent">%1$d</xliff:g>%% · <xliff:g id="downloaded">%2$s</xliff:g> / <xliff:g id="total">%3$s</xliff:g></string>
-    <string name="content_downloads_progress_unknown">Downloaden… <xliff:g id="downloaded">%1$s</xliff:g></string>
-    <string name="content_downloads_folder_separator">" › "</string>
     <string name="content_downloads_play">Afspelen</string>
     <string name="content_downloads_external">Extern</string>
     <string name="content_downloads_pause">Pauzeren</string>
-    <string name="content_downloads_unknown_size">—</string>
     <string name="content_downloads_group_downloading">Bezig met downloaden</string>
     <string name="content_downloads_group_on_tv">Op deze tv</string>
+    <string name="content_downloads_group_on_phone">Op deze telefoon</string>
+    <string name="content_downloads_ready_short">Klaar</string>
     <string name="content_downloads_ready">Klaar om te kijken</string>
     <string name="content_downloads_paused">Gepauzeerd</string>
+    <string name="content_downloads_file_missing">Bestand ontbreekt: het staat niet meer op de schijf</string>
+    <string name="content_downloads_delete_title">“<xliff:g id="name">%1$s</xliff:g>” verwijderen?</string>
+    <string name="content_downloads_delete_message">Verwijdert het bestand van dit apparaat. U kunt het later opnieuw downloaden.</string>
+    <string name="content_downloads_reason_account_busy">Account bezet: een andere stream gebruikt de verbinding</string>
+    <string name="content_downloads_reason_refused">De server heeft de link geweigerd</string>
+    <string name="content_downloads_reason_not_found">De server heeft dit bestand niet meer</string>
+    <string name="content_downloads_reason_server_error">Serverfout</string>
+    <string name="content_downloads_reason_http">De server heeft het bestand niet verstuurd</string>
+    <string name="content_downloads_reason_connection_lost">Verbinding verbroken</string>
+    <string name="content_downloads_reason_folder">Downloadmap niet beschikbaar</string>
+    <string name="content_downloads_reason_no_space">Onvoldoende ruimte</string>
+    <string name="content_downloads_reason_too_large">Te groot voor deze schijf: die kan geen bestanden boven 4 GB opslaan. Kies een andere downloadmap of formatteer de schijf als exFAT</string>
+    <string name="content_downloads_reason_waiting_watching">Wacht: start zodra je stopt met kijken</string>
+    <string name="content_downloads_reason_paused_watching">Gepauzeerd terwijl je kijkt</string>
+    <string name="content_downloads_reason_with_code"><xliff:g id="reason">%1$s</xliff:g> (HTTP <xliff:g id="code">%2$d</xliff:g>)</string>
+    <string name="content_download_watch_title">Deze playlist staat maar één stream toe</string>
+    <string name="content_download_watch_body">Een download van <xliff:g id="playlist">%1$s</xliff:g> gebruikte hem en is nu gepauzeerd. Wil je kijken, of de speler sluiten en verder downloaden?</string>
+    <string name="content_download_watch_watch">Download pauzeren en kijken</string>
+    <string name="content_download_watch_keep">Doorgaan met downloaden</string>
+    <string name="content_download_watch_remember">Niet meer vragen</string>
+    <string name="content_download_watch_setting">Kijken tijdens downloaden</string>
+    <string name="content_download_watch_setting_description">Voor playlists die maar één stream toestaan: wat er met een download gebeurt als je iets afspeelt.</string>
+    <string name="content_download_watch_ask">Elke keer vragen</string>
+    <string name="content_download_watch_pause">Download pauzeren</string>
     <string name="content_downloads_starts_after">In de wachtrij · start na <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_downloads_speed"><xliff:g id="size">%1$s</xliff:g> MB/s</string>
     <string name="content_epg_create_profile">Maak een profiel aan om de programmagids te bekijken.</string>
     <string name="content_epg_filter_hides_all">Alle zenders worden verborgen door het huidige filter. Wijzig de sortering om de gids te zien.</string>
     <string name="content_epg_add_playlist">Voeg een afspeellijst toe om de programmagids te bekijken.</string>
     <string name="content_epg_no_channels_query">Geen gidszenders gevonden voor “<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Er zijn gidsgegevens opgeslagen, maar de zender-ID\'s komen niet overeen met de EPG-ID\'s van je zenders — deze EPG-feed hoort mogelijk bij het zenderaanbod van een andere aanbieder.</string>
+    <string name="content_epg_mismatched_ids">Er zijn gidsgegevens opgeslagen, maar de zender-ID\'s komen niet overeen met de EPG-ID\'s van je zenders. Gebruik “EPG automatisch koppelen” en koppel daarna elke zender die nog geen gids heeft met “EPG koppelen” in het menu van die zender.</string>
     <string name="content_epg_catchup_unavailable">Terugkijken is niet beschikbaar voor deze zender.</string>
     <string name="content_epg_matched_no_programmes">Gekoppeld — maar deze gidszender bevat nog geen actuele programma\'s in de EPG-feed.</string>
     <string name="content_epg_add_playlist_first">Voeg eerst een afspeellijst toe.</string>
     <string name="content_epg_no_match_data">Nog geen EPG-gegevens om mee te vergelijken.</string>
     <string name="content_epg_all_matched">Alles is al gekoppeld.</string>
     <string name="content_epg_no_match">Geen EPG-koppeling gevonden voor “<xliff:g id="channel">%1$s</xliff:g>” — probeer handmatig een zender te kiezen.</string>
-    <plurals name="content_epg_stats_channels">
-        <item quantity="one">Gids geladen: <xliff:g id="channels">%1$d</xliff:g> zender.</item>
-        <item quantity="other">Gids geladen: <xliff:g id="channels">%1$d</xliff:g> zenders.</item>
-    </plurals>
-    <plurals name="content_epg_stats_programmes">
-        <item quantity="one">De gids bevat <xliff:g id="programmes">%1$d</xliff:g> programma.</item>
-        <item quantity="other">De gids bevat <xliff:g id="programmes">%1$d</xliff:g> programma\'s.</item>
-    </plurals>
-    <string name="content_epg_stats_loaded"><xliff:g id="channels">%1$s</xliff:g> <xliff:g id="programmes">%2$s</xliff:g> <xliff:g id="catchup">%3$s</xliff:g></string>
-    <string name="content_epg_stats_no_catchup">Er zijn geen zenders beschikbaar om terug te kijken.</string>
-    <plurals name="content_epg_stats_catchup_available">
-        <item quantity="one">Terugkijken is beschikbaar voor <xliff:g id="count">%1$d</xliff:g> zender.</item>
-        <item quantity="other">Terugkijken is beschikbaar voor <xliff:g id="count">%1$d</xliff:g> zenders.</item>
-    </plurals>
     <plurals name="content_epg_auto_matched_applied">
         <item quantity="one"><xliff:g id="applied">%1$d</xliff:g> zender automatisch gekoppeld.</item>
         <item quantity="other"><xliff:g id="applied">%1$d</xliff:g> zenders automatisch gekoppeld.</item>
@@ -269,13 +247,11 @@
     <string name="content_epg_no_programme">Op dit moment is er geen programma.</string>
     <string name="content_epg_add_description">Voeg een EPG-bron (XMLTV) toe om de programmagids met programma\'s te vullen.</string>
     <string name="content_epg_guide_category">Gidscategorie</string>
-    <string name="content_epg_all_categories">Alle categorieën</string>
     <string name="content_epg_search_hint">Gidszenders zoeken…</string>
     <string name="content_epg_add">EPG toevoegen</string>
     <string name="content_epg_add_favourite">Toevoegen aan favorieten</string>
     <string name="content_epg_remove_favourite">Uit favorieten verwijderen</string>
     <string name="content_epg_jump_now">Naar nu</string>
-    <string name="content_epg_review_matches">EPG-koppelingen beoordelen</string>
     <string name="content_epg_include_logos">Gidslogo’s meenemen</string>
     <string name="content_epg_review_description">Deze zenders zijn op naam gekoppeld, maar de overeenkomst was niet overtuigend. Accepteer de juiste en sla de rest over.</string>
     <string name="content_epg_accept">Accepteren</string>
@@ -287,7 +263,6 @@
     <string name="content_epg_all">Alles</string>
     <string name="content_epg_sort_alpha">A–Z</string>
     <string name="content_epg_sort_provider">Aanbieder</string>
-    <string name="content_epg_sort_live">Live-tv</string>
     <string name="content_epg_sort_catchup">Terugkijken</string>
     <string name="content_epg_sort_favorites">Favorieten</string>
     <string name="content_epg_sort_button">Sorteren: <xliff:g id="label">%1$s</xliff:g></string>
@@ -311,11 +286,11 @@
     <string name="content_epg_offset_use_global">Gebruik globale verschuiving</string>
     <string name="content_preview_single_stream">Voorbeeld uit — je provider staat slechts één stream tegelijk toe.</string>
     <string name="content_playlist_picker_subtitle">Geldt overal en wordt onthouden</string>
+    <string name="content_playlist_marks_note">Met ‘Alle playlists’ toont elke rij het label van de playlist waar hij vandaan komt.</string>
     <string name="content_action_next_episode">Volgende aflevering</string>
     <string name="content_search_in">Zoeken in <xliff:g id="name">%1$s</xliff:g></string>
     <string name="content_live_guide_view">Gidsweergave</string>
     <string name="content_key_watch">Kijken</string>
-    <string name="content_key_schedule">Programma</string>
     <string name="content_key_options">Opties</string>
     <string name="content_live_groups">Groepen</string>
     <string name="content_menu_group_watch">Kijken</string>
@@ -361,9 +336,15 @@
     <string name="content_key_menu">Menu</string>
     <string name="content_key_enter">Openen</string>
     <string name="content_key_select">Selecteren</string>
+    <string name="content_key_unselect">Deselecteren</string>
+    <string name="content_key_page">Pagina</string>
+    <string name="content_history_overlay_hint">De zenders die je het laatst keek, nieuwste eerst</string>
     <string name="content_watched_duration"><xliff:g id="value">%1$s</xliff:g> bekeken</string>
     <string name="content_menu_group_show">Tonen</string>
     <string name="content_epg_show_empty">Zenders zonder gids</string>
+    <string name="content_epg_show_preview">Videovoorbeeld</string>
+    <string name="content_epg_view_timeline">Tijdlijn</string>
+    <string name="content_menu_group_view">Weergave</string>
     <string name="content_vod_providers">Aanbieders</string>
     <string name="content_sort_movies_title">Films sorteren</string>
     <string name="content_sort_series_title">Series sorteren</string>
@@ -374,6 +355,9 @@
     <string name="content_sort_date_added_hint">Nieuwste eerst</string>
     <string name="content_menu_group_library">Bibliotheek</string>
     <string name="content_menu_group_details">Details</string>
+    <string name="content_programme_details">Programmadetails</string>
+    <string name="content_programmes_earlier">Eerder</string>
+    <string name="content_programmes_later">Later</string>
     <string name="content_movie_details">Filmdetails</string>
     <string name="content_series_details">Seriedetails</string>
     <plurals name="content_vod_title_count">
@@ -394,4 +378,12 @@
     <string name="content_play_from_start">Vanaf het begin afspelen</string>
     <string name="content_episode_details">Afleveringsdetails</string>
     <string name="content_season_specials">Specials</string>
+    <string name="content_poster_size">Postergrootte</string>
+    <string name="content_vod_more_in">Meer in <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">TheIntroDB controleren</string>
+    <string name="theintrodb_check_found">TheIntroDB heeft tijden voor: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB kent deze titel, maar heeft er nog geen tijden voor.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB vermeldt deze titel nog niet.</string>
+    <string name="theintrodb_check_no_tmdb">Deze titel is niet aan TMDB gekoppeld, dus TheIntroDB kan niet worden gecontroleerd. ‘TMDB-naam instellen’ kan dat herstellen.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB-ID <xliff:g id="id">%1$d</xliff:g></string>
 </resources>

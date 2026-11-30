@@ -13,6 +13,7 @@
     <string name="common_ok">OK</string>
     <string name="common_on">Ein</string>
     <string name="common_off">Aus</string>
+    <string name="common_share">Teilen</string>
     <string name="common_never">Nie</string>
     <string name="common_exit">Beenden</string>
     <string name="common_resume">Fortsetzen</string>
@@ -23,9 +24,6 @@
     <string name="common_title">Titel</string>
     <string name="common_search_hint">Suchen…</string>
     <string name="common_search">Suche</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">Suche</string>
     <string name="common_nav_home">Startseite</string>
     <string name="common_nav_live_tv">Live-TV</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">Serien</string>
     <string name="common_nav_downloads">Downloads</string>
     <string name="common_nav_guide">Programmübersicht</string>
+    <string name="common_nav_guide_short">Programm</string>
     <string name="common_nav_library">Bibliothek</string>
     <string name="common_nav_more">Mehr</string>
     <string name="common_cast">Übertragen</string>
     <string name="common_nav_settings">Einstellungen</string>
     <string name="shell_no_source">Keine Quelle</string>
     <string name="shell_now_playing">Aktuelle Wiedergabe</string>
-    <string name="common_something_went_wrong">Etwas ist schiefgelaufen</string>
-    <string name="common_move_instructions">▲/▼ zum Verschieben · OK zum Speichern · Zurück zum Abbrechen</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -85,6 +82,8 @@
     <string name="sync_status_cancelled">Synchronisierung abgebrochen · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download"><xliff:g id="title">%1$s</xliff:g> wird heruntergeladen</string>
     <string name="sync_status_download_with_progress"><xliff:g id="title">%1$s</xliff:g> wird heruntergeladen · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">Download aus einer gesperrten Kategorie</string>
+    <string name="sync_status_download_locked_with_progress">Download aus einer gesperrten Kategorie · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">Live-TV</string>
     <string name="sync_phase_movies">Filme</string>
     <string name="sync_phase_series">Serien</string>
@@ -124,6 +123,7 @@
     <string name="sync_error_secure">Sichere Verbindung fehlgeschlagen — das Zertifikat des Servers ist möglicherweise ungültig.</string>
     <string name="sync_error_malformed_guide">Die Daten der Programmübersicht vom Server waren fehlerhaft. Ein Teil davon wurde möglicherweise trotzdem geladen — bitte versuchen Sie es erneut oder prüfen Sie die EPG-URL.</string>
     <string name="sync_error_guide_empty">Diese Programmübersicht ist derzeit leer. Der Anbieter hat sie möglicherweise noch nicht veröffentlicht — bitte versuchen Sie es später erneut.</string>
+    <string name="sync_error_guide_no_matching_channels">Keiner der Sender dieser Programmübersicht passt bisher zu den Sendern deiner Playlist. Öffne die Programmübersicht und nutze „EPG automatisch zuordnen“, um sie nach Namen zuzuordnen.</string>
     <string name="common_minutes">Minuten</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -179,4 +179,8 @@
     <string name="shell_now_playing_audio">Audio</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">Ignorieren</string>
+    <string name="database_migration_title">Datenbankmigration wird durchgeführt</string>
+    <string name="database_migration_body">Diese Version speichert deine Sender, Filme und Serien in einem neuen Datenbankformat. Das geschieht nur einmal und kann bei großen Playlists bis zu 2 Minuten dauern.</string>
+    <string name="database_migration_keep">Deine Playlists, Favoriten und dein Verlauf bleiben erhalten. Nichts wird neu heruntergeladen. Bitte schalte den Fernseher nicht aus und schließe die App nicht.</string>
+    <string name="database_migration_keep_mobile">Deine Playlists, Favoriten und dein Verlauf bleiben erhalten. Nichts wird neu heruntergeladen. Bitte lass die App geöffnet.</string>
 </resources>

@@ -13,6 +13,7 @@
     <string name="common_ok">ശരി</string>
     <string name="common_on">ഓൺ</string>
     <string name="common_off">ഓഫ്</string>
+    <string name="common_share">പങ്കിടുക</string>
     <string name="common_never">ഒരിക്കലും വേണ്ട</string>
     <string name="common_exit">പുറത്തുകടക്കുക</string>
     <string name="common_resume">തുടരുക</string>
@@ -23,9 +24,6 @@
     <string name="common_title">ശീർഷകം</string>
     <string name="common_search_hint">തിരയുക…</string>
     <string name="common_search">തിരയൽ</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">തിരയൽ</string>
     <string name="common_nav_home">ഹോം</string>
     <string name="common_nav_live_tv">തത്സമയ ടിവി</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">സീരീസ്</string>
     <string name="common_nav_downloads">ഡൗൺലോഡുകൾ</string>
     <string name="common_nav_guide">പരിപാടികളുടെ ഗൈഡ്</string>
+    <string name="common_nav_guide_short">ഗൈഡ്</string>
     <string name="common_nav_library">ലൈബ്രറി</string>
     <string name="common_nav_more">കൂടുതൽ</string>
     <string name="common_cast">കാസ്റ്റ് ചെയ്യുക</string>
     <string name="common_nav_settings">ക്രമീകരണങ്ങൾ</string>
     <string name="shell_no_source">ഉറവിടമില്ല</string>
     <string name="shell_now_playing">ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു</string>
-    <string name="common_something_went_wrong">എന്തോ പിശക് സംഭവിച്ചു</string>
-    <string name="common_move_instructions">നീക്കാൻ ▲/▼ · സംരക്ഷിക്കാൻ OK · റദ്ദാക്കാൻ തിരികെ</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -85,6 +82,8 @@
     <string name="sync_status_cancelled">സമന്വയിപ്പിക്കൽ റദ്ദാക്കി · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download"><xliff:g id="title">%1$s</xliff:g> ഡൗൺലോഡ് ചെയ്യുന്നു</string>
     <string name="sync_status_download_with_progress"><xliff:g id="title">%1$s</xliff:g> ഡൗൺലോഡ് ചെയ്യുന്നു · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">ലോക്ക് ചെയ്ത വിഭാഗത്തിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുന്നു</string>
+    <string name="sync_status_download_locked_with_progress">ലോക്ക് ചെയ്ത വിഭാഗത്തിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുന്നു · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">തത്സമയ ടിവി</string>
     <string name="sync_phase_movies">സിനിമകൾ</string>
     <string name="sync_phase_series">സീരീസ്</string>
@@ -124,6 +123,7 @@
     <string name="sync_error_secure">സുരക്ഷിത കണക്ഷൻ പരാജയപ്പെട്ടു — സെർവറിന്റെ സർട്ടിഫിക്കറ്റ് അസാധുവായിരിക്കാം.</string>
     <string name="sync_error_malformed_guide">സെർവറിൽ നിന്നുള്ള പരിപാടികളുടെ ഗൈഡ് ഡാറ്റ ശരിയായ ഫോർമാറ്റിലായിരുന്നില്ല. അതിലെ ചില ഭാഗങ്ങൾ ലോഡ് ആയിട്ടുണ്ടാകാം — വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ EPG URL പരിശോധിക്കുക.</string>
     <string name="sync_error_guide_empty">ഈ ഗൈഡ് ഇപ്പോൾ ശൂന്യമാണ്. ദാതാവ് ഇത് ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടുണ്ടാകില്ല — പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="sync_error_guide_no_matching_channels">ഈ ഗൈഡിലെ ഒരു ചാനലും ഇതുവരെ നിങ്ങളുടെ പ്ലേലിസ്റ്റിലെ ചാനലുകളുമായി പൊരുത്തപ്പെടുന്നില്ല. ടിവി ഗൈഡ് തുറന്ന് പേര് ഉപയോഗിച്ച് ജോടിയാക്കാൻ EPG സ്വയമേവ പൊരുത്തപ്പെടുത്തുക ഉപയോഗിക്കുക.</string>
     <string name="common_minutes">മിനിറ്റ്</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -179,4 +179,8 @@
     <string name="shell_now_playing_audio">ഓഡിയോ</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">ഒഴിവാക്കുക</string>
+    <string name="database_migration_title">ഡാറ്റാബേസ് മൈഗ്രേഷൻ നടക്കുന്നു</string>
+    <string name="database_migration_body">ഈ പതിപ്പ് നിങ്ങളുടെ ചാനലുകളും സിനിമകളും സീരീസുകളും ഒരു പുതിയ ഡാറ്റാബേസ് ഫോർമാറ്റിൽ സൂക്ഷിക്കുന്നു. ഇത് ഒരിക്കൽ മാത്രമേ നടക്കൂ, വലിയ പ്ലേലിസ്റ്റുകളിൽ 2 മിനിറ്റ് വരെ എടുത്തേക്കാം.</string>
+    <string name="database_migration_keep">നിങ്ങളുടെ പ്ലേലിസ്റ്റുകളും പ്രിയപ്പെട്ടവയും ചരിത്രവും നിലനിർത്തും. ഒന്നും വീണ്ടും ഡൗൺലോഡ് ചെയ്യില്ല. ദയവായി ടിവി ഓഫാക്കുകയോ ആപ്പ് അടയ്ക്കുകയോ ചെയ്യരുത്.</string>
+    <string name="database_migration_keep_mobile">നിങ്ങളുടെ പ്ലേലിസ്റ്റുകളും പ്രിയപ്പെട്ടവയും ചരിത്രവും നിലനിർത്തും. ഒന്നും വീണ്ടും ഡൗൺലോഡ് ചെയ്യില്ല. ദയവായി ആപ്പ് തുറന്നുവയ്ക്കുക.</string>
 </resources>

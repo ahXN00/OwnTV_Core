@@ -13,6 +13,7 @@
     <string name="common_ok">OK</string>
     <string name="common_on">Zapnuto</string>
     <string name="common_off">Vypnuto</string>
+    <string name="common_share">Sdílet</string>
     <string name="common_never">Nikdy</string>
     <string name="common_exit">Ukončit</string>
     <string name="common_resume">Pokračovat</string>
@@ -23,9 +24,6 @@
     <string name="common_title">Název</string>
     <string name="common_search_hint">Vyhledávání…</string>
     <string name="common_search">Vyhledávání</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">Vyhledávání</string>
     <string name="common_nav_home">Domů</string>
     <string name="common_nav_live_tv">Živé vysílání</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">Seriály</string>
     <string name="common_nav_downloads">Stahování</string>
     <string name="common_nav_guide">TV program</string>
+    <string name="common_nav_guide_short">Program</string>
     <string name="common_nav_library">Knihovna</string>
     <string name="common_nav_more">Více</string>
     <string name="common_cast">Odesílat</string>
     <string name="common_nav_settings">Nastavení</string>
     <string name="shell_no_source">Žádný zdroj</string>
     <string name="shell_now_playing">Právě se přehrává</string>
-    <string name="common_something_went_wrong">Něco se pokazilo</string>
-    <string name="common_move_instructions">▲/▼ pro přesun · OK pro uložení · Zpět pro zrušení</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -89,6 +86,8 @@
     <string name="sync_status_cancelled">Synchronizace zrušena · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download">Stahování <xliff:g id="title">%1$s</xliff:g></string>
     <string name="sync_status_download_with_progress">Stahování <xliff:g id="title">%1$s</xliff:g> · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">Stahování z uzamčené kategorie</string>
+    <string name="sync_status_download_locked_with_progress">Stahování z uzamčené kategorie · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">Živé vysílání</string>
     <string name="sync_phase_movies">Filmy</string>
     <string name="sync_phase_series">Seriály</string>
@@ -142,6 +141,7 @@
     <string name="sync_error_secure">Zabezpečené připojení se nezdařilo — certifikát serveru může být neplatný.</string>
     <string name="sync_error_malformed_guide">Data TV programu ze serveru neměla platný formát. Některá se přesto mohla načíst — zkuste to znovu nebo zkontrolujte EPG URL.</string>
     <string name="sync_error_guide_empty">Tento průvodce je momentálně prázdný. Poskytovatel jej možná ještě nezveřejnil — zkuste to prosím později.</string>
+    <string name="sync_error_guide_no_matching_channels">Žádný z kanálů tohoto průvodce zatím neodpovídá kanálům vašeho playlistu. Otevřete TV program a použijte Automaticky spárovat EPG, aby se spárovaly podle názvu.</string>
     <string name="common_minutes">Minuty</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -209,4 +209,8 @@
     <string name="shell_now_playing_audio">Zvuk</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">Zavřít</string>
+    <string name="database_migration_title">Probíhá migrace databáze</string>
+    <string name="database_migration_body">Tato verze ukládá vaše kanály, filmy a seriály v novém formátu databáze. Proběhne to jen jednou a u velkých playlistů to může trvat až 2 minuty.</string>
+    <string name="database_migration_keep">Vaše playlisty, oblíbené a historie zůstanou zachovány. Nic se znovu nestahuje. Nevypínejte prosím televizor ani nezavírejte aplikaci.</string>
+    <string name="database_migration_keep_mobile">Vaše playlisty, oblíbené a historie zůstanou zachovány. Nic se znovu nestahuje. Nechte prosím aplikaci otevřenou.</string>
 </resources>

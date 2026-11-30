@@ -18,9 +18,7 @@
     <string name="settings_movies_keep_watching_description">عرض بطاقات استئناف الأفلام في الصف البارز.</string>
     <string name="settings_series_keep_watching">المسلسلات في متابعة المشاهدة</string>
     <string name="settings_series_keep_watching_description">عرض بطاقات استئناف الحلقات في الصف البارز.</string>
-    <!-- Translators: Toggle label for playing the highlighted Home item's video in the hero row. -->
     <string name="settings_hero_preview">تشغيل الفيديو في الصف البارز</string>
-    <!-- Translators: Description of the hero-row video preview toggle. -->
     <string name="settings_hero_preview_description">تشغيل معاينة فيديو العنصر المحدّد بعد لحظة. أوقفه لتوفير الطاقة والذاكرة أثناء تصفّح الشاشة الرئيسية.</string>
     <string name="settings_android_tv_home">الشاشة الرئيسية لـ Android TV</string>
     <string name="settings_android_tv_home_description">عرض متابعة المشاهدة والقنوات المباشرة الحديثة على الشاشة الرئيسية للتلفزيون.</string>
@@ -30,11 +28,8 @@
     <string name="settings_done_check">تم ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">مخفي</string>
-    <string name="settings_nav_dynamic_description">ديناميكي — تتكيف الأيقونات مع ما توفره قائمة التشغيل النشطة. تظهر الشاشة الرئيسية والإعدادات دائمًا.</string>
-    <string name="settings_nav_static_description">ثابت — اختر يدويًا الأيقونات التي تظهر أدناه.</string>
     <string name="settings_static">ثابت</string>
     <string name="settings_dynamic">ديناميكي</string>
-    <string name="settings_http_proxy">وكيل HTTP</string>
     <string name="settings_use_proxy">استخدام الوكيل</string>
     <string name="settings_proxy_description">إرسال كل حركة بيانات OwnTV والتشغيل عبر وكيل HTTP.</string>
     <string name="settings_host">المضيف</string>
@@ -75,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">ضغطة مطوّلة</string>
     <string name="settings_remote_shortcuts_unknown_button">زر جهاز التحكم %1$d</string>
     <string name="settings_remote_shortcuts_help">• افتراضيًا، تتنقل أزرار CH+/CH− والترجيع/التقديم السريع في القوائم، ويؤدي الضغط المطوّل إلى أول عنصر أو آخره.\n• يمكن تعيين الضغط القصير والمطوّل بشكل منفصل.\n• يظل الانتقال إلى الأخير معطّلًا في قوائم «الكل» الكبيرة جدًا.\n• يؤدي الضغط المطوّل على رجوع دائمًا إلى التركيز على قيد التشغيل ولا يمكن تغييره.\n• تشمل الأزرار القابلة للتعيين عادةً الأحمر/الأخضر/الأصفر/الأزرق والأرقام وCH+/CH− والترجيع/التقديم السريع.\n• تظل أزرار الرجوع والاتجاهات وموافق والصوت والرئيسية والطاقة محمية.\n• تعمل اختصارات الأرقام أثناء التصفح؛ وفي ملء الشاشة تكون أولوية إدخال رقم القناة.</string>
+    <string name="settings_player_buttons">أزرار المشغّل</string>
+    <string name="settings_player_hold_ok">الضغط المطوّل على OK في المشغّل</string>
+    <string name="settings_player_hold_ok_description">ما يفتحه الضغط المطوّل على OK أثناء إخفاء عناصر التحكم</string>
+    <string name="settings_help_player_hold_ok">اضغط مطوّلًا على OK في مشغّل البث المباشر بملء الشاشة مع إخفاء عناصر التحكم لفتح قائمة القنوات أو دليل البرامج أو معلومات البرنامج. معطّل يُبقي OK كما كان. ما دام هذا مفعّلًا، يعمل الضغط القصير على OK عند رفع الإصبع. تحتفظ الأفلام والحلقات بزر OK المعتاد.</string>
+    <string name="settings_player_short_ok">OK أثناء إخفاء عناصر التحكم</string>
+    <string name="settings_player_short_ok_description">ما يفعله الضغط القصير على OK في المشغّل بملء الشاشة</string>
+    <string name="settings_help_player_short_ok">الضغط القصير على OK في المشغّل بملء الشاشة يُظهر عناصر التحكم. اختر قائمة القنوات أو الدليل لفتحه بدلًا من ذلك على القنوات المباشرة؛ وأي زر آخر لا يستخدمه المشغّل يظل يُظهر عناصر التحكم. تُظهر الأفلام والحلقات عناصر التحكم دائمًا.</string>
+    <string name="settings_player_swap_channel_keys">تبديل القناة للأعلى/للأسفل</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ وزر الأعلى ينتقلان إلى القناة السابقة</string>
+    <string name="settings_help_player_swap_channel_keys">عادةً ينتقل CH+ وزر الأعلى إلى القناة التالية، وCH− وزر الأسفل إلى السابقة. فعّل هذا لتبديلهما أثناء المشاهدة، بملء الشاشة وفي المشغّل المصغّر. لا تتأثر قوائم التصفح.</string>
+    <string name="settings_player_number_keys_tune">أزرار الأرقام تغيّر القناة</string>
+    <string name="settings_player_number_keys_tune_description">اكتب رقم قناة في مشغّل البث المباشر</string>
+    <string name="settings_help_player_number_keys_tune">اكتب رقم قناة من جهاز التحكم في مشغّل البث المباشر بملء الشاشة للانتقال إلى تلك القناة. عطّل هذا لترك أزرار الأرقام لاختصارات جهاز التحكم. تتطلب كتابة الرقم أيضًا تفعيل أرقام القنوات في إعدادات البث التلفزيوني المباشر.</string>
+    <string name="settings_player_dpad_up_down">أعلى/أسفل في لوحة الاتجاهات</string>
+    <string name="settings_player_dpad_up_down_description">ما يفعله زرّا أعلى وأسفل في مشغّل البث المباشر</string>
+    <string name="settings_help_player_dpad_up_down">في مشغّل البث المباشر بملء الشاشة، يغيّر زرّا أعلى وأسفل القناة. اختر عناصر التحكم والمشاهدة مؤخرًا ليُظهر زر أسفل عناصر التحكم ويفتح زر أعلى القنوات التي شاهدتها مؤخرًا، أو معطّل كي لا يفعل الزرّان شيئًا. يغيّر CH+ وCH− القناة دائمًا.</string>
+    <string name="settings_player_dpad_zap">تغيير القناة</string>
+    <string name="settings_player_dpad_controls_history">عناصر التحكم والمشاهدة مؤخرًا</string>
+    <string name="settings_player_ok_channel_list">قائمة القنوات</string>
+    <string name="settings_player_ok_guide">الدليل</string>
+    <string name="settings_player_ok_programme_info">معلومات البرنامج</string>
+    <string name="settings_player_ok_show_controls">إظهار عناصر التحكم</string>
     <string name="settings_remote_button_channel_up">القناة +</string>
     <string name="settings_remote_button_channel_down">القناة −</string>
     <string name="settings_remote_button_rewind">ترجيع</string>
@@ -96,14 +113,14 @@
     <string name="settings_remote_action_page_last">التنقل نحو العناصر الأخيرة</string>
     <string name="settings_remote_action_jump_first">الانتقال إلى أول عنصر</string>
     <string name="settings_remote_action_jump_last">الانتقال إلى آخر عنصر</string>
+    <string name="settings_remote_action_toggle_favorite">إضافة إلى المفضّلة أو إزالتها</string>
+    <string name="settings_remote_action_record_or_download">تسجيل أو تنزيل</string>
     <string name="settings_large_skips_warning">قد تتجاوز قيم التخطي الكبيرة القوائم القصيرة وقد تبدو الحركة متقطعة على أجهزة التلفزيون منخفضة الإمكانات.</string>
     <string name="settings_weather">الطقس</string>
     <string name="settings_show_weather">عرض الطقس</string>
     <string name="settings_show_weather_description">عرض حالة الطقس الحالية في الشريط العلوي.</string>
     <string name="settings_custom_location">موقع مخصص</string>
     <string name="settings_custom_location_description">تجاوز المدينة المستخدمة للطقس. اترك الحقل فارغًا للكشف التلقائي، أو أدخل مدينة (مثل لندن) أو \"lat,lon\" (مثل 51.5,-0.12). يفيد ذلك عند استخدام VPN، حيث قد يحدد الكشف التلقائي مدينة الخادم.</string>
-    <string name="settings_use_device_location">استخدام موقع هذا الجهاز</string>
-    <string name="settings_use_device_location_description">يتبع الطقس مكان الهاتف. أوقف التشغيل لإدخال مدينة بنفسك.</string>
     <string name="settings_temperature_unit">وحدة درجة الحرارة</string>
     <string name="settings_temperature_description">عرض درجة الحرارة بالدرجة المئوية أو الفهرنهايت.</string>
     <string name="settings_auto">تلقائي</string>
@@ -123,6 +140,7 @@
     <string name="settings_allowance_minute">الدقيقة</string>
     <string name="settings_allowance_hour">الساعة</string>
     <string name="settings_allowance_day">اليوم</string>
+    <string name="settings_allowance_unlimited">بلا حد يومي</string>
     <plurals name="settings_allowance_value">
         <item quantity="zero"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> متبقٍ</item>
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> متبقٍ</item>
@@ -169,10 +187,9 @@
     <string name="settings_quick_live_preview">المعاينة المباشرة</string>
     <string name="settings_quick_preview_sound">صوت المعاينة</string>
     <string name="settings_quick_channel_numbers">أرقام القنوات</string>
-    <string name="settings_quick_hdr">HDR (mpv فقط)</string>
+    <string name="settings_quick_prefer_sdr">تفضيل SDR</string>
     <string name="settings_quick_autoplay">التشغيل التلقائي</string>
     <string name="settings_quick_check_update">التحقق من وجود تحديث</string>
-    <string name="settings_search_hint">بحث في الإعدادات…</string>
     <string name="settings_language">اللغة</string>
     <string name="settings_language_description">لغة عرض التطبيق</string>
     <string name="settings_language_system_default">الإعداد الافتراضي للنظام</string>
@@ -187,15 +204,12 @@
     <string name="settings_epg_sources_nav_description">إضافة موجزات دليل XMLTV إلى دليل البرامج</string>
     <string name="settings_customize">تخصيص الفئات والعناصر</string>
     <string name="settings_customize_nav_description">إخفاء العناصر وإظهارها وإعادة تسمية الفئات وترتيبها</string>
-    <string name="settings_sidebar_description_root">تكييف الأيقونات الجانبية تلقائيًا مع قائمة التشغيل أو إخفاء أيقونات محددة</string>
     <string name="settings_ch_paging">اختصارات جهاز التحكم</string>
     <string name="settings_ch_paging_description">عيّن أزرار جهاز التحكم الإضافية لإجراءات التنقل والتشغيل والتصفح. تظل أزرار التنقل الأساسية محمية.</string>
-    <!-- Translators: Settings navigation label for the long-press content menus. -->
     <string name="settings_content_menus_title">قوائم الضغط المطوّل</string>
-    <!-- Translators: Description of the long-press content menus settings. -->
-    <string name="settings_content_menus_description">أعد ترتيب الإجراءات في قوائم القنوات والأفلام والمسلسلات والحلقات</string>
-    <!-- Translators: Hint shown above the list when arranging a long-press menu. -->
-    <string name="settings_content_menus_hint">اضغط مطوّلًا على «موافق» فوق إجراء لالتقاطه، ثم استخدم الأعلى والأسفل لتحريكه. اضغط «موافق» مرة أخرى لإفلاته.</string>
+    <string name="settings_content_menus_description">أعد ترتيب الإجراءات أو أخفها في قوائم القنوات والأفلام والمسلسلات والحلقات</string>
+    <string name="settings_content_menus_hint">اضغط «موافق» على إجراء لإظهاره أو إخفائه. اضغط مطوّلًا على «موافق» لالتقاطه، ثم استخدم الأعلى والأسفل لتحريكه، واضغط «موافق» مرة أخرى لإفلاته.</string>
+    <string name="settings_content_menus_note">تظهر بعض الإجراءات فقط حيث تنطبق.</string>
     <string name="settings_browsing_lists">التصفح والقوائم</string>
     <string name="settings_browsing_description">تذكّر آخر فئة وآخر عنصر في البث التلفزيوني المباشر والأفلام والمسلسلات</string>
     <string name="settings_home_root">الشاشة الرئيسية</string>
@@ -203,7 +217,6 @@
     <string name="settings_metadata_root_description">الملصقات والملخصات وطاقم التمثيل والتقييمات للأفلام والمسلسلات</string>
     <string name="settings_download_folder">مجلد التنزيل</string>
     <string name="settings_backup_restore">النسخ الاحتياطي والاستعادة</string>
-    <string name="settings_backup_restore_description">تصدير الملفات الشخصية والمصادر أو استعادتها</string>
     <string name="settings_clear_history">مسح سجل المشاهدة</string>
     <string name="settings_appearance_group">المظهر</string>
     <string name="settings_theme">السمة</string>
@@ -219,25 +232,26 @@
     <string name="settings_focus_width_thick">سميك</string>
     <string name="settings_focus_width_extra">سميك جدًا</string>
     <string name="settings_focus_highlight_sample">محدَّد</string>
-    <string name="settings_glass_effect">التأثير الزجاجي</string>
-    <string name="settings_glass_description">لوحات شفافة ضبابية وصورة خلفية ومستوى الشفافية</string>
     <string name="settings_ui_zoom">تكبير الواجهة</string>
     <string name="settings_ui_zoom_description">تغيير حجم الواجهة بالكامل</string>
     <string name="settings_animations">الحركات</string>
     <string name="settings_animations_description">تشغيل حركة الواجهة أو إيقافها — يبدو الأداء أسرع عند إيقافها على أجهزة التلفزيون منخفضة الإمكانات</string>
-    <string name="settings_animations_description_mobile">تشغيل حركة الواجهة أو إيقافها — يبدو الأداء أسرع عند إيقافها على الهواتف والأجهزة اللوحية الأقدم</string>
     <string name="settings_weather_description_root">شريحة الطقس في الشريط العلوي: إظهارها أو إخفاؤها وتحديد موقع مخصص والاختيار بين الدرجة المئوية والفهرنهايت.</string>
     <string name="settings_playback_group">التشغيل</string>
     <string name="settings_live_preview_description">تشغيل قناة تلقائيًا عند وضع التركيز عليها</string>
     <string name="settings_preview_audio">صوت المعاينة</string>
     <string name="settings_preview_audio_description">تشغيل الصوت في المعاينة المباشرة</string>
+    <string name="settings_preview_on_ok">زر OK يعرض المعاينة أولًا</string>
+    <string name="settings_preview_on_ok_description">يشغّل OK القناة في المعاينة، وOK مرة أخرى يفتحها بملء الشاشة</string>
     <string name="settings_mini_player_root">المشغّل المصغّر</string>
     <string name="settings_mini_player_root_description">حجم المشغّل المصغّر المُرسى وموضعه</string>
-    <string name="settings_hdr_description">استخدام خرج HDR عندما يدعمه الفيديو والتلفزيون. لـ mpv فقط: لا يدعم محرّك ExoPlayer هذا الإعداد ويمرّر HDR الخاص بالبث كما هو دائمًا.</string>
-    <string name="settings_hdr_description_mobile">استخدام خرج HDR عندما يدعمه الفيديو والشاشة. لـ mpv فقط: لا يدعم محرّك ExoPlayer هذا الإعداد ويمرّر HDR الخاص بالبث كما هو دائمًا.</string>
-    <string name="settings_auto_frame_rate">معدل الإطارات التلقائي</string>
-    <string name="settings_auto_frame_rate_description">مطابقة معدل تحديث التلفزيون مع الفيديو (24/25/50/60 إطارًا في الثانية) في وضع ملء الشاشة، للبث التلفزيوني المباشر والفيديو حسب الطلب، واستعادته عند الخروج. عطّل هذا الخيار إذا كان التلفزيون أو جهاز الاستقبال يعيد مصافحة HDMI بصورة مزعجة عند كل تغيير للقناة.</string>
-    <string name="settings_auto_frame_rate_description_mobile">مطابقة معدل تحديث الشاشة مع الفيديو (24/25/50/60 إطارًا في الثانية) في وضع ملء الشاشة، للبث التلفزيوني المباشر والفيديو حسب الطلب، واستعادته عند الخروج. عطّل هذا الخيار إذا كانت الشاشة تومض أو تسودّ عند بدء تشغيل الفيديو.</string>
+    <string name="settings_pip_on_leave">صورة داخل صورة عند مغادرة التطبيق</string>
+    <string name="settings_pip_on_leave_description">يستمر تشغيل الفيديو في نافذة صغيرة عند الضغط على الرئيسية</string>
+    <string name="settings_prefer_sdr_description">عندما يوفّر البث صورة SDR وصورة HDR معًا، تُشغَّل صورة SDR: للتلفاز الذي تبدو فيه صورة HDR باهتة أو داكنة جدًا. البث الذي يوفّر HDR فقط يبقى HDR. مع ExoPlayer فقط.</string>
+    <string name="settings_auto_frame_rate_films">معدل الإطارات التلقائي للأفلام والمسلسلات</string>
+    <string name="settings_auto_frame_rate_films_description">مطابقة معدل تحديث التلفزيون مع الفيلم أو الحلقة (24/25/50/60 إطارًا في الثانية) في وضع ملء الشاشة، واستعادته عند الخروج.</string>
+    <string name="settings_auto_frame_rate_live">معدل الإطارات التلقائي للبث التلفزيوني المباشر</string>
+    <string name="settings_auto_frame_rate_live_description">مطابقة معدل تحديث التلفزيون مع القناة (25/50/60 إطارًا في الثانية) في وضع ملء الشاشة، واستعادته عند الخروج. عطّل هذا الخيار إذا كان التلفزيون أو جهاز الاستقبال يعيد مصافحة HDMI بصورة مزعجة عند كل تغيير للقناة.</string>
     <string name="settings_afr_pause">إيقاف مؤقت أثناء تبديل الشاشة</string>
     <string name="settings_afr_pause_description">للأفلام فقط. عندما يحتاج التلفاز إلى إعادة المزامنة مع وضع شاشة جديد، ينتظر الفيلم هذه المدة حتى لا تضيع بدايته في الشاشة السوداء. التبديل السلس لا يوقف التشغيل أبدًا.</string>
     <string name="settings_afr_resolution">مطابقة الدقة</string>
@@ -246,7 +260,10 @@
     <string name="settings_surround_description_mobile">فك ترميز Dolby/DTS إلى صوت محيطي (5.1/7.1) لجهاز استقبال حقيقي يدعم 5.1/7.1 متصل بهذا الجهاز. اتركه متوقفًا للسماعة المدمجة أو سماعات الرأس أو مكبّر صوت استريو — قد يتأخر الصوت متعدد القنوات عن الفيديو. إذا انحرفت المزامنة، فاضبط قليلًا قائمة الصوت في المشغّل ← مزامنة A/V.</string>
     <string name="settings_audio_passthrough">تمرير Dolby وDTS</string>
     <string name="settings_audio_passthrough_description">تشغيل: يُرسَل Dolby وDTS دون فك ترميز إلى التلفزيون أو مكبر الصوت الشريطي أو جهاز الاستقبال عندما يفيد بأنه يستطيع تشغيلهما (ExoPlayer). إيقاف: يفك التطبيق ترميزهما، ويظل الصوت محيطيًا حيث يسمح الصوت المحيطي. يفك mpv الترميز دائمًا. لا يُستخدم أثناء تشغيل الوضع الليلي أو موازنة مستوى الصوت.</string>
-    <string name="settings_audio_passthrough_description_mobile">تشغيل: يُرسَل Dolby وDTS دون فك ترميز إلى تلفزيون أو جهاز استقبال متصل عندما يفيد بأنه يستطيع تشغيلهما (ExoPlayer). إيقاف: يفك التطبيق ترميزهما، ويظل الصوت محيطيًا حيث يسمح الصوت المحيطي. يفك mpv الترميز دائمًا. لا يُستخدم أثناء تشغيل الوضع الليلي أو موازنة مستوى الصوت.</string>
+    <string name="settings_ffmpeg_audio">صوت FFmpeg لمشغّل ExoPlayer</string>
+    <string name="settings_ffmpeg_audio_description">تشغيل: يمكن لـ ExoPlayer أيضًا فك ترميز الصوت الذي لا يملك الجهاز وحدة فك ترميز له، مثل DTS أو TrueHD أو MP2. تبقى الأولوية لوحدات فك الترميز الخاصة بالجهاز. إيقاف: يستخدم ExoPlayer وحدات فك ترميز الجهاز فقط. يفك mpv الترميز دائمًا باستخدام FFmpeg. يؤدي تغيير هذا الإعداد إلى إعادة تشغيل OwnTV.</string>
+    <string name="settings_line_ffmpeg_audio">للصوت الذي لا يستطيع الجهاز فك ترميزه</string>
+    <string name="settings_ffmpeg_audio_restart_message">تتغير وحدة فك ترميز الصوت بعد إعادة تشغيل OwnTV.</string>
     <string name="settings_night_mode">الوضع الليلي</string>
     <string name="settings_night_mode_description">يخفض المشاهد الصاخبة ويرفع الحوار الهادئ، للمشاهدة بصوت منخفض.</string>
     <string name="settings_volume_leveling">موازنة مستوى الصوت</string>
@@ -257,7 +274,6 @@
     <string name="settings_mobile_data_quality_description">على اتصال محدود البيانات، يشغّل هذه الجودة كحد أقصى. إيقاف: كما في Wi-Fi.</string>
     <string name="settings_tunneled_playback">التشغيل النفقي (تجريبي)</string>
     <string name="settings_tunneled_playback_description">البث المباشر على ExoPlayer: تُبقي أجهزة التلفزيون نفسها الصورة والصوت متزامنين، مع عبء أقل على المعالج. يعمل على بعض أجهزة التلفزيون فقط، ويوقف نفسه إذا فشلت قناة معه. لا يمكن ضبط مزامنة الصوت أثناء تشغيله.</string>
-    <string name="settings_tunneled_playback_description_mobile">البث المباشر على ExoPlayer: تُبقي مكونات الجهاز نفسه الصورة والصوت متزامنين، مع عبء أقل على المعالج. يعمل على بعض الأجهزة فقط، ويوقف نفسه إذا فشلت قناة معه. لا يمكن ضبط مزامنة الصوت أثناء تشغيله.</string>
     <string name="settings_tunneled_playback_failed">أُوقف بعد فشل قناة معه على هذا الجهاز.</string>
     <string name="settings_autoplay_next">تشغيل الحلقة التالية تلقائيًا</string>
     <string name="settings_autoplay_next_description">عند انتهاء حلقة، شغّل الحلقة التالية تلقائيًا — وانتقل إلى الموسم التالي. كما تتابع مشاهدة البث الفائت إلى البرنامج التالي.</string>
@@ -272,13 +288,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">لا تتوفر قنوات لمشاهدة البث الفائت في قائمة التشغيل هذه</string>
     <string name="settings_device">الجهاز</string>
-    <string name="settings_video_player">إعدادات مشغّل الفيديو</string>
-    <string name="settings_video_player_description">وحدة فك الترميز والترجمة والمزامنة</string>
     <string name="settings_playback_error_log">سجل الأخطاء</string>
     <string name="settings_playback_speed">سرعة التشغيل</string>
     <string name="settings_player_zoom">تكبير المشغّل</string>
-    <string name="settings_playback_error_description">الأعطال وحالات فشل التشغيل — تفاصيل لقراءتها أو الإبلاغ عنها</string>
-    <string name="settings_network_group">الشبكة</string>
     <string name="settings_app_group">التطبيق</string>
     <string name="settings_app_startup">بدء تشغيل التطبيق</string>
     <string name="settings_app_startup_description">ما يفتحه OwnTV عند بدء تشغيله</string>
@@ -286,13 +298,20 @@
     <string name="settings_check_updates_description">الحصول على أحدث إصدار من GitHub Releases</string>
     <string name="settings_update_startup">التحقق من التحديثات عند بدء التشغيل</string>
     <string name="settings_update_startup_description">البحث عن إصدار جديد عند فتح التطبيق</string>
+    <string name="settings_auto_start_boot">التشغيل التلقائي عند الإقلاع</string>
+    <string name="settings_auto_start_boot_description">فتح OwnTV عند تشغيل التلفزيون</string>
+    <string name="settings_auto_start_wake">التشغيل التلقائي عند الاستيقاظ</string>
+    <string name="settings_auto_start_wake_description">فتح OwnTV عندما يستيقظ التلفزيون من السكون</string>
+    <string name="settings_auto_start_needs_overlay">يتطلب “الظهور فوق التطبيقات الأخرى”</string>
     <string name="settings_about">حول</string>
-    <string name="settings_about_description">الإصدار والترخيص ومعلومات المشروع</string>
     <string name="settings_live_latency">زمن استجابة البث المباشر</string>
     <string name="settings_no_settings_match">لا توجد إعدادات تطابق “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="settings_search_empty_hint">اكتب اسم الإعداد</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">الشاشة الرئيسية</string>
     <string name="settings_startup_last_channel">آخر قناة</string>
+    <string name="settings_startup_last_channel_guide">آخر قناة · دليل البرامج</string>
+    <string name="settings_startup_last_channel_live">آخر قناة · البث التلفزيوني المباشر</string>
     <string name="settings_startup_favorites">البث المباشر · المفضّلة</string>
     <string name="settings_startup_specific_channel">قناة محددة</string>
     <string name="settings_startup_channel_unavailable">قناة بدء التشغيل غير متاحة. تم فتح الصفحة الرئيسية.</string>
@@ -309,11 +328,8 @@
     <string name="settings_color_picker">أداة اختيار اللون</string>
     <string name="settings_use_color">استخدام هذا اللون</string>
     <string name="settings_about_version">الإصدار <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="settings_about_description_full_mobile">مشغّل IPTV خاص بك لـ Android — تطبيق مجاني ومفتوح المصدر مخصص للتشغيل فقط. لا يوفر أي قنوات أو محتوى؛ بل تستخدم فيه مصادرك الخاصة المتاحة لك قانونيًا.</string>
-    <string name="settings_about_license">© 2026 OwnTV · ترخيص GPLv3</string>
     <string name="settings_join_telegram">انضم إلينا على Telegram</string>
     <string name="settings_telegram_qr">رمز QR لمجموعة Telegram</string>
-    <string name="settings_telegram_scan">امسح رمز QR للانضمام من هاتفك، أو افتح الرابط أعلاه.</string>
     <string name="settings_contributions">نرحب بالمساهمات وتقارير الأخطاء والنجوم على GitHub.</string>
     <string name="settings_playback_error_description_full">آخر عُطل وأحدث حالات فشل التشغيل (الأحدث أولًا). أرفق هذه التفاصيل عند الإبلاغ عن مشكلة.</string>
     <string name="settings_loading">جارٍ التحميل…</string>
@@ -321,15 +337,8 @@
     <string name="settings_live">البث المباشر</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">مسح السجل</string>
-    <string name="settings_browsing_title">التصفح والقوائم</string>
     <string name="settings_browsing_description_full">الموضع الذي يعود إليه البث التلفزيوني المباشر والأفلام والمسلسلات عند الرجوع.</string>
-    <string name="settings_glass_surfaces">الأسطح الزجاجية</string>
-    <string name="settings_glass_surfaces_description">اختر أجزاء التطبيق التي تظهر بشكل زجاجي. يؤدي إيقاف كل الأسطح إلى إيقاف التأثير الزجاجي.</string>
-    <string name="settings_all_surfaces_on">كل الأسطح: مفعّلة</string>
-    <string name="settings_all_surfaces_off">كل الأسطح: متوقفة</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>: <xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">مقدار ما يظهر عبر اللوحات (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). تؤدي القيمة الأعلى إلى مظهر أكثر تعتيمًا.</string>
-    <string name="settings_catchup_description">كيفية إرسال الطوابع الزمنية لمشاهدة البث الفائت. استخدم المنطقة الزمنية لجهازك، أو عيّن الإزاحة التي يتوقعها خادم المزوّد.</string>
+    <string name="settings_catchup_timezone_description">كيفية إرسال الطوابع الزمنية لمشاهدة البث الفائت. يستخدم الوضع التلقائي المنطقة الزمنية التي يعلنها خادم المزوّد، أو منطقة جهازك إن لم يعلن عن أي منطقة. يمكنك أيضًا اختيار الجهاز، أو تعيين الإزاحة بنفسك.</string>
     <string name="settings_manual">يدوي</string>
     <string name="settings_theme_dark">داكنة</string>
     <string name="settings_theme_light">فاتحة</string>
@@ -352,34 +361,16 @@
     <string name="settings_group_summary_appearance">السمة واللون المميز والزجاج والحركة وحجم النص</string>
     <string name="settings_group_summary_layout">الشريط الجانبي واللوحات والقوائم وشاشة البداية</string>
     <string name="settings_group_summary_content_metadata">التسمية والصور وخدمات الترجمة</string>
-    <string name="settings_group_summary_playback">مشغّل الفيديو وسجل أخطائه</string>
-    <!-- Translators: Video player settings: name of the section holding volume, audio language and surround settings. -->
     <string name="settings_vp_section_sound">الصوت</string>
-    <!-- Translators: Video player settings: one-line summary under the "Subtitles" section name. -->
-    <string name="settings_vp_section_subtitles_summary">الحجم، اللون، الموضع</string>
-    <!-- Translators: Video player settings: one-line summary under the "Diagnostics" section name. -->
-    <string name="settings_vp_section_diagnostics_summary">سجلات مفصّلة للمشغّل</string>
     <string name="settings_vp_cat_player">المشغّل</string>
-    <string name="settings_vp_cat_player_summary">أي مشغّل، لكل قائمة، التطبيقات الخارجية</string>
     <string name="settings_vp_cat_picture">الصورة</string>
-    <string name="settings_vp_cat_picture_summary">فك الترميز، HDR، الجودة، التكبير</string>
     <string name="settings_vp_cat_frame_rate">معدل الإطارات</string>
     <string name="settings_vp_cat_frame_rate_summary">مطابقة الشاشة مع الفيديو</string>
     <string name="settings_vp_cat_streaming">البث</string>
-    <string name="settings_vp_cat_streaming_summary">التخزين المؤقت، المهلة، إعادة الاتصال</string>
-    <string name="settings_vp_cat_live_summary">أرقام القنوات، الإيقاف المؤقت والترجيع</string>
     <string name="settings_vp_cat_live_tuning">ضبط البث المباشر</string>
-    <string name="settings_vp_cat_live_tuning_summary">زمن التأخير، التخزين المسبق، وقت البدء</string>
-    <string name="settings_vp_cat_controls">التحكم</string>
-    <string name="settings_vp_cat_controls_summary">خطوات التخطي والترجيع</string>
     <string name="settings_vp_cat_multiview">العرض المتعدد والمشغّل المصغّر</string>
     <string name="settings_vp_cat_multiview_summary_mobile">عدة قنوات مباشرة في وقت واحد</string>
-    <string name="settings_vp_cat_sound_summary">الصوت، المحيطي، الوضع الليلي، المزامنة</string>
     <string name="settings_vp_cat_languages">اللغات والترجمات</string>
-    <string name="settings_vp_cat_languages_summary">لغة الصوت والترجمة، نمط الترجمة</string>
-    <string name="settings_vp_cat_resume">الاستئناف والتشغيل التلقائي</string>
-    <string name="settings_vp_cat_resume_summary">من أين تبدأ، الحلقة التالية</string>
-    <string name="settings_group_summary_network">الوكيل وDNS لاتصالات البث</string>
     <string name="settings_group_summary_app">اللغة وبدء التشغيل والتحديثات ومعلومات التطبيق</string>
     <string name="settings_group_quick">سريع</string>
     <string name="settings_group_summary_quick">المفاتيح التي تستخدمها أكثر</string>
@@ -391,7 +382,6 @@
     <string name="settings_search_keywords_epg">XMLTV دليل موجز برنامج</string>
     <string name="settings_search_keywords_logos">قناة شعار أيقونة XMLTV دليل picon قائمة تشغيل</string>
     <string name="settings_search_keywords_customize">إخفاء إظهار إعادة تسمية إعادة ترتيب فئات</string>
-    <string name="settings_search_keywords_sidebar">شريط جانبي أيقونات ديناميكي ثابت إخفاء إظهار تكييف قائمة تشغيل</string>
     <string name="settings_search_keywords_ch">قناة أعلى أسفل تخطي صفحة قائمة فئة قناة</string>
     <string name="settings_search_keywords_browsing">تذكّر موضع تمرير فئة آخر عنصر مباشر أفلام مسلسلات إعادة ضبط أعلى</string>
     <string name="settings_search_keywords_home">صفوف بارز إعادة ترتيب تصفية</string>
@@ -408,7 +398,7 @@
     <string name="settings_search_keywords_audio">مستوى الصوت عالٍ منخفض مزامنة الشفاه تأخير مسار الصوت اللغة</string>
     <string name="settings_search_keywords_channel_numbers">قناة رقم ضبط مباشر كتابة أرقام لوحة أرقام رقمي تبديل lcn</string>
     <string name="settings_search_keywords_mini">إرساء pip مشغّل مصغّر حجم موضع مقياس نسبة زاوية نقل</string>
-    <string name="settings_search_keywords_hdr">نطاق ديناميكي عالٍ خرج</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr نطاق ديناميكي قياسي صورة باهتة داكنة</string>
     <string name="settings_search_keywords_afr">afr تحديث معدل هرتز تقطع 24fps 25fps 50hz 60hz وضع عرض مطابقة</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 جهاز استقبال صوت</string>
     <string name="settings_search_keywords_autoplay">تشغيل تلقائي مسلسل موسم</string>
@@ -422,6 +412,7 @@
     <string name="settings_search_keywords_startup">تشغيل فتح واجهة بدء</string>
     <string name="settings_search_keywords_updates">GitHub إصدار تحديث</string>
     <string name="settings_search_keywords_update_auto">تلقائي تحديث إصدار جديد</string>
+    <string name="settings_search_keywords_auto_start">إقلاع تشغيل استيقاظ سكون استعداد تلقائي فتح</string>
     <string name="settings_language_default">الافتراضية (الإنجليزية)</string>
     <string name="settings_language_device">لغة الجهاز</string>
     <string name="settings_language_arabic">العربية</string>
@@ -467,7 +458,8 @@
     <string name="settings_language_vietnamese">الفيتنامية</string>
     <string name="settings_hardware_decoding">فك الترميز بالأجهزة</string>
     <string name="settings_hardware_decoding_description">استخدام وحدة فك الترميز بالأجهزة في التلفزيون. عطّل هذا الخيار إذا تقطعت بعض عمليات البث أو ظهرت بها عيوب مرئية.</string>
-    <string name="settings_hardware_decoding_description_mobile">استخدام وحدة فك الترميز بالأجهزة في الجهاز. عطّل هذا الخيار إذا تقطعت بعض عمليات البث أو ظهرت بها عيوب مرئية.</string>
+    <string name="settings_software_decode_above_1080p">فك الترميز البرمجي فوق 1080p</string>
+    <string name="settings_software_decode_above_1080p_description">تشغيل فيديو 4K وغيره من الفيديو الأعلى من 1080p برمجيًا عندما تكون وحدة فك الترميز بالأجهزة في التلفزيون معطّلة أو تفشل. يحتاج إلى معالج سريع، إذ يتقطع التشغيل على معظم أجهزة التلفزيون.</string>
     <string name="settings_movies_series_player">مشغّل الأفلام والمسلسلات</string>
     <string name="settings_live_tv_player">مشغّل البث المباشر</string>
     <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>، ثم <xliff:g id="second">%2$s</xliff:g></string>
@@ -477,37 +469,21 @@
     <string name="settings_external_player">مشغّل خارجي</string>
     <string name="settings_default_zoom">التكبير الافتراضي</string>
     <string name="settings_default_zoom_description">نسبة العرض إلى الارتفاع/التكبير المطبّقة عند بدء التشغيل.</string>
-    <!-- Translators: Setting label for the volume level playback starts at. -->
     <string name="settings_default_volume">مستوى الصوت الافتراضي</string>
-    <!-- Translators: Description of the default volume setting. -->
     <string name="settings_default_volume_description">مستوى الصوت المطبّق عند بدء التشغيل. فوق 100%% يجري تضخيم البثوث المنخفضة الصوت.</string>
-    <!-- Translators: Settings-row title for forgetting the zoom saved for individual items. -->
     <string name="settings_reset_saved_zoom">إعادة ضبط التكبير المحفوظ</string>
-    <!-- Translators: Description of the reset-saved-zoom setting row. -->
     <string name="settings_reset_saved_zoom_description">عند تغيير التكبير في المشغّل يُحفظ ذلك لتلك القناة أو الفيلم أو الحلقة. تعيد إعادة الضبط كل شيء إلى التكبير الافتراضي.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm">إعادة ضبط التكبير المحفوظ؟</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm_description">تعود كل قناة وكل فيلم وكل حلقة إلى التكبير الافتراضي. أما مستويات الصوت المحفوظة فتبقى كما هي. يمكنك دائمًا ضبط عنصر واحد مرة أخرى من المشغّل.</string>
-    <!-- Translators: Settings-row title for forgetting the volume saved for individual items. -->
     <string name="settings_reset_saved_volume">إعادة ضبط مستوى الصوت المحفوظ</string>
-    <!-- Translators: Description of the reset-saved-volume setting row. -->
     <string name="settings_reset_saved_volume_description">عند تغيير مستوى الصوت في المشغّل يُحفظ ذلك لتلك القناة أو الفيلم أو الحلقة. تعيد إعادة الضبط كل شيء إلى مستوى الصوت الافتراضي.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm">إعادة ضبط مستوى الصوت المحفوظ؟</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm_description">تعود كل قناة وكل فيلم وكل حلقة إلى مستوى الصوت الافتراضي. أما إعدادات التكبير المحفوظة فتبقى كما هي. يمكنك دائمًا ضبط عنصر واحد مرة أخرى من المشغّل.</string>
-    <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">إعادة ضبط مزامنة الصوت المحفوظة</string>
-    <!-- Translators: Description of the reset-saved-audio-sync row. -->
     <string name="settings_reset_saved_audio_delay_description">اختيار «تذكّر هذا التأخير» في المشغّل يحفظ مزامنة الصوت لتلك القناة أو الفيلم أو الحلقة. تعيد إعادة الضبط كل شيء إلى الإعداد أعلاه.</string>
-    <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">إعادة ضبط مزامنة الصوت المحفوظة؟</string>
-    <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">تعود كل قناة وفيلم وحلقة إلى مزامنة الصوت أعلاه. يتم الاحتفاظ بإعدادات التكبير ومستوى الصوت المحفوظة. يمكنك دائمًا ضبط واحدة منفردة مجددًا من المشغّل.</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">خطوة التقديم</string>
-    <!-- Translators: Description of the seek step setting. -->
     <string name="settings_seek_step_description">المسافة التي يقفزها التقديم والإرجاع داخل فيلم أو حلقة.</string>
     <string name="settings_vod_buffer">ذاكرة التخزين المؤقت للأفلام</string>
     <string name="settings_vod_buffer_description">إلى أي مدى تُحمَّل الأفلام والحلقات والإعادة مسبقًا. «تلقائي» يستخدم ما يناسب هذا الجهاز. الذاكرة المؤقتة الأطول تتحمل الاتصال الضعيف بشكل أفضل؛ لكن ذاكرة الجهاز تبقى الحد، لذا قد يحتفظ فيلم عالي معدل البت بأقل مما اخترت.</string>
@@ -516,9 +492,7 @@
     <string name="settings_vod_reconnects">محاولات إعادة الاتصال</string>
     <string name="settings_vod_reconnects_description">عدد المرات التي يُعاد فيها فتح فيلم أو حلقة فقد الاتصال من حيث توقف قبل عرض خطأ. دقيقة من التشغيل المستقر تعيد المحاولات.</string>
     <string name="settings_vod_network_auto">تلقائي</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps inside a live channel's archive. -->
     <string name="settings_live_rewind_step">خطوة الإرجاع المباشر</string>
-    <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">مقدار تحريك الإرجاع والتقديم في قناة مباشرة: في أرشيف الإعادة، أو في النسخة المحفوظة عبر إيقاف البث المباشر مؤقتًا وإرجاعه.</string>
     <string name="settings_resume_playback">استئناف التشغيل</string>
     <string name="settings_resume_playback_description">ما يجب فعله عندما يكون لفيلم أو حلقة موضع محفوظ.</string>
@@ -549,12 +523,15 @@
     <string name="settings_preferred_audio_language">لغة الصوت المفضّلة</string>
     <string name="settings_audio_sync">مزامنة الصوت</string>
     <string name="settings_audio_sync_description">قدّم الصوت أو أخّره ليتطابق مع الفيديو. يعمل مع المشغّلين كليهما (mpv وExoPlayer).</string>
+    <string name="settings_output_audio_delay">تأخير هذا المخرج</string>
+    <string name="settings_output_audio_delay_description">يُضاف إلى «مزامنة الصوت» ويُحفظ بشكل منفصل لكل مخرج: HDMI، ومكبر صوت شريطي عبر HDMI ARC، وبلوتوث، والسماعات المدمجة، وسماعات الرأس. اضبطه أثناء الاستماع عبر المخرج المقصود.</string>
+    <string name="settings_audio_output_speaker">السماعات المدمجة</string>
+    <string name="settings_audio_output_other">سماعات الرأس أو USB</string>
     <string name="settings_live_tv">البث التلفزيوني المباشر</string>
     <string name="settings_live_latency_description">مدى قرب التشغيل من البث المباشر. تعني القيمة الأقل قربًا أكبر من البث المباشر، ولكن مع مخزن مؤقت أصغر، لذلك قد تتقطّع عمليات البث الضعيفة أو تعيد الاتصال أكثر. ينطبق ذلك على القناة التالية التي تفتحها.</string>
     <string name="settings_live_latency_bitrate_note">على قناة ذات معدل بت مرتفع جدًا — وخاصةً بدقة 4K — قد يحتفظ المخزن المؤقت بمدة أقل مما طلبت، لأن هناك حدًا لكمية الفيديو التي يمكن الاحتفاظ بها في الذاكرة دفعة واحدة.</string>
     <string name="settings_channel_numbers">أرقام القنوات</string>
     <string name="settings_channel_numbers_description">اعرض رقم القناة الذي يحدده مزوّدك بجوار الاسم في قائمة البث التلفزيوني المباشر وطبقة قائمة القنوات المتراكبة والمشغّل — وأدخل رقمًا بجهاز التحكم عن بُعد أثناء التشغيل بملء الشاشة للانتقال مباشرةً إلى تلك القناة (ينتقل زر «موافق» فورًا، ويلغي زر «رجوع»). يؤدي إيقاف الخيار إلى إخفاء جميع الأرقام وتجاهل مفاتيح الأرقام؛ ولن تفقد شيئًا، إذ يعيد تشغيله إظهارها.</string>
-    <string name="settings_channel_numbers_description_mobile">اعرض رقم القناة الذي يحدده مزوّدك بجوار الاسم في قائمة البث التلفزيوني المباشر والمشغّل. يؤدي إيقاف الخيار إلى إخفاء جميع الأرقام؛ ولن تفقد شيئًا، إذ يعيد تشغيله إظهارها.</string>
     <string name="settings_live_left_right_rewinds">اليسار واليمين لإرجاع البث المباشر</string>
     <string name="settings_live_left_right_rewinds_description">عند إخفاء عناصر التحكم، يُرجع اليسار واليمين البث ويقدّمانه في القنوات التي يمكن إرجاعها (الإعادة، أو المحفوظة عبر إيقاف البث المباشر مؤقتًا وإرجاعه)، بدلاً من فتح قائمة القنوات والسجل.</string>
     <string name="settings_timeshift">إيقاف البث المباشر مؤقتًا وإرجاعه</string>
@@ -566,7 +543,6 @@
     <string name="settings_diagnostics">التشخيصات</string>
     <string name="settings_measured_stats">إحصاءات البث المقاسة</string>
     <string name="settings_measured_stats_description">اعرض معدل الإطارات المباشر ومعدل البت والإطارات الساقطة في طبقة معلومات البث المتراكبة (تُقاس أثناء فتح الطبقة المتراكبة لعمليات البث التي لا تعلن هذه القيم). أوقفه فقط إذا كان التلفزيون منخفض الإمكانات يتقطّع — فهو لا يؤثر مطلقًا في الفيديو الفعلي، بل في أرقام التشخيصات فقط.</string>
-    <string name="settings_measured_stats_description_mobile">اعرض معدل الإطارات المباشر ومعدل البت والإطارات الساقطة في طبقة معلومات البث المتراكبة (تُقاس أثناء فتح الطبقة المتراكبة لعمليات البث التي لا تعلن هذه القيم). أوقفه فقط إذا كان الجهاز منخفض الإمكانات يتقطّع — فهو لا يؤثر مطلقًا في الفيديو الفعلي، بل في أرقام التشخيصات فقط.</string>
     <string name="settings_none_auto">لا شيء / تلقائي</string>
     <string name="settings_view_grid">شبكة</string>
     <string name="settings_view_list">قائمة</string>
@@ -589,7 +565,6 @@
     <string name="settings_movies_player_description">يوفّر mpv (موصى به) أوسع دعم للصيغ — صوت DTS/TrueHD والملفات غير المألوفة. ويشغّل ExoPlayer بعض المقاطع التي لا يستطيع mpv تشغيلها على تلفازات معيّنة، لكنه لا يفك ترميز صوت DTS/TrueHD. تجرّب الخيارات المزدوجة المشغّل الآخر تلقائيًا عند فشل الأول، أما خيارات المشغّل الواحد فلا تفعل ذلك أبدًا، ما يوفّر بضع ثوانٍ من الشاشة السوداء إذا كان المشغّل الثاني لا يعمل أبدًا على تلفازك.</string>
     <string name="settings_movies_player_description_mobile">يوفّر mpv (موصى به) أوسع دعم للصيغ — صوت DTS/TrueHD والملفات غير المألوفة. ويشغّل ExoPlayer بعض المقاطع التي لا يستطيع mpv تشغيلها على أجهزة معيّنة، لكنه لا يفك ترميز صوت DTS/TrueHD. تجرّب الخيارات المزدوجة المشغّل الآخر تلقائيًا عند فشل الأول، أما خيارات المشغّل الواحد فلا تفعل ذلك أبدًا، ما يوفّر بضع ثوانٍ من الشاشة السوداء إذا كان المشغّل الثاني لا يعمل أبدًا على جهازك.</string>
     <string name="settings_live_player_description">يفتح ExoPlayer (موصى به) القنوات أسرع بكثير وهو الوحيد الذي يدعم الترجمة أثناء البث المباشر. ويشغّل mpv قنوات لا يستطيع ExoPlayer تشغيلها، بما فيها بعض القنوات ذات الصوت غير المألوف. تجرّب الخيارات المزدوجة المشغّل الآخر تلقائيًا عند فشل الأول، أما خيارات المشغّل الواحد فلا تفعل ذلك أبدًا، ما يوفّر بضع ثوانٍ من الشاشة السوداء إذا كان المشغّل الثاني لا يعمل أبدًا على تلفازك. وتحتفظ أي قناة تبدّلها يدويًا في المشغّل باختيارك في الحالتين.</string>
-    <string name="settings_live_player_description_mobile">يفتح ExoPlayer (موصى به) القنوات أسرع بكثير وهو الوحيد الذي يدعم الترجمة أثناء البث المباشر. ويشغّل mpv قنوات لا يستطيع ExoPlayer تشغيلها، بما فيها بعض القنوات ذات الصوت غير المألوف. تجرّب الخيارات المزدوجة المشغّل الآخر تلقائيًا عند فشل الأول، أما خيارات المشغّل الواحد فلا تفعل ذلك أبدًا، ما يوفّر بضع ثوانٍ من الشاشة السوداء إذا كان المشغّل الثاني لا يعمل أبدًا على جهازك. وتحتفظ أي قناة تبدّلها يدويًا في المشغّل باختيارك في الحالتين.</string>
     <string name="settings_reset_player_choices_description">عند تبديل فيلم أو حلقة واحدة بين mpv وExoPlayer داخل المشغّل، يُحفظ هذا الخيار للمرة التالية. تعيد إعادة الضبط كل شيء إلى الإعداد أعلاه. أما الخيارات المحفوظة لقنوات البث المباشر فتبقى كما هي.</string>
     <string name="settings_reset_player_choices_none">لا شيء محفوظ</string>
     <plurals name="settings_reset_player_choices_count">
@@ -606,10 +581,6 @@
     <string name="settings_reset_live_player_choices_description">عند تبديل قناة بين ExoPlayer وmpv داخل المشغّل، يُحفظ هذا الخيار لتلك القناة. تعيد إعادة الضبط كل القنوات إلى إعداد «مشغّل البث المباشر». أما الخيارات المحفوظة للأفلام والحلقات فتبقى كما هي.</string>
     <string name="settings_reset_live_player_choices_confirm">إعادة ضبط خيارات مشغّل البث المباشر المحفوظة؟</string>
     <string name="settings_reset_live_player_choices_confirm_description">تعود كل قناة إلى إعداد «مشغّل البث المباشر». يمكنك دائمًا تبديل قناة واحدة مرة أخرى من المشغّل.</string>
-    <string name="settings_forget_stream_fixes">نسيان إصلاحات البث التي تعلّمها المشغّل</string>
-    <string name="settings_forget_stream_fixes_description">يتعلّم المشغّل ما تحتاجه بثوث كل مزوّد — mpv بدل ExoPlayer، أو صيغة أخرى، أو فك ترميز برمجي للمشاهدة الاستدراكية. انسَ ذلك إذا أصلح المزوّد بثوثه. كما تُنسى دروس المشاهدة الاستدراكية تلقائيًا بعد 14 يومًا.</string>
-    <string name="settings_forget_stream_fixes_confirm">نسيان إصلاحات البث التي تعلّمها المشغّل؟</string>
-    <string name="settings_forget_stream_fixes_confirm_description">تُفتح القنوات بالطريقة المعتادة من جديد، ويتعلّم المشغّل مجددًا ما يحتاجه المزوّد. قد يستغرق التشغيل الأول لقناة متأثرة بضع ثوانٍ إضافية.</string>
     <string name="settings_external_player_row_description">افتح عمليات البث في تطبيق خارجي (VLC أو MX Player) بدلًا من المشغّل المدمج، مع تحديد ذلك لكل قسم. يفيد هذا مع عمليات البث التي لا يستطيع هذا التطبيق فك ترميزها، أو إذا كنت تفضّل مشغّلًا آخر. لا يتوفر موضع الاستئناف ولا السابق/التالي أثناء التشغيل خارجيًا؛ وقد لا تعمل عمليات البث التي تحتاج إلى User-Agent مخصّص أو مُحيل.</string>
     <string name="settings_resume_always">الاستئناف دائمًا</string>
     <string name="settings_resume_ask">السؤال قبل الاستئناف</string>
@@ -626,7 +597,7 @@
     <string name="settings_delete_all_series">حذف جميع المسلسلات</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
     <string name="settings_sync_guide_question">هل تريد مزامنة دليل البرامج التلفزيونية الآن؟</string>
-    <string name="settings_sync_guide_description">نزّل دليل البرامج (دليل البرامج الإلكتروني) لـ «<xliff:g id="source">%1$s</xliff:g>». يمكنك أيضًا إجراء ذلك لاحقًا من الإعدادات ← دليل البرامج الإلكتروني.</string>
+    <string name="settings_sync_guide_description">نزّل دليل البرامج (دليل البرامج الإلكتروني) لـ «<xliff:g id="source">%1$s</xliff:g>». يمكنك أيضًا إجراء ذلك لاحقًا من الإعدادات ← المصادر ودليل البرامج ← مصادر دليل البرامج الإلكتروني.</string>
     <string name="settings_not_now">ليس الآن</string>
     <string name="settings_sync_now">المزامنة الآن</string>
     <string name="settings_syncing_guide">جارٍ مزامنة دليل البرامج التلفزيونية…</string>
@@ -641,23 +612,13 @@
     <string name="settings_download_remote_title">التنزيل على جهاز آخر</string>
     <string name="settings_download_remote_description">على أي جهاز فيه متصفح على شبكة Wi-Fi نفسها — هاتف أو حاسوب أو تلفاز آخر — امسح رمز QR (أو افتح العنوان)، وأدخل رمز PIN هذا، ونزّل ملف النسخة الاحتياطية لحفظه بأمان.</string>
     <string name="settings_preparing_backup">جارٍ إعداد النسخة الاحتياطية…</string>
-    <string name="settings_background_on">صورة الخلفية: مفعّلة</string>
-    <string name="settings_background_off">صورة الخلفية: متوقفة</string>
     <string name="settings_ui_zoom_range">تغيير حجم الواجهة بالكامل (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ تحذير بشأن التكبير المنخفض</string>
     <string name="settings_low_zoom_warning">يعرض التكبير بنسبة <xliff:g id="zoom">%1$d</xliff:g>%% عددًا أكبر بكثير من العناصر على الشاشة في وقت واحد. وقد يؤدي ذلك إلى عدم استقرار التطبيق أو تعطّله على الأجهزة ذات الذاكرة المحدودة (مثل أجهزة بث التلفزيون المزودة بذاكرة 2 غيغابايت)، خاصةً مع قوائم التشغيل الكبيرة وبيانات دليل البرامج الإلكتروني.\n\nاضغط على «موافق» للمتابعة، أو «رجوع» للبقاء عند <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_warning_mobile">يعرض التكبير بنسبة <xliff:g id="zoom">%1$d</xliff:g>%% عددًا أكبر بكثير من العناصر على الشاشة في وقت واحد. وقد يؤدي ذلك إلى عدم استقرار التطبيق أو تعطّله على الأجهزة ذات الذاكرة المحدودة، خاصةً مع قوائم التشغيل الكبيرة وبيانات دليل البرامج الإلكتروني.\n\nاختر «إلغاء» للبقاء عند <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">أفهم المخاطر وأقبلها</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">الأسطح: الكل</string>
-    <plurals name="settings_surface_count">
-        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> من أصل <xliff:g id="total">%2$d</xliff:g> سطح</item>
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> من أصل <xliff:g id="total">%2$d</xliff:g> سطح</item>
-        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> من أصل <xliff:g id="total">%2$d</xliff:g> سطحين</item>
-        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> من أصل <xliff:g id="total">%2$d</xliff:g> أسطح</item>
-        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> من أصل <xliff:g id="total">%2$d</xliff:g> سطحًا</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> من أصل <xliff:g id="total">%2$d</xliff:g> سطح</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">تلقائي</string>
     <string name="settings_catchup_timezone_device">الجهاز</string>
     <string name="settings_catchup_player_ask">السؤال دائمًا</string>
     <string name="settings_catchup_player_internal">مشغّل OwnTV</string>
@@ -675,35 +636,35 @@
     <string name="settings_history_movies">أفلام</string>
     <string name="settings_history_series">مسلسلات</string>
     <string name="settings_history_all">الكل</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">تأثير الزجاج</string>
-    <string name="settings_glass_effect_description">ألواح شفافة ضبابية فوق صورة خلفية، أو فوق خلفية التطبيق نفسه.</string>
-    <string name="settings_transparency_title">الشفافية</string>
-    <string name="settings_blur_title">التمويه / الضبابية</string>
-    <string name="settings_blur_description_enabled">مدى ضبابية الصورة الخلفية (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). يُطبّق فوق صورة خلفية فقط.</string>
-    <string name="settings_blur_description_disabled">مدى ضبابية الصورة الخلفية (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). يُطبّق فوق صورة خلفية فقط. عيّن صورة خلفية لتمكينه.</string>
-    <string name="settings_glass_surface_panels">ألواح المحتوى</string>
-    <string name="settings_glass_surface_sidebar">الشريط الجانبي</string>
-    <string name="settings_glass_surface_preview">أجزاء المعاينة</string>
-    <string name="settings_glass_surface_dialogs">مربعات الحوار والنوافذ المنبثقة</string>
-    <string name="settings_glass_surface_topbar">الشريط العلوي</string>
-    <string name="settings_glass_surface_cards">البطاقات</string>
-    <string name="settings_glass_surface_miniplayer">المشغّل المصغّر</string>
-    <string name="settings_glass_surface_player_controls">عناصر تحكم المشغّل</string>
-    <string name="settings_glass_surface_toasts">الرسائل على الشاشة</string>
     <string name="settings_browsing_last_category">تذكّر آخر فئة</string>
     <string name="settings_browsing_last_category_description">أعد فتح القسم على الفئة التي غادرتها، وليس على «الكل».</string>
+    <string name="settings_guide_follows_live">دليل البرامج يتبع البث التلفزيوني المباشر</string>
+    <string name="settings_guide_follows_live_description">افتح دليل البرامج على فئة البث التلفزيوني المباشر.</string>
+    <string name="settings_help_guide_follows_live">تشغيل: يفتح دليل البرامج على الفئة التي يتذكرها البث التلفزيوني المباشر، وتصبح الفئة التي تختارها في دليل البرامج فئته أيضًا. إيقاف: يحتفظ دليل البرامج بفئة خاصة به.</string>
     <string name="settings_browsing_last_item">تذكّر آخر عنصر</string>
     <string name="settings_browsing_last_item_description">تحتفظ كل فئة بموضع التمرير الخاص بها بدلًا من البدء من الأعلى. ويستعيد البث التلفزيوني المباشر أيضًا آخر قناة كانت قيد التركيز.</string>
+    <string name="settings_browsing_live_categories">فئات البث التلفزيوني المباشر</string>
+    <string name="settings_browsing_live_categories_description">تظهر في البث التلفزيوني المباشر ودليل البرامج والمشغّل والعرض المتعدد. عند إيقاف «كل القنوات» يفتح البث المباشر على فئتك الأولى، أو على المفضّلة إن لم تكن لديك فئات.</string>
     <string name="settings_catchup_player">تشغيل مشاهدة البث الفائت باستخدام</string>
     <string name="settings_customize_title">تخصيص الفئات والعناصر</string>
     <string name="settings_customize_pin_locked">هذه الشاشة مقفلة باستخدام PIN.</string>
     <string name="settings_customize_wrong_pin">رمز PIN غير صحيح — حاول مرة أخرى</string>
     <string name="settings_customize_enter_pin">إدخال PIN</string>
-    <string name="settings_customize_set_pin">🔒 تعيين PIN</string>
-    <string name="settings_customize_change_pin">🔒 تغيير PIN</string>
+    <string name="settings_customize_set_pin">🔒 تعيين رمز PIN لقفل الفئات</string>
+    <string name="settings_customize_change_pin">🔒 تغيير رمز PIN لقفل الفئات</string>
+    <string name="settings_customize_remove_pin">إزالة رمز PIN لقفل الفئات</string>
     <string name="settings_customize_remove_lock">إزالة القفل</string>
+    <string name="settings_lock">قفل الإعدادات</string>
+    <string name="settings_lock_description">تطلب الإعدادات والنسخ الاحتياطي والاستعادة والمزامنة المحلية رمز PIN خاصًا بها. يعيّن كل ملف شخصي رمزه الخاص.</string>
+    <string name="settings_line_settings_lock">رمز PIN خاص للإعدادات</string>
+    <string name="settings_help_settings_lock">رمز PIN لهذا الملف الشخصي تطلبه الإعدادات والنسخ الاحتياطي والاستعادة والمزامنة المحلية قبل فتحها. ليس رمز PIN للملف الشخصي ولا رمز PIN لقفل الفئات: لكل قفل رمزه الخاص، ولا يفتح أي منها قفلًا آخر. يطلب تغيير PIN وإيقاف التشغيل رمز PIN الحالي للإعدادات.</string>
+    <string name="settings_lock_menus">قفل تغييرات قائمة الضغط المطوّل أيضًا</string>
+    <string name="settings_lock_menus_description">تطلب أيضًا إخفاء ونقل وإعادة تسمية وقفل فئة والإزالة من سجل المشاهدة رمز PIN للإعدادات. أما المفضلة والتشغيل فلا تطلبه أبدًا.</string>
+    <string name="settings_line_settings_lock_menus">تطلب تغييرات الضغط المطوّل رمز PIN للإعدادات</string>
+    <string name="settings_help_settings_lock_menus">عند تشغيل هذا الخيار، تطلب تغييرات الضغط المطوّل (إخفاء، نقل، إعادة تسمية، قفل الفئة، والإزالة من سجل المشاهدة) رمز PIN للإعدادات أولًا. يفتحها رمز صحيح واحد حتى تغادر التطبيق أو تبدّل الملف الشخصي. لا تطلبه أبدًا الإضافة إلى المفضلة ولا التشغيل.</string>
+    <string name="settings_lock_change_pin">تغيير PIN</string>
+    <string name="settings_lock_turn_off">إيقاف التشغيل</string>
+    <string name="settings_search_keywords_settings_lock">قفل pin كلمة المرور الرقابة الأبوية الإعدادات</string>
     <string name="settings_customize_description">أخفِ القنوات والأفلام والمسلسلات أو أظهرها، وأعد تسمية الفئات أو ترتيبها لهذا الملف الشخصي. تبقى هذه التخصيصات بعد عمليات إعادة المزامنة.</string>
     <string name="settings_customize_new_category_behavior">سلوك الفئات الجديدة</string>
     <string name="settings_customize_hide">إخفاء</string>
@@ -747,9 +708,12 @@
     <string name="settings_customize_filter_visible">الظاهرة</string>
     <string name="settings_customize_filter_hidden">المخفية</string>
     <string name="settings_customize_new_categories_button">الفئات الجديدة: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">استعادة الوضع الافتراضي لقوائم التشغيل</string>
+    <string name="settings_customize_restore_defaults_title">استعادة <xliff:g id="section">%1$s</xliff:g> في <xliff:g id="playlist">%2$s</xliff:g>؟</string>
+    <string name="settings_customize_restore_defaults_description">تظهر الفئات والعناصر المخفية من جديد، ويُمسح تغيير الأسماء والترتيب المخصّص، وتعود العناصر المنقولة. تبقى الفئات المجمّعة والمفضّلة ومطابقات دليل البرامج كما هي.</string>
     <string name="settings_customize_rename_hint">لهذا الملف الشخصي فقط. اتركه فارغًا لاستعادة «<xliff:g id="name">%1$s</xliff:g>».</string>
-    <string name="settings_customize_remove_pin_title">هل تريد إزالة قفل PIN؟</string>
-    <string name="settings_customize_remove_pin_message">ستُفتح شاشة التخصيص دون طلب رمز PIN مرة أخرى.</string>
+    <string name="settings_customize_remove_pin_title">هل تريد إزالة رمز PIN لقفل الفئات؟</string>
+    <string name="settings_customize_remove_pin_locks">سيُلغى أيضًا قفل كل فئة مقفلة بهذا الرمز.</string>
     <string name="settings_customize_remove">إزالة</string>
     <string name="settings_customize_confirm_pin">تأكيد PIN الجديد</string>
     <string name="settings_customize_pin_mismatch">رمزا PIN غير متطابقين — أعد الإدخال</string>
@@ -772,7 +736,6 @@
     <string name="settings_span_ch_help">CH+ / CH− للتنقل صفحة كاملة. اضغط مطولًا على CH+ / CH− للانتقال إلى العنصر الأخير أو الأول.</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">المصادر</string>
-    <string name="settings_sources_description">المصادر مشتركة بين جميع الملفات الشخصية.</string>
     <string name="settings_sources_empty">لا توجد مصادر بعد. أضف مصدر M3U أو Xtream.</string>
     <string name="settings_sources_add">إضافة مصدر</string>
     <string name="settings_sources_import_failed">فشل الاستيراد</string>
@@ -797,7 +760,16 @@
     <string name="settings_sources_test_trial">حساب تجريبي</string>
     <string name="settings_sources_test_expiry_none">لم يُبلَّغ عن تاريخ انتهاء</string>
     <string name="settings_sources_info">معلومات</string>
+    <string name="settings_sources_clean_names">الأسماء</string>
+    <string name="settings_sources_clean_names_title">أسماء القنوات في «<xliff:g id="name">%1$s</xliff:g>»</string>
+    <string name="settings_sources_clean_names_description">أسماء قنوات أقصر في كل الشاشات. يظل الدليل يطابق الأسماء التي يرسلها مزودك، وتحتفظ القنوات التي أعدت تسميتها في «تخصيص» بأسمائك. الحفظ يحدّث قائمة التشغيل.</string>
+    <string name="settings_sources_clean_names_toggle">تنظيف أسماء القنوات</string>
+    <string name="settings_sources_clean_names_example">يزيل بادئة الدولة ووسم الجودة في النهاية: «UK| News One HD» تظهر كـ«News One»</string>
+    <string name="settings_sources_clean_names_custom">إزالة أيضًا</string>
+    <string name="settings_sources_clean_names_custom_hint">كلمات مفصولة بـ ; مثل VIP; Backup</string>
     <string name="settings_sources_retest">إعادة الاختبار</string>
+    <string name="settings_sources_ignore_limit">تجاهل حد الاتصالات</string>
+    <string name="settings_sources_ignore_limit_on">تم تجاهل حد الاتصالات: قد يفتح العرض المتعدد والتسجيلات بثًا أكثر مما تذكره قائمة التشغيل هذه. وإذا رفض المزوّد بثًا فسيظهر ذلك كالمعتاد.</string>
     <string name="settings_sources_probe_title">اختبار هذه القائمة؟</string>
     <string name="settings_sources_probe_warning">لا يذكر كثير من المزوّدين عدد القنوات التي يمكنك مشاهدتها في وقت واحد، لذا يكتشف OwnTV ذلك بفتح بضع قنوات ومعرفة أيها يستمر. سيتوقف كل ما يعمل الآن، وقد يستغرق هذا حتى دقيقتين.</string>
     <string name="settings_sources_probe_running">جارٍ التحقق من عدد القنوات التي يسمح بها هذا المزوّد… (<xliff:g id="current">%1$d</xliff:g> من <xliff:g id="total">%2$d</xliff:g>)</string>
@@ -860,7 +832,6 @@
     <string name="settings_epg_sources_name_hint">مثال: دليل المملكة المتحدة</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">اتركه فارغًا لاستخدام الإعداد الافتراضي</string>
-    <string name="settings_epg_sources_description">تغذيات دليل XMLTV التي تملأ دليل البرامج التلفزيونية. تتم مزامنتها تلقائيًا عند إضافتها وتُدمج مع قنوات قوائم التشغيل لديك.</string>
     <string name="settings_epg_sources_delete_title">هل تريد حذف «<xliff:g id="name">%1$s</xliff:g>»؟</string>
     <string name="settings_epg_sources_delete_message">يزيل مصدر دليل البرامج الإلكتروني هذا وبيانات دليله. وتبقى قنواتك.</string>
     <string name="settings_epg_sources_syncing_percent">جارٍ المزامنة بنسبة <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -876,6 +847,7 @@
     <string name="settings_epg_sources_auto_refresh_title">التحديث التلقائي</string>
     <string name="settings_epg_sources_auto_refresh_description">متوقف، أو عند بدء التشغيل، أو عندما تصبح البيانات قديمة</string>
     <string name="settings_epg_sources_not_synced">لم تتم المزامنة بعد</string>
+    <string name="settings_epg_sources_priority">أولوية الدليل <xliff:g id="position">%1$d</xliff:g> من <xliff:g id="total">%2$d</xliff:g>. عندما يذكر مصدران القناة نفسها، يُستخدم المصدر الأعلى في هذه القائمة.</string>
     <string name="settings_epg_refresh_1h">ساعة واحدة</string>
     <string name="settings_epg_refresh_3h">3 ساعات</string>
     <string name="settings_epg_refresh_6h">6 ساعات</string>
@@ -928,12 +900,9 @@
     <string name="settings_backup_kids_profile">ملف الأطفال الشخصي</string>
     <string name="settings_backup_profile_current">«<xliff:g id="name">%1$s</xliff:g>» (الحالي)</string>
     <string name="settings_backup_profile_locked">«<xliff:g id="name">%1$s</xliff:g>» مقفل</string>
-    <string name="settings_backup_profile_pin">PIN الملف الشخصي</string>
     <string name="settings_backup_pin_incorrect">رمز PIN غير صحيح.</string>
     <string name="settings_backup_pin_locked">مقفل باستخدام PIN</string>
     <string name="settings_backup_unlock">فتح القفل</string>
-    <string name="settings_backup_export_button">تصدير النسخة الاحتياطية</string>
-    <string name="settings_backup_restore_button">استعادة النسخة الاحتياطية</string>
     <string name="settings_backup_continue">متابعة</string>
     <string name="settings_backup_encrypt_export">تشفير وتصدير</string>
     <string name="settings_backup_export_unencrypted">تصدير دون تشفير</string>
@@ -943,6 +912,7 @@
     <string name="settings_backup_skip_passwords">تخطٍّ (دون كلمات مرور)</string>
     <string name="settings_backup_section_sources">المصادر</string>
     <string name="settings_backup_section_sources_desc">قوائم التشغيل وتغذيات دليل البرامج الإلكتروني وبيانات الاعتماد</string>
+    <string name="settings_backup_no_sources_warning">بدون المصادر لن يحصل هذا الجهاز على أي قوائم تشغيل، ولن يكون هناك ما تشاهده.</string>
     <string name="settings_backup_section_customize">التخصيصات</string>
     <string name="settings_backup_section_customize_desc">الفئات والقنوات المخفية/المعاد تسميتها/ترتيبها، ومطابقات دليل البرامج الإلكتروني وأسماء TMDB المخصّصة</string>
     <string name="settings_backup_section_favorites">المفضّلة</string>
@@ -978,12 +948,22 @@
         <item quantity="other">تم تخطي <xliff:g id="count">%1$d</xliff:g> مصدر لأن نوع قائمة التشغيل الخاص به غير مدعوم.</item>
     </plurals>
     <string name="settings_backup_export_error">فشل التصدير.</string>
+    <string name="settings_backup_no_file_app">لا يوجد تطبيق على هذا الهاتف يمكنه حفظ الملف. استخدم «مشاركة» بدلًا من ذلك.</string>
     <string name="settings_backup_read_error">تعذرت قراءة ملف النسخة الاحتياطية.</string>
     <string name="settings_backup_import_error">فشل الاستيراد.</string>
     <string name="settings_backup_invalid_locale">احتوت هذه النسخة الاحتياطية على لغة تطبيق غير مدعومة. نجحت الاستعادة، ولكن تم الاحتفاظ بلغتك الحالية.</string>
     <string name="settings_backup_which_profiles">الملفات الشخصية المراد نسخها احتياطيًا</string>
     <string name="settings_backup_selected_profiles">ستحتوي النسخة الاحتياطية فقط على الملفات الشخصية المحددة وبياناتها. تحتاج الملفات الشخصية المقفلة إلى رمز PIN الخاص بها.</string>
     <string name="settings_backup_profile_pin_description">هذا ليس ملفك الشخصي الحالي. أدخل رمز PIN الخاص به لتضمينه في النسخة الاحتياطية — ودون رمز PIN، لن تُنسخ بياناته احتياطيًا.</string>
+    <string name="settings_backup_profile_clash_title">«<xliff:g id="name">%1$s</xliff:g>» موجود بالفعل على هذا الجهاز</string>
+    <string name="settings_backup_profile_clash_body">تحتوي النسخة الاحتياطية على ملف شخصي بالاسم نفسه. ماذا تريد أن تفعل به؟</string>
+    <string name="settings_backup_profile_merge">الدمج معه</string>
+    <string name="settings_backup_profile_merge_description">يحتفظ بما لديه هنا ويضيف ما تجلبه النسخة الاحتياطية.</string>
+    <string name="settings_backup_profile_replace">استبداله</string>
+    <string name="settings_backup_profile_replace_description">تُمسح أولًا مفضلته وسجل مشاهدته ونقاط الاستئناف والتخصيصات والترتيب اليدوي هنا، للأجزاء التي تُستعاد.</string>
+    <string name="settings_backup_profile_keep_both">الاحتفاظ بالاثنين</string>
+    <string name="settings_backup_profile_keep_both_description">يدخل الملف الشخصي من النسخة الاحتياطية كملف شخصي جديد: «<xliff:g id="name">%1$s</xliff:g>».</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (مستعاد)</string>
     <string name="settings_metadata_optional">اختياري</string>
     <string name="settings_metadata_test_title">Oppenheimer</string>
     <string name="settings_bulk_rename_title">إعادة التسمية المجمّعة</string>
@@ -1094,7 +1074,6 @@
     <string name="settings_move_category_keep">أبقِه أيضًا ضمن «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">نقل</string>
     <string name="settings_dns_description">استخدام خادم DNS مخصص لاستعلامات النطاقات</string>
-    <string name="settings_dns_custom">DNS مخصص</string>
     <string name="settings_dns_toggle_description">حلّ جميع أسماء النطاقات التي يستعلم عنها OwnTV عبر خادم DNS مخصص.</string>
     <string name="settings_dns_use_custom">استخدام DNS مخصص</string>
     <string name="settings_dns_server_missing">تم تمكين DNS المخصص، ولكن لم تتم تهيئة أي خادم. أدخل عنوان خادم وحدد حفظ، أو أوقف هذا الخيار.</string>
@@ -1144,13 +1123,9 @@
     <string name="settings_live_tune_timeout_description">إذا لم تظهر أي صورة على قناة مباشرة خلال هذه المدة، يتوقف OwnTV عن المحاولة ويخبرك بذلك، بدلاً من ترك شاشة سوداء بينما يجرّب كل مشغّل لديه. الخيار «أبدًا» يواصل المحاولة، وقد يستغرق ذلك أكثر من دقيقة على قناة أزالها مزوّدك. لا تُحتسب فترات الانتظار التي يطلبها المزوّد.</string>
     <string name="settings_live_preroll_per_playlist">التخزين المسبق لكل قائمة تشغيل</string>
     <string name="settings_live_preroll_per_playlist_description">تجاوز الإعداد أعلاه لقائمة تشغيل واحدة مع الحفاظ على سرعة بقية قوائم التشغيل.</string>
-    <!-- Translators: Title of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist">مشغّل البث المباشر لكل قائمة تشغيل</string>
-    <!-- Translators: Description of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist_description">تجاوز الإعداد أعلاه لقائمة تشغيل واحدة، لمزوّد تعمل قنواته جيدًا مع أحد المشغّلين فقط.</string>
-    <!-- Translators: Title of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist">زمن استجابة البث المباشر لكل قائمة تشغيل</string>
-    <!-- Translators: Description of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist_description">تجاوز الإعداد أعلاه لقائمة تشغيل واحدة، لمزوّد يحتاج إلى مخزن مؤقت أكبر أو أصغر من غيره.</string>
     <string name="settings_catchup_timezone_per_playlist">المنطقة الزمنية لإعادة المشاهدة لكل قائمة تشغيل</string>
     <string name="settings_catchup_timezone_per_playlist_description">تجاوز المنطقة الزمنية أعلاه لقائمة تشغيل واحدة، لمزوّد يعمل أرشيفه على توقيت مختلف.</string>
@@ -1193,7 +1168,6 @@
     <string name="settings_playback_kind_error">خطأ</string>
     <string name="settings_playback_kind_event">حدث</string>
     <string name="settings_playback_kind_report">تقرير</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">تصدير</string>
     <string name="settings_detailed_playback_logging_description">احتفظ بسجل كامل لما يفعله محرك البث المباشر — كل ضبط وتراجع وإعادة اتصال — في Logcat وفي التقرير المُصدَّر. اتركه معطّلًا إلا إذا كنت تتعقّب مشكلة؛ فهو لا يغيّر التشغيل أبدًا، بل فقط مقدار ما يُدوَّن.</string>
     <string name="settings_live_preroll_playlist_picker">أي قائمة تشغيل؟</string>
@@ -1250,52 +1224,12 @@
     <string name="settings_font_system_sans">خط النظام بلا زوائد</string>
     <string name="settings_font_monospace">خط أحادي المسافة</string>
     <string name="settings_subtitle_font">خط الترجمة</string>
-    <string name="settings_glass_preset_title">إعداد مسبق للمظهر</string>
-    <string name="settings_glass_preset_clear">شفاف</string>
-    <string name="settings_glass_preset_balanced">متوازن</string>
-    <string name="settings_glass_preset_tinted">ملوّن</string>
-    <string name="settings_glass_preset_custom">مخصص</string>
-    <string name="settings_glass_preset_clear_description">ألوان أكثر من الخلفية مع تمويه متوسط.</string>
-    <string name="settings_glass_preset_balanced_description">وضوح وعمق وسهولة قراءة موصى بها.</string>
-    <string name="settings_glass_preset_tinted_description">لون سطح أقوى للخلفيات المزدحمة أو الساطعة.</string>
-    <string name="settings_glass_preset_custom_description">استخدم قيم الشفافية والتمويه المحفوظة.</string>
     <string name="settings_ambient_glow">التوهج المحيطي</string>
     <string name="settings_ambient_glow_description">يضيف إشراقًا مستوحى من شاشة الإعداد إلى الواجهة المصمتة</string>
     <string name="settings_ambient_glow_dialog_description">يضيف هالة ناعمة بلون التمييز إلى الواجهة غير الزجاجية. ينبض التوهج ببطء عند تفعيل الرسوم المتحركة.</string>
     <string name="settings_ambient_glow_effect">التوهج</string>
     <string name="settings_ambient_glow_pulse">نبض بطيء</string>
-    <string name="settings_glass_preset_ultra_clear">شفاف جدًا</string>
-    <string name="settings_glass_preset_opaque">معتم</string>
-    <string name="settings_glass_preset_ultra_clear_description">أقصى تفاصيل للخلفية مع تمويه خفيف.</string>
-    <string name="settings_glass_preset_opaque_description">أقصى كثافة للألواح مع أقوى تمويه.</string>
-    <string name="settings_glass_preset_aurora">أورورا</string>
-    <string name="settings_glass_preset_aurora_description">زجاج رقيق بأقوى تأثير صقيع — مصمم للهاتف.</string>
-    <string name="settings_glass_highlight_title">قوة الإضاءة</string>
-    <string name="settings_glass_highlight_description">اضبط إضاءة الزجاج وحدوده عند التركيز.</string>
     <string name="settings_glass_live_preview">معاينة مباشرة</string>
-    <string name="settings_glass_screen_description">لوحات شفافة ضبابية وصورة خلفية ومستوى الشفافية</string>
-    <string name="settings_glass_master_description">ألواح شفافة ضبابية فوق صورة خلفية، أو فوق خلفية التطبيق نفسه.</string>
-    <string name="settings_glass_background_image">اختيار صورة خلفية</string>
-    <string name="settings_glass_background_blur_title">التمويه / الضبابية</string>
-    <string name="settings_glass_section_appearance">المظهر</string>
-    <string name="settings_glass_section_fine_tuning">خيارات متقدمة</string>
-    <string name="settings_glass_section_behavior">السلوك</string>
-    <string name="settings_glass_surface_all">الكل</string>
-    <string name="settings_glass_background_action_description">اختيار صورة خلفية</string>
-    <string name="settings_glass_transparency_short_description">20–100 · 5</string>
-    <string name="settings_glass_blur_short_description">0–100 · 10</string>
-    <string name="settings_glass_highlight_short_description">اضبط إضاءة الزجاج وحدوده عند التركيز.</string>
-    <string name="settings_glass_full_transparency_short">السماح بالشفافية الكاملة</string>
-    <string name="settings_glass_full_transparency_short_description">يعطّل الحد التلقائي للوضوح للحصول على أكثر زجاج شفافية.</string>
-    <string name="settings_glass_depth_effects_short">العمق والظلال</string>
-    <string name="settings_glass_depth_effects_short_description">يفعّل إضاءة انتقال التركيز والمنظور الخفيف وحركة العمق.</string>
-    <string name="settings_glass_shine_short">لمعة العبور</string>
-    <string name="settings_glass_shine_short_description">شريط من الضوء يمر عبر اللوحة عند ظهورها.</string>
-    <string name="settings_glass_reset_balanced">إعادة الضبط: متوازن</string>
-    <string name="settings_glass_full_transparency_title">السماح بالشفافية الكاملة</string>
-    <string name="settings_glass_full_transparency_description">يعطّل الحد التلقائي للوضوح للحصول على أكثر زجاج شفافية.</string>
-    <string name="settings_glass_depth_title">العمق والظلال</string>
-    <string name="settings_glass_depth_description">يفعّل إضاءة انتقال التركيز والمنظور الخفيف وحركة العمق.</string>
     <string name="settings_row_menu_pin">تثبيت في سريع</string>
     <string name="settings_row_menu_unpin">إزالة من سريع</string>
     <string name="settings_row_menu_move_up">نقل لأعلى</string>
@@ -1303,8 +1237,6 @@
     <string name="settings_quick_empty_title">لا شيء مثبت بعد</string>
     <string name="settings_quick_empty_hint">اضغط مطولاً على زر OK فوق أي إعداد واختر “تثبيت في سريع”.</string>
     <string name="settings_quick_empty_hint_touch">اضغط مطولاً على أي إعداد واختر “تثبيت في سريع”.</string>
-    <string name="settings_results_title">النتائج</string>
-    <string name="settings_results_summary">كل تطابق أينما كان — مع مساره</string>
     <plurals name="settings_setting_count">
         <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> إعداد</item>
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> إعداد</item>
@@ -1327,45 +1259,29 @@
     <string name="settings_guide_width_summary">قائمة القنوات %1$d%% · الخط الزمني لـ EPG %2$d%%</string>
     <string name="settings_guide_width_help">• تتشارك قائمة القنوات والخط الزمني لـ EPG صفًا واحدًا، لذلك يجب أن يكون المجموع 100%%.\n• يعرض توسيع قائمة القنوات جزءًا أقل من الخط الزمني؛ وتبقى مدد البرامج ومقياس الوقت بلا تغيير.\n• يبقى عرض كل عمود 10%% على الأقل.\n• تعيد إعادة الضبط قائمة القنوات إلى 10%% والخط الزمني إلى 90%%.\n• يؤدي إيقاف التخصيص إلى استعادة التخطيط القياسي دون فقدان قيمك.</string>
     <string name="settings_guide_width_channels">قائمة القنوات</string>
-    <string name="settings_guide_width_epg">الخط الزمني لـ EPG</string>
     <string name="settings_selection_highlight">إبراز التحديد</string>
     <string name="settings_selection_highlight_description">لون وسُمك الإطار حول العنصر المحدد</string>
-    <string name="settings_nav_bar_customization">تخصيص شريط التنقل</string>
-    <string name="settings_playback_mobile">الهاتف</string>
-    <string name="settings_playback_tv_only_note">المعاينة المباشرة واختصارات جهاز التحكم عن بُعد ميزات خاصة بالتلفزيون، وهي غير متاحة على الهاتف.</string>
     <string name="settings_background_playback">التشغيل في الخلفية</string>
     <string name="settings_background_playback_description">إبقاء الصوت يعمل بعد الخروج من التطبيق</string>
     <string name="settings_pip">صورة داخل صورة</string>
-    <string name="settings_pip_description">تصغير الفيديو إلى نافذة عائمة عند الخروج من التطبيق</string>
     <string name="settings_data_saver">توفير البيانات</string>
     <string name="settings_data_saver_description">عدم البث عبر بيانات الهاتف</string>
     <string name="settings_gesture_sensitivity">حساسية الإيماءات</string>
-    <string name="settings_gesture_sensitivity_description">مسافة السحب اللازمة لتغيير الصوت أو السطوع أو الموضع</string>
     <string name="settings_downloads_wifi_only">التنزيل عبر Wi-Fi فقط</string>
     <string name="settings_downloads_wifi_only_description">انتظار Wi-Fi بدلاً من استخدام بيانات الهاتف</string>
-    <string name="settings_search_keywords_background_playback">الخلفية صوت خروج التطبيق استمرار خدمة</string>
-    <string name="settings_search_keywords_pip">صورة داخل صورة نافذة عائمة صغيرة</string>
-    <string name="settings_search_keywords_data_saver">توفير البيانات بيانات الهاتف التجوال استهلاك</string>
-    <string name="settings_search_keywords_gestures">إيماءة سحب حساسية لمس تمرير</string>
-    <string name="settings_mini_player_style">نمط المشغّل المصغّر</string>
     <string name="settings_mini_player_style_description">كيف يتابعك التشغيل أثناء التنقل</string>
     <string name="settings_mini_player_style_floating">نافذة عائمة</string>
     <string name="settings_mini_player_style_docked">شريط مثبّت</string>
     <string name="settings_pip_size">حجم النافذة</string>
-    <string name="settings_pip_size_description">الحجم الذي تبدأ به النافذة العائمة. اقرص لتغييره.</string>
     <string name="settings_pip_size_small">صغير</string>
     <string name="settings_pip_size_medium">متوسط</string>
     <string name="settings_pip_size_large">كبير</string>
     <string name="settings_pip_snap">الالتصاق بالحواف</string>
-    <string name="settings_pip_snap_description">اترك النافذة فتستقر عند أقرب حافة</string>
     <string name="settings_audio_on_screen_off">الصوت فقط عند إطفاء الشاشة</string>
-    <string name="settings_audio_on_screen_off_description">يتوقف فك ترميز فيديو لا يراه أحد، ويوفّر البطارية</string>
     <string name="settings_audio_on_mobile_data">الصوت فقط على بيانات الجوال</string>
     <string name="settings_audio_on_mobile_data_description">ابدأ بدون صورة عند عدم توفر Wi-Fi</string>
     <string name="settings_audio_per_channel">تذكّر الصوت فقط لكل قناة</string>
-    <string name="settings_audio_per_channel_description">القناة التي شاهدتها بدون صورة تُفتح كذلك في المرة القادمة</string>
     <string name="local_sync_title">المزامنة المحلية</string>
-    <string name="local_sync_description">شارك بياناتك مع جهازك الآخر عبر الواي فاي</string>
     <string name="local_sync_host_hint">على جهازك الآخر، فعّل وضع المزامنة أيضًا، ثم اضغط على اتصال واختر هذا الجهاز.</string>
     <string name="local_sync_qr_description">رمز QR يحتوي على عنوان هذا الجهاز</string>
     <string name="local_sync_pin_is">رمز PIN: <xliff:g id="pin">%1$s</xliff:g></string>
@@ -1415,18 +1331,42 @@
     <string name="local_sync_received_items">عناصر مستلمة: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">تم إرسال بياناتك</string>
     <string name="local_sync_failed">فشلت المزامنة</string>
-    <string name="local_sync_error_unreachable">تعذّر الوصول إلى هذا الجهاز. افتح عليه OwnTV ← الإعدادات ← البيانات ← المزامنة المحلية وفعّل وضع المزامنة. يجب أن يكون الجهازان على نفس شبكة الواي فاي.</string>
+    <string name="local_sync_error_unreachable">تعذّر الوصول إلى هذا الجهاز. افتح عليه OwnTV ← المزيد ← المزامنة المحلية وفعّل وضع المزامنة. يجب أن يكون الجهازان على نفس شبكة الواي فاي.</string>
     <string name="local_sync_error_unauthorized">رفض الجهاز الآخر الاتصال. قد يكون رمز PIN خاطئًا أو ربما نسي هذا الجهاز.</string>
     <string name="local_sync_error_bad_payload">تعذّرت قراءة ما وصل. إذا استخدمت كلمة مرور، فتأكد من أنها نفسها على الجهازين.</string>
     <string name="local_sync_error_unknown">حدث خطأ ما. حاول مرة أخرى.</string>
     <string name="local_sync_mode">وضع المزامنة</string>
-    <string name="local_sync_mode_description">يتيح لأجهزتك الأخرى العثور على هذا الجهاز. يبقى مفعّلاً ما دامت هذه الشاشة مفتوحة.</string>
-    <string name="local_sync_mode_pill">وضع المزامنة مفعّل</string>
     <string name="local_sync_connect">اتصال</string>
     <string name="local_sync_connect_description">ابحث عن جهاز آخر مفعّل عليه وضع المزامنة</string>
     <string name="local_sync_last_synced">آخر مزامنة: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">مقترن بالفعل</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">لا يُزامَن إلا الملف الشخصي المستخدم: <xliff:g id="profile">%1$s</xliff:g> هنا، مع الملف الشخصي المستخدم على الجهاز الآخر.</string>
+    <string name="local_auto_sync_title">المزامنة التلقائية</string>
+    <string name="local_auto_sync_for_device">ما يزامنه هذا الجهاز تلقائيًا مع <xliff:g id="device">%1$s</xliff:g>، وكم مرة.</string>
+    <string name="local_auto_sync_enable">المزامنة التلقائية مع هذا الجهاز</string>
+    <string name="local_auto_sync_enable_hint">افتح المزامنة المحلية على الجهاز الآخر أيضًا: سيُطلب منه السماح بذلك.</string>
+    <string name="local_auto_sync_waiting">في انتظار سماح <xliff:g id="device">%1$s</xliff:g>…</string>
+    <string name="local_auto_sync_declined">لم يسمح <xliff:g id="device">%1$s</xliff:g> بالمزامنة التلقائية.</string>
+    <string name="local_auto_sync_accept_title">السماح بالمزامنة التلقائية؟</string>
+    <string name="local_auto_sync_accept_body">يريد <xliff:g id="device">%1$s</xliff:g> المزامنة تلقائيًا مع هذا الجهاز كلما كان OwnTV مفتوحًا على كليهما. لا يدخل إلا ما تسمح به على هذا الجهاز، ويمكن لأي منهما إيقافها.</string>
+    <string name="local_auto_sync_accept">السماح</string>
+    <string name="local_auto_sync_decline">عدم السماح</string>
+    <string name="local_auto_sync_what_to_sync">ما يزامنه هذا الجهاز</string>
+    <string name="local_auto_sync_when">كم مرة</string>
+    <string name="local_auto_sync_timing_immediately">في كل مرة يُفتح فيها أحد التطبيقين أو يُغلق</string>
+    <string name="local_auto_sync_timing_daily">يوميًا</string>
+    <string name="local_auto_sync_timing_weekly">أسبوعيًا</string>
+    <string name="local_auto_sync_note">تدمج المزامنة التلقائية في الاتجاهين، ويبقى المحذوف محذوفًا. يقرر كل جهاز ما يسمح بمروره: لا تنتقل قوائم التشغيل مع بيانات دخولها والإعدادات إلا حيث تكون محددة.</string>
+    <string name="local_auto_sync_last_run">آخر مزامنة تلقائية: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections">يزامن <xliff:g id="device">%1$s</xliff:g>: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">الملفات الشخصية: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">يربط هذا الملف الشخصي، <xliff:g id="profile">%1$s</xliff:g>، بالملف الشخصي المستخدم على <xliff:g id="device">%2$s</xliff:g>.</string>
+    <string name="local_auto_sync_turned_off">أُوقفت المزامنة التلقائية على <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_auto_sync_unreachable">تعذّر الوصول إلى <xliff:g id="device">%1$s</xliff:g>، ستُعاد المحاولة</string>
+    <string name="local_auto_sync_listen">إبقاء المزامنة التلقائية في وضع الاستماع</string>
+    <string name="local_auto_sync_listen_description">تشغيل: يمكن للأجهزة المقترنة المزامنة مع هذا الجهاز كلما كان OwnTV مفتوحًا هنا. إيقاف: فقط أثناء تشغيل وضع المزامنة.</string>
+    <string name="local_auto_sync_listening">في وضع الاستماع</string>
     <string name="more_pane_last_backup">آخر نسخة احتياطية</string>
     <string name="more_pane_encrypted">مشفّرة</string>
     <string name="more_group_your_things">أشياؤك</string>
@@ -1435,13 +1375,18 @@
     <string name="more_fav_movies_series">الأفلام والمسلسلات</string>
     <string name="more_fav_empty_title">لا توجد مفضلات بعد</string>
     <string name="more_fav_empty_body">اضغط مطولًا على OK فوق قناة أو فيلم أو مسلسل، ثم اختر «إضافة إلى المفضّلة».</string>
+    <string name="more_fav_empty_body_mobile">اضغط مطولًا على قناة أو فيلم أو مسلسل، ثم اختر «إضافة إلى المفضّلة».</string>
     <string name="more_history_empty">لم تشاهد شيئًا بعد</string>
     <string name="more_backup_never_title">لم يُنسخ احتياطيًا قط</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g> و<xliff:g id="favorites">%2$s</xliff:g> و<xliff:g id="history">%3$s</xliff:g> وكل التخصيصات موجودة على هذا التلفزيون فقط.</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g> و<xliff:g id="favorites">%2$s</xliff:g> و<xliff:g id="history">%3$s</xliff:g> وكل التخصيصات موجودة على هذا الهاتف فقط.</string>
     <string name="more_backup_now">نسخ احتياطي الآن</string>
     <string name="more_backup_now_body">احفظ ملفًا على هذا التلفاز، أو أرسله عن بُعد إلى جهاز آخر</string>
+    <string name="more_backup_now_body_mobile">احفظ ملفًا على هذا الهاتف، أو أرسله إلى جهاز آخر</string>
     <string name="more_backup_file_tv">ملف على هذا التلفزيون</string>
+    <string name="more_backup_file_tv_mobile">ملف على هذا الهاتف</string>
     <string name="more_restore_body">من ملف على هذا التلفزيون، أو عن بُعد من جهاز آخر</string>
+    <string name="more_restore_body_mobile">من ملف على هذا الهاتف، أو عن بُعد من جهاز آخر</string>
     <string name="more_backup_included">ما الذي يتضمنه</string>
     <string name="more_about_up_to_date">محدّث</string>
     <string name="more_about_checked">تم التحقق <xliff:g id="value">%1$s</xliff:g></string>
@@ -1463,7 +1408,9 @@
     <string name="more_sync_unpair">إلغاء الاقتران</string>
     <string name="more_about_license">GPLv3 · مجاني ومفتوح المصدر</string>
     <string name="more_about_description">مشغل IPTV الخاص بك لـ Android TV. لا يوفر أي قنوات أو محتوى؛ أنت تضيف مصادرك المتاحة قانونيًا.</string>
+    <string name="more_about_description_mobile">مشغل IPTV الخاص بك لـ Android. لا يوفر أي قنوات أو محتوى؛ أنت تضيف مصادرك المتاحة قانونيًا.</string>
     <string name="more_about_scan">امسح الرمز بهاتفك.</string>
+    <string name="more_about_scan_mobile">امسح الرمز أو اضغط للفتح</string>
     <plurals name="more_playlist_count">
         <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> قائمة تشغيل</item>
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> قائمة تشغيل</item>
@@ -1496,6 +1443,22 @@
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> لغة</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> لغة</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="zero">مثبّتة: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="one">مثبّتة: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="two">مثبّتة: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="few">مثبّتة: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="many">مثبّتة: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="other">مثبّتة: <xliff:g id="count">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="zero">قيد التنزيل: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="one">قيد التنزيل: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="two">قيد التنزيل: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="few">قيد التنزيل: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="many">قيد التنزيل: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="other">قيد التنزيل: <xliff:g id="count">%1$d</xliff:g></item>
+    </plurals>
     <string name="settings_backup_location">الموقع</string>
     <string name="settings_multiview">العرض المتعدد</string>
     <string name="settings_multiview_description">شاهد عدة قنوات مباشرة في وقت واحد. أنت تحدد العدد في كل مرة، بحد أقصى هذا الحد — ويستخدم كل مربع أحد اتصالات المزوّد.</string>
@@ -1507,6 +1470,7 @@
     <string name="settings_multiview_use_anyway">استخدم على أي حال</string>
     <string name="settings_app_icon">أيقونة التطبيق</string>
     <string name="settings_app_icon_summary">لون أيقونة OwnTV وشعاره</string>
+    <string name="settings_app_icon_sheet_mobile">طريقة ظهور OwnTV على شاشتك الرئيسية. يُعاد تشغيل التطبيق مرة واحدة.</string>
     <string name="settings_brand_accent">شعار بلون التمييز</string>
     <string name="app_icon_petrol">بترولي</string>
     <string name="app_icon_sunflower">عبّاد الشمس</string>
@@ -1530,8 +1494,21 @@
     <string name="settings_nav_hide_after_desc">للعائم فقط: مدة انتظار الشريط بعد مغادرة التركيز له</string>
     <string name="settings_nav_widen">التوسيع عند التركيز</string>
     <string name="settings_nav_widen_desc">مثبتة ومضغوطة: تعرض الأسماء فوق المحتوى أثناء تركيز الشريط</string>
+    <string name="settings_nav_menu_labels">تسميات القائمة</string>
+    <string name="settings_nav_menu_labels_desc">أسماء الأقسام بجانب الأيقونات: أبدًا، أو أثناء تركيز الشريط، أو دائمًا</string>
+    <string name="settings_nav_menu_labels_focused">عند التركيز</string>
+    <string name="settings_nav_menu_labels_always">دائمًا</string>
+    <string name="settings_nav_menu_labels_summary">التسميات: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">تسميات، أسماء، نص، أيقونات فقط، شريط، شريط جانبي، قائمة، توسيع، عريض</string>
     <string name="settings_nav_menu_items">عناصر القائمة</string>
     <string name="settings_nav_menu_items_desc">ديناميكي: يتبع محتوى قائمة التشغيل · ثابت: تختارها بنفسك</string>
+    <string name="settings_nav_bar">الشريط</string>
+    <string name="settings_nav_labels">التسميات</string>
+    <string name="settings_nav_icons_only">الأيقونات فقط</string>
+    <string name="settings_nav_hide_scrolling">الإخفاء أثناء التمرير</string>
+    <string name="settings_nav_hide_scrolling_desc">يختفي الشريط عند التمرير لأسفل ويعود عند التمرير لأعلى</string>
+    <string name="settings_sheet_counts">إظهار الأعداد</string>
+    <string name="settings_sheet_counts_desc">عدد القنوات والعناوين في اللوحات</string>
     <string name="settings_search_keywords_navigation">شريط، شريط جانبي، قائمة، تنقل، إخفاء، عائم، مثبّت، حجم، مضغوط، عريض، طول، كامل الارتفاع</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">مضغوط: أيقونات · عادي: أسماء · عريض: أسماء وأعداد · عريض جدًا: مع التفاصيل</string>
@@ -1584,7 +1561,6 @@
     <string name="settings_part_guide_catchup">الدليل والمشاهدة الاستدراكية</string>
     <string name="settings_vp_cat_controls_resume">عناصر التحكم والاستئناف</string>
     <string name="settings_pinned_from">مثبَّت من <xliff:g id="group">%1$s</xliff:g></string>
-    <string name="settings_forget">نسيان</string>
     <string name="settings_check_now">تحقق الآن</string>
     <string name="settings_line_epg_offset">إزاحة الدليل كله عندما تكون أوقات المصدر خاطئة</string>
     <string name="settings_line_reminders">ما يحدث عند حلول موعد التذكير</string>
@@ -1604,7 +1580,7 @@
     <string name="settings_line_guide_width">قائمة القنوات والخط الزمني</string>
     <string name="settings_line_browsing">تذكُّر آخر فئة وآخر عنصر</string>
     <string name="settings_line_home">اختيار الصفوف وترتيبها وتصفيتها</string>
-    <string name="settings_line_content_menus">إعادة ترتيب الإجراءات في كل قائمة</string>
+    <string name="settings_line_content_menus">أعد ترتيب الإجراءات أو أخفها في كل قائمة</string>
     <string name="settings_line_remote_shortcuts">تعيين أزرار الريموت غير المستخدمة</string>
     <string name="settings_line_customize">الإخفاء والإظهار وإعادة التسمية والترتيب</string>
     <string name="settings_line_metadata">الملصقات والقصص وطاقم التمثيل والتقييمات للأفلام والمسلسلات</string>
@@ -1617,14 +1593,14 @@
     <string name="settings_line_dns">خادم DNS مخصص</string>
     <string name="settings_line_quick_live_preview">تشغيل القناة المحددة في البث المباشر</string>
     <string name="settings_line_preview_sound">الصوت في معاينة البث المباشر</string>
+    <string name="settings_line_preview_on_ok">المعاينة أولًا، ثم ملء الشاشة</string>
     <string name="settings_line_quick_channel_numbers">اكتب رقمًا على الريموت للانتقال إلى القناة</string>
-    <string name="settings_line_hdr">نطاق ديناميكي عالٍ على mpv</string>
+    <string name="settings_line_prefer_sdr">SDR عندما يوفّر البث الاثنين</string>
     <string name="settings_line_quick_autoplay">بدء الحلقة التالية تلقائيًا</string>
     <string name="settings_line_live_engine">أي مشغّل يفتح القنوات، والبديل</string>
     <string name="settings_line_saved_live_choices">القنوات التي غيّرت مشغّلها يدويًا</string>
     <string name="settings_line_vod_engine">أي مشغّل يفتح الأفلام والحلقات</string>
     <string name="settings_line_saved_choices">الأفلام والحلقات التي غيّرت مشغّلها يدويًا</string>
-    <string name="settings_line_learned_fixes">ما تعلّمه المشغّل عن كل مزوّد</string>
     <string name="settings_line_external">VLC وMX Player… لكل قسم</string>
     <string name="settings_line_vod_buffer">مدى التحميل المسبق للأفلام</string>
     <string name="settings_line_vod_timeout">مدة انتظار خادم لا يستجيب</string>
@@ -1642,6 +1618,7 @@
     <string name="settings_line_night_mode">خفض المشاهد الصاخبة ورفع الحوار</string>
     <string name="settings_line_leveling">كل القنوات بنفس الارتفاع</string>
     <string name="settings_line_audio_sync">تقديم الصوت أو تأخيره</string>
+    <string name="settings_line_output_audio_delay">تأخير إضافي للمخرج الحالي</string>
     <string name="settings_line_saved_audio_sync">التأخيرات التي حفظتها في المشغّل</string>
     <string name="settings_line_audio_lang">يشغّل هذا المسار إذا توفر في البث</string>
     <string name="settings_line_sub_lang">تشغيل الترجمة بهذه اللغة</string>
@@ -1649,7 +1626,6 @@
     <string name="settings_title_fonts">الخطوط وحجم النص</string>
     <string name="settings_title_saved_live_choices">خيارات مشغّل البث المباشر المحفوظة</string>
     <string name="settings_title_saved_choices">خيارات المشغّل المحفوظة</string>
-    <string name="settings_title_learned_fixes">إصلاحات البث المكتسبة</string>
     <string name="settings_title_tunneled">التشغيل النفقي</string>
     <string name="settings_title_saved_zoom">التكبير المحفوظ</string>
     <string name="settings_title_saved_volume">مستوى الصوت المحفوظ</string>
@@ -1668,6 +1644,7 @@
     <string name="settings_line_autoplay">وإلى الموسم التالي</string>
     <string name="settings_line_tiles">كل خانة بث إضافي</string>
     <string name="settings_line_mini">الحجم والموضع</string>
+    <string name="settings_line_pip">تابع المشاهدة في نافذة صغيرة</string>
     <string name="settings_line_rec_reserve">عدم التسجيل على كل الاتصالات</string>
     <string name="settings_line_rec_watching">ليس بثًا ثانيًا</string>
     <string name="settings_line_rec_pre_roll">قبل بدء البرنامج</string>
@@ -1678,7 +1655,7 @@
     <string name="settings_help_playlists">أضف قائمة تشغيل من رابط أو تسجيل دخول Xtream أو بوابة Stalker أو ملف، أو أعد مزامنة إحداها، أو احذفها.</string>
     <string name="settings_help_epg_sources">أضف مصدر دليل XMLTV عبر رابطه، أو حدّثه، أو احذفه. تملأ المصادر دليل التلفاز وسطور البرامج في البث المباشر.</string>
     <string name="settings_help_guide_days">عدد أيام البرامج التي يخزنها الدليل مسبقًا. أيام أقل تعني تحديثًا أسرع للدليل وقاعدة بيانات أصغر.</string>
-    <string name="settings_help_catchup">تشغّل المشاهدة الاستدراكية البرامج من أرشيف مزوّدك. يعتمد معظم المزوّدين على ساعة التلفاز نفسها؛ اختر إزاحة UTC ثابتة إذا بدأت المشاهدة في وقت خاطئ. ومن هنا أيضًا تختار المشغّل الذي تستخدمه.</string>
+    <string name="settings_help_catchup_timezone">تشغّل المشاهدة الاستدراكية البرامج من أرشيف مزوّدك. يستخدم الوضع التلقائي المنطقة الزمنية التي يعلنها مزوّدك، أو ساعة التلفاز نفسها إن لم يعلن عنها؛ اختر إزاحة UTC ثابتة إذا ظلت المشاهدة تبدأ في وقت خاطئ. ومن هنا أيضًا تختار المشغّل الذي تستخدمه.</string>
     <string name="settings_help_theme">صُمّم OwnTV للوضع الداكن. يتبع خيار النظام إعداد التلفاز إن وُجد، ويناسب الوضع الفاتح الغرف المضيئة.</string>
     <string name="settings_help_accent">يلوّن الأزرار وتوهج التركيز وأشرطة التقدم والتمييزات في كل مكان. اختر لونًا جاهزًا، أو اضغط OK لفتح لوحة الألوان وإدخال أي رمز سداسي.</string>
     <string name="settings_help_focus">الحلقة المرسومة حول العنصر المحدد. اختر لونها وسُمكها لتبقى سهلة التتبع من الأريكة.</string>
@@ -1697,6 +1674,8 @@
     <string name="settings_help_startup">ما يعرضه OwnTV عند بدء تشغيله: الصفحة الرئيسية، أو آخر قناة شاهدتها، أو مفضلاتك، أو قناة تختارها.</string>
     <string name="settings_help_check_updates">يبحث الآن في GitHub عن إصدار أحدث من OwnTV ويعرض تثبيته. تبقى قوائم التشغيل والمفضلات والإعدادات كما هي.</string>
     <string name="settings_help_update_startup">يبحث عن إصدار جديد في كل مرة يبدأ فيها OwnTV ويخبرك عند توفره. لا يُثبَّت أي شيء دون سؤالك.</string>
+    <string name="settings_help_auto_start_boot">يفتح OwnTV تلقائيًا بعد اكتمال تشغيل التلفزيون، على الشاشة المختارة في بدء تشغيل التطبيق. لا يسمح Android لتطبيق بأن يفتح نفسه إلا إذا كان مسموحًا له بالظهور فوق التطبيقات الأخرى، لذا يؤدي تفعيل هذا الخيار إلى فتح شاشة هذا الإذن. بعض أجهزة التلفزيون لا توفّره، ولا يمكن للتشغيل التلقائي أن يعمل عليها.</string>
+    <string name="settings_help_auto_start_wake">يفتح OwnTV في كل مرة يستيقظ فيها التلفزيون من السكون، حتى لو أيقظته لاستخدام تطبيق آخر. إذا كان بدء تشغيل التطبيق يفتح قناة، فكل استيقاظ يبدأ ذلك البث. ما دام هذا الخيار مفعّلًا، يُبقي OwnTV خدمة صغيرة في الخلفية مع إشعار صامت. ومثل التشغيل التلقائي عند الإقلاع، يحتاج إلى إذن الظهور فوق التطبيقات الأخرى.</string>
     <string name="settings_help_dns">يبحث عن عناوين مزوّدك عبر خادم DNS تختاره بدلًا من خادم شبكتك — مفيد عندما تحظرها شبكتك أو تعيد توجيهها.</string>
     <string name="settings_help_live_engine">يفتح ExoPlayer القنوات أسرع بكثير وهو الوحيد الذي يدعم الترجمة المباشرة. يشغّل mpv قنوات لا يستطيع ExoPlayer تشغيلها، ومنها بعض الصوت غير المعتاد. تجرّب الخيارات المركّبة المشغّل الآخر عند فشل الأول.</string>
     <string name="settings_help_hw">يستخدم وحدة فك الترميز في عتاد التلفاز: 4K سلس وحرارة أقل. أوقفه فقط إذا تقطّعت بعض البثوث أو ظهرت فيها مربعات؛ عندها يتولى فك الترميز البرمجي العمل.</string>
@@ -1707,9 +1686,11 @@
     <string name="settings_help_sub_lang">تُشغَّل الترجمة بهذه اللغة تلقائيًا عندما يحتويها البث. وإلا تبقى الترجمة متوقفة حتى تختار مسارًا في المشغّل.</string>
     <string name="settings_help_live_preview">تُشغَّل القناة المحددة في المعاينة بجانب قائمة البث المباشر، فترى ما يُعرض قبل فتحها. يحتاج إلى تخطيط فيه مساحة للمعاينة.</string>
     <string name="settings_help_preview_audio">يشغّل صوت المعاينة مع صورتها. عند الإيقاف يبقى التصفح صامتًا.</string>
+    <string name="settings_help_preview_on_ok">اختر أين يشغّل OK القناة في المعاينة أولًا، ثم يفتحها OK آخر على القناة نفسها بملء الشاشة. في البث المباشر تبقى المعاينة حينها على تلك القناة أثناء التصفح. حيث يكون معطّلًا، يفتح OK القناة بملء الشاشة فورًا وتتبع المعاينة التحديد.</string>
     <string name="settings_help_timeshift_window">إلى أي مدى يمكن لميزة الإيقاف المؤقت والترجيع الرجوع في قناة بلا مشاهدة استدراكية. المدة الأطول تحفظ جزءًا أكبر من القناة في تخزين هذا الجهاز.</string>
     <string name="settings_help_resume">يعرض السؤال عن الاستئناف خيارَي استئناف أو البدء من جديد عندما يكون للفيلم أو الحلقة موضع محفوظ. الاستئناف دائمًا يكمل من حيث توقفت، وعدم الاستئناف يبدأ من البداية.</string>
     <string name="settings_help_mini">المشغّل الصغير الذي يُبقي القناة تعمل في زاوية أثناء التصفح. اختر حجمه والزاوية التي يظهر فيها.</string>
+    <string name="settings_help_pip">اضغط على الرئيسية أو افتح تطبيقًا آخر أثناء تشغيل فيديو بملء الشاشة أو في المشغّل المصغّر، فيستمر تشغيله في نافذة صغيرة فوق باقي شاشة التلفزيون. افتح OwnTV مجددًا لإعادته إلى ملء الشاشة، وأغلق النافذة لإيقاف التشغيل. يبقى العرض المتعدد داخل OwnTV.</string>
     <string name="settings_key_palette">لوحة الألوان</string>
     <string name="settings_live_preview_note">تظهر التغييرات هنا أثناء التنقل، قبل أن تغادر الصف.</string>
     <string name="settings_synced_at">المزامنة: <xliff:g id="when">%1$s</xliff:g></string>
@@ -1816,6 +1797,8 @@
     <string name="settings_remote_scan">امسح الرمز أو افتح في متصفح</string>
     <string name="settings_remote_or_open">أو افتح</string>
     <string name="settings_remote_details_note">تظهر التفاصيل هنا؛ وتبدأ الاستيراد بجهاز التحكم.</string>
+    <string name="settings_remote_edit_note">تملأ التغييرات شاشة التعديل؛ وأنت تضغط حفظ بجهاز التحكم.</string>
+    <string name="settings_help_edit_from_phone">يفتح قائمة التشغيل هذه في متصفح على هاتف أو جهاز لوحي أو كمبيوتر على شبكة Wi-Fi نفسها. لا تُعرض هناك أبدًا كلمات المرور وعناوين MAC وعناوين قوائم M3U: اتركها فارغة للاحتفاظ بها. ما ترسله يملأ هذه الشاشة، ولا يتغير شيء حتى تضغط حفظ.</string>
     <string name="settings_key_stop_back">إيقاف والرجوع</string>
     <string name="settings_source_type">النوع</string>
     <string name="settings_line_source_type">Xtream أو M3U أو بوابة Stalker</string>
@@ -1837,6 +1820,8 @@
     <string name="settings_bg_picture">صورة</string>
     <string name="settings_bg_plain">سادة</string>
     <string name="settings_line_bg_picture_none">اختر صورة من هذا التلفاز أو عبر Remote</string>
+    <string name="settings_line_bg_picture_none_mobile">اختر صورة من هذا الهاتف</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · من هذا الهاتف</string>
     <string name="settings_bg_change">تغيير</string>
     <string name="settings_bg_none">لا شيء</string>
     <string name="settings_bg_look">مظهر الصورة</string>
@@ -1857,9 +1842,133 @@
     <string name="settings_line_bg_accent_light">يتوهج لون التمييز في الزاوية</string>
     <string name="settings_glass_section">الزجاج</string>
     <string name="settings_line_glass_switch">الشريط واللوحات والقوائم والنوافذ المنبثقة مصنفرة</string>
+    <string name="settings_line_glass_switch_mobile">الأشرطة واللوحات والقوائم والنوافذ المنبثقة مصنفرة</string>
     <string name="settings_help_glass_chrome">يجعل الأجزاء العائمة مصنفرة: الشريط ولوحات الفئات والقوائم والنوافذ المنبثقة والأزرار في الأعلى. تبقى القوائم والملصقات مسطحة.</string>
     <string name="settings_glass_opacity">عتامة الزجاج</string>
     <string name="settings_line_glass_opacity">القيمة الأقل تُظهر المزيد من الخلفية</string>
     <string name="settings_line_glass_reset">ألوان Stage، الزجاج مفعّل، <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">البث المباشر بهذه الخلفية. تظهر التغييرات أثناء تنقلك.</string>
+    <string name="settings_root_hint_mobile">اضغط مطولاً على صف لتثبيته في سريع</string>
+    <string name="settings_card_layout_mobile">التنقل والرئيسية والقوائم وقوائم الإجراءات</string>
+    <string name="settings_card_watching_mobile">التخطي والاستئناف والمشغّل المصغّر والتسجيل</string>
+    <string name="settings_line_live_preview_mobile">تشغيل القناة المختارة أعلى البث التلفزيوني المباشر</string>
+    <string name="settings_line_hw_mobile">استخدام وحدة فك الترميز في الهاتف</string>
+    <string name="settings_line_surround_mobile">‏5.1 و7.1 كما يستقبلها الهاتف</string>
+    <string name="settings_line_passthrough_mobile">دون فك ترميز إلى جهاز استقبال متصل</string>
+    <string name="settings_line_navigation_mobile">الشريط السفلي: التسميات، والإخفاء أثناء التمرير، والعناصر</string>
+    <string name="settings_vod_view_mobile">عرض الأفلام والمسلسلات</string>
+    <string name="settings_line_vod_view_mobile">كيف تُفتح الفئة</string>
+    <string name="settings_guide_size_mobile">حجم دليل البرامج</string>
+    <string name="settings_line_guide_size_mobile">مقدار الوقت الذي تعرضه الشبكة دفعة واحدة</string>
+    <string name="settings_line_download_folder_mobile">مكان حفظ الأفلام والحلقات والتسجيلات</string>
+    <string name="settings_browsing_value_both">كلاهما</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> صف</item>
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> صف</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> صفان</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> صفوف</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> صفًا</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> صف</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> مخفي</item>
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> مخفي</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> مخفيان</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> مخفية</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> مخفيًا</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> مخفي</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">المنطقة الزمنية</string>
+    <string name="settings_help_add_from_phone_mobile">افتح العنوان أو امسح الرمز في متصفح أي جهاز على شبكة Wi-Fi نفسها — حاسوب أو جهاز لوحي أو تلفاز — واملأ قائمة التشغيل هناك ثم أرسلها إلى هنا. أسرع بكثير من كتابة عنوان URL على الهاتف.</string>
+    <string name="settings_line_add_type_here_mobile">Xtream أو M3U أو Stalker</string>
+    <string name="setup_local_file_hint_mobile">‏.m3u أو .m3u8 على هذا الهاتف</string>
+    <plurals name="settings_sources_count">
+        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> مصدر</item>
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> مصدر</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> مصدر</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> مصادر</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> مصدرًا</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> مصدر</item>
+    </plurals>
+    <string name="settings_sources_status_default">افتراضي</string>
+    <string name="settings_epg_sources_addresses_note">تُعرض العناوين دون اسم المستخدم وكلمة المرور.</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> فئة</item>
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> فئة</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> فئتان</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> فئات</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> فئة</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> فئة</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">اضغط مطولاً على صف: إعادة التسمية · النقل · الإخفاء · أو ابدأ نطاقًا لتغيير الكثير دفعة واحدة.</string>
+    <string name="settings_line_quick_channel_numbers_mobile">اكتب رقمًا للتبديل إلى القناة</string>
+    <string name="settings_line_playlists_mobile">إضافة M3U / Xtream / Stalker أو إعادة مزامنتها أو إزالتها</string>
+    <string name="settings_line_accent_mobile">يلوّن الأزرار والتمييزات والأشرطة في كل مكان</string>
+    <string name="settings_line_glass_bg_mobile">أشرطة ولوحات زجاجية مصقولة، صورة الخلفية</string>
+    <string name="settings_line_popup_size_mobile">تغيير حجم اللوحات والقوائم دون تغيير نصها</string>
+    <string name="settings_line_animations_mobile">الإيقاف أسرع على الهواتف الأقدم</string>
+    <string name="settings_line_vod_buffer_mobile">مقدار ما يُحمَّل مسبقًا من الأفلام وإعادة البث</string>
+    <string name="settings_line_vod_timeout_mobile">مدة انتظار خادم لا يستجيب</string>
+    <string name="settings_line_vod_reconnects_mobile">عدد مرات إعادة فتح البث المنقطع</string>
+    <string name="settings_line_sw_decode_mobile">فوق 1080p برمجيًا عند فشل وحدة فك الترميز</string>
+    <string name="settings_line_rec_mobile_data_mobile">إيقاف: يُتخطّى التسجيل على بيانات الجوال</string>
+    <string name="settings_line_pip_mobile">تصغير الفيديو إلى نافذة عند مغادرة التطبيق</string>
+    <string name="settings_line_pip_size_mobile">حجم النافذة العائمة عند بدئها</string>
+    <string name="settings_line_pip_snap_mobile">تستقر النافذة على أقرب حافة</string>
+    <string name="settings_line_audio_screen_off_mobile">إيقاف فك ترميز فيديو لا يراه أحد</string>
+    <string name="settings_line_audio_per_channel_mobile">يُفتح هكذا في المرة القادمة</string>
+    <string name="settings_line_seek_step_mobile">مقدار قفزة لمسة رجوع أو تقديم</string>
+    <string name="settings_line_rewind_step_mobile">مقدار قفزة لمسة على قناة مباشرة</string>
+    <string name="settings_line_gesture_mobile">مقدار ما يغيّره السحب في الصوت أو السطوع أو الموضع</string>
+    <string name="settings_line_rec_watching_mobile">زر تسجيل في المشغّل</string>
+    <string name="settings_line_rec_pre_roll_mobile">البدء قبل الموعد المعلن</string>
+    <string name="settings_line_rec_post_roll_mobile">المتابعة بعد النهاية المعلنة</string>
+    <string name="settings_line_sub_lang_mobile">اختيار مسار الترجمة هذا تلقائيًا</string>
+    <string name="settings_line_sub_style_mobile">الحجم والخط واللون والموضع والخلفية</string>
+    <string name="settings_customize_short_mobile">تخصيص</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="zero"><xliff:g id="count">%1$s</xliff:g> برنامج</item>
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> برنامج</item>
+        <item quantity="two"><xliff:g id="count">%1$s</xliff:g> برنامج</item>
+        <item quantity="few"><xliff:g id="count">%1$s</xliff:g> برامج</item>
+        <item quantity="many"><xliff:g id="count">%1$s</xliff:g> برنامجًا</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> برنامج</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="zero">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="one">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="two">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="few">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="many">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="other">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
+    </plurals>
+    <string name="settings_skip_group">تخطي المقدمة والشارة</string>
+    <string name="settings_skip_intro">المقدمة</string>
+    <string name="settings_skip_recap">الملخص</string>
+    <string name="settings_skip_credits">شارة النهاية</string>
+    <string name="settings_skip_preview">العرض التشويقي</string>
+    <string name="settings_line_skip_part">إيقاف، أو زر، أو تخطٍ تلقائي</string>
+    <string name="settings_skip_part_description">ما يحدث عند تشغيل هذا الجزء. تأتي الأوقات من TheIntroDB، ويشاركها المشاهدون، للأفلام والحلقات المطابقة مع تفاصيل الأفلام والمسلسلات.</string>
+    <string name="settings_skip_mode_button">إظهار زر</string>
+    <string name="settings_skip_mode_auto">التخطي تلقائيًا</string>
+    <string name="settings_skip_button_show">زر التخطي</string>
+    <string name="settings_line_skip_button_show">مدة بقاء الزر على الشاشة</string>
+    <string name="settings_skip_button_start">أول 10 ثوانٍ</string>
+    <string name="settings_skip_button_whole">الجزء كاملًا</string>
+    <string name="settings_theintrodb_account">حساب TheIntroDB</string>
+    <string name="settings_line_theintrodb">مفتاح اختياري لمزيد من عمليات البحث</string>
+    <string name="settings_theintrodb_api_key">مفتاح API لـ TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">غير مطلوب: تعمل الأوقات دون مفتاح. لاستخدام مفتاحك، سجّل الدخول إلى theintrodb.org وافتح «Docs» وانسخ «Your API Key».</string>
+    <string name="settings_theintrodb_check">التحقق من المفتاح</string>
+    <string name="settings_theintrodb_connected">متصل · المساهمات: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">بدون مفتاح · الحصة المجانية لهذه الشبكة</string>
+    <string name="settings_theintrodb_invalid">لم يُقبل المفتاح</string>
+    <string name="settings_theintrodb_unreachable">تعذّر الوصول إلى TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">تم استلام مفتاح TheIntroDB</string>
+    <string name="settings_theintrodb_attribution">توفّر TheIntroDB ومجتمعها أوقات التخطي. هذا المنتج غير معتمد من TheIntroDB.</string>
+    <string name="settings_heading_metadata">البيانات الوصفية</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">تخطي المقدمة والملخص والشارة</string>
+    <string name="settings_theintrodb_contribute">لا يضم TheIntroDB كل الأفلام والمسلسلات: يضيف المشاهدون الأوقات. إن كان أحدها ناقصًا فيمكنك إضافته بنفسك — سجّل الدخول إلى theintrodb.org وأرسل الأوقات، ليحصل الجميع على زر التخطي.</string>
 </resources>

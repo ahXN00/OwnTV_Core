@@ -9,9 +9,6 @@
     <plurals name="content_paused_items">
         <item quantity="other">已暂停 <xliff:g id="count">%1$d</xliff:g> 个项目</item>
     </plurals>
-    <plurals name="content_downloads_failed">
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个下载任务失败</item>
-    </plurals>
     <string name="content_genre_action">动作</string>
     <string name="content_genre_adult">成人</string>
     <string name="content_genre_anime">动漫</string>
@@ -35,48 +32,57 @@
     <string name="content_restore_incomplete_title">恢复未完成</string>
     <string name="content_restore_incomplete_message">应用在恢复 <xliff:g id="description">%1$s</xliff:g> 时关闭，因此部分内容可能缺失。没有删除任何内容——请前往设置 → 备份与恢复，再次执行相同的恢复操作以补全其余内容。</string>
     <string name="content_playlist_picker_title">显示播放列表</string>
-    <string name="content_playlist_picker_description">选择要浏览的播放列表。此选择会应用于所有位置并被记住。</string>
     <string name="content_avatar_picker_title">选择您的头像</string>
     <string name="content_category_browser_title">分类</string>
     <string name="content_channel_overlay_title">频道</string>
     <string name="content_live_now">直播 正在播出</string>
     <string name="content_live_next">直播 接下来</string>
-    <!-- Translators: Slot label for the archived programme currently being replayed (catch-up), beside the live card. -->
     <string name="content_archive_playing">正在播放</string>
-    <!-- Translators: Slot label for the programme that aired immediately after the one being replayed. Reads as "and then this was on". -->
     <string name="content_archive_then">随后</string>
-    <!-- Translators: Label above the player clock showing the date and time the programme being replayed originally aired, as opposed to the real time now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_programme">节目时间</string>
-    <!-- Translators: Label above the player clock showing the real time and date now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_current">当前时间</string>
     <string name="content_media_overview">简介</string>
     <string name="content_media_cast">演职人员</string>
     <string name="content_media_press_back">按返回键关闭</string>
     <string name="content_add_favourite">添加到收藏夹</string>
     <string name="content_remove_favourite">从收藏夹中移除</string>
+    <string name="content_favourite_added_named">已添加到收藏夹：<xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">已从收藏夹中移除：<xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">标记为已观看</string>
     <string name="content_mark_unwatched">标记为未观看</string>
     <string name="content_move">移动</string>
+    <string name="content_category_restore_playlist">恢复为播放列表默认设置</string>
+    <string name="content_category_restore_custom">恢复为默认设置</string>
+    <string name="content_category_restore_question">这将会：</string>
+    <plurals name="content_category_restore_hidden">
+        <item quantity="other">重新显示<xliff:g id="count">%1$d</xliff:g>个已隐藏的项目</item>
+    </plurals>
+    <plurals name="content_category_restore_moved">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g>个已移出的项目将返回</item>
+    </plurals>
+    <string name="content_category_restore_order">清除自定义排序</string>
+    <string name="content_category_restore_nothing">此分类已是播放列表默认设置</string>
+    <string name="content_category_lock">用 PIN 锁定</string>
+    <string name="content_category_locked_placeholder">此分类已锁定</string>
+    <plurals name="content_category_pin_wait">
+        <item quantity="other">PIN 错误次数过多。请在 <xliff:g id="count">%1$d</xliff:g> 秒后重试</item>
+    </plurals>
     <string name="content_move_to_category">移动到分类…</string>
     <string name="content_remove_from_category">从此分类中移除</string>
     <string name="content_download">下载</string>
     <string name="content_download_all_episodes">下载所有集</string>
+    <plurals name="content_download_episodes_confirm">
+        <item quantity="other">要下载 <xliff:g id="count">%1$d</xliff:g> 集吗？</item>
+    </plurals>
+    <string name="content_download_episodes_confirm_message">它们会保存在此设备上并占用存储空间。</string>
     <string name="content_play">播放</string>
-    <string name="content_next_up">接下来播放</string>
     <string name="content_favorited">已收藏</string>
     <string name="content_favorite">收藏</string>
-    <string name="content_show_watched">显示已观看内容</string>
-    <string name="content_hide_watched">隐藏已观看内容</string>
-    <string name="content_sorting">排序</string>
-    <string name="content_episode_options">剧集选项</string>
     <string name="content_seasons">季</string>
     <string name="content_episodes">集</string>
     <string name="content_oldest_first">最早优先</string>
     <string name="content_newest_first">最新优先</string>
-    <string name="content_last_watched">上次观看</string>
-    <string name="content_play_external">使用外部播放器播放</string>
     <string name="content_delete_subtitles">删除 OpenSub 字幕</string>
-    <string name="content_tmdb_details">TMDB 详情</string>
     <string name="content_play_trailer">播放预告片</string>
     <string name="content_refetch_tmdb">重新获取 TMDB 详情</string>
     <string name="content_set_tmdb_name">设置 TMDB 名称</string>
@@ -85,12 +91,10 @@
     <string name="content_no_movies_here">这里没有电影。</string>
     <string name="content_no_series_here">这里没有剧集。</string>
     <string name="content_no_episodes">没有可用的集。</string>
+    <string name="content_episodes_load_failed">无法从提供商加载剧集（<xliff:g id="reason">%1$s</xliff:g>）。</string>
     <string name="content_no_movies_found">未找到与“<xliff:g id="query">%1$s</xliff:g>”相关的电影</string>
     <plurals name="content_count_movies">
         <item quantity="other"><xliff:g id="category">%1$s</xliff:g>（<xliff:g id="count">%2$d</xliff:g> 部电影）</item>
-    </plurals>
-    <plurals name="content_count_series">
-        <item quantity="other"><xliff:g id="category">%1$s</xliff:g>（<xliff:g id="count">%2$d</xliff:g> 部剧集）</item>
     </plurals>
     <string name="content_provider">服务提供商</string>
     <string name="content_provider_name">服务提供商：%1$s</string>
@@ -100,20 +104,17 @@
     <string name="content_already_downloaded">已下载——请查看下载内容菜单。</string>
     <string name="content_refetching_tmdb">正在重新获取 TMDB 详情…</string>
     <string name="content_researching_tmdb">正在重新搜索 TMDB…</string>
-    <string name="content_resume_at">从 <xliff:g id="position">%1$s</xliff:g> 继续播放</string>
     <string name="content_duration_hours"><xliff:g id="hours">%1$d</xliff:g>小时 <xliff:g id="minutes">%2$d</xliff:g>分钟</string>
     <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g>分钟</string>
     <string name="content_rating">★ <xliff:g id="rating">%1$.1f</xliff:g></string>
     <string name="content_metadata_separator">"  •  "</string>
-    <string name="content_genres_separator">" · "</string>
     <string name="content_season_episode">第<xliff:g id="season">%1$d</xliff:g>季 · 第<xliff:g id="episode">%2$d</xliff:g>集</string>
     <string name="content_season_episode_title">第<xliff:g id="season">%1$d</xliff:g>季 · 第<xliff:g id="episode">%2$d</xliff:g>集 <xliff:g id="title">%3$s</xliff:g></string>
     <string name="content_season">第 <xliff:g id="season">%1$d</xliff:g> 季</string>
-    <string name="content_season_progress">第 <xliff:g id="season">%1$d</xliff:g> 季 · <xliff:g id="completed">%2$d</xliff:g>/<xliff:g id="total">%3$d</xliff:g></string>
     <string name="content_no_epg">无电子节目指南（EPG）</string>
-    <string name="content_epg">电子节目指南（EPG）</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">回看</string>
+    <string name="content_channel_archive">存档</string>
     <string name="content_play_external_short">在外部播放器中播放</string>
     <string name="content_rename">重命名</string>
     <string name="content_rename_channel">重命名频道</string>
@@ -127,68 +128,40 @@
     <string name="content_rewind_at">回退 · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_catchup_prompt">选择近期节目并从头重播。</string>
     <string name="content_catchup_empty">此频道暂时没有近期节目指南数据——请确保其电子节目指南（EPG）已匹配（长按该频道，或使用“匹配电子节目指南（EPG）”）。</string>
-    <!-- Translators: Title of the list that jumps a live channel back to a chosen time in its catch-up archive. Also the label of the player button that opens it. Keep it short: it is a button label on a TV remote UI. -->
     <string name="content_catchup_jump">回到…</string>
-    <!-- Translators: Instructional text above the list of times to jump back to in a live channel's catch-up archive. -->
     <string name="content_catchup_jump_prompt">选择开始观看的时间。无需节目单。</string>
-    <!-- Translators: Last row of the catch-up time list, and the title of the picker it opens, where the user enters any day and time within the archive instead of picking a suggested one. -->
     <string name="content_catchup_jump_exact">选择具体时间…</string>
-    <!-- Translators: TV remote instructions in the exact-time picker. "OK" is the select/enter button on the remote; keep whatever name that button is given elsewhere in this app. -->
     <string name="content_catchup_jump_hint">在日期、小时或分钟上按 OK，用上下键调整，然后再次按 OK。</string>
+    <string name="content_catchup_jump_programme_start">“<xliff:g id="title">%1$s</xliff:g>”的开头</string>
+    <string name="content_catchup_jump_programme_start_untitled">节目开头</string>
+    <string name="content_catchup_jump_programme_start_at">开始于 <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_epg_match_prompt">为“<xliff:g id="channel">%1$s</xliff:g>”选择节目指南频道。</string>
     <string name="content_epg_match_prompt_current">为“<xliff:g id="channel">%1$s</xliff:g>”选择节目指南频道。当前：<xliff:g id="match">%2$s</xliff:g></string>
     <string name="content_search_guide_channels">搜索节目指南频道…</string>
     <string name="content_no_epg_data">暂时没有电子节目指南（EPG）数据——请在设置中添加电子节目指南（EPG）源。</string>
     <string name="content_no_guide_channels">没有节目指南频道与“<xliff:g id="query">%1$s</xliff:g>”匹配。</string>
     <string name="content_clear_match">清除匹配</string>
-    <string name="content_live_now_label">现在</string>
-    <string name="content_live_next_label">接下来 · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_live_time_range_plain"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="stop">%2$s</xliff:g></string>
     <string name="content_category_favorites">收藏夹</string>
     <string name="content_category_history">观看记录</string>
     <string name="content_category_all_channels">所有频道</string>
-    <string name="content_category_united_kingdom">英国</string>
-    <string name="content_category_united_states">美国</string>
-    <string name="content_category_germany">德国</string>
-    <string name="content_category_sports">体育</string>
     <string name="content_category_all_movies">所有电影</string>
-    <string name="content_category_action">动作</string>
-    <string name="content_category_drama">剧情</string>
-    <string name="content_category_comedy">喜剧</string>
-    <string name="content_category_horror">恐怖</string>
     <string name="content_category_all_series">所有剧集</string>
-    <string name="content_category_animation">动画</string>
-    <string name="content_category_documentary">纪录片</string>
-    <string name="content_category_all_downloads">所有下载内容</string>
-    <string name="content_category_movies">电影</string>
-    <string name="content_category_series">剧集</string>
-    <string name="content_zero_channels">0 个频道</string>
-    <string name="content_zero_movies">0 部电影</string>
-    <string name="content_zero_series">0 部剧集</string>
-    <string name="content_zero_downloads">0 个下载内容</string>
-    <string name="content_nothing_here">这里暂时没有内容</string>
     <string name="content_add_source">添加源</string>
     <string name="content_preview_select_channel">选择一个频道即可在此处预览。</string>
     <string name="content_offline_banner">您当前处于离线状态——重新连接前，播放和更新将无法使用。</string>
     <string name="content_subtitle_select_file">选择本地字幕文件</string>
     <string name="content_subtitle_load_failed">无法加载字幕文件。</string>
-    <string name="content_history">观看记录</string>
     <string name="content_all_playlists">所有播放列表</string>
     <string name="content_search_categories">搜索分类…</string>
-    <string name="content_no_categories_match">没有匹配的分类</string>
     <string name="content_action_resume">继续播放</string>
     <string name="content_action_play">播放</string>
-    <string name="content_action_next_up">接下来播放</string>
     <string name="content_action_last_channel">上次观看的频道</string>
-    <string name="content_empty_section"><xliff:g id="section">%1$s</xliff:g> 将在后续阶段推出。添加 M3U 或 Xtream 源以填充此列表。</string>
     <string name="content_progress_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="content_section_category"><xliff:g id="section">%1$s</xliff:g> / <xliff:g id="category">%2$s</xliff:g></string>
-    <string name="content_preview_player">您自己的 IPTV 播放器。</string>
     <string name="content_live_time_range"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="end">%2$s</xliff:g></string>
     <string name="content_live_time_remaining"><xliff:g id="end">%1$s</xliff:g> · 剩余 <xliff:g id="minutes">%2$d</xliff:g> 分钟</string>
     <string name="content_downloads_title">下载内容</string>
     <string name="content_downloads_empty">尚无下载内容。打开一部电影或一集，然后按“下载”。</string>
-    <string name="content_downloads_storage">存储空间</string>
     <string name="content_downloads_options">下载选项</string>
     <string name="content_downloads_storage_free"><xliff:g id="free">%1$s</xliff:g> GB 可用，共 <xliff:g id="total">%2$s</xliff:g> GB</string>
     <string name="content_storage_internal">内部存储空间</string>
@@ -198,48 +171,54 @@
     <string name="content_storage_chosen_folder">所选文件夹</string>
     <string name="content_storage_folder_lost">该文件夹已不可用。请重新选择该文件夹，或选择其他文件夹。</string>
     <string name="content_storage_folder_fallback">下载文件夹当前不可用，因此在它恢复之前，下载内容会保存到 OwnTV 自己的文件夹。</string>
-    <string name="content_downloads_completed">已下载 <xliff:g id="size">%1$s</xliff:g></string>
-    <string name="content_downloads_failure_message">下载失败——无法连接到源。请点击“重试”。</string>
     <string name="content_downloads_queued">已排队…</string>
-    <string name="content_downloads_count"><xliff:g id="count">%1$d</xliff:g></string>
-    <string name="content_downloads_active">正在进行</string>
-    <string name="content_downloads_completed_group">已完成</string>
     <string name="content_downloads_failed_group">失败</string>
-    <string name="content_downloads_progress"><xliff:g id="percent">%1$d</xliff:g>%% · <xliff:g id="downloaded">%2$s</xliff:g> / <xliff:g id="total">%3$s</xliff:g></string>
-    <string name="content_downloads_progress_unknown">正在下载… <xliff:g id="downloaded">%1$s</xliff:g></string>
-    <string name="content_downloads_folder_separator">" › "</string>
     <string name="content_downloads_play">播放</string>
     <string name="content_downloads_external">外部播放器</string>
     <string name="content_downloads_pause">暂停</string>
-    <string name="content_downloads_unknown_size">—</string>
     <string name="content_downloads_group_downloading">正在下载</string>
     <string name="content_downloads_group_on_tv">已存于本电视</string>
+    <string name="content_downloads_group_on_phone">已存于本手机</string>
+    <string name="content_downloads_ready_short">就绪</string>
     <string name="content_downloads_ready">可以观看</string>
     <string name="content_downloads_paused">已暂停</string>
+    <string name="content_downloads_file_missing">文件丢失：它已不在驱动器上</string>
+    <string name="content_downloads_delete_title">删除“<xliff:g id="name">%1$s</xliff:g>”？</string>
+    <string name="content_downloads_delete_message">从此设备移除该文件。之后可以重新下载。</string>
+    <string name="content_downloads_reason_account_busy">账户繁忙：另一个串流正在使用该连接</string>
+    <string name="content_downloads_reason_refused">服务器拒绝了该链接</string>
+    <string name="content_downloads_reason_not_found">服务器上已没有此文件</string>
+    <string name="content_downloads_reason_server_error">服务器错误</string>
+    <string name="content_downloads_reason_http">服务器未发送该文件</string>
+    <string name="content_downloads_reason_connection_lost">连接已断开</string>
+    <string name="content_downloads_reason_folder">下载文件夹不可用</string>
+    <string name="content_downloads_reason_no_space">空间不足</string>
+    <string name="content_downloads_reason_too_large">文件对此驱动器来说过大：它无法存储超过 4 GB 的文件。请选择其他下载文件夹，或将驱动器格式化为 exFAT</string>
+    <string name="content_downloads_reason_waiting_watching">等待中：停止观看后开始</string>
+    <string name="content_downloads_reason_paused_watching">观看期间已暂停</string>
+    <string name="content_downloads_reason_with_code"><xliff:g id="reason">%1$s</xliff:g> (HTTP <xliff:g id="code">%2$d</xliff:g>)</string>
+    <string name="content_download_watch_title">此播放列表只允许一个串流</string>
+    <string name="content_download_watch_body">来自 <xliff:g id="playlist">%1$s</xliff:g> 的下载正在使用它，因此已暂时暂停。要观看，还是关闭播放器继续下载？</string>
+    <string name="content_download_watch_watch">暂停下载并观看</string>
+    <string name="content_download_watch_keep">继续下载</string>
+    <string name="content_download_watch_remember">不再询问</string>
+    <string name="content_download_watch_setting">下载时观看</string>
+    <string name="content_download_watch_setting_description">适用于只允许一个串流的播放列表：开始播放时如何处理正在进行的下载。</string>
+    <string name="content_download_watch_ask">每次询问</string>
+    <string name="content_download_watch_pause">暂停下载</string>
     <string name="content_downloads_starts_after">排队中 · 在<xliff:g id="title">%1$s</xliff:g>之后开始</string>
     <string name="content_downloads_speed"><xliff:g id="size">%1$s</xliff:g> MB/秒</string>
     <string name="content_epg_create_profile">创建用户档案以查看节目指南。</string>
     <string name="content_epg_filter_hides_all">当前筛选条件隐藏了所有频道。更改排序方式即可查看节目单。</string>
     <string name="content_epg_add_playlist">添加播放列表以查看节目指南。</string>
     <string name="content_epg_no_channels_query">未找到与“<xliff:g id="query">%1$s</xliff:g>”相关的节目指南频道。</string>
-    <string name="content_epg_mismatched_ids">节目指南数据已存储，但其中的频道 ID 与您的频道电子节目指南（EPG）ID 不匹配——此电子节目指南（EPG）数据源可能属于其他服务提供商的频道阵容。</string>
+    <string name="content_epg_mismatched_ids">节目指南数据已存储，但其中的频道 ID 与您的频道电子节目指南（EPG）ID 不匹配。请使用“自动匹配电子节目指南（EPG）”，然后在仍没有节目指南的频道菜单中选择“匹配电子节目指南（EPG）”进行匹配。</string>
     <string name="content_epg_catchup_unavailable">此频道不支持回看。</string>
     <string name="content_epg_matched_no_programmes">已匹配——但此节目指南频道的电子节目指南（EPG）数据源中暂时没有当前节目。</string>
     <string name="content_epg_add_playlist_first">请先添加播放列表。</string>
     <string name="content_epg_no_match_data">暂时没有可用于匹配的电子节目指南（EPG）数据。</string>
     <string name="content_epg_all_matched">所有内容均已匹配。</string>
     <string name="content_epg_no_match">未找到与“<xliff:g id="channel">%1$s</xliff:g>”匹配的电子节目指南（EPG）——请尝试手动选择。</string>
-    <plurals name="content_epg_stats_channels">
-        <item quantity="other">节目指南已加载：<xliff:g id="channels">%1$d</xliff:g> 个频道。</item>
-    </plurals>
-    <plurals name="content_epg_stats_programmes">
-        <item quantity="other">节目指南包含 <xliff:g id="programmes">%1$d</xliff:g> 个节目。</item>
-    </plurals>
-    <string name="content_epg_stats_loaded"><xliff:g id="channels">%1$s</xliff:g> <xliff:g id="programmes">%2$s</xliff:g> <xliff:g id="catchup">%3$s</xliff:g></string>
-    <string name="content_epg_stats_no_catchup">没有可回看的频道。</string>
-    <plurals name="content_epg_stats_catchup_available">
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个频道支持回看。</item>
-    </plurals>
     <plurals name="content_epg_auto_matched_applied">
         <item quantity="other">已自动匹配 <xliff:g id="applied">%1$d</xliff:g> 个频道。</item>
     </plurals>
@@ -257,13 +236,11 @@
     <string name="content_epg_no_programme">此时段没有节目。</string>
     <string name="content_epg_add_description">添加电子节目指南（EPG）源（XMLTV），以在节目指南中填充节目。</string>
     <string name="content_epg_guide_category">节目指南分类</string>
-    <string name="content_epg_all_categories">所有分类</string>
     <string name="content_epg_search_hint">搜索节目指南频道…</string>
     <string name="content_epg_add">添加电子节目指南（EPG）</string>
     <string name="content_epg_add_favourite">添加到收藏夹</string>
     <string name="content_epg_remove_favourite">从收藏夹中移除</string>
     <string name="content_epg_jump_now">跳转到现在</string>
-    <string name="content_epg_review_matches">检查电子节目指南（EPG）匹配结果</string>
     <string name="content_epg_include_logos">包含节目指南台标</string>
     <string name="content_epg_review_description">这些频道已按名称匹配，但匹配度不够可靠。接受正确的匹配，跳过其余匹配。</string>
     <string name="content_epg_accept">接受</string>
@@ -275,7 +252,6 @@
     <string name="content_epg_all">全部</string>
     <string name="content_epg_sort_alpha">A–Z</string>
     <string name="content_epg_sort_provider">服务提供商</string>
-    <string name="content_epg_sort_live">直播电视</string>
     <string name="content_epg_sort_catchup">回看</string>
     <string name="content_epg_sort_favorites">收藏夹</string>
     <string name="content_epg_sort_button">排序：<xliff:g id="label">%1$s</xliff:g></string>
@@ -299,11 +275,11 @@
     <string name="content_epg_offset_use_global">使用全局</string>
     <string name="content_preview_single_stream">预览已关闭——你的提供商一次只允许一个流。</string>
     <string name="content_playlist_picker_subtitle">在所有界面生效并会被记住</string>
+    <string name="content_playlist_marks_note">选择“所有播放列表”时，每一行都会显示其所属播放列表的标记。</string>
     <string name="content_action_next_episode">下一集</string>
     <string name="content_search_in">搜索<xliff:g id="name">%1$s</xliff:g></string>
     <string name="content_live_guide_view">节目指南视图</string>
     <string name="content_key_watch">观看</string>
-    <string name="content_key_schedule">节目单</string>
     <string name="content_key_options">选项</string>
     <string name="content_live_groups">分组</string>
     <string name="content_menu_group_watch">观看</string>
@@ -346,9 +322,15 @@
     <string name="content_key_menu">菜单</string>
     <string name="content_key_enter">进入</string>
     <string name="content_key_select">选择</string>
+    <string name="content_key_unselect">取消选择</string>
+    <string name="content_key_page">翻页</string>
+    <string name="content_history_overlay_hint">最近观看的频道，最新的在前</string>
     <string name="content_watched_duration">已看 <xliff:g id="value">%1$s</xliff:g></string>
     <string name="content_menu_group_show">显示</string>
     <string name="content_epg_show_empty">无节目指南的频道</string>
+    <string name="content_epg_show_preview">视频预览</string>
+    <string name="content_epg_view_timeline">时间线</string>
+    <string name="content_menu_group_view">视图</string>
     <string name="content_vod_providers">提供商</string>
     <string name="content_sort_movies_title">电影排序</string>
     <string name="content_sort_series_title">剧集排序</string>
@@ -359,6 +341,9 @@
     <string name="content_sort_date_added_hint">最新优先</string>
     <string name="content_menu_group_library">媒体库</string>
     <string name="content_menu_group_details">详情</string>
+    <string name="content_programme_details">节目详情</string>
+    <string name="content_programmes_earlier">此前</string>
+    <string name="content_programmes_later">稍后</string>
     <string name="content_movie_details">电影详情</string>
     <string name="content_series_details">剧集详情</string>
     <plurals name="content_vod_title_count">
@@ -377,4 +362,12 @@
     <string name="content_play_from_start">从头播放</string>
     <string name="content_episode_details">剧集详情</string>
     <string name="content_season_specials">特别篇</string>
+    <string name="content_poster_size">海报大小</string>
+    <string name="content_vod_more_in"><xliff:g id="category">%1$s</xliff:g> 中的更多内容</string>
+    <string name="content_check_theintrodb">检查 TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB 有以下时间：<xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB 收录了此作品，但还没有时间。</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB 尚未收录此作品。</string>
+    <string name="theintrodb_check_no_tmdb">此作品未与 TMDB 匹配，因此无法检查 TheIntroDB。“设置 TMDB 名称”可修正匹配。</string>
+    <string name="theintrodb_check_tmdb_id">TMDB ID <xliff:g id="id">%1$d</xliff:g></string>
 </resources>

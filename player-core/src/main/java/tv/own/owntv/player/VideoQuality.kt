@@ -7,7 +7,7 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 
 /**
- * N11 — which picture a stream that offers several (HLS / DASH variants) plays at.
+ * Which picture a stream that offers several (HLS / DASH variants) plays at.
  *
  * Two inputs: the Settings limit ([cap]: "Maximum video quality", and on a metered connection the
  * phone's mobile-data limit, the lower wins), and a pick in the player's Quality menu, which beats the
@@ -35,7 +35,9 @@ object VideoQuality {
     /** The heights among [tracks]' playable video tracks — see [heights]. */
     fun heightsOf(tracks: Tracks): List<Int> = heights(
         tracks.groups.filter { it.type == C.TRACK_TYPE_VIDEO }.flatMap { g ->
-            (0 until g.length).filter { g.isTrackSupported(it) }.map { g.getTrackFormat(it).height }
+            // Exceeding the decoder's advertised limits counts as playable, as for audio
+            // ([ExoAudioGate.anyPlayableAudio]): some TV decoders under-report and hid their 4K variant.
+            (0 until g.length).filter { g.isTrackSupported(it, true) }.map { g.getTrackFormat(it).height }
         },
     )
 
@@ -44,7 +46,7 @@ object VideoQuality {
         for (g in tracks.groups) {
             if (g.type != C.TRACK_TYPE_VIDEO) continue
             val best = (0 until g.length)
-                .filter { g.isTrackSupported(it) && g.getTrackFormat(it).height == height }
+                .filter { g.isTrackSupported(it, true) && g.getTrackFormat(it).height == height }
                 .maxByOrNull { g.getTrackFormat(it).bitrate }
                 ?: continue
             return TrackSelectionOverride(g.mediaTrackGroup, best)
@@ -64,10 +66,25 @@ object VideoQuality {
         val limit = cap ?: return null
         return (sized.filter { it.second <= limit }.maxByOrNull { it.second } ?: sized.minByOrNull { it.second })?.first
     }
+
+    /**
+     * [mpvTrack] kept to the [allowed] tracks ("Prefer SDR": the SDR variants of a stream that has both).
+     * Inside them a track is always chosen — the tallest within [cap] when nothing narrower applies —
+     * because mpv's own choice may be one outside them. Null [allowed], or one that matches none or all of
+     * [tracks], is the plain [mpvTrack].
+     */
+    fun mpvTrackWithin(tracks: List<Pair<Int, Int>>, allowed: Set<Int>?, cap: Int?, pick: Int?): Int? {
+        val pool = allowed?.let { a -> tracks.filter { it.first in a } }
+            ?.takeIf { it.isNotEmpty() && it.size < tracks.size }
+            ?: return mpvTrack(tracks, cap, pick)
+        mpvTrack(pool, cap, pick)?.let { return it }
+        val limit = cap ?: Int.MAX_VALUE
+        return (pool.filter { it.second <= limit }.maxByOrNull { it.second } ?: pool.minByOrNull { it.second })?.first
+    }
 }
 
 /**
- * N19 — whether this device has a video decoder that can play tunneled (the TV's own hardware keeps
+ * Whether this device has a video decoder that can play tunneled (the TV's own hardware keeps
  * picture and sound in step). Asked once per process; the apps show the setting only when true.
  */
 object Tunneling {

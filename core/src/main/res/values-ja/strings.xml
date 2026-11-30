@@ -13,6 +13,7 @@
     <string name="common_ok">OK</string>
     <string name="common_on">オン</string>
     <string name="common_off">オフ</string>
+    <string name="common_share">共有</string>
     <string name="common_never">しない</string>
     <string name="common_exit">終了</string>
     <string name="common_resume">再開</string>
@@ -23,9 +24,6 @@
     <string name="common_title">タイトル</string>
     <string name="common_search_hint">検索…</string>
     <string name="common_search">検索</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">検索</string>
     <string name="common_nav_home">ホーム</string>
     <string name="common_nav_live_tv">ライブTV</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">シリーズ</string>
     <string name="common_nav_downloads">ダウンロード</string>
     <string name="common_nav_guide">番組表</string>
+    <string name="common_nav_guide_short">番組表</string>
     <string name="common_nav_library">ライブラリ</string>
     <string name="common_nav_more">その他</string>
     <string name="common_cast">キャスト</string>
     <string name="common_nav_settings">設定</string>
     <string name="shell_no_source">ソースがありません</string>
     <string name="shell_now_playing">再生中</string>
-    <string name="common_something_went_wrong">問題が発生しました</string>
-    <string name="common_move_instructions">▲/▼で移動 · OKで保存 · 戻るでキャンセル</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -83,6 +80,8 @@
     <string name="sync_status_cancelled">同期をキャンセルしました · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download"><xliff:g id="title">%1$s</xliff:g> をダウンロード中</string>
     <string name="sync_status_download_with_progress"><xliff:g id="title">%1$s</xliff:g> をダウンロード中 · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">ロック中のカテゴリからダウンロード中</string>
+    <string name="sync_status_download_locked_with_progress">ロック中のカテゴリからダウンロード中 · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">ライブTV</string>
     <string name="sync_phase_movies">映画</string>
     <string name="sync_phase_series">シリーズ</string>
@@ -115,6 +114,7 @@
     <string name="sync_error_secure">安全な接続に失敗しました — サーバーの証明書が無効な可能性があります。</string>
     <string name="sync_error_malformed_guide">サーバーから取得した番組表データの形式が正しくありませんでした。一部は読み込まれている可能性があります — もう一度試すか、EPGのURLを確認してください。</string>
     <string name="sync_error_guide_empty">この番組表は現在空です。プロバイダーがまだ公開していない可能性があります — しばらくしてからもう一度お試しください。</string>
+    <string name="sync_error_guide_no_matching_channels">この番組表のチャンネルは、まだプレイリストのどのチャンネルとも一致していません。番組表を開き、「EPGを自動照合」で名前によって対応付けてください。</string>
     <string name="common_minutes">分</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -164,4 +164,8 @@
     <string name="shell_now_playing_audio">音声</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">閉じる</string>
+    <string name="database_migration_title">データベースを移行しています</string>
+    <string name="database_migration_body">このバージョンでは、チャンネル・映画・シリーズを新しいデータベース形式で保存します。この処理は一度だけで、大きなプレイリストでは最大2分かかることがあります。</string>
+    <string name="database_migration_keep">プレイリスト、お気に入り、履歴はそのまま残ります。再ダウンロードは行われません。テレビの電源を切ったり、アプリを閉じたりしないでください。</string>
+    <string name="database_migration_keep_mobile">プレイリスト、お気に入り、履歴はそのまま残ります。再ダウンロードは行われません。アプリを開いたままにしてください。</string>
 </resources>

@@ -13,6 +13,7 @@
     <string name="common_ok">OK</string>
     <string name="common_on">På</string>
     <string name="common_off">Av</string>
+    <string name="common_share">Dela</string>
     <string name="common_never">Aldrig</string>
     <string name="common_exit">Avsluta</string>
     <string name="common_resume">Återuppta</string>
@@ -23,9 +24,6 @@
     <string name="common_title">Titel</string>
     <string name="common_search_hint">Sök…</string>
     <string name="common_search">Sök</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">Sökning</string>
     <string name="common_nav_home">Start</string>
     <string name="common_nav_live_tv">Live-tv</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">Serier</string>
     <string name="common_nav_downloads">Nedladdningar</string>
     <string name="common_nav_guide">Programguide</string>
+    <string name="common_nav_guide_short">Guide</string>
     <string name="common_nav_library">Bibliotek</string>
     <string name="common_nav_more">Mer</string>
     <string name="common_cast">Casta</string>
     <string name="common_nav_settings">Inställningar</string>
     <string name="shell_no_source">Ingen källa</string>
     <string name="shell_now_playing">Spelas nu</string>
-    <string name="common_something_went_wrong">Något gick fel</string>
-    <string name="common_move_instructions">▲/▼ för att flytta · OK för att spara · Tillbaka för att avbryta</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -85,6 +82,8 @@
     <string name="sync_status_cancelled">Synkroniseringen avbröts · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download">Laddar ner <xliff:g id="title">%1$s</xliff:g></string>
     <string name="sync_status_download_with_progress">Laddar ner <xliff:g id="title">%1$s</xliff:g> · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">Laddar ner från en låst kategori</string>
+    <string name="sync_status_download_locked_with_progress">Laddar ner från en låst kategori · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">Live-tv</string>
     <string name="sync_phase_movies">Filmer</string>
     <string name="sync_phase_series">Serier</string>
@@ -124,6 +123,7 @@
     <string name="sync_error_secure">Den säkra anslutningen misslyckades – serverns certifikat kan vara ogiltigt.</string>
     <string name="sync_error_malformed_guide">Data för programguiden från servern hade fel format. En del kan ändå ha lästs in – försök igen eller kontrollera EPG-URL:en.</string>
     <string name="sync_error_guide_empty">Den här guiden är tom just nu. Leverantören kanske inte har publicerat den ännu — försök igen senare.</string>
+    <string name="sync_error_guide_no_matching_channels">Ingen av den här guidens kanaler matchar din spellistas ännu. Öppna TV-guide och använd Matcha EPG automatiskt för att para ihop dem efter namn.</string>
     <string name="common_minutes">Minuter</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -179,4 +179,8 @@
     <string name="shell_now_playing_audio">Ljud</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">Avvisa</string>
+    <string name="database_migration_title">Databasmigrering pågår</string>
+    <string name="database_migration_body">Den här versionen lagrar dina kanaler, filmer och serier i ett nytt databasformat. Det sker bara en gång och kan ta upp till 2 minuter med stora spellistor.</string>
+    <string name="database_migration_keep">Dina spellistor, favoriter och din historik behålls. Inget laddas ned igen. Stäng inte av tv:n och stäng inte appen.</string>
+    <string name="database_migration_keep_mobile">Dina spellistor, favoriter och din historik behålls. Inget laddas ned igen. Håll appen öppen.</string>
 </resources>

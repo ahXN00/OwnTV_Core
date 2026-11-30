@@ -18,9 +18,7 @@
     <string name="settings_movies_keep_watching_description">在焦点内容行中显示电影继续播放卡片。</string>
     <string name="settings_series_keep_watching">在“继续观看”中显示剧集</string>
     <string name="settings_series_keep_watching_description">在焦点内容行中显示单集继续播放卡片。</string>
-    <!-- Translators: Toggle label for playing the highlighted Home item's video in the hero row. -->
     <string name="settings_hero_preview">在焦点内容行中播放视频</string>
-    <!-- Translators: Description of the hero-row video preview toggle. -->
     <string name="settings_hero_preview_description">稍候片刻后播放选中项目的视频预览。浏览主屏幕时如需节省电量和内存，请关闭。</string>
     <string name="settings_android_tv_home">Android TV 主屏幕</string>
     <string name="settings_android_tv_home_description">在电视主屏幕上显示“继续观看”和最近观看的直播频道。</string>
@@ -30,11 +28,8 @@
     <string name="settings_done_check">完成 ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">已隐藏</string>
-    <string name="settings_nav_dynamic_description">动态 — 图标会根据当前播放列表提供的内容自动调整。主屏幕和设置始终显示。</string>
-    <string name="settings_nav_static_description">静态 — 手动选择下方显示哪些图标。</string>
     <string name="settings_static">静态</string>
     <string name="settings_dynamic">动态</string>
-    <string name="settings_http_proxy">HTTP 代理</string>
     <string name="settings_use_proxy">使用代理</string>
     <string name="settings_proxy_description">通过 HTTP 代理传输 OwnTV 的所有流量和播放数据。</string>
     <string name="settings_host">主机</string>
@@ -75,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">长按</string>
     <string name="settings_remote_shortcuts_unknown_button">遥控器按键 %1$d</string>
     <string name="settings_remote_shortcuts_help">• 默认情况下，CH+/CH− 和快退/快进用于列表翻页；长按会跳到第一项或最后一项。\n• 短按和长按可以分别分配。\n• 在非常大的“全部”列表中，跳到最后一项仍会禁用。\n• 长按返回始终聚焦“正在播放”，且不能重新分配。\n• 通常可分配红/绿/黄/蓝、数字、CH+/CH− 和快退/快进键。\n• 返回、方向、确定、音量、主页和电源键会保持受保护。\n• 数字快捷键在浏览时生效；全屏时频道号码输入优先。</string>
+    <string name="settings_player_buttons">播放器按键</string>
+    <string name="settings_player_hold_ok">在播放器中长按确定</string>
+    <string name="settings_player_hold_ok_description">控制栏隐藏时长按确定打开的内容</string>
+    <string name="settings_help_player_hold_ok">在全屏直播播放器中控制栏隐藏时长按确定,可打开频道列表、节目指南或节目信息。关闭则确定键保持原样。开启期间,短按确定会在松开时生效。电影和剧集保持原来的确定键。</string>
+    <string name="settings_player_short_ok">控制栏隐藏时的确定键</string>
+    <string name="settings_player_short_ok_description">在全屏播放器中短按确定的作用</string>
+    <string name="settings_help_player_short_ok">在全屏播放器中短按确定会显示控制栏。选择频道列表或节目指南,则在直播频道上改为打开它;播放器不使用的其他按键仍会显示控制栏。电影和剧集始终显示控制栏。</string>
+    <string name="settings_player_swap_channel_keys">互换频道上/下</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ 和上键转到上一个频道</string>
+    <string name="settings_help_player_swap_channel_keys">通常 CH+ 和方向上键转到下一个频道,CH− 和下键转到上一个。开启后在观看时互换它们,全屏和迷你播放器中均适用。浏览列表不受影响。</string>
+    <string name="settings_player_number_keys_tune">数字键切换频道</string>
+    <string name="settings_player_number_keys_tune_description">在直播播放器中输入频道号</string>
+    <string name="settings_help_player_number_keys_tune">在全屏直播播放器中用遥控器输入频道号即可跳到该频道。关闭后数字键留给遥控器快捷键。输入频道号还需要在直播电视设置中开启频道编号。</string>
+    <string name="settings_player_dpad_up_down">方向键上/下</string>
+    <string name="settings_player_dpad_up_down_description">直播播放器中上和下的作用</string>
+    <string name="settings_help_player_dpad_up_down">在全屏直播播放器中，上和下用于切换频道。选择“控制栏和最近观看”后，按下显示控制栏，按上打开最近观看的频道；选择“已关闭”则两个按钮都不起作用。CH+ 和 CH− 始终切换频道。</string>
+    <string name="settings_player_dpad_zap">切换频道</string>
+    <string name="settings_player_dpad_controls_history">控制栏和最近观看</string>
+    <string name="settings_player_ok_channel_list">频道列表</string>
+    <string name="settings_player_ok_guide">节目指南</string>
+    <string name="settings_player_ok_programme_info">节目信息</string>
+    <string name="settings_player_ok_show_controls">显示控制栏</string>
     <string name="settings_remote_button_channel_up">频道 +</string>
     <string name="settings_remote_button_channel_down">频道 −</string>
     <string name="settings_remote_button_rewind">快退</string>
@@ -96,14 +113,14 @@
     <string name="settings_remote_action_page_last">向后部项目翻页</string>
     <string name="settings_remote_action_jump_first">跳到第一项</string>
     <string name="settings_remote_action_jump_last">跳到最后一项</string>
+    <string name="settings_remote_action_toggle_favorite">添加或移除收藏</string>
+    <string name="settings_remote_action_record_or_download">录制或下载</string>
     <string name="settings_large_skips_warning">较大的跳过数量会越过短列表中的项目，并且在低端电视上可能显得卡顿突兀。</string>
     <string name="settings_weather">天气</string>
     <string name="settings_show_weather">显示天气</string>
     <string name="settings_show_weather_description">在顶部栏中显示当前天气。</string>
     <string name="settings_custom_location">自定义位置</string>
     <string name="settings_custom_location_description">覆盖用于显示天气的城市。留空可自动检测，也可输入城市（例如 London）或“纬度,经度”（例如 51.5,-0.12）。使用 VPN 时，此功能很有用，因为自动检测会定位到服务器所在城市。</string>
-    <string name="settings_use_device_location">使用此设备的位置</string>
-    <string name="settings_use_device_location_description">天气跟随手机所在的位置。关闭后可自行输入城市。</string>
     <string name="settings_temperature_unit">温度单位</string>
     <string name="settings_temperature_description">以摄氏度或华氏度显示温度。</string>
     <string name="settings_auto">自动</string>
@@ -123,6 +140,7 @@
     <string name="settings_allowance_minute">分钟</string>
     <string name="settings_allowance_hour">小时</string>
     <string name="settings_allowance_day">天</string>
+    <string name="settings_allowance_unlimited">无每日上限</string>
     <plurals name="settings_allowance_value">
         <item quantity="other">剩余 <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
     </plurals>
@@ -164,10 +182,9 @@
     <string name="settings_quick_live_preview">直播预览</string>
     <string name="settings_quick_preview_sound">预览声音</string>
     <string name="settings_quick_channel_numbers">频道编号</string>
-    <string name="settings_quick_hdr">HDR（仅 mpv）</string>
+    <string name="settings_quick_prefer_sdr">优先 SDR</string>
     <string name="settings_quick_autoplay">自动播放</string>
     <string name="settings_quick_check_update">检查更新</string>
-    <string name="settings_search_hint">搜索设置…</string>
     <string name="settings_language">语言</string>
     <string name="settings_language_description">应用显示语言</string>
     <string name="settings_language_system_default">系统默认</string>
@@ -182,15 +199,12 @@
     <string name="settings_epg_sources_nav_description">为电视节目指南添加 XMLTV 节目指南源</string>
     <string name="settings_customize">自定义分类和项目</string>
     <string name="settings_customize_nav_description">隐藏和取消隐藏项目、重命名和重新排序分类</string>
-    <string name="settings_sidebar_description_root">根据播放列表自动调整侧边栏图标，或隐藏指定图标</string>
     <string name="settings_ch_paging">遥控器快捷键</string>
     <string name="settings_ch_paging_description">将遥控器的空闲按键分配给导航、播放和浏览操作。必要的导航按键会保持受保护。</string>
-    <!-- Translators: Settings navigation label for the long-press content menus. -->
     <string name="settings_content_menus_title">长按菜单</string>
-    <!-- Translators: Description of the long-press content menus settings. -->
-    <string name="settings_content_menus_description">重新排列频道、电影、剧集和分集菜单中的操作</string>
-    <!-- Translators: Hint shown above the list when arranging a long-press menu. -->
-    <string name="settings_content_menus_hint">长按“确定”拿起某个操作，然后用上下键移动，再次按“确定”放下。</string>
+    <string name="settings_content_menus_description">重新排列或隐藏频道、电影、剧集和分集菜单中的操作</string>
+    <string name="settings_content_menus_hint">在某个操作上按“确定”可显示或隐藏它。长按“确定”拿起它，用上下键移动，再次按“确定”放下。</string>
+    <string name="settings_content_menus_note">部分操作只在适用的地方出现。</string>
     <string name="settings_browsing_lists">浏览和列表</string>
     <string name="settings_browsing_description">记住直播电视、电影和剧集中的上次分类及上次项目</string>
     <string name="settings_home_root">主屏幕</string>
@@ -198,7 +212,6 @@
     <string name="settings_metadata_root_description">电影和剧集的海报、剧情简介、演职人员和评分</string>
     <string name="settings_download_folder">下载文件夹</string>
     <string name="settings_backup_restore">备份和恢复</string>
-    <string name="settings_backup_restore_description">导出或恢复用户档案和源</string>
     <string name="settings_clear_history">清除观看记录</string>
     <string name="settings_appearance_group">外观</string>
     <string name="settings_theme">主题</string>
@@ -214,25 +227,26 @@
     <string name="settings_focus_width_thick">粗</string>
     <string name="settings_focus_width_extra">超粗</string>
     <string name="settings_focus_highlight_sample">已选中</string>
-    <string name="settings_glass_effect">玻璃效果</string>
-    <string name="settings_glass_description">半透明磨砂面板、背景图和透明度</string>
     <string name="settings_ui_zoom">界面缩放</string>
     <string name="settings_ui_zoom_description">缩放整个界面</string>
     <string name="settings_animations">动画</string>
     <string name="settings_animations_description">开启或关闭界面动画 — 关闭后在低端电视盒上会感觉更流畅</string>
-    <string name="settings_animations_description_mobile">开启或关闭界面动画 — 关闭后在较旧的手机和平板上会感觉更流畅</string>
     <string name="settings_weather_description_root">顶部栏天气标签：显示或隐藏、自定义位置，以及摄氏度/华氏度。</string>
     <string name="settings_playback_group">播放</string>
     <string name="settings_live_preview_description">聚焦频道时自动播放</string>
     <string name="settings_preview_audio">预览音频</string>
     <string name="settings_preview_audio_description">在直播预览中播放声音</string>
+    <string name="settings_preview_on_ok">按 OK 先预览</string>
+    <string name="settings_preview_on_ok_description">按 OK 在预览中播放频道，再按一次 OK 全屏打开</string>
     <string name="settings_mini_player_root">迷你播放器</string>
     <string name="settings_mini_player_root_description">已停靠迷你播放器的大小和位置</string>
-    <string name="settings_hdr_description">视频和电视支持时使用 HDR 输出。仅适用于 mpv：ExoPlayer 引擎不支持此设置，始终按原样输出流的 HDR。</string>
-    <string name="settings_hdr_description_mobile">视频和屏幕支持时使用 HDR 输出。仅适用于 mpv：ExoPlayer 引擎不支持此设置，始终按原样输出流的 HDR。</string>
-    <string name="settings_auto_frame_rate">自动匹配帧率</string>
-    <string name="settings_auto_frame_rate_description">在全屏播放直播电视和点播内容时，使电视刷新率与视频匹配（24/25/50/60 fps），并在退出时恢复。如果电视或接收器在每次切换频道时都会重新进行 HDMI 握手并产生明显干扰，请关闭此功能。</string>
-    <string name="settings_auto_frame_rate_description_mobile">在全屏播放直播电视和点播内容时，使屏幕刷新率与视频匹配（24/25/50/60 fps），并在退出时恢复。如果视频开始播放时屏幕闪烁或变黑，请关闭此功能。</string>
+    <string name="settings_pip_on_leave">离开应用时使用画中画</string>
+    <string name="settings_pip_on_leave_description">按主页键时，视频会在小窗口中继续播放</string>
+    <string name="settings_prefer_sdr_description">当流同时提供 SDR 和 HDR 画面时，播放 SDR 画面：适合 HDR 显得发灰或过暗的电视。仅有 HDR 的流仍为 HDR。仅限 ExoPlayer。</string>
+    <string name="settings_auto_frame_rate_films">电影和剧集自动匹配帧率</string>
+    <string name="settings_auto_frame_rate_films_description">在全屏播放电影或剧集时，使电视刷新率与视频匹配（24/25/50/60 fps），并在退出时恢复。</string>
+    <string name="settings_auto_frame_rate_live">直播电视自动匹配帧率</string>
+    <string name="settings_auto_frame_rate_live_description">在全屏播放直播频道时，使电视刷新率与频道匹配（25/50/60 fps），并在退出时恢复。如果电视或接收器在每次切换频道时都会重新进行 HDMI 握手并产生明显干扰，请关闭此功能。</string>
     <string name="settings_afr_pause">切换显示时暂停</string>
     <string name="settings_afr_pause_description">仅限电影。电视需要重新同步到新的显示模式时，电影会等待这段时间，以免开头在黑屏中错过。无缝切换不会暂停。</string>
     <string name="settings_afr_resolution">匹配分辨率</string>
@@ -241,7 +255,10 @@
     <string name="settings_surround_description_mobile">为连接到此设备的真正 5.1/7.1 接收器将 Dolby/DTS 解码为环绕声（5.1/7.1）。使用内置扬声器、耳机或立体声音箱时请保持关闭 — 多声道可能导致音频滞后于视频。如果出现不同步，请在播放器的“音频”菜单 →“音视频同步”中进行微调。</string>
     <string name="settings_audio_passthrough">Dolby/DTS 直通</string>
     <string name="settings_audio_passthrough_description">开启：当电视、回音壁或功放表示可以播放时，Dolby 和 DTS 不经解码直接发送（ExoPlayer）。关闭：由应用解码，在环绕声允许时仍为环绕声。mpv 始终解码。夜间模式或音量均衡开启时不使用。</string>
-    <string name="settings_audio_passthrough_description_mobile">开启：当连接的电视或功放表示可以播放时，Dolby 和 DTS 不经解码直接发送（ExoPlayer）。关闭：由应用解码，在环绕声允许时仍为环绕声。mpv 始终解码。夜间模式或音量均衡开启时不使用。</string>
+    <string name="settings_ffmpeg_audio">ExoPlayer 使用 FFmpeg 音频解码</string>
+    <string name="settings_ffmpeg_audio_description">开启：ExoPlayer 还能解码设备没有解码器的音频，例如 DTS、TrueHD 或 MP2。设备自带的解码器仍然优先。关闭：ExoPlayer 只使用设备的解码器。mpv 始终使用 FFmpeg 解码。更改后 OwnTV 将重启。</string>
+    <string name="settings_line_ffmpeg_audio">用于设备无法解码的音频</string>
+    <string name="settings_ffmpeg_audio_restart_message">音频解码器将在 OwnTV 重启后切换。</string>
     <string name="settings_night_mode">夜间模式</string>
     <string name="settings_night_mode_description">调低响亮的场景、调高轻声的对白，适合低音量观看。</string>
     <string name="settings_volume_leveling">音量均衡</string>
@@ -252,7 +269,6 @@
     <string name="settings_mobile_data_quality_description">在按流量计费的连接上，最多播放此画质。关闭：与 Wi-Fi 相同。</string>
     <string name="settings_tunneled_playback">隧道播放（实验性）</string>
     <string name="settings_tunneled_playback_description">ExoPlayer 直播电视：由电视自身硬件保持音画同步，减轻处理器负担。仅部分电视支持；若频道因此播放失败，会自动关闭。开启期间无法微调音频同步。</string>
-    <string name="settings_tunneled_playback_description_mobile">ExoPlayer 直播电视：由设备自身硬件保持音画同步，减轻处理器负担。仅部分设备支持；若频道因此播放失败，会自动关闭。开启期间无法微调音频同步。</string>
     <string name="settings_tunneled_playback_failed">此设备上有频道因此播放失败，已自动关闭。</string>
     <string name="settings_autoplay_next">自动播放下一集</string>
     <string name="settings_autoplay_next_description">一集结束后自动播放下一集 — 并在本季结束后接着播放下一季。回看也会接着播放下一个节目。</string>
@@ -262,13 +278,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">此播放列表中没有可用的回看频道</string>
     <string name="settings_device">设备</string>
-    <string name="settings_video_player">视频播放器设置</string>
-    <string name="settings_video_player_description">解码器、字幕、同步</string>
     <string name="settings_playback_error_log">错误日志</string>
     <string name="settings_playback_speed">播放速度</string>
     <string name="settings_player_zoom">播放器缩放</string>
-    <string name="settings_playback_error_description">应用崩溃和播放失败记录 — 可查看或报告的详细信息</string>
-    <string name="settings_network_group">网络</string>
     <string name="settings_app_group">应用</string>
     <string name="settings_app_startup">应用启动</string>
     <string name="settings_app_startup_description">OwnTV 启动时打开的内容</string>
@@ -276,13 +288,20 @@
     <string name="settings_check_updates_description">从 GitHub Releases 获取最新版本</string>
     <string name="settings_update_startup">启动时检查更新</string>
     <string name="settings_update_startup_description">应用打开时检查是否有新版本</string>
+    <string name="settings_auto_start_boot">开机时自动启动</string>
+    <string name="settings_auto_start_boot_description">电视开机后打开 OwnTV</string>
+    <string name="settings_auto_start_wake">唤醒时自动启动</string>
+    <string name="settings_auto_start_wake_description">电视从待机唤醒后打开 OwnTV</string>
+    <string name="settings_auto_start_needs_overlay">需要“显示在其他应用的上层”</string>
     <string name="settings_about">关于</string>
-    <string name="settings_about_description">版本、许可证和项目信息</string>
     <string name="settings_live_latency">直播延迟</string>
     <string name="settings_no_settings_match">没有与“<xliff:g id="query">%1$s</xliff:g>”匹配的设置</string>
+    <string name="settings_search_empty_hint">输入设置的名称</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">主屏幕</string>
     <string name="settings_startup_last_channel">上次观看的频道</string>
+    <string name="settings_startup_last_channel_guide">上次观看的频道 · 节目指南</string>
+    <string name="settings_startup_last_channel_live">上次观看的频道 · 直播电视</string>
     <string name="settings_startup_favorites">直播 · 收藏夹</string>
     <string name="settings_startup_specific_channel">指定频道</string>
     <string name="settings_startup_channel_unavailable">启动频道不可用，已打开首页。</string>
@@ -299,11 +318,8 @@
     <string name="settings_color_picker">颜色选择器</string>
     <string name="settings_use_color">使用此颜色</string>
     <string name="settings_about_version">版本 <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="settings_about_description_full_mobile">你自己的 Android IPTV 播放器 — 一款免费、开源且仅提供播放器功能的应用。它不提供任何频道或内容；你需要自行添加具有合法访问权限的源。</string>
-    <string name="settings_about_license">© 2026 OwnTV · GPLv3 许可证</string>
     <string name="settings_join_telegram">加入我们的 Telegram 社群</string>
     <string name="settings_telegram_qr">Telegram 群组二维码</string>
-    <string name="settings_telegram_scan">使用手机扫描二维码加入，或打开上方链接。</string>
     <string name="settings_contributions">欢迎在 GitHub 上贡献代码、报告错误或为项目加星。</string>
     <string name="settings_playback_error_description_full">最近一次崩溃和最近的播放失败记录（最新的在前）。报告问题时，请附上这些详细信息。</string>
     <string name="settings_loading">正在加载…</string>
@@ -311,15 +327,8 @@
     <string name="settings_live">直播</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">清除日志</string>
-    <string name="settings_browsing_title">浏览和列表</string>
     <string name="settings_browsing_description_full">返回直播电视、电影和剧集时要回到的位置。</string>
-    <string name="settings_glass_surfaces">玻璃效果区域</string>
-    <string name="settings_glass_surfaces_description">选择应用中以玻璃效果呈现的部分。关闭所有区域会停用玻璃效果。</string>
-    <string name="settings_all_surfaces_on">所有区域：开启</string>
-    <string name="settings_all_surfaces_off">所有区域：关闭</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>：<xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">面板透出背景的程度（<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%）。数值越高，面板越不透明。</string>
-    <string name="settings_catchup_description">回看时间戳的发送方式。使用设备时区，或设置服务提供商服务器所需的时差。</string>
+    <string name="settings_catchup_timezone_description">回看时间戳的发送方式。自动使用服务提供商服务器报告的时区，如未报告则使用设备时区。也可以选择设备时区，或自行设置时差。</string>
     <string name="settings_manual">手动</string>
     <string name="settings_theme_dark">深色</string>
     <string name="settings_theme_light">浅色</string>
@@ -342,34 +351,16 @@
     <string name="settings_group_summary_appearance">主题、强调色、玻璃、动效和字号</string>
     <string name="settings_group_summary_layout">侧边栏、面板、列表和主屏幕</string>
     <string name="settings_group_summary_content_metadata">名称、图片和字幕服务</string>
-    <string name="settings_group_summary_playback">视频播放器及其错误日志</string>
-    <!-- Translators: Video player settings: name of the section holding volume, audio language and surround settings. -->
     <string name="settings_vp_section_sound">声音</string>
-    <!-- Translators: Video player settings: one-line summary under the "Subtitles" section name. -->
-    <string name="settings_vp_section_subtitles_summary">大小、颜色、位置</string>
-    <!-- Translators: Video player settings: one-line summary under the "Diagnostics" section name. -->
-    <string name="settings_vp_section_diagnostics_summary">详细播放器日志</string>
     <string name="settings_vp_cat_player">播放器</string>
-    <string name="settings_vp_cat_player_summary">使用哪个播放器、按播放列表、外部应用</string>
     <string name="settings_vp_cat_picture">画面</string>
-    <string name="settings_vp_cat_picture_summary">解码器、HDR、画质、缩放</string>
     <string name="settings_vp_cat_frame_rate">帧率</string>
     <string name="settings_vp_cat_frame_rate_summary">让屏幕匹配视频</string>
     <string name="settings_vp_cat_streaming">流媒体</string>
-    <string name="settings_vp_cat_streaming_summary">缓冲、超时、重新连接</string>
-    <string name="settings_vp_cat_live_summary">频道号码、暂停和回放</string>
     <string name="settings_vp_cat_live_tuning">直播调节</string>
-    <string name="settings_vp_cat_live_tuning_summary">延迟、预缓冲、启动时间</string>
-    <string name="settings_vp_cat_controls">控制</string>
-    <string name="settings_vp_cat_controls_summary">快进和快退步长</string>
     <string name="settings_vp_cat_multiview">多画面和迷你播放器</string>
     <string name="settings_vp_cat_multiview_summary_mobile">同时观看多个直播频道</string>
-    <string name="settings_vp_cat_sound_summary">音量、环绕声、夜间模式、同步</string>
     <string name="settings_vp_cat_languages">语言和字幕</string>
-    <string name="settings_vp_cat_languages_summary">音频和字幕语言、字幕样式</string>
-    <string name="settings_vp_cat_resume">继续播放和自动播放</string>
-    <string name="settings_vp_cat_resume_summary">从哪里开始、下一集</string>
-    <string name="settings_group_summary_network">用于串流连接的代理和 DNS</string>
     <string name="settings_group_summary_app">语言、启动、更新和应用信息</string>
     <string name="settings_group_quick">快捷</string>
     <string name="settings_group_summary_quick">最常用的开关</string>
@@ -381,7 +372,6 @@
     <string name="settings_search_keywords_epg">xmltv 节目指南 源 节目</string>
     <string name="settings_search_keywords_logos">频道 台标 图标 xmltv 节目指南 picon 播放列表</string>
     <string name="settings_search_keywords_customize">隐藏 取消隐藏 重命名 重新排序 分类</string>
-    <string name="settings_search_keywords_sidebar">侧边栏 图标 动态 静态 隐藏 显示 适配 播放列表</string>
     <string name="settings_search_keywords_ch">频道 向上 向下 跳过 翻页 列表 分类 频道</string>
     <string name="settings_search_keywords_browsing">记住 位置 滚动 分类 上次 项目 直播 电影 剧集 重置 顶部</string>
     <string name="settings_search_keywords_home">内容行 焦点内容 重新排序 筛选</string>
@@ -398,7 +388,7 @@
     <string name="settings_search_keywords_audio">音量 大声 小声 口型同步 延迟 音轨 语言</string>
     <string name="settings_search_keywords_channel_numbers">频道 编号 直接调台 输入 数字 键盘 数字键 换台 lcn</string>
     <string name="settings_search_keywords_mini">停靠 pip 迷你播放器 大小 位置 缩放 百分比 角落 移动</string>
-    <string name="settings_search_keywords_hdr">高动态范围 输出</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr 标准动态范围 发灰 过暗 画面</string>
     <string name="settings_search_keywords_afr">afr 刷新率 hz 卡顿 24fps 25fps 50hz 60hz 显示模式 匹配</string>
     <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 接收器 音频</string>
     <string name="settings_search_keywords_autoplay">自动播放 剧集 季</string>
@@ -412,6 +402,7 @@
     <string name="settings_search_keywords_startup">启动 打开 起始页</string>
     <string name="settings_search_keywords_updates">github 发布 版本</string>
     <string name="settings_search_keywords_update_auto">自动 更新 新版本</string>
+    <string name="settings_search_keywords_auto_start">开机 启动 唤醒 休眠 待机 自动 打开</string>
     <string name="settings_language_default">默认（英语）</string>
     <string name="settings_language_device">设备语言</string>
     <string name="settings_language_arabic">阿拉伯语</string>
@@ -457,7 +448,8 @@
     <string name="settings_language_vietnamese">越南语</string>
     <string name="settings_hardware_decoding">硬件解码</string>
     <string name="settings_hardware_decoding_description">使用电视的硬件解码器。如果部分流媒体出现卡顿或画面伪影，请关闭此功能。</string>
-    <string name="settings_hardware_decoding_description_mobile">使用设备的硬件解码器。如果部分流媒体出现卡顿或画面伪影，请关闭此功能。</string>
+    <string name="settings_software_decode_above_1080p">1080p 以上软件解码</string>
+    <string name="settings_software_decode_above_1080p_description">当电视的硬件解码器关闭或失败时，用软件播放 4K 及其他 1080p 以上的视频。需要快速的处理器：在大多数电视上会卡顿。</string>
     <string name="settings_movies_series_player">电影和剧集播放器</string>
     <string name="settings_live_tv_player">直播电视播放器</string>
     <string name="settings_engine_order">先 <xliff:g id="first">%1$s</xliff:g>，后 <xliff:g id="second">%2$s</xliff:g></string>
@@ -467,37 +459,21 @@
     <string name="settings_external_player">外部播放器</string>
     <string name="settings_default_zoom">默认缩放</string>
     <string name="settings_default_zoom_description">播放开始时应用的宽高比/缩放设置。</string>
-    <!-- Translators: Setting label for the volume level playback starts at. -->
     <string name="settings_default_volume">默认音量</string>
-    <!-- Translators: Description of the default volume setting. -->
     <string name="settings_default_volume_description">播放开始时应用的音量。超过 100%% 时，声音较小的流会被放大。</string>
-    <!-- Translators: Settings-row title for forgetting the zoom saved for individual items. -->
     <string name="settings_reset_saved_zoom">重置已保存的缩放</string>
-    <!-- Translators: Description of the reset-saved-zoom setting row. -->
     <string name="settings_reset_saved_zoom_description">在播放器中更改缩放后，该设置会为对应的频道、电影或剧集保存下来。重置后，所有内容将重新遵循默认缩放。</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm">要重置已保存的缩放吗？</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm_description">所有频道、电影和剧集将恢复为默认缩放。已保存的音量会保留。你随时可以在播放器中再次单独设置某一项。</string>
-    <!-- Translators: Settings-row title for forgetting the volume saved for individual items. -->
     <string name="settings_reset_saved_volume">重置已保存的音量</string>
-    <!-- Translators: Description of the reset-saved-volume setting row. -->
     <string name="settings_reset_saved_volume_description">在播放器中更改音量后，该设置会为对应的频道、电影或剧集保存下来。重置后，所有内容将重新遵循默认音量。</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm">要重置已保存的音量吗？</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm_description">所有频道、电影和剧集将恢复为默认音量。已保存的缩放设置会保留。你随时可以在播放器中再次单独设置某一项。</string>
-    <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">重置已保存的音视频同步</string>
-    <!-- Translators: Description of the reset-saved-audio-sync row. -->
     <string name="settings_reset_saved_audio_delay_description">在播放器中选择“记住此延迟”会为该频道、电影或剧集保存音频同步。重置后所有内容将重新遵循上面的设置。</string>
-    <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">要重置已保存的音视频同步吗？</string>
-    <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">每个频道、电影和剧集都会回到上面的音频同步。已保存的缩放和音量会保留。你随时可以在播放器中重新单独设置。</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">快进步长</string>
-    <!-- Translators: Description of the seek step setting. -->
     <string name="settings_seek_step_description">在电影或剧集中，快退和快进一次移动的时长。</string>
     <string name="settings_vod_buffer">电影缓冲</string>
     <string name="settings_vod_buffer_description">电影、剧集和回看提前加载多少。自动会使用适合本设备的值。缓冲越长越能扛住不稳定的网络；但上限仍由设备内存决定，因此高码率电影可能缓冲得比所选少。</string>
@@ -506,9 +482,7 @@
     <string name="settings_vod_reconnects">重连次数</string>
     <string name="settings_vod_reconnects_description">电影或剧集断开连接后，在显示错误前从停止处重新打开的次数。稳定播放一分钟后次数会恢复。</string>
     <string name="settings_vod_network_auto">自动</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps inside a live channel's archive. -->
     <string name="settings_live_rewind_step">直播回看步长</string>
-    <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">直播频道上快退和快进的幅度：在回看存档中，或在“暂停和倒回直播”保存的副本中。</string>
     <string name="settings_resume_playback">继续播放</string>
     <string name="settings_resume_playback_description">电影或剧集存在已保存的播放位置时要执行的操作。</string>
@@ -539,12 +513,15 @@
     <string name="settings_preferred_audio_language">首选音频语言</string>
     <string name="settings_audio_sync">音视频同步</string>
     <string name="settings_audio_sync_description">将音频提前或延后，使其与视频匹配。两个播放器（mpv 和 ExoPlayer）均可使用。</string>
+    <string name="settings_output_audio_delay">此输出的延迟</string>
+    <string name="settings_output_audio_delay_description">叠加在“音视频同步”之上，并为每种输出分别保存：HDMI、通过 HDMI ARC 连接的回音壁、蓝牙、内置扬声器、耳机。请在通过该输出收听时进行调整。</string>
+    <string name="settings_audio_output_speaker">内置扬声器</string>
+    <string name="settings_audio_output_other">耳机或 USB</string>
     <string name="settings_live_tv">直播电视</string>
     <string name="settings_live_latency_description">设置播放位置与直播的接近程度。数值越低，越接近直播，但缓冲区也越小，因此信号较弱的流可能更容易卡顿或重新连接。此设置将在您下次打开频道时生效。</string>
     <string name="settings_live_latency_bitrate_note">在码率非常高的频道上（尤其是 4K），由于内存中一次能保存的视频量有限，缓冲的时长可能比你设置的更短。</string>
     <string name="settings_channel_numbers">频道编号</string>
     <string name="settings_channel_numbers_description">在直播电视列表、频道列表浮层和播放器中，在名称旁显示服务提供商的频道编号；全屏播放时还可用遥控器输入编号直接跳转到对应频道（按“确定”立即调台，按“返回”取消）。关闭后会隐藏所有编号并忽略数字键；不会丢失任何数据，重新开启即可恢复显示。</string>
-    <string name="settings_channel_numbers_description_mobile">在直播电视列表和播放器中，在名称旁显示服务提供商的频道编号。关闭后会隐藏所有编号；不会丢失任何数据，重新开启即可恢复显示。</string>
     <string name="settings_live_left_right_rewinds">左右键倒回直播</string>
     <string name="settings_live_left_right_rewinds_description">控制栏隐藏时，在可以倒回的频道上（支持回看，或由“暂停和倒回直播”保存），左右键会快退和快进，而不是打开频道列表和历史记录。</string>
     <string name="settings_timeshift">暂停和倒回直播</string>
@@ -556,7 +533,6 @@
     <string name="settings_diagnostics">诊断</string>
     <string name="settings_measured_stats">实测流媒体统计信息</string>
     <string name="settings_measured_stats_description">在流媒体信息浮层中显示实时帧率、比特率和丢帧数（在浮层打开期间测量，适用于未声明这些值的流）。仅当低端电视出现卡顿时才关闭；它不会影响实际视频，只会影响诊断数值。</string>
-    <string name="settings_measured_stats_description_mobile">在流媒体信息浮层中显示实时帧率、比特率和丢帧数（在浮层打开期间测量，适用于未声明这些值的流）。仅当低端设备出现卡顿时才关闭；它不会影响实际视频，只会影响诊断数值。</string>
     <string name="settings_none_auto">无/自动</string>
     <string name="settings_view_grid">网格</string>
     <string name="settings_view_list">列表</string>
@@ -579,7 +555,6 @@
     <string name="settings_movies_player_description">mpv（推荐）支持的格式最广——DTS/TrueHD 音频、少见的文件。在某些电视上，ExoPlayer 能播放 mpv 打不开的流，但它无法解码 DTS/TrueHD 音频。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的电视上本来就用不了，这样可以省下几秒钟黑屏。</string>
     <string name="settings_movies_player_description_mobile">mpv（推荐）支持的格式最广——DTS/TrueHD 音频、少见的文件。在某些设备上，ExoPlayer 能播放 mpv 打不开的流，但它无法解码 DTS/TrueHD 音频。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的设备上本来就用不了，这样可以省下几秒钟黑屏。</string>
     <string name="settings_live_player_description">ExoPlayer（推荐）打开频道快得多，也是唯一支持直播字幕的播放器。mpv 能播放 ExoPlayer 打不开的频道，包括一些音频格式少见的频道。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的电视上本来就用不了，这样可以省下几秒钟黑屏。在播放器里手动切换过的频道，两种情况下都会保留你的选择。</string>
-    <string name="settings_live_player_description_mobile">ExoPlayer（推荐）打开频道快得多，也是唯一支持直播字幕的播放器。mpv 能播放 ExoPlayer 打不开的频道，包括一些音频格式少见的频道。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的设备上本来就用不了，这样可以省下几秒钟黑屏。在播放器里手动切换过的频道，两种情况下都会保留你的选择。</string>
     <string name="settings_reset_player_choices_description">在播放器中将单个电影或剧集在 mpv 与 ExoPlayer 之间切换后，该选择会保存下来供下次使用。重置后，所有内容将重新遵循上面的设置。直播频道已保存的选择会保留。</string>
     <string name="settings_reset_player_choices_none">未保存任何选择</string>
     <plurals name="settings_reset_player_choices_count">
@@ -591,10 +566,6 @@
     <string name="settings_reset_live_player_choices_description">在播放器中将某个频道在 ExoPlayer 与 mpv 之间切换后，该选择会为这个频道保存下来。重置后，所有频道将重新遵循“直播电视播放器”设置。电影和剧集已保存的选择会保留。</string>
     <string name="settings_reset_live_player_choices_confirm">要重置直播电视播放器的已保存选择吗？</string>
     <string name="settings_reset_live_player_choices_confirm_description">所有频道将重新遵循“直播电视播放器”设置。你随时可以在播放器中再次单独切换某个频道。</string>
-    <string name="settings_forget_stream_fixes">忘记已学到的播放修正</string>
-    <string name="settings_forget_stream_fixes_description">播放器会学习每个提供商的流需要什么——用 mpv 代替 ExoPlayer、换一种格式、回看时使用软件解码。如果提供商已修复了其流，请让播放器忘记这些内容。关于回看学到的内容也会在 14 天后自动忘记。</string>
-    <string name="settings_forget_stream_fixes_confirm">要忘记已学到的播放修正吗？</string>
-    <string name="settings_forget_stream_fixes_confirm_description">频道将重新以标准方式打开，播放器会重新学习提供商仍然需要的内容。受影响频道的首次播放可能会多花几秒钟。</string>
     <string name="settings_external_player_row_description">按版块选择使用外部应用（VLC、MX Player）而非内置播放器打开流媒体。对于本应用无法解码的流媒体，或者您更喜欢其他播放器时，此功能很有用。使用外部应用播放时，无法使用继续播放位置及上一个/下一个功能；需要自定义 User-Agent 或 Referer 的流媒体可能无法播放。</string>
     <string name="settings_resume_always">总是继续播放</string>
     <string name="settings_resume_ask">询问是否继续播放</string>
@@ -611,7 +582,7 @@
     <string name="settings_delete_all_series">删除所有剧集字幕</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g>（<xliff:g id="count">%2$d</xliff:g>）</string>
     <string name="settings_sync_guide_question">立即同步电视节目指南吗？</string>
-    <string name="settings_sync_guide_description">下载“<xliff:g id="source">%1$s</xliff:g>”的电子节目指南（EPG）。您也可以稍后前往“设置 → 电子节目指南（EPG）”执行此操作。</string>
+    <string name="settings_sync_guide_description">下载“<xliff:g id="source">%1$s</xliff:g>”的电子节目指南（EPG）。您也可以稍后前往“设置 → 来源与节目指南 → 电子节目指南（EPG）源”执行此操作。</string>
     <string name="settings_not_now">暂不</string>
     <string name="settings_sync_now">立即同步</string>
     <string name="settings_syncing_guide">正在同步电视节目指南…</string>
@@ -626,18 +597,13 @@
     <string name="settings_download_remote_title">在其他设备上下载</string>
     <string name="settings_download_remote_description">在同一 Wi-Fi 下任何带浏览器的设备（手机、电脑或另一台电视）上扫描二维码（或打开网址），输入此 PIN，下载你的备份文件并妥善保存。</string>
     <string name="settings_preparing_backup">正在准备备份…</string>
-    <string name="settings_background_on">背景图：开</string>
-    <string name="settings_background_off">背景图：关</string>
     <string name="settings_ui_zoom_range">缩放整个界面（<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%）。</string>
     <string name="settings_low_zoom_warning_title">⚠️ 低缩放比例警告</string>
     <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% 的缩放比例会在屏幕上同时显示更多项目。在内存有限的设备上（例如配备 2 GB 内存的电视棒），这可能会导致应用运行不稳定或崩溃，尤其是在播放列表和电子节目指南（EPG）数据较大时。\n\n按“确定”继续，或按“返回”保留在 <xliff:g id="safe_zoom">%2$d</xliff:g>%%。</string>
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%% 的缩放比例会在屏幕上同时显示更多项目。在内存有限的设备上，这可能会导致应用运行不稳定或崩溃，尤其是在播放列表和电子节目指南（EPG）数据较大时。\n\n选择“取消”保留在 <xliff:g id="safe_zoom">%2$d</xliff:g>%%。</string>
     <string name="settings_low_zoom_accept">我已了解并接受风险</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">界面元素：全部</string>
-    <plurals name="settings_surface_count">
-        <item quantity="other">已启用 <xliff:g id="count">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> 个界面元素</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">自动</string>
     <string name="settings_catchup_timezone_device">设备</string>
     <string name="settings_catchup_player_ask">总是询问</string>
     <string name="settings_catchup_player_internal">OwnTV 播放器</string>
@@ -655,35 +621,35 @@
     <string name="settings_history_movies">电影</string>
     <string name="settings_history_series">剧集</string>
     <string name="settings_history_all">全部</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">玻璃效果</string>
-    <string name="settings_glass_effect_description">在背景照片或应用自带背景上显示半透明的磨砂面板。</string>
-    <string name="settings_transparency_title">透明度</string>
-    <string name="settings_blur_title">模糊/磨砂</string>
-    <string name="settings_blur_description_enabled">背景图的磨砂程度（<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%）。仅应用于背景图。</string>
-    <string name="settings_blur_description_disabled">背景图的磨砂程度（<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%）。仅应用于背景图。请设置背景图以启用。</string>
-    <string name="settings_glass_surface_panels">内容面板</string>
-    <string name="settings_glass_surface_sidebar">侧边栏</string>
-    <string name="settings_glass_surface_preview">预览窗格</string>
-    <string name="settings_glass_surface_dialogs">对话框和弹出窗口</string>
-    <string name="settings_glass_surface_topbar">顶部栏</string>
-    <string name="settings_glass_surface_cards">卡片</string>
-    <string name="settings_glass_surface_miniplayer">迷你播放器</string>
-    <string name="settings_glass_surface_player_controls">播放器控件</string>
-    <string name="settings_glass_surface_toasts">屏幕消息</string>
     <string name="settings_browsing_last_category">记住上次浏览的分类</string>
     <string name="settings_browsing_last_category_description">重新打开此内容板块时，显示您离开时所在的分类，而不是“全部”。</string>
+    <string name="settings_guide_follows_live">节目指南跟随直播电视</string>
+    <string name="settings_guide_follows_live_description">在直播电视的分类上打开节目指南。</string>
+    <string name="settings_help_guide_follows_live">开启：节目指南会打开直播电视记住的分类，在节目指南中选择的分类也会成为直播电视的分类。关闭：节目指南保留自己的分类。</string>
     <string name="settings_browsing_last_item">记住上次浏览的项目</string>
     <string name="settings_browsing_last_item_description">每个分类都会保留各自的滚动位置，而不是从顶部开始。直播电视还会恢复上次聚焦的频道。</string>
+    <string name="settings_browsing_live_categories">直播电视分类</string>
+    <string name="settings_browsing_live_categories_description">显示在直播电视、节目指南、播放器和多画面中。关闭“所有频道”后，直播电视会打开你的第一个分类；如果没有分类，则打开收藏夹。</string>
     <string name="settings_catchup_player">回看播放方式</string>
     <string name="settings_customize_title">自定义分类和项目</string>
     <string name="settings_customize_pin_locked">此界面已启用 PIN 锁。</string>
     <string name="settings_customize_wrong_pin">PIN 错误 — 请重试</string>
     <string name="settings_customize_enter_pin">输入 PIN</string>
-    <string name="settings_customize_set_pin">🔒 设置 PIN</string>
-    <string name="settings_customize_change_pin">🔒 更改 PIN</string>
+    <string name="settings_customize_set_pin">🔒 设置分类锁 PIN</string>
+    <string name="settings_customize_change_pin">🔒 更改分类锁 PIN</string>
+    <string name="settings_customize_remove_pin">移除分类锁 PIN</string>
     <string name="settings_customize_remove_lock">移除锁定</string>
+    <string name="settings_lock">设置锁</string>
+    <string name="settings_lock_description">设置、备份和恢复以及本地同步会要求输入专用 PIN。每个用户档案各自设置。</string>
+    <string name="settings_line_settings_lock">设置专用 PIN</string>
+    <string name="settings_help_settings_lock">此用户档案的 PIN，设置、备份和恢复以及本地同步在打开前会要求输入。它既不是用户档案 PIN，也不是分类锁 PIN：每种锁都有自己的 PIN，任何一个都打不开另一个。更改 PIN 和关闭需要输入当前的设置 PIN。</string>
+    <string name="settings_lock_menus">同时锁定长按菜单中的更改</string>
+    <string name="settings_lock_menus_description">隐藏、移动、重命名、锁定分类和从观看记录中移除也需要设置 PIN。收藏和播放从不需要。</string>
+    <string name="settings_line_settings_lock_menus">长按更改需要设置 PIN</string>
+    <string name="settings_help_settings_lock_menus">开启后，长按更改（隐藏、移动、重命名、锁定分类和从观看记录中移除）会先要求输入设置 PIN。输入一次正确 PIN 后，在离开应用或切换用户档案前都保持解锁。添加到收藏和播放从不需要。</string>
+    <string name="settings_lock_change_pin">更改 PIN</string>
+    <string name="settings_lock_turn_off">关闭</string>
+    <string name="settings_search_keywords_settings_lock">锁 pin 密码 家长 设置</string>
     <string name="settings_customize_description">为此用户档案隐藏或取消隐藏频道、电影和剧集，以及重命名或重新排序分类。重新同步后仍会保留。</string>
     <string name="settings_customize_new_category_behavior">新分类处理方式</string>
     <string name="settings_customize_hide">隐藏</string>
@@ -722,9 +688,12 @@
     <string name="settings_customize_filter_visible">可见</string>
     <string name="settings_customize_filter_hidden">隐藏</string>
     <string name="settings_customize_new_categories_button">新分类：<xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">恢复播放列表默认设置</string>
+    <string name="settings_customize_restore_defaults_title">恢复<xliff:g id="playlist">%2$s</xliff:g>中的<xliff:g id="section">%1$s</xliff:g>？</string>
+    <string name="settings_customize_restore_defaults_description">已隐藏的分类和项目将重新显示，重命名和自定义排序将被清除，移出的项目将返回。组合分类、收藏夹和节目指南匹配会保留。</string>
     <string name="settings_customize_rename_hint">仅对此用户档案生效。留空可恢复为“<xliff:g id="name">%1$s</xliff:g>”。</string>
-    <string name="settings_customize_remove_pin_title">移除 PIN 锁？</string>
-    <string name="settings_customize_remove_pin_message">以后打开“自定义”界面时将不再要求输入 PIN。</string>
+    <string name="settings_customize_remove_pin_title">要移除分类锁 PIN 吗？</string>
+    <string name="settings_customize_remove_pin_locks">用此 PIN 锁定的所有分类也将一并解锁。</string>
     <string name="settings_customize_remove">移除</string>
     <string name="settings_customize_confirm_pin">确认新 PIN</string>
     <string name="settings_customize_pin_mismatch">两次输入的 PIN 不一致 — 请重新输入</string>
@@ -742,7 +711,6 @@
     <string name="settings_span_ch_help">CH+ / CH− 翻一页。长按 CH+ / CH− 跳到最后一项或第一项。</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">源</string>
-    <string name="settings_sources_description">所有用户档案共享这些源。</string>
     <string name="settings_sources_empty">尚无源。请添加 M3U 或 Xtream 源。</string>
     <string name="settings_sources_add">添加源</string>
     <string name="settings_sources_import_failed">导入失败</string>
@@ -767,7 +735,16 @@
     <string name="settings_sources_test_trial">试用账号</string>
     <string name="settings_sources_test_expiry_none">未提供到期日期</string>
     <string name="settings_sources_info">信息</string>
+    <string name="settings_sources_clean_names">名称</string>
+    <string name="settings_sources_clean_names_title">“<xliff:g id="name">%1$s</xliff:g>”中的频道名称</string>
+    <string name="settings_sources_clean_names_description">所有界面显示更短的频道名称。节目指南仍按提供商发送的名称匹配,在“自定义”中改过名的频道保留你的名称。保存会刷新播放列表。</string>
+    <string name="settings_sources_clean_names_toggle">清理频道名称</string>
+    <string name="settings_sources_clean_names_example">去掉开头的国家前缀和末尾的画质标记:“UK| News One HD”显示为“News One”</string>
+    <string name="settings_sources_clean_names_custom">另外删除</string>
+    <string name="settings_sources_clean_names_custom_hint">用 ; 分隔的词,例如 VIP; Backup</string>
     <string name="settings_sources_retest">重新测试</string>
+    <string name="settings_sources_ignore_limit">忽略连接数限制</string>
+    <string name="settings_sources_ignore_limit_on">已忽略连接数限制：多画面和录制可能会打开超过此播放列表所报告数量的流。提供商拒绝的流仍会照常提示。</string>
     <string name="settings_sources_probe_title">测试此播放列表？</string>
     <string name="settings_sources_probe_warning">许多运营商从不说明你可以同时观看多少个频道，因此 OwnTV 会打开几个频道，看哪些能够持续播放，以此来确定。当前正在播放的内容会停止，此过程最多需要两分钟。</string>
     <string name="settings_sources_probe_running">正在检测此运营商允许的频道数量…（<xliff:g id="current">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g>）</string>
@@ -820,7 +797,6 @@
     <string name="settings_epg_sources_name_hint">例如：英国节目指南</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">留空则使用默认值</string>
-    <string name="settings_epg_sources_description">用于填充电视节目指南的 XMLTV 节目指南源。添加后会自动同步，并与播放列表中的频道合并。</string>
     <string name="settings_epg_sources_delete_title">删除“<xliff:g id="name">%1$s</xliff:g>”？</string>
     <string name="settings_epg_sources_delete_message">移除此电子节目指南（EPG）源及其节目指南数据。您的频道会保留。</string>
     <string name="settings_epg_sources_syncing_percent">正在同步 <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -831,6 +807,7 @@
     <string name="settings_epg_sources_auto_refresh_title">自动刷新</string>
     <string name="settings_epg_sources_auto_refresh_description">关闭、启动时刷新或数据过期时刷新</string>
     <string name="settings_epg_sources_not_synced">尚未同步</string>
+    <string name="settings_epg_sources_priority">节目指南优先级：第 <xliff:g id="position">%1$d</xliff:g> 位，共 <xliff:g id="total">%2$d</xliff:g> 个。当两个来源包含同一频道时，使用此列表中靠上的来源。</string>
     <string name="settings_epg_refresh_1h">1 小时</string>
     <string name="settings_epg_refresh_3h">3 小时</string>
     <string name="settings_epg_refresh_6h">6 小时</string>
@@ -873,12 +850,9 @@
     <string name="settings_backup_kids_profile">儿童用户档案</string>
     <string name="settings_backup_profile_current">“<xliff:g id="name">%1$s</xliff:g>”（当前）</string>
     <string name="settings_backup_profile_locked">“<xliff:g id="name">%1$s</xliff:g>”已锁定</string>
-    <string name="settings_backup_profile_pin">用户档案 PIN</string>
     <string name="settings_backup_pin_incorrect">PIN 不正确。</string>
     <string name="settings_backup_pin_locked">已使用 PIN 锁定</string>
     <string name="settings_backup_unlock">解锁</string>
-    <string name="settings_backup_export_button">导出备份</string>
-    <string name="settings_backup_restore_button">恢复备份</string>
     <string name="settings_backup_continue">继续</string>
     <string name="settings_backup_encrypt_export">加密并导出</string>
     <string name="settings_backup_export_unencrypted">不加密导出</string>
@@ -888,6 +862,7 @@
     <string name="settings_backup_skip_passwords">跳过（不恢复密码）</string>
     <string name="settings_backup_section_sources">源</string>
     <string name="settings_backup_section_sources_desc">播放列表、电子节目指南（EPG）源和凭据</string>
+    <string name="settings_backup_no_sources_warning">不勾选源，此设备将不会获得播放列表，也没有可观看的内容。</string>
     <string name="settings_backup_section_customize">自定义内容</string>
     <string name="settings_backup_section_customize_desc">隐藏、重命名或重新排序的分类和频道、电子节目指南（EPG）匹配项及自定义 TMDB 名称</string>
     <string name="settings_backup_section_favorites">收藏夹</string>
@@ -913,12 +888,22 @@
         <item quantity="other">由于播放列表类型不受支持，已跳过 <xliff:g id="count">%1$d</xliff:g> 个源。</item>
     </plurals>
     <string name="settings_backup_export_error">导出失败。</string>
+    <string name="settings_backup_no_file_app">这部手机上没有可以保存文件的应用。请改用“分享”。</string>
     <string name="settings_backup_read_error">无法读取备份文件。</string>
     <string name="settings_backup_import_error">导入失败。</string>
     <string name="settings_backup_invalid_locale">此备份包含不受支持的应用语言。恢复已成功完成，但保留了您当前使用的语言。</string>
     <string name="settings_backup_which_profiles">要备份哪些用户档案</string>
     <string name="settings_backup_selected_profiles">备份将仅包含所选用户档案及其数据。已锁定的用户档案需要输入 PIN。</string>
     <string name="settings_backup_profile_pin_description">这不是您当前的用户档案。请输入其 PIN 以将其纳入备份；如果没有 PIN，将不会备份其数据。</string>
+    <string name="settings_backup_profile_clash_title">此设备上已有“<xliff:g id="name">%1$s</xliff:g>”</string>
+    <string name="settings_backup_profile_clash_body">备份中有一个同名的用户档案。要如何处理？</string>
+    <string name="settings_backup_profile_merge">合并到其中</string>
+    <string name="settings_backup_profile_merge_description">保留这里已有的内容，并加入备份带来的内容。</string>
+    <string name="settings_backup_profile_replace">替换它</string>
+    <string name="settings_backup_profile_replace_description">对于要恢复的部分，先清空它在这里的收藏、观看记录、续播位置、自定义和手动排序。</string>
+    <string name="settings_backup_profile_keep_both">两个都保留</string>
+    <string name="settings_backup_profile_keep_both_description">备份中的用户档案将作为新用户档案加入：“<xliff:g id="name">%1$s</xliff:g>”。</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g>（已恢复）</string>
     <string name="settings_metadata_optional">可选</string>
     <string name="settings_metadata_test_title">奥本海默</string>
     <string name="settings_bulk_rename_title">批量重命名</string>
@@ -999,7 +984,6 @@
     <string name="settings_move_category_keep">同时保留在“<xliff:g id="name">%1$s</xliff:g>”中</string>
     <string name="settings_move_category_action">移动</string>
     <string name="settings_dns_description">使用自定义 DNS 服务器进行域名查询</string>
-    <string name="settings_dns_custom">自定义 DNS</string>
     <string name="settings_dns_toggle_description">通过自定义 DNS 服务器解析 OwnTV 的所有域名查询。</string>
     <string name="settings_dns_use_custom">使用自定义 DNS</string>
     <string name="settings_dns_server_missing">自定义 DNS 已启用，但尚未配置服务器。请输入服务器地址并选择“保存”，或关闭此选项。</string>
@@ -1049,13 +1033,9 @@
     <string name="settings_live_tune_timeout_description">如果直播频道在此时间内仍未出画面，OwnTV 会停止尝试并告知你，而不是一边逐个试遍所有播放器一边留着黑屏。选择“从不”会一直尝试，在供应商已下架的频道上可能远超一分钟。供应商自己要求的等待时间不计入其中。</string>
     <string name="settings_live_preroll_per_playlist">按播放列表预缓冲</string>
     <string name="settings_live_preroll_per_playlist_description">可为单个播放列表覆盖上述设置，同时保持其他播放列表快速启动。</string>
-    <!-- Translators: Title of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist">按播放列表设置直播电视播放器</string>
-    <!-- Translators: Description of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist_description">为单个播放列表覆盖上述设置，适用于频道只在其中一个播放器上表现良好的提供商。</string>
-    <!-- Translators: Title of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist">按播放列表设置直播延迟</string>
-    <!-- Translators: Description of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist_description">为单个播放列表覆盖上述设置，适用于需要比其他提供商更大或更小缓冲的提供商。</string>
     <string name="settings_catchup_timezone_per_playlist">按播放列表设置回看时区</string>
     <string name="settings_catchup_timezone_per_playlist_description">为单个播放列表覆盖上方的时区，适用于存档按另一时钟运行的提供商。</string>
@@ -1093,7 +1073,6 @@
     <string name="settings_playback_kind_error">错误</string>
     <string name="settings_playback_kind_event">事件</string>
     <string name="settings_playback_kind_report">报告</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">导出</string>
     <string name="settings_detailed_playback_logging_description">完整记录直播引擎的所有操作——每一次调谐、回退和重新连接——并保存到 Logcat 和导出的报告中。除非你在排查问题，否则请保持关闭；它绝不会改变播放行为，只会影响记录量。</string>
     <string name="settings_live_preroll_playlist_picker">哪个播放列表？</string>
@@ -1150,52 +1129,12 @@
     <string name="settings_font_system_sans">系统无衬线字体</string>
     <string name="settings_font_monospace">等宽字体</string>
     <string name="settings_subtitle_font">字幕字体</string>
-    <string name="settings_glass_preset_title">外观预设</string>
-    <string name="settings_glass_preset_clear">清透</string>
-    <string name="settings_glass_preset_balanced">平衡</string>
-    <string name="settings_glass_preset_tinted">着色</string>
-    <string name="settings_glass_preset_custom">自定义</string>
-    <string name="settings_glass_preset_clear_description">使用适度磨砂，显示更多壁纸色彩。</string>
-    <string name="settings_glass_preset_balanced_description">推荐的清晰度、层次感和可读性。</string>
-    <string name="settings_glass_preset_tinted_description">为复杂或明亮背景提供更强的表面色彩。</string>
-    <string name="settings_glass_preset_custom_description">使用已保存的透明度和模糊值。</string>
     <string name="settings_ambient_glow">环境光晕</string>
     <string name="settings_ambient_glow_description">为纯色界面添加设置向导风格的光晕</string>
     <string name="settings_ambient_glow_dialog_description">为非玻璃界面添加柔和的强调色光晕。启用动画时，慢速脉动会轻柔地呼吸。</string>
     <string name="settings_ambient_glow_effect">光晕</string>
     <string name="settings_ambient_glow_pulse">慢速脉动</string>
-    <string name="settings_glass_preset_ultra_clear">超清透</string>
-    <string name="settings_glass_preset_opaque">不透明</string>
-    <string name="settings_glass_preset_ultra_clear_description">以轻微磨砂显示最多壁纸细节。</string>
-    <string name="settings_glass_preset_opaque_description">以最强磨砂实现最高面板密度。</string>
-    <string name="settings_glass_preset_aurora">极光</string>
-    <string name="settings_glass_preset_aurora_description">最薄的玻璃，最强的磨砂——专为手机打造。</string>
-    <string name="settings_glass_highlight_title">高光强度</string>
-    <string name="settings_glass_highlight_description">调整聚焦玻璃的光线和边缘。</string>
     <string name="settings_glass_live_preview">实时预览</string>
-    <string name="settings_glass_screen_description">半透明磨砂面板、背景图和透明度</string>
-    <string name="settings_glass_master_description">在背景照片或应用自带背景上显示半透明的磨砂面板。</string>
-    <string name="settings_glass_background_image">选择背景图</string>
-    <string name="settings_glass_background_blur_title">模糊/磨砂</string>
-    <string name="settings_glass_section_appearance">外观</string>
-    <string name="settings_glass_section_fine_tuning">高级选项</string>
-    <string name="settings_glass_section_behavior">行为</string>
-    <string name="settings_glass_surface_all">全部</string>
-    <string name="settings_glass_background_action_description">选择背景图</string>
-    <string name="settings_glass_transparency_short_description">20–100 · 5</string>
-    <string name="settings_glass_blur_short_description">0–100 · 10</string>
-    <string name="settings_glass_highlight_short_description">调整聚焦玻璃的光线和边缘。</string>
-    <string name="settings_glass_full_transparency_short">允许完全透明</string>
-    <string name="settings_glass_full_transparency_short_description">关闭自动可读性下限，以获得最通透的玻璃效果。</string>
-    <string name="settings_glass_depth_effects_short">深度与阴影</string>
-    <string name="settings_glass_depth_effects_short_description">启用焦点移动光效、轻微视差和深度运动。</string>
-    <string name="settings_glass_shine_short">掠光</string>
-    <string name="settings_glass_shine_short_description">面板出现时，一道光带扫过面板。</string>
-    <string name="settings_glass_reset_balanced">重置: 平衡</string>
-    <string name="settings_glass_full_transparency_title">允许完全透明</string>
-    <string name="settings_glass_full_transparency_description">关闭自动可读性下限，以获得最通透的玻璃效果。</string>
-    <string name="settings_glass_depth_title">深度与阴影</string>
-    <string name="settings_glass_depth_description">启用焦点移动光效、轻微视差和深度运动。</string>
     <string name="settings_row_menu_pin">固定到快捷</string>
     <string name="settings_row_menu_unpin">从快捷中移除</string>
     <string name="settings_row_menu_move_up">上移</string>
@@ -1203,8 +1142,6 @@
     <string name="settings_quick_empty_title">尚未固定任何设置</string>
     <string name="settings_quick_empty_hint">在任意设置上长按 OK，然后选择“固定到快捷”。</string>
     <string name="settings_quick_empty_hint_touch">长按任意设置，然后选择“固定到快捷”。</string>
-    <string name="settings_results_title">搜索结果</string>
-    <string name="settings_results_summary">无论藏在哪里的匹配项，都带着它的路径</string>
     <plurals name="settings_setting_count">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 项设置</item>
     </plurals>
@@ -1217,45 +1154,29 @@
     <string name="settings_guide_width_summary">频道列表 %1$d%% · EPG 时间轴 %2$d%%</string>
     <string name="settings_guide_width_help">• 频道列表和 EPG 时间轴共用一行，因此总计必须为 100%%。\n• 加宽频道列表后，一次显示的时间轴范围会减少；节目时长和时间比例保持不变。\n• 两列的宽度都不会低于 10%%。\n• 重置会将频道列表设为 10%%，EPG 时间轴设为 90%%。\n• 关闭自定义会恢复标准布局，但不会丢失已保存的值。</string>
     <string name="settings_guide_width_channels">频道列表</string>
-    <string name="settings_guide_width_epg">EPG 时间轴</string>
     <string name="settings_selection_highlight">选中高亮</string>
     <string name="settings_selection_highlight_description">选中项目周围边框的颜色和粗细</string>
-    <string name="settings_nav_bar_customization">自定义导航栏</string>
-    <string name="settings_playback_mobile">手机</string>
-    <string name="settings_playback_tv_only_note">实时预览和遥控器快捷键是电视端功能，手机上不提供。</string>
     <string name="settings_background_playback">后台播放</string>
     <string name="settings_background_playback_description">离开应用后继续播放声音</string>
     <string name="settings_pip">画中画</string>
-    <string name="settings_pip_description">离开应用时把视频缩小为悬浮窗</string>
     <string name="settings_data_saver">流量节省</string>
     <string name="settings_data_saver_description">不使用移动数据播放</string>
     <string name="settings_gesture_sensitivity">手势灵敏度</string>
-    <string name="settings_gesture_sensitivity_description">滑动多远才会改变音量、亮度或进度</string>
     <string name="settings_downloads_wifi_only">仅在 Wi-Fi 下下载</string>
     <string name="settings_downloads_wifi_only_description">等待 Wi-Fi，而不使用移动数据</string>
-    <string name="settings_search_keywords_background_playback">后台 声音 音频 离开 应用 继续 服务</string>
-    <string name="settings_search_keywords_pip">画中画 悬浮窗 小窗 覆盖</string>
-    <string name="settings_search_keywords_data_saver">流量 节省 移动数据 蜂窝 漫游</string>
-    <string name="settings_search_keywords_gestures">手势 滑动 灵敏度 触摸 拖动</string>
-    <string name="settings_mini_player_style">小窗播放器样式</string>
     <string name="settings_mini_player_style_description">浏览列表时播放如何跟随你</string>
     <string name="settings_mini_player_style_floating">悬浮窗</string>
     <string name="settings_mini_player_style_docked">停靠栏</string>
     <string name="settings_pip_size">窗口大小</string>
-    <string name="settings_pip_size_description">悬浮窗的初始大小。双指捏合可调整。</string>
     <string name="settings_pip_size_small">小</string>
     <string name="settings_pip_size_medium">中</string>
     <string name="settings_pip_size_large">大</string>
     <string name="settings_pip_snap">吸附到边缘</string>
-    <string name="settings_pip_snap_description">松开窗口，它会靠到最近的边缘</string>
     <string name="settings_audio_on_screen_off">息屏后仅播声音</string>
-    <string name="settings_audio_on_screen_off_description">不再解码没人看的画面，省电</string>
     <string name="settings_audio_on_mobile_data">移动数据下仅播声音</string>
     <string name="settings_audio_on_mobile_data_description">没有 Wi-Fi 时不带画面开始播放</string>
     <string name="settings_audio_per_channel">按频道记住仅播声音</string>
-    <string name="settings_audio_per_channel_description">不带画面看过的频道，下次也这样打开</string>
     <string name="local_sync_title">本地同步</string>
-    <string name="local_sync_description">通过 Wi-Fi 与你的另一台设备共享数据</string>
     <string name="local_sync_host_hint">在另一台设备上同样开启同步模式，然后点按“连接”并选择本机。</string>
     <string name="local_sync_qr_description">包含本机地址的二维码</string>
     <string name="local_sync_pin_is">PIN 码：<xliff:g id="pin">%1$s</xliff:g></string>
@@ -1305,18 +1226,42 @@
     <string name="local_sync_received_items">已接收的项目: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">你的数据已发送</string>
     <string name="local_sync_failed">同步失败</string>
-    <string name="local_sync_error_unreachable">无法连接到该设备。请在那台设备上打开 OwnTV → 设置 → 数据 → 本地同步，并开启同步模式。两台设备必须连接同一个 Wi-Fi。</string>
+    <string name="local_sync_error_unreachable">无法连接到该设备。请在那台设备上打开 OwnTV → 更多 → 本地同步，并开启同步模式。两台设备必须连接同一个 Wi-Fi。</string>
     <string name="local_sync_error_unauthorized">另一台设备拒绝了连接。可能是 PIN 码不对，或者它已忘记本机。</string>
     <string name="local_sync_error_bad_payload">无法读取收到的内容。如果使用了密码，请确认两台设备上的密码相同。</string>
     <string name="local_sync_error_unknown">出了点问题，请重试。</string>
     <string name="local_sync_mode">同步模式</string>
-    <string name="local_sync_mode_description">让你的其他设备能找到本机。此界面打开期间保持开启。</string>
-    <string name="local_sync_mode_pill">同步模式已开启</string>
     <string name="local_sync_connect">连接</string>
     <string name="local_sync_connect_description">查找另一台已开启同步模式的设备</string>
     <string name="local_sync_last_synced">上次同步：<xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">已配对</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">只同步正在使用的用户档案：这里的 <xliff:g id="profile">%1$s</xliff:g>，与另一台设备上正在使用的用户档案。</string>
+    <string name="local_auto_sync_title">自动同步</string>
+    <string name="local_auto_sync_for_device">此设备与 <xliff:g id="device">%1$s</xliff:g> 自动同步的内容和频率。</string>
+    <string name="local_auto_sync_enable">与此设备自动同步</string>
+    <string name="local_auto_sync_enable_hint">请在另一台设备上也打开本地同步：系统会请求其允许。</string>
+    <string name="local_auto_sync_waiting">正在等待 <xliff:g id="device">%1$s</xliff:g> 允许…</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> 未允许自动同步。</string>
+    <string name="local_auto_sync_accept_title">允许自动同步？</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g> 希望在两台设备都打开 OwnTV 时与此设备自动同步。只有您在此设备上允许的内容才会传入，两台设备都可以关闭它。</string>
+    <string name="local_auto_sync_accept">允许</string>
+    <string name="local_auto_sync_decline">不允许</string>
+    <string name="local_auto_sync_what_to_sync">此设备同步的内容</string>
+    <string name="local_auto_sync_when">频率</string>
+    <string name="local_auto_sync_timing_immediately">每次任一应用打开或关闭时</string>
+    <string name="local_auto_sync_timing_daily">每天</string>
+    <string name="local_auto_sync_timing_weekly">每周</string>
+    <string name="local_auto_sync_note">自动同步会双向合并，已删除的内容保持删除。每台设备自行决定放行什么：带登录信息的播放列表和设置只会传到勾选了它们的一方。</string>
+    <string name="local_auto_sync_last_run">上次自动同步：<xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> 同步：<xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">用户档案：<xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">将此用户档案 <xliff:g id="profile">%1$s</xliff:g> 与 <xliff:g id="device">%2$s</xliff:g> 上正在使用的用户档案配对。</string>
+    <string name="local_auto_sync_turned_off"><xliff:g id="device">%1$s</xliff:g> 上的自动同步已关闭</string>
+    <string name="local_auto_sync_unreachable">无法连接 <xliff:g id="device">%1$s</xliff:g>，稍后将重试</string>
+    <string name="local_auto_sync_listen">保持自动同步监听</string>
+    <string name="local_auto_sync_listen_description">开启：只要此处打开了 OwnTV，已配对的设备就能与它同步。关闭：仅在同步模式开启时。</string>
+    <string name="local_auto_sync_listening">正在监听</string>
     <string name="more_pane_last_backup">上次备份</string>
     <string name="more_pane_encrypted">已加密</string>
     <string name="more_group_your_things">我的内容</string>
@@ -1325,13 +1270,18 @@
     <string name="more_fav_movies_series">电影和剧集</string>
     <string name="more_fav_empty_title">还没有收藏</string>
     <string name="more_fav_empty_body">在频道、电影或剧集上长按 OK，然后选择“添加到收藏夹”。</string>
+    <string name="more_fav_empty_body_mobile">长按频道、电影或剧集，然后选择“添加到收藏夹”。</string>
     <string name="more_history_empty">还没有观看记录</string>
     <string name="more_backup_never_title">从未备份</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>、<xliff:g id="favorites">%2$s</xliff:g>、<xliff:g id="history">%3$s</xliff:g>以及所有自定义设置都只保存在这台电视上。</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>、<xliff:g id="favorites">%2$s</xliff:g>、<xliff:g id="history">%3$s</xliff:g>以及所有自定义设置都只保存在这部手机上。</string>
     <string name="more_backup_now">立即备份</string>
     <string name="more_backup_now_body">在这台电视上保存文件，或远程发送到另一台设备</string>
+    <string name="more_backup_now_body_mobile">在这部手机上保存文件，或发送到另一台设备</string>
     <string name="more_backup_file_tv">保存到这台电视</string>
+    <string name="more_backup_file_tv_mobile">保存到这部手机</string>
     <string name="more_restore_body">从这台电视上的文件，或从另一台设备远程恢复</string>
+    <string name="more_restore_body_mobile">从这部手机上的文件，或从另一台设备远程恢复</string>
     <string name="more_backup_included">包含的内容</string>
     <string name="more_about_up_to_date">已是最新</string>
     <string name="more_about_checked">检查于 <xliff:g id="value">%1$s</xliff:g></string>
@@ -1353,7 +1303,9 @@
     <string name="more_sync_unpair">取消配对</string>
     <string name="more_about_license">GPLv3 · 免费开源</string>
     <string name="more_about_description">你自己的 Android TV IPTV 播放器。它不提供任何频道或内容；你需要添加自己合法可用的来源。</string>
+    <string name="more_about_description_mobile">你自己的 Android IPTV 播放器。它不提供任何频道或内容；你需要添加自己合法可用的来源。</string>
     <string name="more_about_scan">用手机扫描。</string>
+    <string name="more_about_scan_mobile">扫描，或点按打开</string>
     <plurals name="more_playlist_count">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个播放列表</item>
     </plurals>
@@ -1366,6 +1318,12 @@
     <plurals name="more_about_languages">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 种语言</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="other">已固定 <xliff:g id="count">%1$d</xliff:g> 项</item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个下载中</item>
+    </plurals>
     <string name="settings_backup_location">位置</string>
     <string name="settings_multiview">多画面</string>
     <string name="settings_multiview_description">同时观看多个直播频道。每次由你决定几个，最多不超过此上限——每个画面占用运营商的一个连接。</string>
@@ -1377,6 +1335,7 @@
     <string name="settings_multiview_use_anyway">仍然使用</string>
     <string name="settings_app_icon">应用图标</string>
     <string name="settings_app_icon_summary">OwnTV 图标和标志的颜色</string>
+    <string name="settings_app_icon_sheet_mobile">OwnTV 在主屏幕上的样子。应用会重启一次。</string>
     <string name="settings_brand_accent">强调色徽标</string>
     <string name="app_icon_petrol">石油蓝</string>
     <string name="app_icon_sunflower">向日葵</string>
@@ -1400,8 +1359,21 @@
     <string name="settings_nav_hide_after_desc">仅悬浮：焦点离开后导航栏等待多久再隐藏</string>
     <string name="settings_nav_widen">获得焦点时展开</string>
     <string name="settings_nav_widen_desc">固定且紧凑：导航栏获得焦点时在内容上方显示名称</string>
+    <string name="settings_nav_menu_labels">菜单标签</string>
+    <string name="settings_nav_menu_labels_desc">图标旁的版块名称:不显示、侧栏获得焦点时、始终显示</string>
+    <string name="settings_nav_menu_labels_focused">获得焦点时</string>
+    <string name="settings_nav_menu_labels_always">始终</string>
+    <string name="settings_nav_menu_labels_summary">标签:<xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">标签, 名称, 文字, 仅图标, 侧栏, 侧边栏, 菜单, 展开, 宽</string>
     <string name="settings_nav_menu_items">菜单项</string>
     <string name="settings_nav_menu_items_desc">动态：跟随播放列表内容 · 静态：自行选择</string>
+    <string name="settings_nav_bar">导航栏</string>
+    <string name="settings_nav_labels">显示名称</string>
+    <string name="settings_nav_icons_only">仅图标</string>
+    <string name="settings_nav_hide_scrolling">滚动时隐藏</string>
+    <string name="settings_nav_hide_scrolling_desc">向下滚动时导航栏收起，向上滚动时恢复</string>
+    <string name="settings_sheet_counts">显示数量</string>
+    <string name="settings_sheet_counts_desc">在面板中显示频道和影片数量</string>
     <string name="settings_search_keywords_navigation">导航栏, 侧边栏, 菜单, 导航, 隐藏, 悬浮, 停靠, 大小, 紧凑, 宽, 长度, 全高</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">紧凑：图标 · 标准：名称 · 宽：名称和数量 · 超宽：含详情</string>
@@ -1449,7 +1421,6 @@
     <string name="settings_part_guide_catchup">节目指南和回看</string>
     <string name="settings_vp_cat_controls_resume">控制与继续播放</string>
     <string name="settings_pinned_from">从“<xliff:g id="group">%1$s</xliff:g>”固定</string>
-    <string name="settings_forget">清除</string>
     <string name="settings_check_now">立即检查</string>
     <string name="settings_line_epg_offset">源的时间不准时平移整个节目指南</string>
     <string name="settings_line_reminders">提醒到时会发生什么</string>
@@ -1469,7 +1440,7 @@
     <string name="settings_line_guide_width">频道列表和时间轴</string>
     <string name="settings_line_browsing">记住上次的分类和条目</string>
     <string name="settings_line_home">选择、排序和筛选各行</string>
-    <string name="settings_line_content_menus">调整每个菜单里的操作</string>
+    <string name="settings_line_content_menus">调整或隐藏每个菜单里的操作</string>
     <string name="settings_line_remote_shortcuts">为遥控器空闲按键指定功能</string>
     <string name="settings_line_customize">隐藏与显示、重命名和排序</string>
     <string name="settings_line_metadata">电影和剧集的海报、剧情、演员和评分</string>
@@ -1482,14 +1453,14 @@
     <string name="settings_line_dns">自定义 DNS 服务器</string>
     <string name="settings_line_quick_live_preview">在直播电视中播放焦点频道</string>
     <string name="settings_line_preview_sound">直播预览中的声音</string>
+    <string name="settings_line_preview_on_ok">先预览，再全屏</string>
     <string name="settings_line_quick_channel_numbers">在遥控器上输入数字换台</string>
-    <string name="settings_line_hdr">mpv 的高动态范围</string>
+    <string name="settings_line_prefer_sdr">流同时提供两种时用 SDR</string>
     <string name="settings_line_quick_autoplay">自动开始下一集</string>
     <string name="settings_line_live_engine">由哪个引擎打开频道，以及备用引擎</string>
     <string name="settings_line_saved_live_choices">你手动切换过的频道</string>
     <string name="settings_line_vod_engine">由哪个引擎打开电影和剧集</string>
     <string name="settings_line_saved_choices">你手动切换过的电影和剧集</string>
-    <string name="settings_line_learned_fixes">播放器针对每个提供商学到的内容</string>
     <string name="settings_line_external">VLC、MX Player… 按分区设置</string>
     <string name="settings_line_vod_buffer">电影提前加载多少</string>
     <string name="settings_line_vod_timeout">等待无响应的服务器</string>
@@ -1507,6 +1478,7 @@
     <string name="settings_line_night_mode">压低大声场景，提升对白</string>
     <string name="settings_line_leveling">所有频道音量一致</string>
     <string name="settings_line_audio_sync">让音频提前或延后</string>
+    <string name="settings_line_output_audio_delay">当前输出的额外延迟</string>
     <string name="settings_line_saved_audio_sync">你在播放器里记住的延迟</string>
     <string name="settings_line_audio_lang">流里有这条音轨时就播放它</string>
     <string name="settings_line_sub_lang">开启此语言的字幕</string>
@@ -1514,7 +1486,6 @@
     <string name="settings_title_fonts">字体和文字大小</string>
     <string name="settings_title_saved_live_choices">已保存的直播电视播放器选择</string>
     <string name="settings_title_saved_choices">已保存的播放器选择</string>
-    <string name="settings_title_learned_fixes">已学习的流修复</string>
     <string name="settings_title_tunneled">隧道播放</string>
     <string name="settings_title_saved_zoom">已保存的缩放</string>
     <string name="settings_title_saved_volume">已保存的音量</string>
@@ -1533,6 +1504,7 @@
     <string name="settings_line_autoplay">并接着播下一季</string>
     <string name="settings_line_tiles">每个画面都占一路流</string>
     <string name="settings_line_mini">大小和位置</string>
+    <string name="settings_line_pip">在小窗口中继续观看</string>
     <string name="settings_line_rec_reserve">绝不占满所有连接录制</string>
     <string name="settings_line_rec_watching">不占用第二路流</string>
     <string name="settings_line_rec_pre_roll">节目开始之前</string>
@@ -1543,7 +1515,7 @@
     <string name="settings_help_playlists">通过链接、Xtream 登录、Stalker 门户或文件添加播放列表，也可重新同步或删除。</string>
     <string name="settings_help_epg_sources">通过链接添加 XMLTV 节目指南源，或刷新、删除它。这些源会填充节目指南和直播电视中的节目信息。</string>
     <string name="settings_help_guide_days">节目指南预先保存多少天的节目。天数越少，指南刷新越快，数据库也越小。</string>
-    <string name="settings_help_catchup">回看会播放提供商存档中的节目。大多数提供商按电视自身的时钟运行；如果回看开始时间不对，请选择固定的 UTC 偏移。回看使用哪个播放器也在这里选择。</string>
+    <string name="settings_help_catchup_timezone">回看会播放提供商存档中的节目。自动模式使用提供商报告的时区，如未报告则按电视自身的时钟运行；如果回看开始时间仍然不对，请选择固定的 UTC 偏移。回看使用哪个播放器也在这里选择。</string>
     <string name="settings_help_theme">OwnTV 是为深色主题设计的。“系统”在电视有相应设置时跟随电视；浅色适合明亮的房间。</string>
     <string name="settings_help_accent">为按钮、焦点光晕、进度条和高亮统一着色。选择一个预设，或按 OK 打开调色板并输入任意十六进制代码。</string>
     <string name="settings_help_focus">焦点项目周围的边框。选择它的颜色和粗细，让你坐在沙发上也能看清。</string>
@@ -1562,6 +1534,8 @@
     <string name="settings_help_startup">OwnTV 启动时显示的内容：主页、上次观看的频道、你的收藏，或你指定的频道。</string>
     <string name="settings_help_check_updates">立即在 GitHub 上查找较新的 OwnTV 并提示安装。你的播放列表、收藏和设置都会保留。</string>
     <string name="settings_help_update_startup">每次启动 OwnTV 时查找新版本，有新版本时会告诉你。未经询问不会安装任何内容。</string>
+    <string name="settings_help_auto_start_boot">电视启动完成后自动打开 OwnTV，并显示应用启动中选择的界面。Android 只允许能显示在其他应用上层的应用自行打开，因此开启此项会打开该权限的设置页面。有些电视没有这项权限，在这些电视上无法自动启动。</string>
+    <string name="settings_help_auto_start_wake">每次电视从待机唤醒时打开 OwnTV，即使您是为了使用其他应用而唤醒电视。如果应用启动设置为打开某个频道，每次唤醒都会开始播放该直播流。开启期间，OwnTV 会保持一个带静默通知的小型后台服务。与开机时自动启动一样，它需要显示在其他应用上层的权限。</string>
     <string name="settings_help_dns">使用你选择的 DNS 服务器（而不是网络自带的）解析提供商的地址——当你的网络屏蔽或重定向这些地址时很有用。</string>
     <string name="settings_help_live_engine">ExoPlayer 打开频道快得多，也是唯一支持直播字幕的播放器。mpv 能播放 ExoPlayer 无法播放的频道，包括一些特殊音频。组合选项会在第一个播放器失败时尝试另一个。</string>
     <string name="settings_help_hw">使用电视的硬件解码器：4K 流畅、发热更少。只有在部分流卡顿或出现马赛克时才关闭，届时由软件解码器处理。</string>
@@ -1572,9 +1546,11 @@
     <string name="settings_help_sub_lang">流中有此语言的字幕时会自动开启；否则字幕保持关闭，直到你在播放器中选择字幕轨。</string>
     <string name="settings_help_live_preview">焦点频道会在直播电视列表旁的预览中播放，打开前就能看到正在播什么。需要有预览空间的布局。</string>
     <string name="settings_help_preview_audio">预览时同时播放声音和画面。关闭后浏览时保持安静。</string>
+    <string name="settings_help_preview_on_ok">选择在哪里按频道上的 OK 会先在预览中播放，在同一频道上再按一次 OK 才全屏打开。在直播电视中，浏览时预览会停留在该频道。关闭时，按 OK 会立即全屏打开频道，预览跟随所选项。</string>
     <string name="settings_help_timeshift_window">在没有回看的频道上，“暂停和倒回直播电视”最多能倒回多久。越长，此设备存储中保留的频道内容越多。</string>
     <string name="settings_help_resume">“询问是否继续”会在电影或剧集有已保存位置时提供“继续”或“从头开始”。“总是继续”从上次停止处播放；“从不继续”从头开始。</string>
     <string name="settings_help_mini">浏览时在角落继续播放频道的小播放器。可选择大小和所在角落。</string>
+    <string name="settings_help_pip">视频全屏或在迷你播放器中播放时，按主页键或打开其他应用，视频会在电视其他画面上方的小窗口中继续播放。再次打开 OwnTV 可恢复全屏；关闭窗口即停止播放。多画面只在 OwnTV 内使用。</string>
     <string name="settings_key_palette">调色板</string>
     <string name="settings_live_preview_note">移动时变化就会显示在这里，无需离开该行。</string>
     <string name="settings_synced_at"><xliff:g id="when">%1$s</xliff:g>同步</string>
@@ -1651,6 +1627,8 @@
     <string name="settings_remote_scan">扫码或在浏览器中打开</string>
     <string name="settings_remote_or_open">或打开</string>
     <string name="settings_remote_details_note">详细信息会显示在这里；用遥控器开始导入。</string>
+    <string name="settings_remote_edit_note">更改会填入编辑界面；由你用遥控器按“保存”。</string>
+    <string name="settings_help_edit_from_phone">在同一 Wi-Fi 下的手机、平板或电脑浏览器中打开此播放列表。密码、MAC 地址和 M3U 播放列表地址绝不会显示在那里：留空即可保留。你发送的内容会填入此界面，在你按“保存”之前不会有任何更改。</string>
     <string name="settings_key_stop_back">停止并返回</string>
     <string name="settings_source_type">类型</string>
     <string name="settings_line_source_type">Xtream、M3U 或 Stalker 门户</string>
@@ -1672,6 +1650,8 @@
     <string name="settings_bg_picture">图片</string>
     <string name="settings_bg_plain">纯色</string>
     <string name="settings_line_bg_picture_none">从这台电视或通过 Remote 选择图片</string>
+    <string name="settings_line_bg_picture_none_mobile">从这部手机选择图片</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · 来自这部手机</string>
     <string name="settings_bg_change">更改</string>
     <string name="settings_bg_none">无</string>
     <string name="settings_bg_look">图片效果</string>
@@ -1692,9 +1672,103 @@
     <string name="settings_line_bg_accent_light">你的强调色在角落发光</string>
     <string name="settings_glass_section">玻璃</string>
     <string name="settings_line_glass_switch">导航栏、面板、菜单和弹窗为磨砂效果</string>
+    <string name="settings_line_glass_switch_mobile">导航栏、面板、菜单和弹窗为磨砂效果</string>
     <string name="settings_help_glass_chrome">让悬浮部分呈磨砂效果：导航栏、分类面板、菜单、弹窗和顶部按钮。列表和海报保持平面。</string>
     <string name="settings_glass_opacity">玻璃不透明度</string>
     <string name="settings_line_glass_opacity">越低背景显示越多</string>
     <string name="settings_line_glass_reset">Stage 颜色，玻璃开启，<xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">使用此背景的直播电视。移动时即可看到变化。</string>
+    <string name="settings_root_hint_mobile">长按一行可将其固定到快捷</string>
+    <string name="settings_card_layout_mobile">导航、主页、列表、菜单</string>
+    <string name="settings_card_watching_mobile">跳转、续播、迷你播放器、录制</string>
+    <string name="settings_line_live_preview_mobile">在直播电视顶部播放所选频道</string>
+    <string name="settings_line_hw_mobile">使用手机自带的解码器</string>
+    <string name="settings_line_surround_mobile">按手机收到的样子输出 5.1 和 7.1</string>
+    <string name="settings_line_passthrough_mobile">不解码直接送往已连接的接收器</string>
+    <string name="settings_line_navigation_mobile">底部栏：标签、滚动时隐藏、项目</string>
+    <string name="settings_vod_view_mobile">电影和剧集视图</string>
+    <string name="settings_line_vod_view_mobile">分类的打开方式</string>
+    <string name="settings_guide_size_mobile">节目指南大小</string>
+    <string name="settings_line_guide_size_mobile">网格一次显示多长时间</string>
+    <string name="settings_line_download_folder_mobile">电影、剧集分集和录制的保存位置</string>
+    <string name="settings_browsing_value_both">两者</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 行</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个已隐藏</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">时区</string>
+    <string name="settings_help_add_from_phone_mobile">在同一 Wi-Fi 下任意设备（电脑、平板或电视）的浏览器中打开地址或扫描二维码，在那里填写播放列表并发送到这里。比在手机上输入网址快得多。</string>
+    <string name="settings_line_add_type_here_mobile">Xtream、M3U 或 Stalker</string>
+    <string name="setup_local_file_hint_mobile">此手机上的 .m3u 或 .m3u8</string>
+    <plurals name="settings_sources_count">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个来源</item>
+    </plurals>
+    <string name="settings_sources_status_default">默认</string>
+    <string name="settings_epg_sources_addresses_note">地址显示时不含用户名和密码。</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个分类</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">长按一行：重命名 · 移动 · 隐藏 · 或开始一个范围以一次更改多项。</string>
+    <string name="settings_line_quick_channel_numbers_mobile">输入号码切换频道</string>
+    <string name="settings_line_playlists_mobile">添加、重新同步或删除 M3U / Xtream / Stalker</string>
+    <string name="settings_line_accent_mobile">为各处的按钮、高亮和栏着色</string>
+    <string name="settings_line_glass_bg_mobile">磨砂栏与面板，背景图片</string>
+    <string name="settings_line_popup_size_mobile">缩放面板和菜单而不改变文字</string>
+    <string name="settings_line_animations_mobile">关闭后在旧手机上更流畅</string>
+    <string name="settings_line_vod_buffer_mobile">电影和回看预先加载多远</string>
+    <string name="settings_line_vod_timeout_mobile">等待无响应服务器多久</string>
+    <string name="settings_line_vod_reconnects_mobile">断开的流会重新打开几次</string>
+    <string name="settings_line_sw_decode_mobile">硬件解码失败时以软件解码 1080p 以上</string>
+    <string name="settings_line_rec_mobile_data_mobile">关闭：落在移动数据上的录制会跳过</string>
+    <string name="settings_line_pip_mobile">离开应用时将视频缩小到窗口</string>
+    <string name="settings_line_pip_size_mobile">悬浮窗口的初始大小</string>
+    <string name="settings_line_pip_snap_mobile">窗口会贴靠到最近的边缘</string>
+    <string name="settings_line_audio_screen_off_mobile">停止解码没人看的视频</string>
+    <string name="settings_line_audio_per_channel_mobile">下次也这样打开</string>
+    <string name="settings_line_seek_step_mobile">后退或快进点一下跳多远</string>
+    <string name="settings_line_rewind_step_mobile">直播频道点一下跳多远</string>
+    <string name="settings_line_gesture_mobile">滑动对音量、亮度或进度的改变幅度</string>
+    <string name="settings_line_rec_watching_mobile">在播放器中显示录制按钮</string>
+    <string name="settings_line_rec_pre_roll_mobile">在预定开始前开始</string>
+    <string name="settings_line_rec_post_roll_mobile">在预定结束后继续</string>
+    <string name="settings_line_sub_lang_mobile">自动选择此字幕轨道</string>
+    <string name="settings_line_sub_style_mobile">大小、字体、颜色、位置、背景</string>
+    <string name="settings_customize_short_mobile">自定义</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> 个节目</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> 个频道可回看</item>
+    </plurals>
+    <string name="settings_skip_group">跳过片头和片尾</string>
+    <string name="settings_skip_intro">片头</string>
+    <string name="settings_skip_recap">前情提要</string>
+    <string name="settings_skip_credits">片尾字幕</string>
+    <string name="settings_skip_preview">预告</string>
+    <string name="settings_line_skip_part">关闭、按钮或自动跳过</string>
+    <string name="settings_skip_part_description">播放此部分时的处理方式。时间来自观众共享的 TheIntroDB，适用于已通过影视详情匹配的电影和剧集。</string>
+    <string name="settings_skip_mode_button">显示按钮</string>
+    <string name="settings_skip_mode_auto">自动跳过</string>
+    <string name="settings_skip_button_show">跳过按钮</string>
+    <string name="settings_line_skip_button_show">按钮在屏幕上停留多久</string>
+    <string name="settings_skip_button_start">前 10 秒</string>
+    <string name="settings_skip_button_whole">整个部分</string>
+    <string name="settings_theintrodb_account">TheIntroDB 账户</string>
+    <string name="settings_line_theintrodb">可选密钥，可获得更多查询次数</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API 密钥</string>
+    <string name="settings_theintrodb_key_steps">无需密钥即可使用。如需使用自己的密钥，请登录 theintrodb.org，打开“Docs”并复制“Your API Key”。</string>
+    <string name="settings_theintrodb_check">检查密钥</string>
+    <string name="settings_theintrodb_connected">已连接 · 提交数：<xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">无密钥 · 使用此网络的免费额度</string>
+    <string name="settings_theintrodb_invalid">密钥未被接受</string>
+    <string name="settings_theintrodb_unreachable">无法连接 TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">已收到 TheIntroDB 密钥</string>
+    <string name="settings_theintrodb_attribution">跳过时间由 TheIntroDB 及其社区提供。本产品未获得 TheIntroDB 的认可。</string>
+    <string name="settings_heading_metadata">元数据</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">跳过片头、前情提要和片尾</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB 并未收录所有电影和剧集：时间由观众添加。如有缺失，你也可以自己添加——登录 theintrodb.org 并提交时间，所有人都能用上跳过按钮。</string>
 </resources>

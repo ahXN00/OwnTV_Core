@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Original (1:1)</string>
     <string name="player_zoom_force_16_9">Tvinga fram 16:9</string>
     <string name="player_zoom_force_4_3">Tvinga fram 4:3</string>
+    <string name="player_zoom_force_20_9">Tvinga fram 20:9</string>
     <string name="player_mini_top_left">Överst till vänster</string>
     <string name="player_mini_top_center">Överst i mitten</string>
     <string name="player_mini_top_right">Överst till höger</string>
@@ -22,38 +23,26 @@
     <string name="player_timeshift_resume_title">Fortsätta där du slutade?</string>
     <string name="player_timeshift_resume_message">Kanalen sparades medan du var borta.</string>
     <string name="player_previous_channel">Föregående kanal</string>
-    <!-- Translators: The bubble above the live scrub bar while rewinding a channel: the clock time being scrubbed to, then the name of the programme on air then. Placeholders are the time and the programme title. -->
+    <string name="player_tool_sources">Källor</string>
+    <string name="player_sources_none">Ingen annan version av den här kanalen hittades.</string>
+    <string name="player_next_channel_in_list">Nästa kanal</string>
+    <string name="player_previous_channel_in_list">Föregående kanal i listan</string>
     <string name="player_live_scrub_at"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g></string>
-    <!-- Translators: Label under the volume button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_volume">Volym</string>
-    <!-- Translators: Label under the brightness button on the phone player's control bar, and the label on the slider a vertical swipe on the left of the picture shows. Keep this very short (14 characters maximum) — it sits inside a small button. -->
     <string name="player_tool_brightness">Ljusstyrka</string>
-    <!-- Translators: Spoken label for the phone player's skip-backwards button, which jumps back by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_back">Hoppa bakåt</string>
-    <!-- Translators: Spoken label for the phone player's skip-forwards button, which jumps forward by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_forward">Hoppa framåt</string>
-    <!-- Translators: Label under the audio-track button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio">Ljud</string>
-    <!-- Translators: Label under the subtitles button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_subtitles">Undertexter</string>
-    <!-- Translators: Label under the favourite button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_favorite">Favorit</string>
-    <!-- Translators: Label under the catch-up button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_catchup">Repris</string>
-    <!-- Translators: Label under the playback-speed button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_speed">Hastighet</string>
-    <!-- Translators: Label under the aspect-ratio/zoom button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_aspect">Format</string>
     <string name="player_tool_quality">Kvalitet</string>
-    <!-- Translators: Label under the mini-player button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_mini">Mini</string>
-    <!-- Translators: Label under the audio-only button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio_only">Endast ljud</string>
-    <!-- Translators: Label under the playback-engine button on the player control bar, shown when it has focus. The engine name (MPV/EXO) is shown beside it as the value, so this is just the word for the player itself. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_engine">Spelare</string>
-    <!-- Translators: Label under the stream-info button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_info">Info</string>
-    <!-- Translators: Label under the report-stream button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_report">Rapport</string>
     <string name="player_channel_not_found">Kanalen hittades inte</string>
     <string name="player_channel_number_entry">Kanalnummer</string>
@@ -68,10 +57,16 @@
     <string name="player_adjust">JUSTERA</string>
     <string name="player_search_subtitles">Sök i OpenSubtitles</string>
     <string name="player_select_local_subtitle">Välj lokal undertextfil</string>
+    <string name="player_subtitle_find_in_folder">Sök i mapp</string>
+    <string name="player_subtitle_folder_title">Undertexter i mappen</string>
+    <string name="player_subtitle_folder_choose">Välj undertextmapp</string>
+    <string name="player_subtitle_folder_change">Byt mapp</string>
+    <string name="player_subtitle_folder_empty">Det finns inga undertextfiler i den här mappen</string>
+    <string name="player_subtitle_folder_auto">Läs in matchande undertext automatiskt</string>
+    <string name="player_subtitle_folder_auto_description">En film eller ett avsnitt utan egen undertext får den enda filen här som matchar namnet. Om flera matchar läses ingen in.</string>
     <string name="player_no_tracks">Inga spår tillgängliga.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · bild</string>
     <string name="player_av_sync">A/V-synkronisering</string>
-    <!-- Translators: Player audio menu action that stores the current A/V-sync offset for this item. -->
     <string name="player_av_sync_remember">Kom ihåg den här fördröjningen</string>
     <string name="player_no_offset">Ingen förskjutning</string>
     <string name="player_subtitles_later">Undertexter visas senare</string>
@@ -101,6 +96,7 @@
     <string name="player_time_remaining">−<xliff:g id="time">%1$s</xliff:g></string>
     <string name="player_switch_exo">Bytte till ExoPlayer</string>
     <string name="player_switch_mpv">Bytte till mpv</string>
+    <string name="player_smoothness_hint">Den här kanalen tappar bildrutor. Om du byter spelaren till mpv kan den spelas upp jämnare.</string>
     <string name="player_error_image_subtitle_audio">Bildbaserade undertexter är inte tillgängliga för videons ljudformat.</string>
     <string name="player_error_both_engines_exo_first">Uppspelningen misslyckades med båda videomotorerna (först ExoPlayer, sedan mpv). Filen kan vara skadad eller använda ett format som den här tv:n inte kan spela upp.</string>
     <string name="player_error_both_engines_mpv_first">Uppspelningen misslyckades med båda videomotorerna (mpv och ExoPlayer). Filen kan vara skadad eller använda ett format som den här tv:n inte kan spela upp. (<xliff:g id="error">%1$s</xliff:g>)</string>
@@ -113,8 +109,6 @@
     <string name="player_error_image_format">Bildbaserade undertexter är inte tillgängliga för den här filens format.</string>
     <string name="player_error_image_show">Det gick inte att visa bildbaserade undertexter för den här filen.</string>
     <string name="player_external_could_not_open">Det gick inte att öppna den här strömmen.</string>
-    <string name="player_external_play_with">Spela upp med</string>
-    <string name="player_external_play_with_item">Spela upp ”<xliff:g id="channel">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g>” med…</string>
     <string name="player_external_not_found">Ingen extern spelare hittades – installera VLC eller MX Player.</string>
     <string name="player_error_audio_no_video">Ljudet spelas upp, men videon kunde inte visas på den här enheten.</string>
     <string name="player_error_file_corrupt">Videofilen är felaktig eller skadad och kan inte spelas upp.</string>
@@ -122,8 +116,10 @@
     <string name="player_error_decoder_busy">Tv:ns videoavkodare är upptagen. Försök igen om en stund.</string>
     <string name="player_error_no_internet">Ingen internetanslutning. Kontrollera nätverket och försök igen.</string>
     <string name="player_error_stream_unavailable">Det gick inte att spela upp den här strömmen. Källan kan vara offline eller använda ett format som inte stöds. <xliff:g id="hint">%1$s</xliff:g></string>
+    <string name="player_error_account_in_use">Det här kontot spelar redan upp på en annan enhet eller app. Stoppa uppspelningen där och tryck sedan på Försök igen.</string>
     <string name="player_error_mpv_open_decode">mpv kunde inte öppna eller avkoda den här filen.</string>
     <string name="player_error_mpv_stream_never_started">Strömmen startade aldrig i mpv efter flera försök.</string>
+    <string name="player_error_fairplay">Den här strömmen är skyddad med Apple FairPlay, som Android-enheter inte kan spela upp. Spellistan är gjord för Apple-enheter.</string>
     <string name="player_error_surround">Den här ljudutgången kan inte återge surroundljud – bytte till stereo.</string>
     <string name="player_error_hardware_fallback">Den här strömmens format kunde inte maskinvaruavkodas på tv:n, så programvaruavkodning användes i stället – och den klarar inte <xliff:g id="resolution">%1$s</xliff:g> utan att överbelasta tv:n. Tv:n kan ändå spela upp annat 4K-innehåll utan problem. Det är just den här strömmens format som är problemet.</string>
     <string name="player_error_hardware_disabled">Maskinvaruavkodning är avstängd – programvaruavkodning klarar inte video i <xliff:g id="resolution">%1$s</xliff:g>. Aktivera den under Inställningar → Videospelare.</string>
@@ -172,9 +168,7 @@
     <string name="player_stream_khz"><xliff:g id="value">%1$s</xliff:g> kHz</string>
     <string name="player_stream_kbps"><xliff:g id="value">%1$s</xliff:g> kbps</string>
     <string name="player_stream_seconds"><xliff:g id="value">%1$s</xliff:g> s buffrat</string>
-    <!-- Translators: Heading of the plate shown over the black video area when the item being played has no video track at all (a radio channel, a music-only file). This is NOT an error - playback is working. -->
     <string name="player_audio_only_title">Endast ljud</string>
-    <!-- Translators: Body of the "Audio only" plate. Reassures the user that nothing is broken: the item simply contains no picture. -->
     <string name="player_audio_only_body">Det här har ljud men ingen bild. Inget är fel – det spelas upp helt normalt.</string>
     <string name="player_audio_mono">mono</string>
     <string name="player_audio_stereo">stereo</string>
@@ -254,7 +248,6 @@
     <string name="player_subtitles_enter_credentials">Ange ditt användarnamn och lösenord för OpenSubtitles.</string>
     <string name="player_subtitles_invalid_credentials">OpenSubtitles kunde inte logga in med de kontouppgifterna.</string>
     <string name="player_subtitles_sign_in_network_error">Det gick inte att nå OpenSubtitles. Kontrollera internetanslutningen och försök igen.</string>
-    <!-- Translators: Error when OpenSubtitles answers the sign-in with an HTTP error code (e.g. 403, 429, 500). The placeholder is that code. -->
     <string name="player_subtitles_sign_in_server_error">OpenSubtitles avvisade begäran (fel <xliff:g id="code">%1$d</xliff:g>). Din internetanslutning fungerar – försök igen senare och ange detta nummer om du rapporterar problemet.</string>
     <string name="player_subtitles_refresh_network_error">Det gick inte att uppdatera OpenSubtitles. Kontrollera internetanslutningen.</string>
     <string name="player_subtitles_no_matches_all_languages">Inga matchande undertexter hittades. Försök att redigera söktiteln.</string>
@@ -286,12 +279,13 @@
     <string name="player_subtitles_search_language_description">Endast undertexter på detta språk visas i sökresultaten. Du kan fortfarande trycka på ”Alla språk” i resultaten för att se allt för en sökning.</string>
     <string name="player_subtitles_language_not_set">Inte valt</string>
     <string name="player_frame_rate_prompt_title">Den här kanalen kan bli ryckig</string>
-    <string name="player_frame_rate_prompt_description">Den spelar med <xliff:g id="fps">%1$d</xliff:g> fps medan din TV kör i <xliff:g id="current_hz">%2$d</xliff:g> Hz, vilket inte kan visa dessa bildrutor jämnt — rörelsen ser lite ryckig ut.\n\nAutomatisk bildfrekvens växlar TV:n till <xliff:g id="target_hz">%3$d</xliff:g> Hz medan du tittar och ställer tillbaka den efteråt. Vissa TV-apparater blir svarta en stund när frekvensen ändras; du kan stänga av det igen i Inställningar → Videospelare.</string>
+    <string name="player_frame_rate_prompt_description">Den spelar med <xliff:g id="fps">%1$d</xliff:g> fps medan din TV kör i <xliff:g id="current_hz">%2$d</xliff:g> Hz, vilket inte kan visa dessa bildrutor jämnt — rörelsen ser lite ryckig ut.\n\nAutomatisk bildfrekvens växlar TV:n till <xliff:g id="target_hz">%3$d</xliff:g> Hz medan du tittar och ställer tillbaka den efteråt. Vissa TV-apparater blir svarta en stund när frekvensen ändras; du kan stänga av det igen i Inställningar → Bild → Bildfrekvens.</string>
     <string name="player_frame_rate_turn_on">Aktivera</string>
     <string name="player_reason_live_fallback">Live-uppspelning växlade till en fallback</string>
     <string name="player_reason_live_no_fallback">Live-uppspelning misslyckades — ingen fallback återstår</string>
     <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> Försöker igen om <xliff:g id="seconds">%3$d</xliff:g> s.</string>
     <string name="player_provider_busy">Leverantören är upptagen.</string>
+    <string name="player_reconnecting">Strömmen avbröts. Ansluter igen…</string>
     <string name="player_error_data_saver">Databesparing är på, så strömning över mobildata är av. Anslut till Wi-Fi eller stäng av databesparing i inställningarna.</string>
     <string name="player_sleep_timer">Insomningstimer</string>
     <string name="player_sleep_timer_end_of_programme">Programmets slut</string>
@@ -332,4 +326,17 @@
     <string name="player_trailer_blocked_title">Den här trailern kan inte spelas i OwnTV</string>
     <string name="player_trailer_blocked_body">Ägaren tillåter bara uppspelning på YouTube.</string>
     <string name="player_trailer_open_youtube">Öppna i YouTube</string>
+    <string name="player_lock_screen">Lås skärmen</string>
+    <string name="player_hold_to_unlock">Håll ned för att låsa upp</string>
+    <string name="player_skip_intro">Hoppa över intro</string>
+    <string name="player_skip_recap">Hoppa över sammanfattning</string>
+    <string name="player_skip_credits">Hoppa över eftertexter</string>
+    <string name="player_skip_preview">Hoppa över förhandstitt</string>
+    <string name="player_skipped_intro">Intro överhoppat</string>
+    <string name="player_skipped_recap">Sammanfattning överhoppad</string>
+    <string name="player_skipped_credits">Eftertexter överhoppade</string>
+    <string name="player_skipped_preview">Förhandstitt överhoppad</string>
+    <string name="player_watch_credits">Se eftertexterna</string>
+    <string name="player_keep_credits">Tryck på valfri knapp för att se eftertexterna</string>
+    <string name="player_keep_credits_mobile">Tryck för att se eftertexterna</string>
 </resources>

@@ -13,6 +13,7 @@
     <string name="common_ok">ठीक है</string>
     <string name="common_on">चालू</string>
     <string name="common_off">बंद</string>
+    <string name="common_share">शेयर करें</string>
     <string name="common_never">कभी नहीं</string>
     <string name="common_exit">बाहर निकलें</string>
     <string name="common_resume">जारी रखें</string>
@@ -23,9 +24,6 @@
     <string name="common_title">शीर्षक</string>
     <string name="common_search_hint">खोज…</string>
     <string name="common_search">खोज</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">खोज</string>
     <string name="common_nav_home">होम</string>
     <string name="common_nav_live_tv">लाइव टीवी</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">सीरीज़</string>
     <string name="common_nav_downloads">डाउनलोड</string>
     <string name="common_nav_guide">कार्यक्रम गाइड</string>
+    <string name="common_nav_guide_short">गाइड</string>
     <string name="common_nav_library">लाइब्रेरी</string>
     <string name="common_nav_more">अधिक</string>
     <string name="common_cast">कास्ट करें</string>
     <string name="common_nav_settings">सेटिंग</string>
     <string name="shell_no_source">कोई स्रोत नहीं</string>
     <string name="shell_now_playing">अभी चल रहा है</string>
-    <string name="common_something_went_wrong">कुछ गड़बड़ हुई</string>
-    <string name="common_move_instructions">स्थान बदलने के लिए ▲/▼ · सहेजने के लिए OK · रद्द करने के लिए वापस</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -85,6 +82,8 @@
     <string name="sync_status_cancelled">सिंक रद्द किया गया · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download"><xliff:g id="title">%1$s</xliff:g> डाउनलोड हो रहा है</string>
     <string name="sync_status_download_with_progress"><xliff:g id="title">%1$s</xliff:g> डाउनलोड हो रहा है · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">लॉक की गई श्रेणी से डाउनलोड हो रहा है</string>
+    <string name="sync_status_download_locked_with_progress">लॉक की गई श्रेणी से डाउनलोड हो रहा है · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">लाइव टीवी</string>
     <string name="sync_phase_movies">फ़िल्में</string>
     <string name="sync_phase_series">सीरीज़</string>
@@ -124,6 +123,7 @@
     <string name="sync_error_secure">सुरक्षित कनेक्शन विफल — सर्वर का प्रमाणपत्र अमान्य हो सकता है।</string>
     <string name="sync_error_malformed_guide">सर्वर से मिला कार्यक्रम गाइड डेटा विकृत था। इसका कुछ हिस्सा फिर भी लोड हुआ हो सकता है — कृपया फिर कोशिश करें या EPG URL जाँचें।</string>
     <string name="sync_error_guide_empty">यह गाइड अभी खाली है। हो सकता है प्रदाता ने इसे अभी तक प्रकाशित न किया हो — कृपया बाद में पुनः प्रयास करें।</string>
+    <string name="sync_error_guide_no_matching_channels">इस गाइड का कोई भी चैनल अभी आपकी प्लेलिस्ट के चैनलों से मेल नहीं खाता। टीवी कार्यक्रम गाइड खोलें और नाम से जोड़ने के लिए EPG का अपने-आप मिलान करें का उपयोग करें।</string>
     <string name="common_minutes">मिनट</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -179,4 +179,8 @@
     <string name="shell_now_playing_audio">ऑडियो</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">खारिज करें</string>
+    <string name="database_migration_title">डेटाबेस माइग्रेशन किया जा रहा है</string>
+    <string name="database_migration_body">यह संस्करण आपके चैनल, फ़िल्में और सीरीज़ एक नए डेटाबेस फ़ॉर्मैट में सहेजता है। यह केवल एक बार होता है और बड़ी प्लेलिस्ट में 2 मिनट तक लग सकते हैं।</string>
+    <string name="database_migration_keep">आपकी प्लेलिस्ट, पसंदीदा और इतिहास सुरक्षित रहते हैं। कुछ भी दोबारा डाउनलोड नहीं होता। कृपया टीवी बंद न करें और ऐप बंद न करें।</string>
+    <string name="database_migration_keep_mobile">आपकी प्लेलिस्ट, पसंदीदा और इतिहास सुरक्षित रहते हैं। कुछ भी दोबारा डाउनलोड नहीं होता। कृपया ऐप खुला रखें।</string>
 </resources>

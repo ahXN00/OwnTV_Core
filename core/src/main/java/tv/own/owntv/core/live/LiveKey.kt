@@ -9,9 +9,15 @@ sealed interface LiveKey {
     data object Catchup : LiveKey
     data object All : LiveKey
     data class Folder(val id: Long) : LiveKey
-    /** A user-created combined category (issue #87); [id] is its "custom:<uuid>" customization key. */
+    /** A user-created combined category; [id] is its "custom:<uuid>" customization key. */
     data class Custom(val id: String) : LiveKey
 }
+
+/**
+ * Favorites and History keep their own order in every section — moved items first, then newest added
+ * or last watched — whatever the section's sort is set to, so both apps show the sort as fixed there.
+ */
+val LiveKey.hasFixedOrder: Boolean get() = this == LiveKey.Favorites || this == LiveKey.History
 
 // Persistence for the "remember last category" toggles. Both apps read and write the same stored
 // string, so the encoding lives here: a second copy is a typo away from an app forgetting where the

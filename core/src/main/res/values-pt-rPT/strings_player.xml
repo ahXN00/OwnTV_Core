@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Original (1:1)</string>
     <string name="player_zoom_force_16_9">Forçar 16:9</string>
     <string name="player_zoom_force_4_3">Forçar 4:3</string>
+    <string name="player_zoom_force_20_9">Forçar 20:9</string>
     <string name="player_mini_top_left">Canto superior esquerdo</string>
     <string name="player_mini_top_center">Centro superior</string>
     <string name="player_mini_top_right">Canto superior direito</string>
@@ -22,38 +23,26 @@
     <string name="player_timeshift_resume_title">Continuar onde ficou?</string>
     <string name="player_timeshift_resume_message">Este canal foi guardado enquanto esteve ausente.</string>
     <string name="player_previous_channel">Canal anterior</string>
-    <!-- Translators: The bubble above the live scrub bar while rewinding a channel: the clock time being scrubbed to, then the name of the programme on air then. Placeholders are the time and the programme title. -->
+    <string name="player_tool_sources">Fontes</string>
+    <string name="player_sources_none">Não foi encontrada outra versão deste canal.</string>
+    <string name="player_next_channel_in_list">Canal seguinte</string>
+    <string name="player_previous_channel_in_list">Canal anterior na lista</string>
     <string name="player_live_scrub_at"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g></string>
-    <!-- Translators: Label under the volume button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_volume">Volume</string>
-    <!-- Translators: Label under the brightness button on the phone player's control bar, and the label on the slider a vertical swipe on the left of the picture shows. Keep this very short (14 characters maximum) — it sits inside a small button. -->
     <string name="player_tool_brightness">Brilho</string>
-    <!-- Translators: Spoken label for the phone player's skip-backwards button, which jumps back by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_back">Retroceder</string>
-    <!-- Translators: Spoken label for the phone player's skip-forwards button, which jumps forward by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_forward">Avançar</string>
-    <!-- Translators: Label under the audio-track button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio">Áudio</string>
-    <!-- Translators: Label under the subtitles button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_subtitles">Legendas</string>
-    <!-- Translators: Label under the favourite button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_favorite">Favorito</string>
-    <!-- Translators: Label under the catch-up button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_catchup">Em diferido</string>
-    <!-- Translators: Label under the playback-speed button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_speed">Velocidade</string>
-    <!-- Translators: Label under the aspect-ratio/zoom button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_aspect">Proporção</string>
     <string name="player_tool_quality">Qualidade</string>
-    <!-- Translators: Label under the mini-player button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_mini">Mini</string>
-    <!-- Translators: Label under the audio-only button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio_only">Apenas áudio</string>
-    <!-- Translators: Label under the playback-engine button on the player control bar, shown when it has focus. The engine name (MPV/EXO) is shown beside it as the value, so this is just the word for the player itself. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_engine">Leitor</string>
-    <!-- Translators: Label under the stream-info button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_info">Info</string>
-    <!-- Translators: Label under the report-stream button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_report">Relatório</string>
     <string name="player_channel_not_found">Canal não encontrado</string>
     <string name="player_channel_number_entry">Número do canal</string>
@@ -68,10 +57,16 @@
     <string name="player_adjust">AJUSTAR</string>
     <string name="player_search_subtitles">Pesquisar no OpenSubtitles</string>
     <string name="player_select_local_subtitle">Selecionar ficheiro de legendas local</string>
+    <string name="player_subtitle_find_in_folder">Procurar na pasta</string>
+    <string name="player_subtitle_folder_title">Legendas na pasta</string>
+    <string name="player_subtitle_folder_choose">Escolher pasta de legendas</string>
+    <string name="player_subtitle_folder_change">Alterar pasta</string>
+    <string name="player_subtitle_folder_empty">Nenhum ficheiro de legendas nesta pasta</string>
+    <string name="player_subtitle_folder_auto">Carregar automaticamente a legenda correspondente</string>
+    <string name="player_subtitle_folder_auto_description">Um filme ou episódio sem legendas próprias recebe o único ficheiro daqui que corresponde ao seu nome. Se vários corresponderem, nenhum é carregado.</string>
     <string name="player_no_tracks">Nenhuma faixa disponível.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · imagem</string>
     <string name="player_av_sync">Sincronização A/V</string>
-    <!-- Translators: Player audio menu action that stores the current A/V-sync offset for this item. -->
     <string name="player_av_sync_remember">Memorizar este atraso</string>
     <string name="player_no_offset">Sem desfasamento</string>
     <string name="player_subtitles_later">Legendas apresentadas mais tarde</string>
@@ -101,6 +96,7 @@
     <string name="player_time_remaining">−<xliff:g id="time">%1$s</xliff:g></string>
     <string name="player_switch_exo">Mudou para ExoPlayer</string>
     <string name="player_switch_mpv">Mudou para mpv</string>
+    <string name="player_smoothness_hint">Este canal está a perder fotogramas. Mudar o leitor para mpv pode torná-lo mais fluido.</string>
     <string name="player_error_image_subtitle_audio">As legendas de imagem não estão disponíveis para o formato de áudio deste vídeo.</string>
     <string name="player_error_both_engines_exo_first">A reprodução falhou em ambos os motores de vídeo (ExoPlayer e depois mpv). O ficheiro pode estar danificado ou utilizar um formato que este televisor não consegue reproduzir.</string>
     <string name="player_error_both_engines_mpv_first">A reprodução falhou em ambos os motores de vídeo (mpv e ExoPlayer). O ficheiro pode estar danificado ou utilizar um formato que este televisor não consegue reproduzir. (<xliff:g id="error">%1$s</xliff:g>)</string>
@@ -113,8 +109,6 @@
     <string name="player_error_image_format">As legendas de imagem não estão disponíveis para o formato deste ficheiro.</string>
     <string name="player_error_image_show">Não foi possível apresentar as legendas de imagem deste ficheiro.</string>
     <string name="player_external_could_not_open">Não foi possível abrir esta transmissão.</string>
-    <string name="player_external_play_with">Reproduzir com</string>
-    <string name="player_external_play_with_item">Reproduzir “<xliff:g id="channel">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g>” com…</string>
     <string name="player_external_not_found">Não foi encontrado nenhum leitor externo — instale o VLC ou o MX Player.</string>
     <string name="player_error_audio_no_video">O áudio está a ser reproduzido, mas não foi possível apresentar o vídeo neste dispositivo.</string>
     <string name="player_error_file_corrupt">O ficheiro deste vídeo está malformado ou danificado e não pode ser reproduzido.</string>
@@ -122,8 +116,10 @@
     <string name="player_error_decoder_busy">O descodificador de vídeo deste televisor está ocupado. Tente novamente dentro de instantes.</string>
     <string name="player_error_no_internet">Sem ligação à Internet. Verifique a rede e tente novamente.</string>
     <string name="player_error_stream_unavailable">Não foi possível reproduzir esta transmissão. A origem pode estar sem ligação ou utilizar um formato não suportado. <xliff:g id="hint">%1$s</xliff:g></string>
+    <string name="player_error_account_in_use">Esta conta já está a reproduzir noutro dispositivo ou aplicação. Pare a reprodução aí e prima Tentar novamente.</string>
     <string name="player_error_mpv_open_decode">O mpv não conseguiu abrir ou descodificar este ficheiro.</string>
     <string name="player_error_mpv_stream_never_started">A transmissão nunca foi iniciada no mpv após várias tentativas.</string>
+    <string name="player_error_fairplay">Esta transmissão está protegida com Apple FairPlay, que os dispositivos Android não conseguem reproduzir. A lista foi feita para dispositivos Apple.</string>
     <string name="player_error_surround">Esta saída de áudio não suporta som surround — mudou para estéreo.</string>
     <string name="player_error_hardware_fallback">Não foi possível descodificar por hardware o formato desta transmissão neste televisor, pelo que foi utilizada a descodificação por software — que não consegue manter <xliff:g id="resolution">%1$s</xliff:g> sem sobrecarregar o televisor. O televisor poderá continuar a reproduzir corretamente outros conteúdos 4K; o problema é o formato desta transmissão em particular.</string>
     <string name="player_error_hardware_disabled">A descodificação por hardware está desativada — a descodificação por software não consegue processar vídeo <xliff:g id="resolution">%1$s</xliff:g>. Ative-a em Definições → Leitor de vídeo.</string>
@@ -172,9 +168,7 @@
     <string name="player_stream_khz"><xliff:g id="value">%1$s</xliff:g> kHz</string>
     <string name="player_stream_kbps"><xliff:g id="value">%1$s</xliff:g> kbps</string>
     <string name="player_stream_seconds"><xliff:g id="value">%1$s</xliff:g> s em buffer</string>
-    <!-- Translators: Heading of the plate shown over the black video area when the item being played has no video track at all (a radio channel, a music-only file). This is NOT an error - playback is working. -->
     <string name="player_audio_only_title">Apenas áudio</string>
-    <!-- Translators: Body of the "Audio only" plate. Reassures the user that nothing is broken: the item simply contains no picture. -->
     <string name="player_audio_only_body">Este item tem som, mas não tem imagem. Não há nada de errado — está a ser reproduzido normalmente.</string>
     <string name="player_audio_mono">mono</string>
     <string name="player_audio_stereo">estéreo</string>
@@ -261,7 +255,6 @@
     <string name="player_subtitles_enter_credentials">Introduza o seu nome de utilizador e a palavra-passe do OpenSubtitles.</string>
     <string name="player_subtitles_invalid_credentials">O OpenSubtitles não conseguiu iniciar sessão com esses dados da conta.</string>
     <string name="player_subtitles_sign_in_network_error">Não foi possível contactar o OpenSubtitles. Verifique a ligação à Internet e tente novamente.</string>
-    <!-- Translators: Error when OpenSubtitles answers the sign-in with an HTTP error code (e.g. 403, 429, 500). The placeholder is that code. -->
     <string name="player_subtitles_sign_in_server_error">O OpenSubtitles recusou o pedido (erro <xliff:g id="code">%1$d</xliff:g>). A sua ligação à Internet está a funcionar — tente novamente mais tarde e indique este número se comunicar o problema.</string>
     <string name="player_subtitles_refresh_network_error">Não foi possível atualizar o OpenSubtitles. Verifique a ligação à Internet.</string>
     <string name="player_subtitles_no_matches_all_languages">Não foram encontradas legendas correspondentes. Tente editar o título da pesquisa.</string>
@@ -293,12 +286,13 @@
     <string name="player_subtitles_search_language_description">Apenas legendas neste idioma aparecem nos resultados de pesquisa. Ainda pode carregar em “Todos os idiomas” nos resultados para ver tudo numa pesquisa.</string>
     <string name="player_subtitles_language_not_set">Não definido</string>
     <string name="player_frame_rate_prompt_title">Este canal pode apresentar movimentos irregulares</string>
-    <string name="player_frame_rate_prompt_description">É reproduzido a <xliff:g id="fps">%1$d</xliff:g> fps enquanto a sua TV está a funcionar a <xliff:g id="current_hz">%2$d</xliff:g> Hz, e essa combinação não consegue mostrar esses fotogramas de forma uniforme — o movimento parece ligeiramente entrecortado.\n\nA taxa de fotogramas automática muda a TV para <xliff:g id="target_hz">%3$d</xliff:g> Hz enquanto está a ver e repõe-na depois. Algumas TVs ficam sem imagem por um momento quando a taxa muda; pode desligá-la novamente em Definições → Leitor de vídeo.</string>
+    <string name="player_frame_rate_prompt_description">É reproduzido a <xliff:g id="fps">%1$d</xliff:g> fps enquanto a sua TV está a funcionar a <xliff:g id="current_hz">%2$d</xliff:g> Hz, e essa combinação não consegue mostrar esses fotogramas de forma uniforme — o movimento parece ligeiramente entrecortado.\n\nA taxa de fotogramas automática muda a TV para <xliff:g id="target_hz">%3$d</xliff:g> Hz enquanto está a ver e repõe-na depois. Algumas TVs ficam sem imagem por um momento quando a taxa muda; pode desligá-la novamente em Definições → Imagem → Taxa de fotogramas.</string>
     <string name="player_frame_rate_turn_on">Ativar</string>
     <string name="player_reason_live_fallback">A reprodução em direto mudou para uma alternativa</string>
     <string name="player_reason_live_no_fallback">A reprodução em direto falhou — não resta nenhuma alternativa</string>
     <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> Nova tentativa dentro de <xliff:g id="seconds">%3$d</xliff:g> s.</string>
     <string name="player_provider_busy">O fornecedor está ocupado.</string>
+    <string name="player_reconnecting">Transmissão interrompida. A restabelecer a ligação…</string>
     <string name="player_error_data_saver">A economia de dados está ligada, por isso a transmissão por dados móveis está desligada. Ligue-se ao Wi-Fi ou desligue a economia de dados nas definições.</string>
     <string name="player_sleep_timer">Temporizador de desligar</string>
     <string name="player_sleep_timer_end_of_programme">Fim do programa</string>
@@ -341,4 +335,17 @@
     <string name="player_trailer_blocked_title">Este trailer não pode ser reproduzido na OwnTV</string>
     <string name="player_trailer_blocked_body">O proprietário só permite a reprodução no YouTube.</string>
     <string name="player_trailer_open_youtube">Abrir no YouTube</string>
+    <string name="player_lock_screen">Bloquear ecrã</string>
+    <string name="player_hold_to_unlock">Mantenha premido para desbloquear</string>
+    <string name="player_skip_intro">Saltar genérico</string>
+    <string name="player_skip_recap">Saltar resumo</string>
+    <string name="player_skip_credits">Saltar créditos</string>
+    <string name="player_skip_preview">Saltar antevisão</string>
+    <string name="player_skipped_intro">Genérico saltado</string>
+    <string name="player_skipped_recap">Resumo saltado</string>
+    <string name="player_skipped_credits">Créditos saltados</string>
+    <string name="player_skipped_preview">Antevisão saltada</string>
+    <string name="player_watch_credits">Ver créditos</string>
+    <string name="player_keep_credits">Prima qualquer tecla para ver os créditos</string>
+    <string name="player_keep_credits_mobile">Toque para ver os créditos</string>
 </resources>

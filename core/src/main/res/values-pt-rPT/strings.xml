@@ -13,6 +13,7 @@
     <string name="common_ok">OK</string>
     <string name="common_on">Ativado</string>
     <string name="common_off">Desativado</string>
+    <string name="common_share">Partilhar</string>
     <string name="common_never">Nunca</string>
     <string name="common_exit">Sair</string>
     <string name="common_resume">Retomar</string>
@@ -23,9 +24,6 @@
     <string name="common_title">Título</string>
     <string name="common_search_hint">Pesquisar…</string>
     <string name="common_search">Pesquisa</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">Pesquisa</string>
     <string name="common_nav_home">Início</string>
     <string name="common_nav_live_tv">TV em direto</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">Séries</string>
     <string name="common_nav_downloads">Transferências</string>
     <string name="common_nav_guide">Guia de TV</string>
+    <string name="common_nav_guide_short">Guia</string>
     <string name="common_nav_library">Biblioteca</string>
     <string name="common_nav_more">Mais</string>
     <string name="common_cast">Transmitir</string>
     <string name="common_nav_settings">Definições</string>
     <string name="shell_no_source">Sem origem</string>
     <string name="shell_now_playing">A reproduzir agora</string>
-    <string name="common_something_went_wrong">Algo correu mal</string>
-    <string name="common_move_instructions">▲/▼ para mover · OK para guardar · Voltar para cancelar</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -87,6 +84,8 @@
     <string name="sync_status_cancelled">Sincronização cancelada · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download">A transferir <xliff:g id="title">%1$s</xliff:g></string>
     <string name="sync_status_download_with_progress">A transferir <xliff:g id="title">%1$s</xliff:g> · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">A transferir de uma categoria bloqueada</string>
+    <string name="sync_status_download_locked_with_progress">A transferir de uma categoria bloqueada · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">TV em direto</string>
     <string name="sync_phase_movies">Filmes</string>
     <string name="sync_phase_series">Séries</string>
@@ -133,6 +132,7 @@
     <string name="sync_error_secure">Falha na ligação segura — o certificado do servidor poderá ser inválido.</string>
     <string name="sync_error_malformed_guide">Os dados do guia provenientes do servidor estavam malformados. Parte dos dados poderá ainda ter sido carregada — tente novamente ou verifique o URL do EPG.</string>
     <string name="sync_error_guide_empty">Este guia está vazio de momento. O fornecedor pode ainda não o ter publicado — tente novamente mais tarde.</string>
+    <string name="sync_error_guide_no_matching_channels">Nenhum dos canais deste guia corresponde ainda aos da sua lista de reprodução. Abra o Guia de TV e use Associar EPG automaticamente para os associar pelo nome.</string>
     <string name="common_minutes">Minutos</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -194,4 +194,8 @@
     <string name="shell_now_playing_audio">Áudio</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">Ignorar</string>
+    <string name="database_migration_title">A migrar a base de dados</string>
+    <string name="database_migration_body">Esta versão guarda os seus canais, filmes e séries num novo formato de base de dados. Isto acontece apenas uma vez e pode demorar até 2 minutos com listas grandes.</string>
+    <string name="database_migration_keep">As suas listas, favoritos e histórico são mantidos. Nada é transferido de novo. Não desligue a TV nem feche a aplicação.</string>
+    <string name="database_migration_keep_mobile">As suas listas, favoritos e histórico são mantidos. Nada é transferido de novo. Mantenha a aplicação aberta.</string>
 </resources>

@@ -13,6 +13,7 @@
     <string name="common_ok">OK</string>
     <string name="common_on">På</string>
     <string name="common_off">Av</string>
+    <string name="common_share">Del</string>
     <string name="common_never">Aldri</string>
     <string name="common_exit">Avslutt</string>
     <string name="common_resume">Fortsett</string>
@@ -23,9 +24,6 @@
     <string name="common_title">Tittel</string>
     <string name="common_search_hint">Søk…</string>
     <string name="common_search">Søk</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">Søk</string>
     <string name="common_nav_home">Hjem</string>
     <string name="common_nav_live_tv">Direkte-TV</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">Serier</string>
     <string name="common_nav_downloads">Nedlastinger</string>
     <string name="common_nav_guide">Programoversikt</string>
+    <string name="common_nav_guide_short">Program</string>
     <string name="common_nav_library">Bibliotek</string>
     <string name="common_nav_more">Mer</string>
     <string name="common_cast">Cast</string>
     <string name="common_nav_settings">Innstillinger</string>
     <string name="shell_no_source">Ingen kilde</string>
     <string name="shell_now_playing">Spilles nå</string>
-    <string name="common_something_went_wrong">Noe gikk galt</string>
-    <string name="common_move_instructions">▲/▼ for å flytte · OK for å lagre · Tilbake for å avbryte</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -85,6 +82,8 @@
     <string name="sync_status_cancelled">Synkronisering avbrutt · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download">Laster ned <xliff:g id="title">%1$s</xliff:g></string>
     <string name="sync_status_download_with_progress">Laster ned <xliff:g id="title">%1$s</xliff:g> · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">Laster ned fra en låst kategori</string>
+    <string name="sync_status_download_locked_with_progress">Laster ned fra en låst kategori · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">Direkte-TV</string>
     <string name="sync_phase_movies">Filmer</string>
     <string name="sync_phase_series">Serier</string>
@@ -124,6 +123,7 @@
     <string name="sync_error_secure">Den sikre tilkoblingen mislyktes – serverens sertifikat kan være ugyldig.</string>
     <string name="sync_error_malformed_guide">Programoversiktsdataene fra serveren var feil formatert. Noe kan likevel ha blitt lastet inn – prøv igjen, eller kontroller EPG-URL-en.</string>
     <string name="sync_error_guide_empty">Denne guiden er tom akkurat nå. Leverandøren har kanskje ikke publisert den ennå — prøv igjen senere.</string>
+    <string name="sync_error_guide_no_matching_channels">Ingen av kanalene i denne guiden samsvarer med spillelistens ennå. Åpne Programoversikt og bruk Match EPG automatisk for å koble dem etter navn.</string>
     <string name="common_minutes">Minutter</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -179,4 +179,8 @@
     <string name="shell_now_playing_audio">Lyd</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">Avvis</string>
+    <string name="database_migration_title">Utfører databasemigrering</string>
+    <string name="database_migration_body">Denne versjonen lagrer kanalene, filmene og seriene dine i et nytt databaseformat. Det skjer bare én gang og kan ta opptil 2 minutter med store spillelister.</string>
+    <string name="database_migration_keep">Spillelistene, favorittene og historikken din beholdes. Ingenting lastes ned på nytt. Ikke slå av TV-en eller lukk appen.</string>
+    <string name="database_migration_keep_mobile">Spillelistene, favorittene og historikken din beholdes. Ingenting lastes ned på nytt. Hold appen åpen.</string>
 </resources>

@@ -13,6 +13,7 @@
     <string name="common_ok">ঠিক আছে</string>
     <string name="common_on">চালু</string>
     <string name="common_off">বন্ধ</string>
+    <string name="common_share">শেয়ার করুন</string>
     <string name="common_never">কখনও নয়</string>
     <string name="common_exit">প্রস্থান করুন</string>
     <string name="common_resume">চালিয়ে যান</string>
@@ -23,9 +24,6 @@
     <string name="common_title">শিরোনাম</string>
     <string name="common_search_hint">অনুসন্ধান…</string>
     <string name="common_search">অনুসন্ধান</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">অনুসন্ধান</string>
     <string name="common_nav_home">হোম</string>
     <string name="common_nav_live_tv">লাইভ টিভি</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">সিরিজ</string>
     <string name="common_nav_downloads">ডাউনলোড</string>
     <string name="common_nav_guide">অনুষ্ঠান নির্দেশিকা</string>
+    <string name="common_nav_guide_short">গাইড</string>
     <string name="common_nav_library">লাইব্রেরি</string>
     <string name="common_nav_more">আরও</string>
     <string name="common_cast">কাস্ট</string>
     <string name="common_nav_settings">সেটিংস</string>
     <string name="shell_no_source">কোনো উৎস নেই</string>
     <string name="shell_now_playing">এখন চলছে</string>
-    <string name="common_something_went_wrong">কিছু একটা সমস্যা হয়েছে</string>
-    <string name="common_move_instructions">সরাতে ▲/▼ · সংরক্ষণ করতে OK · বাতিল করতে ফিরে যান</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -85,6 +82,8 @@
     <string name="sync_status_cancelled">সিঙ্ক বাতিল হয়েছে · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download"><xliff:g id="title">%1$s</xliff:g> ডাউনলোড হচ্ছে</string>
     <string name="sync_status_download_with_progress"><xliff:g id="title">%1$s</xliff:g> ডাউনলোড হচ্ছে · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">লক করা বিভাগ থেকে ডাউনলোড হচ্ছে</string>
+    <string name="sync_status_download_locked_with_progress">লক করা বিভাগ থেকে ডাউনলোড হচ্ছে · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">লাইভ টিভি</string>
     <string name="sync_phase_movies">সিনেমা</string>
     <string name="sync_phase_series">সিরিজ</string>
@@ -124,6 +123,7 @@
     <string name="sync_error_secure">নিরাপদ সংযোগ ব্যর্থ হয়েছে — সার্ভারের সার্টিফিকেটটি অবৈধ হতে পারে।</string>
     <string name="sync_error_malformed_guide">সার্ভার থেকে পাওয়া অনুষ্ঠান নির্দেশিকার ডেটা বিকৃত ছিল। এর কিছু অংশ তবুও লোড হয়ে থাকতে পারে — অনুগ্রহ করে আবার চেষ্টা করুন অথবা EPG URL পরীক্ষা করুন।</string>
     <string name="sync_error_guide_empty">এই গাইডটি এখন খালি। সরবরাহকারী হয়তো এটি এখনও প্রকাশ করেননি — অনুগ্রহ করে পরে আবার চেষ্টা করুন।</string>
+    <string name="sync_error_guide_no_matching_channels">এই গাইডের কোনো চ্যানেল এখনও আপনার প্লেলিস্টের চ্যানেলের সঙ্গে মেলেনি। টিভি অনুষ্ঠান নির্দেশিকা খুলুন এবং নাম দিয়ে জোড়া লাগাতে EPG স্বয়ংক্রিয়ভাবে মেলান ব্যবহার করুন।</string>
     <string name="common_minutes">মিনিট</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -179,4 +179,8 @@
     <string name="shell_now_playing_audio">অডিও</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">খারিজ করুন</string>
+    <string name="database_migration_title">ডেটাবেস মাইগ্রেশন চলছে</string>
+    <string name="database_migration_body">এই সংস্করণ আপনার চ্যানেল, সিনেমা ও সিরিজ একটি নতুন ডেটাবেস ফরম্যাটে সংরক্ষণ করে। এটি শুধু একবারই হয় এবং বড় প্লেলিস্টে ২ মিনিট পর্যন্ত লাগতে পারে।</string>
+    <string name="database_migration_keep">আপনার প্লেলিস্ট, প্রিয় তালিকা ও ইতিহাস রাখা থাকবে। কিছুই আবার ডাউনলোড হবে না। দয়া করে টিভি বন্ধ করবেন না বা অ্যাপ বন্ধ করবেন না।</string>
+    <string name="database_migration_keep_mobile">আপনার প্লেলিস্ট, প্রিয় তালিকা ও ইতিহাস রাখা থাকবে। কিছুই আবার ডাউনলোড হবে না। দয়া করে অ্যাপটি খোলা রাখুন।</string>
 </resources>

@@ -10,6 +10,10 @@ import tv.own.owntv.core.database.entity.EpgChannelEntity
 import tv.own.owntv.core.database.entity.EpgChannelIcon
 import tv.own.owntv.core.database.entity.EpgChannelName
 import tv.own.owntv.core.database.entity.EpgProgrammeEntity
+import tv.own.owntv.core.database.entity.EpgProgrammeLite
+import tv.own.owntv.core.database.entity.EpgProgrammeText
+import tv.own.owntv.core.database.entity.EpgProgrammeTitle
+import tv.own.owntv.core.database.entity.nameKeyOf
 
 /** EPG storage + now/next lookups. Programmes are kept to a rolling window and pruned. */
 @Dao
@@ -46,10 +50,6 @@ interface EpgDao {
     @Query("DELETE FROM epg_programmes WHERE sourceId = :sourceId AND (stopMs <= :from OR startMs >= :to)")
     suspend fun pruneOutsideWindow(sourceId: Long, from: Long, to: Long)
 
-    /** Drop all programmes for one EPG channel id (used to re-fill it from cache after a smart-match). */
-    @Query("DELETE FROM epg_programmes WHERE epgChannelId = :epgChannelId")
-    suspend fun clearChannel(epgChannelId: String)
-
     /**
      * Drop programmes for one EPG channel id only within the given sources. Used by the cache re-fill so
      * we delete only what we're about to repopulate — a source whose cache isn't fresh keeps its data
@@ -58,15 +58,11 @@ interface EpgDao {
     @Query("DELETE FROM epg_programmes WHERE epgChannelId = :epgChannelId AND sourceId IN (:sourceIds)")
     suspend fun clearChannelForSources(epgChannelId: String, sourceIds: List<Long>)
 
-    /** The programme airing at [now] on a given EPG channel. */
-    @Query("SELECT * FROM epg_programmes WHERE epgChannelId = :epgChannelId AND startMs <= :now AND stopMs > :now ORDER BY startMs DESC LIMIT 1")
-    suspend fun nowPlaying(epgChannelId: String, now: Long): EpgProgrammeEntity?
-
     /** The most recently FINISHED programme on a channel (the "Before" slot in the player overlay). */
     @Query("SELECT * FROM epg_programmes WHERE epgChannelId = :epgChannelId AND stopMs <= :now ORDER BY stopMs DESC LIMIT 1")
     suspend fun previousProgramme(epgChannelId: String, now: Long): EpgProgrammeEntity?
 
-    /** Now + upcoming programmes for a channel (now/next and a short guide). */
+    /** Now + upcoming programmes for a channel (now/next and a short guide); Now is read from these too. */
     @Query("SELECT * FROM epg_programmes WHERE epgChannelId = :epgChannelId AND stopMs > :now ORDER BY startMs ASC LIMIT :limit")
     fun upcoming(epgChannelId: String, now: Long, limit: Int): Flow<List<EpgProgrammeEntity>>
 
@@ -75,20 +71,25 @@ interface EpgDao {
     @Query("SELECT (MAX(stopMs) - MIN(startMs)) / 86400000 FROM epg_programmes WHERE epgChannelId = :epgChannelId")
     suspend fun coverageDays(epgChannelId: String): Int?
 
+    /** Whether any programme of [epgChannelId] (normalized) is on between [from] and [to]. */
+    @Query("SELECT EXISTS(SELECT 1 FROM epg_programmes WHERE epgChannelId = :epgChannelId AND stopMs > :from AND startMs < :to)")
+    suspend fun hasProgrammesBetween(epgChannelId: String, from: Long, to: Long): Boolean
+
     // --- Guide reads: keyed by epgChannelId ALONE ------------------------------------------------
     //
     // None of the four queries below filters by sourceId, and that is the fix for a bug that outlived
     // two attempts at it. A channel's guide is identified by its `epgChannelId`; which playlist or EPG
     // feed happened to deliver a row is not part of that identity. Filtering on it meant that a row
     // whose source had since been deleted, or re-added and given a new id, became invisible — while
-    // `nowPlaying`/`upcoming` above, which never filtered, still found it. So the preview pane showed a
+    // `upcoming` above, which never filtered, still found it. So the preview pane showed a
     // full guide and the grid and the channel row beside it stayed blank, permanently, for every
     // affected channel.
     //
     // The list had already been widened once (playlists PLUS EPG feeds) after the same class of report.
     // Widening it a third time would only move the boundary; removing it is what makes all three reads
     // answer identically. Two feeds carrying one channel now both come back, which is what
-    // [tv.own.owntv.core.epg.EpgDedupe] collapses.
+    // [tv.own.owntv.core.epg.GuidePriority] settles: the feed higher in the EPG Sources list wins, and
+    // [tv.own.owntv.core.epg.EpgDedupe] collapses what is left.
 
     // `programmesInWindowPage` used to live here — the keyset-paged read behind GuideReader.window().
     // Both are gone. It could never use an index: keysetting on `id` walks the table in rowid order,
@@ -138,6 +139,76 @@ interface EpgDao {
     )
     suspend fun programmeSummariesForChannels(epgKeys: List<String>, from: Long, to: Long): List<EpgProgrammeEntity>
 
+    /**
+     * Programmes whose title contains [query], in any letter case, and that are on between [from] and
+     * [to] — what Search's "On TV" group is drawn from. Bounded by start time, so it reads through the
+     * `(startMs, stopMs)` index rather than the whole guide.
+     *
+     * SQLite's `LIKE` folds ASCII letters only, so a query with any other letter ("один" for "Один")
+     * is matched here instead: the window's titles are read without their rows and compared in their
+     * Unicode lowercase form. The guide keeps no lowercased copy of every title — that would be one
+     * more column written for each of its rows on every guide sync.
+     */
+    suspend fun searchTitles(query: String, from: Long, to: Long, limit: Int): List<EpgProgrammeEntity> {
+        if (query.all { it.code < 128 }) return searchTitlesAscii(query, from, to, limit)
+        val key = nameKeyOf(query)
+        val ids = titlesInWindow(from, to).asSequence()
+            .filter { nameKeyOf(it.title).contains(key) }
+            .map { it.id }
+            .take(limit)
+            .toList()
+        return if (ids.isEmpty()) emptyList() else programmeSummariesByIds(ids)
+    }
+
+    @Query(
+        "SELECT id, sourceId, epgChannelId, startMs, stopMs, title, NULL AS description, 0 AS contentHash, " +
+            "NULL AS categories, NULL AS year, NULL AS rating, NULL AS lengthMin, NULL AS episode " +
+            "FROM epg_programmes WHERE startMs > :from - 86400000 AND startMs < :to AND stopMs > :from " +
+            "AND title LIKE '%' || :query || '%' ORDER BY startMs ASC LIMIT :limit",
+    )
+    suspend fun searchTitlesAscii(query: String, from: Long, to: Long, limit: Int): List<EpgProgrammeEntity>
+
+    /** Every title on between [from] and [to], in start order — [searchTitles]' case-folded pass. */
+    @Query(
+        "SELECT id, title FROM epg_programmes WHERE startMs > :from - 86400000 AND startMs < :to " +
+            "AND stopMs > :from ORDER BY startMs ASC",
+    )
+    suspend fun titlesInWindow(from: Long, to: Long): List<EpgProgrammeTitle>
+
+    @Query(
+        "SELECT id, sourceId, epgChannelId, startMs, stopMs, title, NULL AS description, 0 AS contentHash, " +
+            "NULL AS categories, NULL AS year, NULL AS rating, NULL AS lengthMin, NULL AS episode " +
+            "FROM epg_programmes WHERE id IN (:ids) ORDER BY startMs ASC",
+    )
+    suspend fun programmeSummariesByIds(ids: List<Long>): List<EpgProgrammeEntity>
+
+    /**
+     * Every programme *starting* in `[from, to)` and still running after [minStop] — the Sports hub's
+     * one read per kick-off slot, and its "on now" read with `minStop = now`.
+     *
+     * A range seek on the `(startMs, stopMs)` index. The stop condition is written `+stopMs` on
+     * purpose: the unary plus stops SQLite from choosing the single-column `stopMs` index instead,
+     * which for "still running after kick-off" would walk every future programme in the guide.
+     * No synopsis — [programmeDescriptions] reads those only for the rows the title did not match.
+     */
+    @Query(
+        "SELECT id, epgChannelId, startMs, stopMs, title, categories FROM epg_programmes " +
+            "WHERE startMs >= :from AND startMs < :to AND +stopMs > :minStop LIMIT :limit",
+    )
+    suspend fun sportsProgrammes(from: Long, to: Long, minStop: Long, limit: Int): List<EpgProgrammeLite>
+
+    /**
+     * The newest programme row id — one primary-key lookup. Every guide write (an EPG sync, a re-fill
+     * after a smart match) inserts rows with new ids, so the Sports hub knows its cached channel
+     * matches are stale when this moves, without a sync event of its own.
+     */
+    @Query("SELECT MAX(id) FROM epg_programmes")
+    suspend fun newestProgrammeId(): Long?
+
+    /** The synopses of [ids] (by primary key) — at most a few hundred, chunked by the caller. */
+    @Query("SELECT id, description FROM epg_programmes WHERE id IN (:ids) AND description IS NOT NULL")
+    suspend fun programmeDescriptions(ids: List<Long>): List<EpgProgrammeText>
+
     /** How many programmes are stored for these sources (to tell "no guide yet" from "empty window"). */
     @Query("SELECT COUNT(*) FROM epg_programmes WHERE sourceId IN (:sourceIds)")
     suspend fun countForSources(sourceIds: List<Long>): Int
@@ -146,6 +217,14 @@ interface EpgDao {
      *  scheduled from now on, so a freshly-matched channel would show an empty guide row. */
     @Query("SELECT COUNT(*) FROM epg_programmes WHERE epgChannelId = :epgChannelId AND stopMs > :now")
     suspend fun countUpcomingForChannel(epgChannelId: String, now: Long): Int
+
+    /** Which of these (normalized) guide ids have any programme stored. */
+    @Query("SELECT DISTINCT epgChannelId FROM epg_programmes WHERE epgChannelId IN (:epgChannelIds)")
+    suspend fun epgIdsWithProgrammes(epgChannelIds: List<String>): List<String>
+
+    /** The guide feeds whose channel list names any of these (normalized) guide ids. */
+    @Query("SELECT DISTINCT sourceId FROM epg_channels WHERE epgChannelId IN (:epgChannelIds)")
+    suspend fun feedsCarrying(epgChannelIds: List<String>): List<Long>
 
 
     /** Live programme count for one source — drives the EPG status shown on the source row. */

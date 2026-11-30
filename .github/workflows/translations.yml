@@ -97,14 +97,16 @@ jobs:
           python tools/i18n/sync_translations.py to-main
           if [ -n "$(git status --porcelain -- core/src/main/res)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            # Coverage of a shipped language moved; the generated list and README tables follow it.
+            python tools/i18n/gen_supported_locales.py
           fi
 
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         if: steps.to_main.outputs.changed == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
 
       - name: Set up Android SDK
         if: steps.to_main.outputs.changed == 'true'
@@ -130,7 +132,7 @@ jobs:
         if: steps.to_main.outputs.changed == 'true'
         run: |
           langs=$(git status --porcelain -- core/src/main/res | sed -E 's#.*/res/values-([^/]+)/.*#\1#' | sort -u | paste -sd, -)
-          git add core/src/main/res
+          git add core/src/main/res core/src/main/java/tv/own/owntv/core/i18n/SupportedLocales.kt README.md tools/i18n/README.md
           git commit -q -m "Translations from Weblate ($langs)"
           git push origin HEAD:main
 
@@ -157,11 +159,14 @@ jobs:
           python tools/i18n/sync_translations.py ready | while read -r id pct name; do
             if [ "$name" = "NOT-IN-CATALOGUE" ]; then
               title="Language $id reached $pct% on Weblate - needs a locales.json entry"
-              GH_TOKEN=$ISSUE_TOKEN gh issue list --state open --search "$title in:title" --json number | jq -e 'length > 0' >/dev/null \
+              # Matched without the percentage, which moves between runs: one open issue per language.
+              GH_TOKEN=$ISSUE_TOKEN gh issue list --state open --search "\"Language $id reached\" \"needs a locales.json entry\" in:title" --json number | jq -e 'length > 0' >/dev/null \
                 || GH_TOKEN=$ISSUE_TOKEN gh issue create --title "$title" --body "Weblate's \`$id\` is $pct% translated, above the readiness threshold, but it is not in tools/i18n/locales.json, so it cannot be promoted automatically. Add its catalogue entry; the next sync opens the promotion pull request."
               continue
             fi
-            branch="translations/promote-$id"
+            # Not "translations/…": the `translations` branch exists, and Git cannot also have a
+            # branch inside it as if it were a folder ("directory file conflict").
+            branch="promote-translation-$id"
             git checkout -q -B "$branch" origin/main
             python tools/i18n/sync_translations.py promote "$id"
             python tools/i18n/gen_supported_locales.py

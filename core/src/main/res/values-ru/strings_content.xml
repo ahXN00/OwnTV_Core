@@ -18,12 +18,6 @@
         <item quantity="many">Приостановлено <xliff:g id="count">%1$d</xliff:g> элементов</item>
         <item quantity="other">Приостановлено <xliff:g id="count">%1$d</xliff:g> элементов</item>
     </plurals>
-    <plurals name="content_downloads_failed">
-        <item quantity="one">Не удалось загрузить <xliff:g id="count">%1$d</xliff:g> элемент</item>
-        <item quantity="few">Не удалось загрузить <xliff:g id="count">%1$d</xliff:g> элемента</item>
-        <item quantity="many">Не удалось загрузить <xliff:g id="count">%1$d</xliff:g> элементов</item>
-        <item quantity="other">Не удалось загрузить <xliff:g id="count">%1$d</xliff:g> элементов</item>
-    </plurals>
     <string name="content_genre_action">Боевик</string>
     <string name="content_genre_adult">Для взрослых</string>
     <string name="content_genre_anime">Аниме</string>
@@ -47,48 +41,69 @@
     <string name="content_restore_incomplete_title">Восстановление не завершено</string>
     <string name="content_restore_incomplete_message">Приложение закрылось во время восстановления <xliff:g id="description">%1$s</xliff:g>, поэтому часть данных могла не восстановиться. Ничего не было удалено — снова запустите то же восстановление в разделе «Настройки → Резервное копирование и восстановление», чтобы восстановить остальное.</string>
     <string name="content_playlist_picker_title">Показать плейлист</string>
-    <string name="content_playlist_picker_description">Выберите плейлист для просмотра. Этот выбор применяется везде и запоминается.</string>
     <string name="content_avatar_picker_title">Выберите аватар</string>
     <string name="content_category_browser_title">Категории</string>
     <string name="content_channel_overlay_title">Каналы</string>
     <string name="content_live_now">В эфире сейчас</string>
     <string name="content_live_next">В эфире далее</string>
-    <!-- Translators: Slot label for the archived programme currently being replayed (catch-up), beside the live card. -->
     <string name="content_archive_playing">Воспроизводится</string>
-    <!-- Translators: Slot label for the programme that aired immediately after the one being replayed. Reads as "and then this was on". -->
     <string name="content_archive_then">Затем</string>
-    <!-- Translators: Label above the player clock showing the date and time the programme being replayed originally aired, as opposed to the real time now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_programme">Время передачи</string>
-    <!-- Translators: Label above the player clock showing the real time and date now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_current">Текущее время</string>
     <string name="content_media_overview">Описание</string>
     <string name="content_media_cast">В ролях</string>
     <string name="content_media_press_back">Нажмите «Назад», чтобы закрыть</string>
     <string name="content_add_favourite">Добавить в избранное</string>
     <string name="content_remove_favourite">Удалить из избранного</string>
+    <string name="content_favourite_added_named">Добавлено в избранное: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Удалено из избранного: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Отметить как просмотренное</string>
     <string name="content_mark_unwatched">Отметить как непросмотренное</string>
     <string name="content_move">Переместить</string>
+    <string name="content_category_restore_playlist">Вернуть по умолчанию</string>
+    <string name="content_category_restore_custom">Вернуть по умолчанию</string>
+    <string name="content_category_restore_question">Что произойдёт:</string>
+    <plurals name="content_category_restore_hidden">
+        <item quantity="one">Снова показан <xliff:g id="count">%1$d</xliff:g> скрытый элемент</item>
+        <item quantity="few">Снова показаны <xliff:g id="count">%1$d</xliff:g> скрытых элемента</item>
+        <item quantity="many">Снова показаны <xliff:g id="count">%1$d</xliff:g> скрытых элементов</item>
+        <item quantity="other">Снова показаны <xliff:g id="count">%1$d</xliff:g> скрытых элементов</item>
+    </plurals>
+    <plurals name="content_category_restore_moved">
+        <item quantity="one">Вернётся <xliff:g id="count">%1$d</xliff:g> перемещённый элемент</item>
+        <item quantity="few">Вернутся <xliff:g id="count">%1$d</xliff:g> перемещённых элемента</item>
+        <item quantity="many">Вернутся <xliff:g id="count">%1$d</xliff:g> перемещённых элементов</item>
+        <item quantity="other">Вернутся <xliff:g id="count">%1$d</xliff:g> перемещённых элементов</item>
+    </plurals>
+    <string name="content_category_restore_order">Ваш порядок будет сброшен</string>
+    <string name="content_category_restore_nothing">Категория уже в исходном состоянии плейлиста</string>
+    <string name="content_category_lock">Заблокировать PIN-кодом</string>
+    <string name="content_category_locked_placeholder">Эта категория заблокирована</string>
+    <plurals name="content_category_pin_wait">
+        <item quantity="one">Слишком много неверных PIN-кодов. Повторите через <xliff:g id="count">%1$d</xliff:g> секунду</item>
+        <item quantity="few">Слишком много неверных PIN-кодов. Повторите через <xliff:g id="count">%1$d</xliff:g> секунды</item>
+        <item quantity="many">Слишком много неверных PIN-кодов. Повторите через <xliff:g id="count">%1$d</xliff:g> секунд</item>
+        <item quantity="other">Слишком много неверных PIN-кодов. Повторите через <xliff:g id="count">%1$d</xliff:g> секунд</item>
+    </plurals>
     <string name="content_move_to_category">Переместить в категорию…</string>
     <string name="content_remove_from_category">Удалить из этой категории</string>
     <string name="content_download">Скачать</string>
     <string name="content_download_all_episodes">Скачать все серии</string>
+    <plurals name="content_download_episodes_confirm">
+        <item quantity="one">Скачать <xliff:g id="count">%1$d</xliff:g> серию?</item>
+        <item quantity="few">Скачать <xliff:g id="count">%1$d</xliff:g> серии?</item>
+        <item quantity="many">Скачать <xliff:g id="count">%1$d</xliff:g> серий?</item>
+        <item quantity="other">Скачать <xliff:g id="count">%1$d</xliff:g> серий?</item>
+    </plurals>
+    <string name="content_download_episodes_confirm_message">Они сохранятся на этом устройстве и займут место в памяти.</string>
     <string name="content_play">Воспроизвести</string>
-    <string name="content_next_up">Далее</string>
     <string name="content_favorited">В избранном</string>
     <string name="content_favorite">В избранное</string>
-    <string name="content_show_watched">Показывать просмотренные</string>
-    <string name="content_hide_watched">Скрывать просмотренные</string>
-    <string name="content_sorting">Сортировка</string>
-    <string name="content_episode_options">Параметры эпизодов</string>
     <string name="content_seasons">Сезоны</string>
     <string name="content_episodes">Серии</string>
     <string name="content_oldest_first">Сначала старые</string>
     <string name="content_newest_first">Сначала новые</string>
-    <string name="content_last_watched">По последнему просмотру</string>
-    <string name="content_play_external">Воспроизвести во внешнем плеере</string>
     <string name="content_delete_subtitles">Удалить субтитры OpenSub</string>
-    <string name="content_tmdb_details">Сведения TMDB</string>
     <string name="content_play_trailer">Воспроизвести трейлер</string>
     <string name="content_refetch_tmdb">Повторно загрузить сведения TMDB</string>
     <string name="content_set_tmdb_name">Задать название для TMDB</string>
@@ -97,18 +112,13 @@
     <string name="content_no_movies_here">Здесь нет фильмов.</string>
     <string name="content_no_series_here">Здесь нет сериалов.</string>
     <string name="content_no_episodes">Нет доступных серий.</string>
+    <string name="content_episodes_load_failed">Не удалось загрузить серии от поставщика (<xliff:g id="reason">%1$s</xliff:g>).</string>
     <string name="content_no_movies_found">По запросу «<xliff:g id="query">%1$s</xliff:g>» фильмы не найдены</string>
     <plurals name="content_count_movies">
         <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> фильм)</item>
         <item quantity="few"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> фильма)</item>
         <item quantity="many"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> фильмов)</item>
         <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> фильмов)</item>
-    </plurals>
-    <plurals name="content_count_series">
-        <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> сериал)</item>
-        <item quantity="few"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> сериала)</item>
-        <item quantity="many"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> сериалов)</item>
-        <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> сериалов)</item>
     </plurals>
     <string name="content_provider">Поставщик</string>
     <string name="content_provider_name">Поставщик: %1$s</string>
@@ -118,20 +128,17 @@
     <string name="content_already_downloaded">Уже скачано — проверьте меню «Загрузки».</string>
     <string name="content_refetching_tmdb">Повторная загрузка сведений TMDB…</string>
     <string name="content_researching_tmdb">Повторный поиск в TMDB…</string>
-    <string name="content_resume_at">Продолжить с <xliff:g id="position">%1$s</xliff:g></string>
     <string name="content_duration_hours"><xliff:g id="hours">%1$d</xliff:g> ч <xliff:g id="minutes">%2$d</xliff:g> мин</string>
     <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g> мин</string>
     <string name="content_rating">★ <xliff:g id="rating">%1$.1f</xliff:g></string>
     <string name="content_metadata_separator">"  •  "</string>
-    <string name="content_genres_separator">" · "</string>
     <string name="content_season_episode">Сезон <xliff:g id="season">%1$d</xliff:g> · Серия <xliff:g id="episode">%2$d</xliff:g></string>
     <string name="content_season_episode_title">Сезон <xliff:g id="season">%1$d</xliff:g> · Серия <xliff:g id="episode">%2$d</xliff:g> <xliff:g id="title">%3$s</xliff:g></string>
     <string name="content_season">Сезон <xliff:g id="season">%1$d</xliff:g></string>
-    <string name="content_season_progress">Сезон <xliff:g id="season">%1$d</xliff:g> · <xliff:g id="completed">%2$d</xliff:g>/<xliff:g id="total">%3$d</xliff:g></string>
     <string name="content_no_epg">Нет данных EPG</string>
-    <string name="content_epg">EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Архив</string>
+    <string name="content_channel_archive">Архив</string>
     <string name="content_play_external_short">Воспроизвести во внешнем плеере</string>
     <string name="content_rename">Переименовать</string>
     <string name="content_rename_channel">Переименовать канал</string>
@@ -145,68 +152,40 @@
     <string name="content_rewind_at">Перемотка · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_catchup_prompt">Выберите недавнюю телепередачу, чтобы посмотреть её с начала.</string>
     <string name="content_catchup_empty">Пока нет недавних данных программы передач для этого канала — убедитесь, что его EPG сопоставлен (нажмите и удерживайте канал или выберите «Сопоставить EPG»).</string>
-    <!-- Translators: Title of the list that jumps a live channel back to a chosen time in its catch-up archive. Also the label of the player button that opens it. Keep it short: it is a button label on a TV remote UI. -->
     <string name="content_catchup_jump">Вернуться к…</string>
-    <!-- Translators: Instructional text above the list of times to jump back to in a live channel's catch-up archive. -->
     <string name="content_catchup_jump_prompt">Выберите время, с которого начать просмотр. Телепрограмма не нужна.</string>
-    <!-- Translators: Last row of the catch-up time list, and the title of the picker it opens, where the user enters any day and time within the archive instead of picking a suggested one. -->
     <string name="content_catchup_jump_exact">Выбрать точное время…</string>
-    <!-- Translators: TV remote instructions in the exact-time picker. "OK" is the select/enter button on the remote; keep whatever name that button is given elsewhere in this app. -->
     <string name="content_catchup_jump_hint">Нажмите OK на дне, часе или минуте, измените значение стрелками вверх и вниз, затем нажмите OK ещё раз.</string>
+    <string name="content_catchup_jump_programme_start">Начало «<xliff:g id="title">%1$s</xliff:g>»</string>
+    <string name="content_catchup_jump_programme_start_untitled">Начало передачи</string>
+    <string name="content_catchup_jump_programme_start_at">Началось в <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_epg_match_prompt">Выберите канал программы передач для «<xliff:g id="channel">%1$s</xliff:g>».</string>
     <string name="content_epg_match_prompt_current">Выберите канал программы передач для «<xliff:g id="channel">%1$s</xliff:g>». Текущее сопоставление: <xliff:g id="match">%2$s</xliff:g></string>
     <string name="content_search_guide_channels">Поиск каналов программы передач…</string>
     <string name="content_no_epg_data">Данных EPG пока нет — добавьте источник EPG в настройках.</string>
     <string name="content_no_guide_channels">Нет каналов программы передач, соответствующих запросу «<xliff:g id="query">%1$s</xliff:g>».</string>
     <string name="content_clear_match">Удалить сопоставление</string>
-    <string name="content_live_now_label">СЕЙЧАС</string>
-    <string name="content_live_next_label">ДАЛЕЕ · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_live_time_range_plain"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="stop">%2$s</xliff:g></string>
     <string name="content_category_favorites">Избранное</string>
     <string name="content_category_history">История</string>
     <string name="content_category_all_channels">Все каналы</string>
-    <string name="content_category_united_kingdom">Великобритания</string>
-    <string name="content_category_united_states">США</string>
-    <string name="content_category_germany">Германия</string>
-    <string name="content_category_sports">Спорт</string>
     <string name="content_category_all_movies">Все фильмы</string>
-    <string name="content_category_action">Боевики</string>
-    <string name="content_category_drama">Драмы</string>
-    <string name="content_category_comedy">Комедии</string>
-    <string name="content_category_horror">Ужасы</string>
     <string name="content_category_all_series">Все сериалы</string>
-    <string name="content_category_animation">Анимация</string>
-    <string name="content_category_documentary">Документальное кино</string>
-    <string name="content_category_all_downloads">Все загрузки</string>
-    <string name="content_category_movies">Фильмы</string>
-    <string name="content_category_series">Сериалы</string>
-    <string name="content_zero_channels">0 каналов</string>
-    <string name="content_zero_movies">0 фильмов</string>
-    <string name="content_zero_series">0 сериалов</string>
-    <string name="content_zero_downloads">0 загрузок</string>
-    <string name="content_nothing_here">Здесь пока ничего нет</string>
     <string name="content_add_source">Добавить источник</string>
     <string name="content_preview_select_channel">Выберите канал, чтобы посмотреть его здесь.</string>
     <string name="content_offline_banner">Вы не в сети — воспроизведение и обновления не будут работать, пока соединение не восстановится.</string>
     <string name="content_subtitle_select_file">Выберите локальный файл субтитров</string>
     <string name="content_subtitle_load_failed">Не удалось загрузить файл субтитров.</string>
-    <string name="content_history">История</string>
     <string name="content_all_playlists">Все плейлисты</string>
     <string name="content_search_categories">Поиск категорий…</string>
-    <string name="content_no_categories_match">Подходящие категории не найдены</string>
     <string name="content_action_resume">Продолжить</string>
     <string name="content_action_play">Воспроизвести</string>
-    <string name="content_action_next_up">Далее</string>
     <string name="content_action_last_channel">Последний канал</string>
-    <string name="content_empty_section"><xliff:g id="section">%1$s</xliff:g> появится на следующем этапе. Добавьте источник M3U или Xtream, чтобы заполнить этот список.</string>
     <string name="content_progress_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="content_section_category"><xliff:g id="section">%1$s</xliff:g> / <xliff:g id="category">%2$s</xliff:g></string>
-    <string name="content_preview_player">Ваш собственный IPTV-плеер.</string>
     <string name="content_live_time_range"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="end">%2$s</xliff:g></string>
     <string name="content_live_time_remaining"><xliff:g id="end">%1$s</xliff:g> · осталось <xliff:g id="minutes">%2$d</xliff:g> мин</string>
     <string name="content_downloads_title">Загрузки</string>
     <string name="content_downloads_empty">Загрузок пока нет. Откройте фильм или серию и нажмите «Скачать».</string>
-    <string name="content_downloads_storage">Хранилище</string>
     <string name="content_downloads_options">Параметры загрузок</string>
     <string name="content_downloads_storage_free">Свободно <xliff:g id="free">%1$s</xliff:g> ГБ из <xliff:g id="total">%2$s</xliff:g> ГБ</string>
     <string name="content_storage_internal">Внутреннее хранилище</string>
@@ -216,57 +195,54 @@
     <string name="content_storage_chosen_folder">Выбранная папка</string>
     <string name="content_storage_folder_lost">Эта папка больше недоступна. Выберите её снова или укажите другую.</string>
     <string name="content_storage_folder_fallback">Папка загрузок сейчас недоступна, поэтому загрузки сохраняются в собственную папку OwnTV, пока она не вернётся.</string>
-    <string name="content_downloads_completed">Скачано <xliff:g id="size">%1$s</xliff:g></string>
-    <string name="content_downloads_failure_message">Ошибка загрузки — не удалось подключиться к источнику. Нажмите «Повторить».</string>
     <string name="content_downloads_queued">В очереди…</string>
-    <string name="content_downloads_count"><xliff:g id="count">%1$d</xliff:g></string>
-    <string name="content_downloads_active">Активные</string>
-    <string name="content_downloads_completed_group">Завершённые</string>
     <string name="content_downloads_failed_group">С ошибками</string>
-    <string name="content_downloads_progress"><xliff:g id="percent">%1$d</xliff:g>%% · <xliff:g id="downloaded">%2$s</xliff:g> / <xliff:g id="total">%3$s</xliff:g></string>
-    <string name="content_downloads_progress_unknown">Загрузка… <xliff:g id="downloaded">%1$s</xliff:g></string>
-    <string name="content_downloads_folder_separator">" › "</string>
     <string name="content_downloads_play">Воспроизвести</string>
     <string name="content_downloads_external">Внешний плеер</string>
     <string name="content_downloads_pause">Приостановить</string>
-    <string name="content_downloads_unknown_size">—</string>
     <string name="content_downloads_group_downloading">Загружается</string>
     <string name="content_downloads_group_on_tv">На этом телевизоре</string>
+    <string name="content_downloads_group_on_phone">На этом телефоне</string>
+    <string name="content_downloads_ready_short">Готово</string>
     <string name="content_downloads_ready">Можно смотреть</string>
     <string name="content_downloads_paused">Приостановлено</string>
+    <string name="content_downloads_file_missing">Файл отсутствует: его больше нет на накопителе</string>
+    <string name="content_downloads_delete_title">Удалить «<xliff:g id="name">%1$s</xliff:g>»?</string>
+    <string name="content_downloads_delete_message">Файл будет удалён с этого устройства. Его можно будет скачать снова позже.</string>
+    <string name="content_downloads_reason_account_busy">Аккаунт занят: соединение использует другой поток</string>
+    <string name="content_downloads_reason_refused">Сервер отклонил ссылку</string>
+    <string name="content_downloads_reason_not_found">На сервере больше нет этого файла</string>
+    <string name="content_downloads_reason_server_error">Ошибка сервера</string>
+    <string name="content_downloads_reason_http">Сервер не отправил файл</string>
+    <string name="content_downloads_reason_connection_lost">Соединение потеряно</string>
+    <string name="content_downloads_reason_folder">Папка загрузок недоступна</string>
+    <string name="content_downloads_reason_no_space">Недостаточно места</string>
+    <string name="content_downloads_reason_too_large">Слишком большой для этого накопителя: он не хранит файлы больше 4 ГБ. Выберите другую папку загрузок или отформатируйте накопитель в exFAT</string>
+    <string name="content_downloads_reason_waiting_watching">Ожидание: начнётся, когда вы перестанете смотреть</string>
+    <string name="content_downloads_reason_paused_watching">Приостановлено, пока вы смотрите</string>
+    <string name="content_downloads_reason_with_code"><xliff:g id="reason">%1$s</xliff:g> (HTTP <xliff:g id="code">%2$d</xliff:g>)</string>
+    <string name="content_download_watch_title">Этот плейлист разрешает только один поток</string>
+    <string name="content_download_watch_body">Его использовала загрузка из <xliff:g id="playlist">%1$s</xliff:g>, поэтому она пока приостановлена. Смотреть или закрыть плеер и продолжить загрузку?</string>
+    <string name="content_download_watch_watch">Приостановить загрузку и смотреть</string>
+    <string name="content_download_watch_keep">Продолжить загрузку</string>
+    <string name="content_download_watch_remember">Больше не спрашивать</string>
+    <string name="content_download_watch_setting">Просмотр во время загрузки</string>
+    <string name="content_download_watch_setting_description">Для плейлистов с одним потоком: что происходит с загрузкой, когда вы начинаете воспроизведение.</string>
+    <string name="content_download_watch_ask">Спрашивать каждый раз</string>
+    <string name="content_download_watch_pause">Приостановить загрузку</string>
     <string name="content_downloads_starts_after">В очереди · начнётся после «<xliff:g id="title">%1$s</xliff:g>»</string>
     <string name="content_downloads_speed"><xliff:g id="size">%1$s</xliff:g> МБ/с</string>
     <string name="content_epg_create_profile">Создайте профиль, чтобы увидеть программу передач.</string>
     <string name="content_epg_filter_hides_all">Текущий фильтр скрывает все каналы. Измените сортировку, чтобы увидеть телепрограмму.</string>
     <string name="content_epg_add_playlist">Добавьте плейлист, чтобы увидеть программу передач.</string>
     <string name="content_epg_no_channels_query">По запросу «<xliff:g id="query">%1$s</xliff:g>» каналы программы передач не найдены.</string>
-    <string name="content_epg_mismatched_ids">Данные программы передач сохранены, но идентификаторы её каналов не совпадают с идентификаторами EPG ваших каналов — возможно, этот источник EPG предназначен для другого набора каналов поставщика.</string>
+    <string name="content_epg_mismatched_ids">Данные программы передач сохранены, но идентификаторы её каналов не совпадают с идентификаторами EPG ваших каналов. Воспользуйтесь «Автосопоставление EPG», а затем сопоставьте каждый канал, который всё ещё без программы, через «Сопоставить EPG» в его меню.</string>
     <string name="content_epg_catchup_unavailable">Архив для этого канала недоступен.</string>
     <string name="content_epg_matched_no_programmes">Сопоставление выполнено, но в источнике EPG пока нет текущих телепередач для этого канала программы передач.</string>
     <string name="content_epg_add_playlist_first">Сначала добавьте плейлист.</string>
     <string name="content_epg_no_match_data">Пока нет данных EPG для сопоставления.</string>
     <string name="content_epg_all_matched">Все каналы уже сопоставлены.</string>
     <string name="content_epg_no_match">Для «<xliff:g id="channel">%1$s</xliff:g>» не найдено соответствие EPG — попробуйте выбрать его вручную.</string>
-    <plurals name="content_epg_stats_channels">
-        <item quantity="one">Программа передач загружена: <xliff:g id="channels">%1$d</xliff:g> канал.</item>
-        <item quantity="few">Программа передач загружена: <xliff:g id="channels">%1$d</xliff:g> канала.</item>
-        <item quantity="many">Программа передач загружена: <xliff:g id="channels">%1$d</xliff:g> каналов.</item>
-        <item quantity="other">Программа передач загружена: <xliff:g id="channels">%1$d</xliff:g> каналов.</item>
-    </plurals>
-    <plurals name="content_epg_stats_programmes">
-        <item quantity="one">Программа передач содержит <xliff:g id="programmes">%1$d</xliff:g> телепередачу.</item>
-        <item quantity="few">Программа передач содержит <xliff:g id="programmes">%1$d</xliff:g> телепередачи.</item>
-        <item quantity="many">Программа передач содержит <xliff:g id="programmes">%1$d</xliff:g> телепередач.</item>
-        <item quantity="other">Программа передач содержит <xliff:g id="programmes">%1$d</xliff:g> телепередач.</item>
-    </plurals>
-    <string name="content_epg_stats_loaded"><xliff:g id="channels">%1$s</xliff:g> <xliff:g id="programmes">%2$s</xliff:g> <xliff:g id="catchup">%3$s</xliff:g></string>
-    <string name="content_epg_stats_no_catchup">Каналы с архивом недоступны.</string>
-    <plurals name="content_epg_stats_catchup_available">
-        <item quantity="one">Архив доступен на <xliff:g id="count">%1$d</xliff:g> канале.</item>
-        <item quantity="few">Архив доступен на <xliff:g id="count">%1$d</xliff:g> каналах.</item>
-        <item quantity="many">Архив доступен на <xliff:g id="count">%1$d</xliff:g> каналах.</item>
-        <item quantity="other">Архив доступен на <xliff:g id="count">%1$d</xliff:g> каналах.</item>
-    </plurals>
     <plurals name="content_epg_auto_matched_applied">
         <item quantity="one">Автоматически сопоставлен <xliff:g id="applied">%1$d</xliff:g> канал.</item>
         <item quantity="few">Автоматически сопоставлено <xliff:g id="applied">%1$d</xliff:g> канала.</item>
@@ -293,13 +269,11 @@
     <string name="content_epg_no_programme">На это время телепередач нет.</string>
     <string name="content_epg_add_description">Добавьте источник EPG (XMLTV), чтобы заполнить программу передач.</string>
     <string name="content_epg_guide_category">Категория программы передач</string>
-    <string name="content_epg_all_categories">Все категории</string>
     <string name="content_epg_search_hint">Поиск каналов программы передач…</string>
     <string name="content_epg_add">Добавить EPG</string>
     <string name="content_epg_add_favourite">Добавить в избранное</string>
     <string name="content_epg_remove_favourite">Удалить из избранного</string>
     <string name="content_epg_jump_now">К текущему времени</string>
-    <string name="content_epg_review_matches">Проверка сопоставлений EPG</string>
     <string name="content_epg_include_logos">Использовать логотипы из гида</string>
     <string name="content_epg_review_description">Эти каналы были сопоставлены по названию, но соответствие оказалось недостаточно точным. Примите правильные варианты, а остальные пропустите.</string>
     <string name="content_epg_accept">Принять</string>
@@ -311,7 +285,6 @@
     <string name="content_epg_all">Все</string>
     <string name="content_epg_sort_alpha">А–Я</string>
     <string name="content_epg_sort_provider">Поставщик</string>
-    <string name="content_epg_sort_live">Прямой эфир</string>
     <string name="content_epg_sort_catchup">Архив</string>
     <string name="content_epg_sort_favorites">Избранное</string>
     <string name="content_epg_sort_button">Сортировка: <xliff:g id="label">%1$s</xliff:g></string>
@@ -335,11 +308,11 @@
     <string name="content_epg_offset_use_global">Использовать глобальное смещение</string>
     <string name="content_preview_single_stream">Предпросмотр отключён — ваш провайдер позволяет одновременно только один поток.</string>
     <string name="content_playlist_picker_subtitle">Действует везде и запоминается</string>
+    <string name="content_playlist_marks_note">При «Все плейлисты» в каждой строке есть метка плейлиста, из которого она взята.</string>
     <string name="content_action_next_episode">Следующая серия</string>
     <string name="content_search_in">Поиск: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="content_live_guide_view">Вид телегида</string>
     <string name="content_key_watch">Смотреть</string>
-    <string name="content_key_schedule">Расписание</string>
     <string name="content_key_options">Параметры</string>
     <string name="content_live_groups">Группы</string>
     <string name="content_menu_group_watch">Смотреть</string>
@@ -391,9 +364,15 @@
     <string name="content_key_menu">Меню</string>
     <string name="content_key_enter">Открыть</string>
     <string name="content_key_select">Выбрать</string>
+    <string name="content_key_unselect">Снять выбор</string>
+    <string name="content_key_page">Страница</string>
+    <string name="content_history_overlay_hint">Недавно просмотренные каналы, сначала новые</string>
     <string name="content_watched_duration">просмотрено <xliff:g id="value">%1$s</xliff:g></string>
     <string name="content_menu_group_show">Показывать</string>
     <string name="content_epg_show_empty">Каналы без телегида</string>
+    <string name="content_epg_show_preview">Предпросмотр видео</string>
+    <string name="content_epg_view_timeline">Хронология</string>
+    <string name="content_menu_group_view">Вид</string>
     <string name="content_vod_providers">Провайдеры</string>
     <string name="content_sort_movies_title">Сортировка фильмов</string>
     <string name="content_sort_series_title">Сортировка сериалов</string>
@@ -404,6 +383,9 @@
     <string name="content_sort_date_added_hint">Сначала новые</string>
     <string name="content_menu_group_library">Библиотека</string>
     <string name="content_menu_group_details">Подробности</string>
+    <string name="content_programme_details">О телепередаче</string>
+    <string name="content_programmes_earlier">Ранее</string>
+    <string name="content_programmes_later">Позже</string>
     <string name="content_movie_details">О фильме</string>
     <string name="content_series_details">О сериале</string>
     <plurals name="content_vod_title_count">
@@ -428,4 +410,12 @@
     <string name="content_play_from_start">Смотреть сначала</string>
     <string name="content_episode_details">Сведения о серии</string>
     <string name="content_season_specials">Спецвыпуски</string>
+    <string name="content_poster_size">Размер постеров</string>
+    <string name="content_vod_more_in">Ещё в категории «<xliff:g id="category">%1$s</xliff:g>»</string>
+    <string name="content_check_theintrodb">Проверить TheIntroDB</string>
+    <string name="theintrodb_check_found">В TheIntroDB есть время для: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB знает этот тайтл, но времени для него пока нет.</string>
+    <string name="theintrodb_check_unlisted">В TheIntroDB этого тайтла пока нет.</string>
+    <string name="theintrodb_check_no_tmdb">Тайтл не сопоставлен с TMDB, поэтому проверить TheIntroDB нельзя. Исправить это может «Задать название TMDB».</string>
+    <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
 </resources>

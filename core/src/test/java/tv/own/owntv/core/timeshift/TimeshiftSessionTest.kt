@@ -11,7 +11,7 @@ import java.nio.file.Files
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.concurrent.thread
 
-/** P16a — the buffer on disk: pieces, the wall clock, gaps, dropping, and readers that follow the edge. */
+/** The buffer on disk: pieces, the wall clock, gaps, dropping, and readers that follow the edge. */
 class TimeshiftSessionTest {
 
     private val dir: File = Files.createTempDirectory("timeshift-test").toFile()
@@ -76,6 +76,28 @@ class TimeshiftSessionTest {
         assertEquals(4.toByte(), buf[0])
         reader.close()
         assertEquals(0, session.readerCount)
+    }
+
+    @Test
+    fun `after a gap a live reader waits for the next piece instead of replaying the old one`() {
+        piece(byteArrayOf(1), 2_000)
+        session.markGap()
+        now.set(1_060_000L) // the player comes back a minute later
+        val reader = session.open(null)
+        assertEquals(1_060_000L, session.readingFromWallMs)
+
+        val writer = thread {
+            Thread.sleep(100)
+            session.beginPiece()
+            session.write(byteArrayOf(2), 0, 1)
+            session.flush()
+        }
+        val buf = ByteArray(4)
+        val n = reader.read(buf, 0, buf.size)
+        writer.join()
+        assertEquals(1, n)
+        assertEquals(2.toByte(), buf[0])
+        reader.close()
     }
 
     @Test

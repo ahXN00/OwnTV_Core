@@ -26,12 +26,8 @@
     <string name="setup_folder_example">例如：我的电视</string>
     <string name="setup_from_current_folder">..</string>
     <string name="setup_move_indicator">↕</string>
-    <string name="setup_welcome_to">欢迎使用</string>
-    <string name="setup_welcome_tagline">专属于你的 IPTV 播放器。</string>
     <string name="setup_get_started">开始使用</string>
     <string name="setup_display_size_title">调整到看着舒服的大小</string>
-    <string name="setup_display_size_description">设置界面和文字的大小。两者之后都可以在设置中更改。</string>
-    <string name="setup_display_size_preview">如果坐在座位上能轻松读出这句话，大小就合适了。</string>
     <string name="setup_before_you_start">开始之前</string>
     <string name="setup_disclaimer">OwnTV 仅是一款媒体播放器。其中不包含任何频道、播放列表或内容。你有责任自行添加具有合法访问权限的 Xtream、M3U 或 Stalker 源。</string>
     <string name="setup_i_understand">我明白了</string>
@@ -39,14 +35,11 @@
     <string name="setup_setup_choice_description">你可以从头开始，也可以从备份文件或另一台设备恢复用户档案、播放列表和收藏夹。</string>
     <string name="setup_new_profile">新建用户档案</string>
     <string name="setup_create_profile_add_sources">创建用户档案并添加源</string>
-    <string name="setup_restore_backup">恢复备份</string>
     <string name="setup_import_profiles_playlists">从文件导入用户档案和播放列表</string>
     <string name="setup_sync_device">从另一台设备</string>
     <string name="setup_sync_device_description">通过 Wi-Fi 从你的另一台 OwnTV 设备复制全部内容</string>
     <string name="setup_add_playlist">添加播放列表</string>
     <string name="setup_add_playlist_description">为此用户档案添加源，也可以稍后再设置。</string>
-    <string name="setup_new">新建</string>
-    <string name="setup_add_m3u_xtream">添加 M3U、Xtream 或 Stalker 源</string>
     <string name="setup_existing">现有</string>
     <string name="setup_use_other_profile_playlists">使用其他用户档案的播放列表</string>
     <string name="setup_import">导入</string>
@@ -85,6 +78,8 @@
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> 个项目已恢复。请重新同步源以加载内容。</item>
     </plurals>
     <string name="setup_passwords_omitted">之后请重新输入所有已保存的密码。</string>
+    <string name="setup_need_password">未保存密码，因此尚未加载：<xliff:g id="names">%1$s</xliff:g>。请在设置中打开该播放列表并输入其密码。</string>
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个源已被跳过，因为此版本不支持其播放列表类型。</item>
     </plurals>
@@ -94,6 +89,7 @@
     <string name="setup_opening">正在启动…</string>
     <string name="setup_add_source">添加源</string>
     <string name="setup_edit_source">编辑源</string>
+    <string name="setup_edit_from_phone">从其他设备编辑</string>
     <string name="setup_edit_source_description">更新此源的详细信息，或更改其自动刷新设置。</string>
     <string name="setup_byo_source_description">OwnTV 是一款播放器——请自行添加 Xtream、M3U 或 Stalker 源。</string>
     <string name="setup_xtream">Xtream</string>
@@ -161,13 +157,6 @@
     <string name="companion_pin_aria">PIN</string>
     <string name="companion_continue">继续</string>
     <string name="companion_pin_mismatch">该 PIN 不匹配——请重试。</string>
-    <string name="companion_tmdb_page_title">发送 TMDB 密钥</string>
-    <string name="companion_tmdb_heading">发送你的 TMDB 密钥</string>
-    <string name="companion_tmdb_description">在下方登录 TMDB，复制你的 API 密钥（v3 auth），粘贴到这里并发送到电视。个人密钥免费，而且几乎没有每日限制。</string>
-    <string name="companion_tmdb_get_key">打开 TMDB API 设置</string>
-    <string name="companion_tmdb_invalid">这看起来不像 TMDB API 密钥。请复制“API Key (v3 auth)”的值。</string>
-    <string name="companion_tmdb_sent_body">你的 TMDB 密钥已发送到电视。在电视上按保存即可开始使用。</string>
-    <string name="companion_tmdb_sent_link">发送其他密钥</string>
     <string name="companion_service_config_empty">请输入 API 密钥、Worker 网址，或两者都填。</string>
     <string name="companion_service_config_invalid_key">该 API 密钥看起来无效。</string>
     <string name="companion_service_config_invalid_url">请输入有效的 HTTPS Worker 网址。</string>
@@ -187,6 +176,12 @@
     <string name="companion_saved_heading">已发送到电视 ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> 现已显示在电视的“添加源”界面上。请在电视上检查详细信息，然后使用遥控器按下“开始导入”。</string>
     <string name="companion_saved_send_another">发送另一个源</string>
+    <string name="companion_edit_page_title">OwnTV — 编辑源</string>
+    <string name="companion_edit_heading">编辑 <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="companion_edit_description">修改需要更改的内容，然后点按“发送到电视”。留空的字段将保留当前值。更改会显示在电视上，请在电视上用遥控器按“保存”。</string>
+    <string name="companion_keep_current">留空则保留当前值</string>
+    <string name="companion_saved_edit_body">对 <xliff:g id="name">%1$s</xliff:g> 的更改已显示在电视的编辑界面。请在那里检查，并用遥控器按“保存”。</string>
+    <string name="companion_saved_edit_again">修改其他内容</string>
     <string name="companion_saved_backup_body">你的备份现已传送到电视。拿起遥控器并选择要恢复的部分。</string>
     <string name="companion_saved_backup_link">发送其他文件</string>
     <string name="companion_saved_image_body">你的图片现已成为电视背景。</string>
@@ -226,9 +221,11 @@
     <string name="setup_prefer_hls_live_tv">直播电视优先使用 HLS</string>
     <string name="setup_hide_new_categories">默认隐藏新分类</string>
     <string name="setup_hide_new_categories_description">适用于整个用户档案：以后同步时出现的新分类默认隐藏。可随时在“自定义”中查看。</string>
-    <string name="setup_prefer_hls_description">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。回看始终使用 MPEG-TS。</string>
-    <string name="setup_prefer_hls_description_supported">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。回看始终使用 MPEG-TS。你的提供商报告支持 HLS。</string>
-    <string name="setup_prefer_hls_description_unsupported">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。回看始终使用 MPEG-TS。你的提供商未报告支持 HLS——你仍可以尝试。</string>
+    <string name="setup_prefer_hls_description">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。</string>
+    <string name="setup_prefer_hls_description_supported">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。你的提供商报告支持 HLS。</string>
+    <string name="setup_prefer_hls_description_unsupported">电视直播优先使用 HLS (.m3u8) 而非 MPEG-TS。若 HLS 失败，则回退到 MPEG-TS。你的提供商未报告支持 HLS——你仍可以尝试。</string>
+    <string name="setup_prefer_hls_catchup">回看优先使用 HLS</string>
+    <string name="setup_prefer_hls_catchup_description">以 HLS (.m3u8) 而非 MPEG-TS 请求回看节目。若 HLS 失败，则回退到 MPEG-TS。只有部分提供商以 HLS 提供回看。</string>
     <string name="setup_hls_test_support">测试 HLS 支持</string>
     <string name="setup_hls_testing">正在测试 HLS……</string>
     <string name="setup_hls_test_failed">测试失败：<xliff:g id="reason">%1$s</xliff:g></string>
@@ -260,10 +257,15 @@
     <string name="setup_key_previous_step">上一步</string>
     <string name="setup_welcome_title">欢迎使用 OwnTV</string>
     <string name="setup_welcome_sub">你自己的 IPTV 播放器。先选择一种语言，之后可以在设置中更改。</string>
+    <plurals name="setup_languages_all">
+        <item quantity="other">全部 <xliff:g id="count">%1$d</xliff:g> 种语言</item>
+    </plurals>
     <string name="setup_display_sub">界面和文字在这台电视上的大小。下方这一行会随之变化。</string>
+    <string name="setup_display_sub_mobile">界面和文字在这部手机上的大小。下方这一行会随之变化。</string>
     <string name="setup_line_zoom">屏幕上的所有内容</string>
     <string name="setup_line_font">仅文字</string>
     <string name="setup_line_app_icon">OwnTV 在电视主屏幕上的样子</string>
+    <string name="setup_line_app_icon_mobile">OwnTV 在主屏幕上的样子</string>
     <string name="setup_restore_card_line">从文件恢复，或从另一台设备远程发送</string>
     <string name="setup_device_appear">开启了同步模式的设备会显示在这里</string>
     <string name="setup_device_address_hint">或输入另一台设备的地址</string>

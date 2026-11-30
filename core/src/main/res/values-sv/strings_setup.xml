@@ -26,12 +26,8 @@
     <string name="setup_folder_example">t.ex. Min tv</string>
     <string name="setup_from_current_folder">..</string>
     <string name="setup_move_indicator">↕</string>
-    <string name="setup_welcome_to">VÄLKOMMEN TILL</string>
-    <string name="setup_welcome_tagline">Din egen IPTV-spelare.</string>
     <string name="setup_get_started">Kom igång</string>
     <string name="setup_display_size_title">Gör det bekvämt att läsa</string>
-    <string name="setup_display_size_description">Ställ in storleken på gränssnittet och dess text. Du kan ändra båda senare i Inställningar.</string>
-    <string name="setup_display_size_preview">Om du läser detta utan ansträngning från din plats är storleken rätt.</string>
     <string name="setup_before_you_start">Innan du börjar</string>
     <string name="setup_disclaimer">OwnTV är endast en mediespelare. Den innehåller inga kanaler, spellistor eller något innehåll. Du ansvarar själv för att lägga till egna, lagligt tillgängliga Xtream-, M3U- eller Stalker-källor.</string>
     <string name="setup_i_understand">Jag förstår</string>
@@ -39,14 +35,11 @@
     <string name="setup_setup_choice_description">Börja om från början eller återställ dina profiler, spellistor och favoriter från en säkerhetskopia eller en annan enhet.</string>
     <string name="setup_new_profile">Ny profil</string>
     <string name="setup_create_profile_add_sources">Skapa en profil och lägg till källor</string>
-    <string name="setup_restore_backup">Återställ säkerhetskopia</string>
     <string name="setup_import_profiles_playlists">Importera profiler och spellistor från en fil</string>
     <string name="setup_sync_device">Från en annan enhet</string>
     <string name="setup_sync_device_description">Kopiera allt från din andra OwnTV-enhet via Wi-Fi</string>
     <string name="setup_add_playlist">Lägg till en spellista</string>
     <string name="setup_add_playlist_description">Lägg till en källa för den här profilen eller konfigurera en senare.</string>
-    <string name="setup_new">Ny</string>
-    <string name="setup_add_m3u_xtream">Lägg till en M3U-, Xtream- eller Stalker-källa</string>
     <string name="setup_existing">Befintliga</string>
     <string name="setup_use_other_profile_playlists">Använd spellistor från en annan profil</string>
     <string name="setup_import">Importera</string>
@@ -87,6 +80,8 @@
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> objekt återställda. Omsynkronisera dina källor för att läsa in innehåll.</item>
     </plurals>
     <string name="setup_passwords_omitted">Ange eventuella sparade lösenord igen efteråt.</string>
+    <string name="setup_need_password">Inget sparat lösenord, så inte inläst ännu: <xliff:g id="names">%1$s</xliff:g>. Öppna spellistan i Inställningar och ange dess lösenord.</string>
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> källa hoppades över eftersom den här versionen inte stöder dess spellistetyp.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> källor hoppades över eftersom den här versionen inte stöder deras spellistetyper.</item>
@@ -97,6 +92,7 @@
     <string name="setup_opening">Öppnar…</string>
     <string name="setup_add_source">Lägg till en källa</string>
     <string name="setup_edit_source">Redigera källa</string>
+    <string name="setup_edit_from_phone">Redigera från en annan enhet</string>
     <string name="setup_edit_source_description">Uppdatera uppgifterna för den här källan eller ändra inställningen för automatisk uppdatering.</string>
     <string name="setup_byo_source_description">OwnTV är en spelare – använd din egen Xtream-, M3U- eller Stalker-källa.</string>
     <string name="setup_xtream">Xtream</string>
@@ -129,7 +125,7 @@
     <string name="setup_user_agent_optional">User-Agent (valfritt)</string>
     <string name="setup_user_agent_example">t.ex. VLC/3.0.20 LibVLC/3.0.20</string>
     <string name="setup_referer_optional">Referer (valfritt)</string>
-    <string name="setup_referer_example">t.ex. https://example.com/</string>
+    <string name="setup_referer_example">t.ex. https://exempel.se/</string>
     <string name="setup_auto_refresh">Automatisk uppdatering</string>
     <string name="setup_auto_refresh_description">Av, vid start eller när data är inaktuella</string>
     <string name="setup_default_playlist">Standardspellista</string>
@@ -164,13 +160,6 @@
     <string name="companion_pin_aria">PIN</string>
     <string name="companion_continue">Fortsätt</string>
     <string name="companion_pin_mismatch">PIN-koden stämde inte – försök igen.</string>
-    <string name="companion_tmdb_page_title">Skicka TMDB-nyckel</string>
-    <string name="companion_tmdb_heading">Skicka din TMDB-nyckel</string>
-    <string name="companion_tmdb_description">Logga in på TMDB nedan, kopiera din API-nyckel (v3 auth), klistra in den här och skicka den till tv:n. En personlig nyckel är gratis och har praktiskt taget ingen daglig gräns.</string>
-    <string name="companion_tmdb_get_key">Öppna TMDB:s API-inställningar</string>
-    <string name="companion_tmdb_invalid">Det ser inte ut som en TMDB API-nyckel. Kopiera värdet ”API Key (v3 auth)”.</string>
-    <string name="companion_tmdb_sent_body">Din TMDB-nyckel finns nu på tv:n. Tryck på Spara där för att börja använda den.</string>
-    <string name="companion_tmdb_sent_link">Skicka en annan nyckel</string>
     <string name="companion_service_config_empty">Ange en API-nyckel, en Worker-URL eller båda.</string>
     <string name="companion_service_config_invalid_key">Den API-nyckeln ser inte giltig ut.</string>
     <string name="companion_service_config_invalid_url">Ange en giltig HTTPS Worker-URL.</string>
@@ -190,6 +179,12 @@
     <string name="companion_saved_heading">Skickat till din tv ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> finns nu på skärmen Lägg till källa på tv:n. Kontrollera uppgifterna där och tryck på Starta import med fjärrkontrollen.</string>
     <string name="companion_saved_send_another">Skicka en annan källa</string>
+    <string name="companion_edit_page_title">OwnTV — Redigera källa</string>
+    <string name="companion_edit_heading">Redigera <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="companion_edit_description">Ändra det som behövs och tryck på Skicka till tv:n. Ett tomt fält behåller sitt nuvarande värde. Ändringarna visas på tv:n — tryck på Spara där med fjärrkontrollen.</string>
+    <string name="companion_keep_current">Lämna tomt för att behålla nuvarande värde</string>
+    <string name="companion_saved_edit_body">Ändringarna för <xliff:g id="name">%1$s</xliff:g> finns nu på tv:ns redigeringsskärm. Kontrollera dem där och tryck på Spara med fjärrkontrollen.</string>
+    <string name="companion_saved_edit_again">Ändra något annat</string>
     <string name="companion_saved_backup_body">Din säkerhetskopia finns nu på tv:n. Ta fjärrkontrollen och välj vilka delar som ska återställas.</string>
     <string name="companion_saved_backup_link">Skicka en annan fil</string>
     <string name="companion_saved_image_body">Din bild är nu tv:ns bakgrundsbild.</string>
@@ -229,9 +224,11 @@
     <string name="setup_prefer_hls_live_tv">Föredra HLS för live-tv</string>
     <string name="setup_hide_new_categories">Dölj nya kategorier som standard</string>
     <string name="setup_hide_new_categories_description">För hela profilen: kategorier som visas vid framtida synkroniseringar är dolda från början. Du kan när som helst se dem under Anpassning.</string>
-    <string name="setup_prefer_hls_description">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Catch-up använder alltid MPEG-TS.</string>
-    <string name="setup_prefer_hls_description_supported">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Catch-up använder alltid MPEG-TS. Din leverantör rapporterar HLS-stöd.</string>
-    <string name="setup_prefer_hls_description_unsupported">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Catch-up använder alltid MPEG-TS. Din leverantör rapporterar inte HLS-stöd — du kan fortfarande prova det.</string>
+    <string name="setup_prefer_hls_description">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas.</string>
+    <string name="setup_prefer_hls_description_supported">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Din leverantör rapporterar HLS-stöd.</string>
+    <string name="setup_prefer_hls_description_unsupported">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Din leverantör rapporterar inte HLS-stöd — du kan fortfarande prova det.</string>
+    <string name="setup_prefer_hls_catchup">Föredra HLS för catch-up</string>
+    <string name="setup_prefer_hls_catchup_description">Begär catch-up-program som HLS (.m3u8) i stället för MPEG-TS. Faller tillbaka på MPEG-TS om HLS misslyckas. Bara vissa leverantörer erbjuder catch-up som HLS.</string>
     <string name="setup_hls_test_support">Testa HLS-stöd</string>
     <string name="setup_hls_testing">Testar HLS…</string>
     <string name="setup_hls_test_failed">Testet misslyckades: <xliff:g id="reason">%1$s</xliff:g></string>
@@ -263,10 +260,16 @@
     <string name="setup_key_previous_step">Föregående steg</string>
     <string name="setup_welcome_title">Välkommen till OwnTV</string>
     <string name="setup_welcome_sub">Din egen IPTV-spelare. Välj ett språk för att börja – du kan ändra det senare i Inställningar.</string>
+    <plurals name="setup_languages_all">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> språk</item>
+        <item quantity="other">Alla <xliff:g id="count">%1$d</xliff:g> språk</item>
+    </plurals>
     <string name="setup_display_sub">Hur stort gränssnittet och texten är på den här tv:n. Raden nedan ändras medan du justerar.</string>
+    <string name="setup_display_sub_mobile">Hur stort gränssnittet och texten är på den här telefonen. Raden nedan ändras medan du justerar.</string>
     <string name="setup_line_zoom">Allt på skärmen</string>
     <string name="setup_line_font">Bara texten</string>
     <string name="setup_line_app_icon">Hur OwnTV visas på tv:ns startskärm</string>
+    <string name="setup_line_app_icon_mobile">Hur OwnTV visas på din startskärm</string>
     <string name="setup_restore_card_line">Från en fil, eller via fjärrenhet från en annan enhet</string>
     <string name="setup_device_appear">Enheter med synkläge på visas här</string>
     <string name="setup_device_address_hint">eller skriv den andra enhetens adress</string>

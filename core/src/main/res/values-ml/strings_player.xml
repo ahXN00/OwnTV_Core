@@ -8,6 +8,7 @@
     <string name="player_zoom_original">യഥാർത്ഥ വലുപ്പം (1:1)</string>
     <string name="player_zoom_force_16_9">16:9 നിർബന്ധമാക്കുക</string>
     <string name="player_zoom_force_4_3">4:3 നിർബന്ധമാക്കുക</string>
+    <string name="player_zoom_force_20_9">20:9 നിർബന്ധമാക്കുക</string>
     <string name="player_mini_top_left">മുകളിൽ ഇടത്</string>
     <string name="player_mini_top_center">മുകളിൽ മധ്യത്തിൽ</string>
     <string name="player_mini_top_right">മുകളിൽ വലത്</string>
@@ -22,38 +23,26 @@
     <string name="player_timeshift_resume_title">നിർത്തിയിടത്തുനിന്ന് തുടരണോ?</string>
     <string name="player_timeshift_resume_message">നിങ്ങൾ മാറിയിരുന്നപ്പോൾ ഈ ചാനൽ സംരക്ഷിച്ചു.</string>
     <string name="player_previous_channel">മുൻ ചാനൽ</string>
-    <!-- Translators: The bubble above the live scrub bar while rewinding a channel: the clock time being scrubbed to, then the name of the programme on air then. Placeholders are the time and the programme title. -->
+    <string name="player_tool_sources">ഉറവിടങ്ങൾ</string>
+    <string name="player_sources_none">ഈ ചാനലിന്റെ മറ്റൊരു പതിപ്പും കണ്ടെത്തിയില്ല.</string>
+    <string name="player_next_channel_in_list">അടുത്ത ചാനൽ</string>
+    <string name="player_previous_channel_in_list">ലിസ്റ്റിലെ മുൻ ചാനൽ</string>
     <string name="player_live_scrub_at"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g></string>
-    <!-- Translators: Label under the volume button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_volume">ശബ്ദം</string>
-    <!-- Translators: Label under the brightness button on the phone player's control bar, and the label on the slider a vertical swipe on the left of the picture shows. Keep this very short (14 characters maximum) — it sits inside a small button. -->
     <string name="player_tool_brightness">തെളിച്ചം</string>
-    <!-- Translators: Spoken label for the phone player's skip-backwards button, which jumps back by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_back">പിന്നോട്ട് പോകുക</string>
-    <!-- Translators: Spoken label for the phone player's skip-forwards button, which jumps forward by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_forward">മുന്നോട്ട് പോകുക</string>
-    <!-- Translators: Label under the audio-track button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio">ഓഡിയോ</string>
-    <!-- Translators: Label under the subtitles button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_subtitles">സബ്ടൈറ്റിൽ</string>
-    <!-- Translators: Label under the favourite button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_favorite">പ്രിയപ്പെട്ടത്</string>
-    <!-- Translators: Label under the catch-up button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_catchup">ക്യാച്ച്-അപ്പ്</string>
-    <!-- Translators: Label under the playback-speed button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_speed">വേഗത</string>
-    <!-- Translators: Label under the aspect-ratio/zoom button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_aspect">അനുപാതം</string>
     <string name="player_tool_quality">നിലവാരം</string>
-    <!-- Translators: Label under the mini-player button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_mini">മിനി</string>
-    <!-- Translators: Label under the audio-only button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio_only">ഓഡിയോ മാത്രം</string>
-    <!-- Translators: Label under the playback-engine button on the player control bar, shown when it has focus. The engine name (MPV/EXO) is shown beside it as the value, so this is just the word for the player itself. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_engine">പ്ലെയർ</string>
-    <!-- Translators: Label under the stream-info button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_info">വിവരം</string>
-    <!-- Translators: Label under the report-stream button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_report">റിപ്പോർട്ട്</string>
     <string name="player_channel_not_found">ചാനൽ കണ്ടെത്തിയില്ല</string>
     <string name="player_channel_number_entry">ചാനൽ നമ്പർ</string>
@@ -68,10 +57,16 @@
     <string name="player_adjust">ക്രമീകരിക്കുക</string>
     <string name="player_search_subtitles">OpenSubtitles-ൽ തിരയുക</string>
     <string name="player_select_local_subtitle">ഉപകരണത്തിലെ സബ്‌ടൈറ്റിൽ ഫയൽ തിരഞ്ഞെടുക്കുക</string>
+    <string name="player_subtitle_find_in_folder">ഫോൾഡറിൽ തിരയുക</string>
+    <string name="player_subtitle_folder_title">ഫോൾഡറിലെ സബ്‌ടൈറ്റിലുകൾ</string>
+    <string name="player_subtitle_folder_choose">സബ്‌ടൈറ്റിൽ ഫോൾഡർ തിരഞ്ഞെടുക്കുക</string>
+    <string name="player_subtitle_folder_change">ഫോൾഡർ മാറ്റുക</string>
+    <string name="player_subtitle_folder_empty">ഈ ഫോൾഡറിൽ സബ്‌ടൈറ്റിൽ ഫയലുകളൊന്നുമില്ല</string>
+    <string name="player_subtitle_folder_auto">പൊരുത്തപ്പെടുന്ന സബ്‌ടൈറ്റിൽ സ്വയമേവ ലോഡ് ചെയ്യുക</string>
+    <string name="player_subtitle_folder_auto_description">സ്വന്തമായി സബ്‌ടൈറ്റിൽ ഇല്ലാത്ത സിനിമയ്‌ക്കോ എപ്പിസോഡിനോ അതിന്റെ പേരുമായി പൊരുത്തപ്പെടുന്ന ഇവിടത്തെ ഏക ഫയൽ ലഭിക്കും. ഒന്നിലധികം ഫയലുകൾ പൊരുത്തപ്പെട്ടാൽ ഒന്നും ലോഡ് ചെയ്യില്ല.</string>
     <string name="player_no_tracks">ട്രാക്കുകളൊന്നും ലഭ്യമല്ല.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · ചിത്രം</string>
     <string name="player_av_sync">A/V സമന്വയിപ്പിക്കൽ</string>
-    <!-- Translators: Player audio menu action that stores the current A/V-sync offset for this item. -->
     <string name="player_av_sync_remember">ഈ കാലതാമസം ഓർത്തുവയ്ക്കുക</string>
     <string name="player_no_offset">സമയ വ്യത്യാസമില്ല</string>
     <string name="player_subtitles_later">സബ്‌ടൈറ്റിലുകൾ വൈകി കാണിക്കുന്നു</string>
@@ -101,6 +96,7 @@
     <string name="player_time_remaining">−<xliff:g id="time">%1$s</xliff:g></string>
     <string name="player_switch_exo">ExoPlayer-ലേക്ക് മാറി</string>
     <string name="player_switch_mpv">MPV-ലേക്ക് മാറി</string>
+    <string name="player_smoothness_hint">ഈ ചാനലിൽ ഫ്രെയിമുകൾ നഷ്ടപ്പെടുന്നു. പ്ലെയർ MPV-ലേക്ക് മാറ്റിയാൽ ഇത് കൂടുതൽ സുഗമമായി പ്ലേ ചെയ്തേക്കാം.</string>
     <string name="player_error_image_subtitle_audio">ഈ വീഡിയോയുടെ ഓഡിയോ ഫോർമാറ്റിൽ ചിത്രാധിഷ്ഠിത സബ്‌ടൈറ്റിലുകൾ ലഭ്യമല്ല.</string>
     <string name="player_error_both_engines_exo_first">രണ്ട് വീഡിയോ എഞ്ചിനുകളിലും പ്ലേബാക്ക് പരാജയപ്പെട്ടു (ആദ്യം ExoPlayer, തുടർന്ന് mpv). ഫയൽ കേടായിരിക്കാം അല്ലെങ്കിൽ ഈ ടിവിക്ക് പ്ലേ ചെയ്യാനാകാത്ത ഫോർമാറ്റിലായിരിക്കാം.</string>
     <string name="player_error_both_engines_mpv_first">രണ്ട് വീഡിയോ എഞ്ചിനുകളിലും പ്ലേബാക്ക് പരാജയപ്പെട്ടു (mpv, ExoPlayer). ഫയൽ കേടായിരിക്കാം അല്ലെങ്കിൽ ഈ ടിവിക്ക് പ്ലേ ചെയ്യാനാകാത്ത ഫോർമാറ്റിലായിരിക്കാം. (<xliff:g id="error">%1$s</xliff:g>)</string>
@@ -113,8 +109,6 @@
     <string name="player_error_image_format">ഈ ഫയലിന്റെ ഫോർമാറ്റിൽ ചിത്രാധിഷ്ഠിത സബ്‌ടൈറ്റിലുകൾ ലഭ്യമല്ല.</string>
     <string name="player_error_image_show">ഈ ഫയലിന്റെ ചിത്രാധിഷ്ഠിത സബ്‌ടൈറ്റിലുകൾ കാണിക്കാനായില്ല.</string>
     <string name="player_external_could_not_open">ഈ സ്ട്രീം തുറക്കാനായില്ല.</string>
-    <string name="player_external_play_with">ഇത് ഉപയോഗിച്ച് പ്ലേ ചെയ്യുക</string>
-    <string name="player_external_play_with_item">“<xliff:g id="channel">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g>” ഇത് ഉപയോഗിച്ച് പ്ലേ ചെയ്യുക…</string>
     <string name="player_external_not_found">ബാഹ്യ പ്ലെയറൊന്നും കണ്ടെത്തിയില്ല — VLC അല്ലെങ്കിൽ MX പ്ലെയർ ഇൻസ്റ്റാൾ ചെയ്യുക.</string>
     <string name="player_error_audio_no_video">ഓഡിയോ പ്ലേ ചെയ്യുന്നുണ്ട്, പക്ഷേ ഈ ഉപകരണത്തിൽ വീഡിയോ ദൃശ്യമാക്കാനായില്ല.</string>
     <string name="player_error_file_corrupt">ഈ വീഡിയോയുടെ ഫയൽ തെറ്റായ ഘടനയിലുള്ളതോ കേടായതോ ആയതിനാൽ പ്ലേ ചെയ്യാനാകില്ല.</string>
@@ -122,8 +116,10 @@
     <string name="player_error_decoder_busy">ഈ ടിവിയുടെ വീഡിയോ ഡീകോഡർ തിരക്കിലാണ്. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="player_error_no_internet">ഇന്റർനെറ്റ് കണക്ഷനില്ല. നെറ്റ്‌വർക്ക് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="player_error_stream_unavailable">ഈ സ്ട്രീം പ്ലേ ചെയ്യാനായില്ല. ഉറവിടം ഓഫ്‌ലൈൻ ആയിരിക്കാം അല്ലെങ്കിൽ പിന്തുണയ്ക്കാത്ത ഫോർമാറ്റ് ഉപയോഗിക്കുന്നുണ്ടാകാം. <xliff:g id="hint">%1$s</xliff:g></string>
+    <string name="player_error_account_in_use">ഈ അക്കൗണ്ട് ഇതിനകം മറ്റൊരു ഉപകരണത്തിലോ ആപ്പിലോ പ്ലേ ചെയ്യുന്നുണ്ട്. അവിടെ നിർത്തിയ ശേഷം വീണ്ടും ശ്രമിക്കുക അമർത്തുക.</string>
     <string name="player_error_mpv_open_decode">ഈ ഫയൽ തുറക്കാനോ ഡീകോഡ് ചെയ്യാനോ mpv-ന് കഴിഞ്ഞില്ല.</string>
     <string name="player_error_mpv_stream_never_started">നിരവധി തവണ വീണ്ടും ശ്രമിച്ചിട്ടും mpv-ൽ സ്ട്രീം ആരംഭിച്ചില്ല.</string>
+    <string name="player_error_fairplay">ഈ സ്ട്രീം Apple FairPlay ഉപയോഗിച്ച് സംരക്ഷിച്ചതാണ്, Android ഉപകരണങ്ങളിൽ ഇത് പ്ലേ ചെയ്യാനാകില്ല. ഈ പ്ലേലിസ്റ്റ് Apple ഉപകരണങ്ങൾക്കായി തയ്യാറാക്കിയതാണ്.</string>
     <string name="player_error_surround">ഈ ഓഡിയോ ഔട്ട്‌പുട്ടിൽ സറൗണ്ട് ലഭ്യമല്ല — സ്റ്റീരിയോയിലേക്ക് മാറി.</string>
     <string name="player_error_hardware_fallback">ഈ സ്ട്രീമിന്റെ ഫോർമാറ്റ് ഈ ടിവിയിൽ ഹാർഡ്‌വെയർ ഉപയോഗിച്ച് ഡീകോഡ് ചെയ്യാനായില്ല, അതിനാൽ സോഫ്റ്റ്‌വെയർ ഡീകോഡിംഗിലേക്ക് മാറി — ടിവിയിൽ അമിതഭാരം സൃഷ്ടിക്കാതെ <xliff:g id="resolution">%1$s</xliff:g> നിലനിർത്താൻ അതിന് കഴിയില്ല. മറ്റ് 4K ഉള്ളടക്കങ്ങൾ ഈ ടിവിയിൽ ഇപ്പോഴും ശരിയായി പ്ലേ ചെയ്തേക്കാം; ഈ പ്രത്യേക സ്ട്രീമിന്റെ ഫോർമാറ്റാണ് പ്രശ്നം.</string>
     <string name="player_error_hardware_disabled">ഹാർഡ്‌വെയർ ഡീകോഡിംഗ് ഓഫാണ് — <xliff:g id="resolution">%1$s</xliff:g> വീഡിയോ കൈകാര്യം ചെയ്യാൻ സോഫ്റ്റ്‌വെയർ ഡീകോഡിംഗിന് കഴിയില്ല. ക്രമീകരണങ്ങൾ → വീഡിയോ പ്ലെയർ എന്നതിൽ ഇത് പ്രവർത്തനക്ഷമമാക്കുക.</string>
@@ -172,9 +168,7 @@
     <string name="player_stream_khz"><xliff:g id="value">%1$s</xliff:g> kHz</string>
     <string name="player_stream_kbps"><xliff:g id="value">%1$s</xliff:g> kbps</string>
     <string name="player_stream_seconds"><xliff:g id="value">%1$s</xliff:g> s ബഫർ ചെയ്തു</string>
-    <!-- Translators: Heading of the plate shown over the black video area when the item being played has no video track at all (a radio channel, a music-only file). This is NOT an error - playback is working. -->
     <string name="player_audio_only_title">ഓഡിയോ മാത്രം</string>
-    <!-- Translators: Body of the "Audio only" plate. Reassures the user that nothing is broken: the item simply contains no picture. -->
     <string name="player_audio_only_body">ഇതിൽ ശബ്ദം മാത്രമേയുള്ളൂ, ദൃശ്യമില്ല. തകരാറൊന്നുമില്ല — ഇത് സാധാരണ പോലെ പ്ലേ ചെയ്യുന്നു.</string>
     <string name="player_audio_mono">മോണോ</string>
     <string name="player_audio_stereo">സ്റ്റീരിയോ</string>
@@ -254,7 +248,6 @@
     <string name="player_subtitles_enter_credentials">നിങ്ങളുടെ OpenSubtitles ഉപയോക്തൃനാമവും പാസ്‌വേഡും നൽകുക.</string>
     <string name="player_subtitles_invalid_credentials">ആ അക്കൗണ്ട് വിവരങ്ങൾ ഉപയോഗിച്ച് OpenSubtitles-ലേക്ക് സൈൻ ഇൻ ചെയ്യാനായില്ല.</string>
     <string name="player_subtitles_sign_in_network_error">OpenSubtitles-നെ ബന്ധപ്പെടാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
-    <!-- Translators: Error when OpenSubtitles answers the sign-in with an HTTP error code (e.g. 403, 429, 500). The placeholder is that code. -->
     <string name="player_subtitles_sign_in_server_error">OpenSubtitles അഭ്യർത്ഥന നിരസിച്ചു (പിശക് <xliff:g id="code">%1$d</xliff:g>). നിങ്ങളുടെ ഇന്റർനെറ്റ് കണക്ഷൻ പ്രവർത്തിക്കുന്നുണ്ട് — പിന്നീട് വീണ്ടും ശ്രമിക്കുക, പ്രശ്നം അറിയിക്കുമ്പോൾ ഈ നമ്പർ ചേർക്കുക.</string>
     <string name="player_subtitles_refresh_network_error">OpenSubtitles പുതുക്കാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.</string>
     <string name="player_subtitles_no_matches_all_languages">പൊരുത്തപ്പെടുന്ന സബ്ടൈറ്റിലുകൾ ഒന്നും കണ്ടെത്തിയില്ല. തിരയൽ ശീർഷകം എഡിറ്റ് ചെയ്ത് ശ്രമിക്കുക.</string>
@@ -286,12 +279,13 @@
     <string name="player_subtitles_search_language_description">ഈ ഭാഷയിലെ സബ്ടൈറ്റിലുകൾ മാത്രമേ തിരയൽ ഫലങ്ങളിൽ ദൃശ്യമാകൂ. ഒരു തിരയലിനായി എല്ലാം കാണാൻ ഫലങ്ങളിൽ “എല്ലാ ഭാഷകളും” അമർത്താം.</string>
     <string name="player_subtitles_language_not_set">സജ്ജീകരിച്ചിട്ടില്ല</string>
     <string name="player_frame_rate_prompt_title">ഈ ചാനലിന് ജട്ടർ ഉണ്ടാകാം</string>
-    <string name="player_frame_rate_prompt_description">ഇത് <xliff:g id="fps">%1$d</xliff:g> fps-ൽ പ്ലേ ചെയ്യുമ്പോൾ നിങ്ങളുടെ ടിവി <xliff:g id="current_hz">%2$d</xliff:g> Hz-ൽ പ്രവർത്തിക്കുന്നു, അതിനാൽ ആ ഫ്രെയിമുകൾ ഒരേപോലെ കാണിക്കാൻ കഴിയില്ല — ചലനം ചെറുതായി ജെർക്കി ആയിരിക്കും.\n\nഓട്ടോ ഫ്രെയിം റേറ്റ് നിങ്ങൾ കാണുമ്പോൾ ടിവിയെ <xliff:g id="target_hz">%3$d</xliff:g> Hz-ലേക്ക് മാറ്റുകയും പിന്നീട് തിരികെ മാറ്റുകയും ചെയ്യും. ചില ടിവികൾ റേറ്റ് മാറുമ്പോൾ ഒരു നിമിഷം ബ്ലാങ്ക് ആകും; ക്രമീകരണങ്ങൾ → വീഡിയോ പ്ലെയറിൽ ചെന്ന് നിങ്ങൾക്ക് അത് വീണ്ടും ഓഫ് ചെയ്യാം.</string>
+    <string name="player_frame_rate_prompt_description">ഇത് <xliff:g id="fps">%1$d</xliff:g> fps-ൽ പ്ലേ ചെയ്യുമ്പോൾ നിങ്ങളുടെ ടിവി <xliff:g id="current_hz">%2$d</xliff:g> Hz-ൽ പ്രവർത്തിക്കുന്നു, അതിനാൽ ആ ഫ്രെയിമുകൾ ഒരേപോലെ കാണിക്കാൻ കഴിയില്ല — ചലനം ചെറുതായി ജെർക്കി ആയിരിക്കും.\n\nഓട്ടോ ഫ്രെയിം റേറ്റ് നിങ്ങൾ കാണുമ്പോൾ ടിവിയെ <xliff:g id="target_hz">%3$d</xliff:g> Hz-ലേക്ക് മാറ്റുകയും പിന്നീട് തിരികെ മാറ്റുകയും ചെയ്യും. ചില ടിവികൾ റേറ്റ് മാറുമ്പോൾ ഒരു നിമിഷം ബ്ലാങ്ക് ആകും; ക്രമീകരണങ്ങൾ → ചിത്രം → ഫ്രെയിം റേറ്റിൽ ചെന്ന് നിങ്ങൾക്ക് അത് വീണ്ടും ഓഫ് ചെയ്യാം.</string>
     <string name="player_frame_rate_turn_on">ഓണാക്കുക</string>
     <string name="player_reason_live_fallback">ലൈവ് പ്ലേബാക്ക് ഒരു ഫോൾബാക്കിലേക്ക് മാറി</string>
     <string name="player_reason_live_no_fallback">ലൈവ് പ്ലേബാക്ക് പരാജയപ്പെട്ടു — ഫോൾബാക്ക് ശേഷിക്കുന്നില്ല</string>
     <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> <xliff:g id="seconds">%3$d</xliff:g> സെക്കൻഡിനുശേഷം വീണ്ടും ശ്രമിക്കുന്നു.</string>
     <string name="player_provider_busy">ദാതാവ് തിരക്കിലാണ്.</string>
+    <string name="player_reconnecting">സ്ട്രീം തടസ്സപ്പെട്ടു. വീണ്ടും കണക്റ്റ് ചെയ്യുന്നു…</string>
     <string name="player_error_data_saver">ഡാറ്റ ലാഭം ഓണാണ്, അതിനാൽ മൊബൈൽ ഡാറ്റയിൽ സ്ട്രീമിംഗ് ഓഫാണ്. Wi-Fi-യിൽ ബന്ധിപ്പിക്കുക, അല്ലെങ്കിൽ ക്രമീകരണങ്ങളിൽ ഡാറ്റ ലാഭം ഓഫാക്കുക.</string>
     <string name="player_sleep_timer">സ്ലീപ്പ് ടൈമർ</string>
     <string name="player_sleep_timer_end_of_programme">പരിപാടിയുടെ അവസാനം</string>
@@ -332,4 +326,17 @@
     <string name="player_trailer_blocked_title">ഈ ട്രെയിലർ OwnTV-യിൽ പ്ലേ ചെയ്യാനാകില്ല</string>
     <string name="player_trailer_blocked_body">ഉടമ YouTube-ൽ മാത്രം പ്ലേ ചെയ്യാൻ അനുവദിക്കുന്നു.</string>
     <string name="player_trailer_open_youtube">YouTube-ൽ തുറക്കുക</string>
+    <string name="player_lock_screen">സ്ക്രീൻ ലോക്ക് ചെയ്യുക</string>
+    <string name="player_hold_to_unlock">അൺലോക്ക് ചെയ്യാൻ അമർത്തിപ്പിടിക്കുക</string>
+    <string name="player_skip_intro">ഇൻട്രോ ഒഴിവാക്കുക</string>
+    <string name="player_skip_recap">റീക്യാപ്പ് ഒഴിവാക്കുക</string>
+    <string name="player_skip_credits">ക്രെഡിറ്റുകൾ ഒഴിവാക്കുക</string>
+    <string name="player_skip_preview">പ്രിവ്യൂ ഒഴിവാക്കുക</string>
+    <string name="player_skipped_intro">ഇൻട്രോ ഒഴിവാക്കി</string>
+    <string name="player_skipped_recap">റീക്യാപ്പ് ഒഴിവാക്കി</string>
+    <string name="player_skipped_credits">ക്രെഡിറ്റുകൾ ഒഴിവാക്കി</string>
+    <string name="player_skipped_preview">പ്രിവ്യൂ ഒഴിവാക്കി</string>
+    <string name="player_watch_credits">ക്രെഡിറ്റുകൾ കാണുക</string>
+    <string name="player_keep_credits">ക്രെഡിറ്റുകൾ കാണാൻ ഏതെങ്കിലും ബട്ടൺ അമർത്തുക</string>
+    <string name="player_keep_credits_mobile">ക്രെഡിറ്റുകൾ കാണാൻ ടാപ്പ് ചെയ്യുക</string>
 </resources>

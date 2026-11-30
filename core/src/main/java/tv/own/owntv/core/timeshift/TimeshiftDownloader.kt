@@ -8,6 +8,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.job
 import kotlinx.coroutines.withContext
 import okhttp3.Call
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
@@ -17,7 +18,7 @@ import tv.own.owntv.core.recording.HlsMediaPlaylist
 import java.io.InputStream
 
 /**
- * The one connection of a timeshift buffer (N4, decision 25): the channel is downloaded here, once, and
+ * The one connection of a timeshift buffer: the channel is downloaded here, once, and
  * every player watches the saved copy. It keeps downloading while the player is paused — that is the
  * whole point — and it is the only thing that talks to the provider while timeshift is on.
  *
@@ -86,9 +87,11 @@ class TimeshiftDownloader(
 
     private suspend fun loop(): Result {
         var failures = 0
+        var sessionWaits = 0
         while (true) {
             currentCoroutineContext().ensureActive()
             val attemptStart = clock()
+            var offline = false
             val why = try {
                 attempt()
                 "the stream ended"
@@ -100,13 +103,27 @@ class TimeshiftDownloader(
             } catch (e: Failure) {
                 e.why
             } catch (e: Exception) {
+                offline = TimeshiftRules.isOffline(e)
                 e.message ?: e.javaClass.simpleName
             }
             // A parked buffer's call is cancelled under it: that is the end asked for, not a failure.
             currentCoroutineContext().ensureActive()
             if (!started) {
+                if (TimeshiftRules.isSessionLimit(why) && sessionWaits < TimeshiftRules.SESSION_LIMIT_RETRIES) {
+                    val wait = TimeshiftRules.reconnectDelayMs(++sessionWaits)
+                    log("timeshift: session still in use ($why) — trying again in ${wait}ms")
+                    delay(wait)
+                    continue
+                }
                 log("timeshift: first connection failed — $why")
                 return Result.Refused(why)
+            }
+            if (offline) {
+                session.endPiece(durationMs = null)
+                session.markGap()
+                log("timeshift: no network ($why) — waiting")
+                delay(TimeshiftRules.reconnectDelayMs(TimeshiftRules.MAX_RECONNECTS))
+                continue
             }
             // Earned back by a long run of good downloading, as the live engines' reconnect budget is.
             if (clock() - attemptStart >= TimeshiftRules.HEALTHY_MS) failures = 0
@@ -156,9 +173,11 @@ class TimeshiftDownloader(
 
     private suspend fun transportStream(input: InputStream) {
         session.setContainer(TimeshiftSession.Container.TS)
-        val cutter = TsCutter(wallClock = clock)
+        val resumeAfter = session.savedPcrMs
+        val cutter = TsCutter(wallClock = clock, resumeAfterPcrMs = resumeAfter)
         val sink = PieceSink()
         val buffer = ByteArray(READ_BYTES)
+        var joinLogged = false
         input.use {
             while (true) {
                 currentCoroutineContext().ensureActive()
@@ -167,7 +186,12 @@ class TimeshiftDownloader(
                 cutter.feed(buffer, 0, n, sink)
                 if (!cutter.synced && cutter.discardedBytes > NOT_TS_BYTES) throw NotSupported("not an MPEG-TS stream")
                 if (sink.open) {
+                    if (!joinLogged) {
+                        joinLogged = true
+                        log("timeshift: joined at stream clock ${cutter.firstPcrMs}ms, saved up to ${resumeAfter ?: -1}ms, skipped ${cutter.packetsSkipped} packets")
+                    }
                     session.flush()
+                    cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
                     started = true
                 }
             }
@@ -185,7 +209,7 @@ class TimeshiftDownloader(
             playlistUrl = absolute(url, variant.uri) ?: throw NotSupported("unreadable HLS variant address")
             text = fetchText(playlistUrl)
         }
-        val cutter = TsCutter(wallClock = clock)
+        val cutter = TsCutter(wallClock = clock, resumeAfterPcrMs = session.savedPcrMs)
         val sink = PieceSink()
         var lastSequence = -1L
         var mapKey: String? = null
@@ -215,7 +239,10 @@ class TimeshiftDownloader(
                 else playlist.segments.filter { it.sequence > lastSequence }
             for (segment in due) {
                 currentCoroutineContext().ensureActive()
-                val segmentUrl = absolute(playlistUrl, segment.uri) ?: continue
+                val segmentUrl = absolute(playlistUrl, segment.uri) ?: run {
+                    log("timeshift: segment ${segment.sequence} has an unreadable address — skipped")
+                    continue
+                }
                 val ok = if (map != null) {
                     fmp4Piece(segmentUrl, (segment.durationSecs * 1000).toLong())
                 } else {
@@ -243,6 +270,7 @@ class TimeshiftDownloader(
                     cutter.feed(buffer, 0, n, sink)
                     if (sink.open) {
                         session.flush()
+                        cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
                         started = true
                     }
                 }
@@ -302,7 +330,10 @@ class TimeshiftDownloader(
             if (plan.unschedulable) throw NotSupported("unschedulable DASH manifest")
             for (segment in plan.segments) {
                 currentCoroutineContext().ensureActive()
-                val segmentUrl = absolute(url, segment.url) ?: continue
+                val segmentUrl = absolute(url, segment.url) ?: run {
+                    log("timeshift: DASH segment ${segment.number} has an unreadable address — skipped")
+                    continue
+                }
                 if (!fmp4Piece(segmentUrl, segment.durationMs)) log("timeshift: DASH segment ${segment.number} refused")
             }
             lastNumber = plan.lastNumber
@@ -330,8 +361,7 @@ class TimeshiftDownloader(
         response.body.bytes()
     }
 
-    private fun absolute(base: String, uri: String): String? =
-        runCatching { java.net.URI(base).resolve(uri).toString() }.getOrNull()
+    private fun absolute(base: String, uri: String): String? = resolveSegmentUrl(base, uri)
 
     private companion object {
         const val PEEK_BYTES = 1024L
@@ -342,3 +372,12 @@ class TimeshiftDownloader(
         const val START_SEGMENTS = 3
     }
 }
+
+/**
+ * [uri] resolved against [base]. OkHttp's resolver first: signed CDN tokens carry characters such as
+ * `|`, `^` and spaces that `java.net.URI` refuses outright, which silently dropped every segment of
+ * such a stream. `URI` stays as the fallback for a base OkHttp cannot parse.
+ */
+internal fun resolveSegmentUrl(base: String, uri: String): String? =
+    base.toHttpUrlOrNull()?.resolve(uri)?.toString()
+        ?: runCatching { java.net.URI(base).resolve(uri).toString() }.getOrNull()

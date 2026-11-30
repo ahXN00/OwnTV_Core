@@ -13,6 +13,7 @@
     <string name="common_ok">Tamam</string>
     <string name="common_on">Açık</string>
     <string name="common_off">Kapalı</string>
+    <string name="common_share">Paylaş</string>
     <string name="common_never">Asla</string>
     <string name="common_exit">Çıkış</string>
     <string name="common_resume">Devam et</string>
@@ -23,9 +24,6 @@
     <string name="common_title">Başlık</string>
     <string name="common_search_hint">Ara…</string>
     <string name="common_search">Arama</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">Arama</string>
     <string name="common_nav_home">Ana Ekran</string>
     <string name="common_nav_live_tv">Canlı TV</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">Diziler</string>
     <string name="common_nav_downloads">İndirilenler</string>
     <string name="common_nav_guide">TV Rehberi</string>
+    <string name="common_nav_guide_short">Rehber</string>
     <string name="common_nav_library">Kütüphane</string>
     <string name="common_nav_more">Daha fazla</string>
     <string name="common_cast">Yayınla</string>
     <string name="common_nav_settings">Ayarlar</string>
     <string name="shell_no_source">Kaynak yok</string>
     <string name="shell_now_playing">Şimdi oynatılıyor</string>
-    <string name="common_something_went_wrong">Bir sorun oluştu</string>
-    <string name="common_move_instructions">Taşımak için ▲/▼ · Kaydetmek için OK · İptal etmek için Geri</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -85,6 +82,8 @@
     <string name="sync_status_cancelled">Eşitleme iptal edildi · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download"><xliff:g id="title">%1$s</xliff:g> indiriliyor</string>
     <string name="sync_status_download_with_progress"><xliff:g id="title">%1$s</xliff:g> indiriliyor · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">Kilitli bir kategoriden indiriliyor</string>
+    <string name="sync_status_download_locked_with_progress">Kilitli bir kategoriden indiriliyor · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">Canlı TV</string>
     <string name="sync_phase_movies">Filmler</string>
     <string name="sync_phase_series">Diziler</string>
@@ -124,6 +123,7 @@
     <string name="sync_error_secure">Güvenli bağlantı kurulamadı — sunucunun sertifikası geçersiz olabilir.</string>
     <string name="sync_error_malformed_guide">Sunucudan gelen rehber verileri hatalı biçimlendirilmiş. Verilerin bir kısmı yine de yüklenmiş olabilir — lütfen tekrar deneyin veya EPG URL\'sini kontrol edin.</string>
     <string name="sync_error_guide_empty">Bu rehber şu anda boş. Sağlayıcı henüz yayınlamamış olabilir — lütfen daha sonra tekrar deneyin.</string>
+    <string name="sync_error_guide_no_matching_channels">Bu rehberdeki kanalların hiçbiri henüz oynatma listenizdeki kanallarla eşleşmiyor. TV Rehberi\'ni açın ve adlarına göre eşleştirmek için EPG\'yi otomatik eşleştir seçeneğini kullanın.</string>
     <string name="common_minutes">Dakika</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -179,4 +179,8 @@
     <string name="shell_now_playing_audio">Ses</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">Kapat</string>
+    <string name="database_migration_title">Veritabanı taşınıyor</string>
+    <string name="database_migration_body">Bu sürüm kanallarınızı, filmlerinizi ve dizilerinizi yeni bir veritabanı biçiminde saklar. Bu yalnızca bir kez olur ve büyük oynatma listelerinde 2 dakikaya kadar sürebilir.</string>
+    <string name="database_migration_keep">Oynatma listeleriniz, favorileriniz ve geçmişiniz korunur. Hiçbir şey yeniden indirilmez. Lütfen televizyonu kapatmayın ve uygulamayı kapatmayın.</string>
+    <string name="database_migration_keep_mobile">Oynatma listeleriniz, favorileriniz ve geçmişiniz korunur. Hiçbir şey yeniden indirilmez. Lütfen uygulamayı açık tutun.</string>
 </resources>

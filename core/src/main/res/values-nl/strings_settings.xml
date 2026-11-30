@@ -18,9 +18,7 @@
     <string name="settings_movies_keep_watching_description">Toon kaarten om films te hervatten in de prominente rij.</string>
     <string name="settings_series_keep_watching">Series in Verder kijken</string>
     <string name="settings_series_keep_watching_description">Toon kaarten om afleveringen te hervatten in de prominente rij.</string>
-    <!-- Translators: Toggle label for playing the highlighted Home item's video in the hero row. -->
     <string name="settings_hero_preview">Video afspelen in de prominente rij</string>
-    <!-- Translators: Description of the hero-row video preview toggle. -->
     <string name="settings_hero_preview_description">De videovoorbeeldweergave van het gemarkeerde item start na een moment. Schakel uit om stroom en geheugen te sparen tijdens het bladeren op het startscherm.</string>
     <string name="settings_android_tv_home">Startscherm van Android TV</string>
     <string name="settings_android_tv_home_description">Toon Verder kijken en recente live-zenders op het startscherm van de tv.</string>
@@ -30,11 +28,8 @@
     <string name="settings_done_check">Gereed ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">Verborgen</string>
-    <string name="settings_nav_dynamic_description">Dynamisch — pictogrammen passen zich aan de inhoud van je actieve afspeellijst aan. Startscherm en Instellingen worden altijd getoond.</string>
-    <string name="settings_nav_static_description">Statisch — kies hieronder handmatig welke pictogrammen verschijnen.</string>
     <string name="settings_static">Statisch</string>
     <string name="settings_dynamic">Dynamisch</string>
-    <string name="settings_http_proxy">HTTP-proxy</string>
     <string name="settings_use_proxy">Proxy gebruiken</string>
     <string name="settings_proxy_description">Stuur al het verkeer en afspelen van OwnTV via een HTTP-proxy.</string>
     <string name="settings_host">Host</string>
@@ -75,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">Lang indrukken</string>
     <string name="settings_remote_shortcuts_unknown_button">Afstandsbedieningsknop %1$d</string>
     <string name="settings_remote_shortcuts_help">• Standaard bladeren CH+/CH− en terug/vooruit door lijsten; vasthouden springt naar het eerste of laatste item.\n• Kort en lang indrukken kunnen apart worden toegewezen.\n• Naar het laatste item springen blijft uit in zeer grote lijsten ‘Alles’.\n• Terug lang indrukken focust altijd op Wordt nu afgespeeld en kan niet worden gewijzigd.\n• Vaak toewijsbaar zijn rood/groen/geel/blauw, cijfers, CH+/CH− en terug-/vooruitspoelen.\n• Terug, D-pad, OK, volume, Home en aan/uit blijven beveiligd.\n• Cijfersnelkoppelingen werken tijdens bladeren; op volledig scherm heeft kanaalinvoer voorrang.</string>
+    <string name="settings_player_buttons">Spelerknoppen</string>
+    <string name="settings_player_hold_ok">OK ingedrukt houden in de speler</string>
+    <string name="settings_player_hold_ok_description">Wat OK ingedrukt houden opent terwijl de bediening verborgen is</string>
+    <string name="settings_help_player_hold_ok">Houd OK ingedrukt in de livespeler op volledig scherm, met de bediening verborgen, om de zenderlijst, de gids of de programma-info te openen. Uit laat OK zoals het altijd was. Zolang dit aan staat, werkt een korte OK bij het loslaten. Films en afleveringen houden de gewone OK.</string>
+    <string name="settings_player_short_ok">OK als de bediening verborgen is</string>
+    <string name="settings_player_short_ok_description">Wat een korte druk op OK doet in de speler op volledig scherm</string>
+    <string name="settings_help_player_short_ok">Een korte druk op OK in de speler op volledig scherm toont de bediening. Kies Zenderlijst of Gids om dat bij livezenders te openen; elke andere knop die de speler niet gebruikt, toont nog steeds de bediening. Films en afleveringen tonen altijd de bediening.</string>
+    <string name="settings_player_swap_channel_keys">Zender omhoog/omlaag omwisselen</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ en Omhoog gaan naar de vorige zender</string>
+    <string name="settings_help_player_swap_channel_keys">Normaal gaan CH+ en Omhoog naar de volgende zender en CH− en Omlaag naar de vorige. Zet dit aan om ze tijdens het kijken om te wisselen, op volledig scherm en in de minispeler. Bladerlijsten veranderen niet.</string>
+    <string name="settings_player_number_keys_tune">Cijfertoetsen kiezen zenders</string>
+    <string name="settings_player_number_keys_tune_description">Een zendernummer typen in de livespeler</string>
+    <string name="settings_help_player_number_keys_tune">Typ een zendernummer op de afstandsbediening in de livespeler op volledig scherm om naar die zender te gaan. Zet dit uit om de cijfertoetsen vrij te houden voor je snelkoppelingen. Een nummer typen vraagt ook dat Zendernummers aan staat in de instellingen voor live-tv.</string>
+    <string name="settings_player_dpad_up_down">D-pad omhoog/omlaag</string>
+    <string name="settings_player_dpad_up_down_description">Wat Omhoog en Omlaag doen in de livespeler</string>
+    <string name="settings_help_player_dpad_up_down">In de livespeler op volledig scherm wisselen Omhoog en Omlaag van zender. Kies Bediening en recent bekeken om met Omlaag de bediening te tonen en met Omhoog je recent bekeken zenders te openen, of Uit zodat beide knoppen niets doen. CH+ en CH− wisselen altijd van zender.</string>
+    <string name="settings_player_dpad_zap">Zender wisselen</string>
+    <string name="settings_player_dpad_controls_history">Bediening en recent bekeken</string>
+    <string name="settings_player_ok_channel_list">Zenderlijst</string>
+    <string name="settings_player_ok_guide">Gids</string>
+    <string name="settings_player_ok_programme_info">Programma-info</string>
+    <string name="settings_player_ok_show_controls">Bediening tonen</string>
     <string name="settings_remote_button_channel_up">Kanaal +</string>
     <string name="settings_remote_button_channel_down">Kanaal −</string>
     <string name="settings_remote_button_rewind">Terugspoelen</string>
@@ -96,14 +113,14 @@
     <string name="settings_remote_action_page_last">Pagina naar laatste items</string>
     <string name="settings_remote_action_jump_first">Naar eerste item</string>
     <string name="settings_remote_action_jump_last">Naar laatste item</string>
+    <string name="settings_remote_action_toggle_favorite">Favoriet toevoegen of verwijderen</string>
+    <string name="settings_remote_action_record_or_download">Opnemen of downloaden</string>
     <string name="settings_large_skips_warning">Bij grote sprongen schiet je voorbij het einde van korte lijsten en kan de navigatie op minder krachtige tv\'s schokkerig aanvoelen.</string>
     <string name="settings_weather">Weer</string>
     <string name="settings_show_weather">Weer tonen</string>
     <string name="settings_show_weather_description">Toon het huidige weer in de bovenbalk.</string>
     <string name="settings_custom_location">Aangepaste locatie</string>
     <string name="settings_custom_location_description">Overschrijf de plaats die voor het weer wordt gebruikt. Laat dit leeg voor automatische detectie, of voer een plaats (bijv. Londen) of ‘lat,lon’ (bijv. 51.5,-0.12) in. Dit is handig bij een VPN, waarbij automatische detectie de plaats van de server oplevert.</string>
-    <string name="settings_use_device_location">Locatie van dit apparaat gebruiken</string>
-    <string name="settings_use_device_location_description">Het weer volgt waar de telefoon is. Zet dit uit om zelf een stad in te voeren.</string>
     <string name="settings_temperature_unit">Temperatuureenheid</string>
     <string name="settings_temperature_description">Toon de temperatuur in Celsius of Fahrenheit.</string>
     <string name="settings_auto">Automatisch</string>
@@ -123,6 +140,7 @@
     <string name="settings_allowance_minute">Minuut</string>
     <string name="settings_allowance_hour">Uur</string>
     <string name="settings_allowance_day">Dag</string>
+    <string name="settings_allowance_unlimited">Geen daglimiet</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> over</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> over</item>
@@ -165,10 +183,9 @@
     <string name="settings_quick_live_preview">Livevoorvertoning</string>
     <string name="settings_quick_preview_sound">Geluid bij voorvertoning</string>
     <string name="settings_quick_channel_numbers">Zendernummers</string>
-    <string name="settings_quick_hdr">HDR (alleen mpv)</string>
+    <string name="settings_quick_prefer_sdr">SDR voorkeur</string>
     <string name="settings_quick_autoplay">Automatisch afspelen</string>
     <string name="settings_quick_check_update">Controleren op update</string>
-    <string name="settings_search_hint">Instellingen doorzoeken…</string>
     <string name="settings_language">Taal</string>
     <string name="settings_language_description">Weergavetaal van de app</string>
     <string name="settings_language_system_default">Systeemstandaard</string>
@@ -183,15 +200,12 @@
     <string name="settings_epg_sources_nav_description">Voeg XMLTV-feeds voor de programmagids toe</string>
     <string name="settings_customize">Categorieën en items aanpassen</string>
     <string name="settings_customize_nav_description">Items verbergen en zichtbaar maken, en categorieën hernoemen en herschikken</string>
-    <string name="settings_sidebar_description_root">Pas zijpictogrammen automatisch aan je afspeellijst aan of verberg specifieke pictogrammen</string>
     <string name="settings_ch_paging">Afstandsbedieningssnelkoppelingen</string>
     <string name="settings_ch_paging_description">Wijs vrije knoppen toe aan navigatie, afspelen en bladeren. Essentiële navigatieknoppen blijven beveiligd.</string>
-    <!-- Translators: Settings navigation label for the long-press content menus. -->
     <string name="settings_content_menus_title">Menu’s bij lang indrukken</string>
-    <!-- Translators: Description of the long-press content menus settings. -->
-    <string name="settings_content_menus_description">Wijzig de volgorde van de acties in de menu’s voor zenders, films, series en afleveringen</string>
-    <!-- Translators: Hint shown above the list when arranging a long-press menu. -->
-    <string name="settings_content_menus_hint">Houd OK op een actie ingedrukt om hem op te pakken en verplaats hem met Omhoog en Omlaag. Druk nogmaals op OK om hem neer te zetten.</string>
+    <string name="settings_content_menus_description">Wijzig de volgorde van de acties in de menu’s voor zenders, films, series en afleveringen, of verberg ze</string>
+    <string name="settings_content_menus_hint">Druk op OK op een actie om hem te tonen of te verbergen. Houd OK ingedrukt om hem op te pakken, verplaats hem met Omhoog en Omlaag en druk nogmaals op OK om hem neer te zetten.</string>
+    <string name="settings_content_menus_note">Sommige acties verschijnen alleen waar ze van toepassing zijn.</string>
     <string name="settings_browsing_lists">Bladeren en lijsten</string>
     <string name="settings_browsing_description">Onthoud de laatste categorie en het laatste item in live-tv, Films en Series</string>
     <string name="settings_home_root">Startscherm</string>
@@ -199,7 +213,6 @@
     <string name="settings_metadata_root_description">Posters, samenvattingen, cast en beoordelingen voor films en series</string>
     <string name="settings_download_folder">Downloadmap</string>
     <string name="settings_backup_restore">Back-up en herstellen</string>
-    <string name="settings_backup_restore_description">Exporteer of herstel profielen en bronnen</string>
     <string name="settings_clear_history">Kijkgeschiedenis wissen</string>
     <string name="settings_appearance_group">Weergave</string>
     <string name="settings_theme">Thema</string>
@@ -215,25 +228,26 @@
     <string name="settings_focus_width_thick">Dik</string>
     <string name="settings_focus_width_extra">Extra dik</string>
     <string name="settings_focus_highlight_sample">Gefocust</string>
-    <string name="settings_glass_effect">Glaseffect</string>
-    <string name="settings_glass_description">Doorschijnende panelen met matglaseffect, achtergrondafbeelding en transparantie</string>
     <string name="settings_ui_zoom">UI-zoom</string>
     <string name="settings_ui_zoom_description">Schaal de volledige interface</string>
     <string name="settings_animations">Animaties</string>
     <string name="settings_animations_description">Schakel beweging in de interface in of uit — Uit voelt sneller aan op minder krachtige tv-boxen</string>
-    <string name="settings_animations_description_mobile">Schakel beweging in de interface in of uit — Uit voelt sneller aan op oudere telefoons en tablets</string>
     <string name="settings_weather_description_root">Weerchip in de bovenbalk: tonen of verbergen, aangepaste locatie en Celsius / Fahrenheit.</string>
     <string name="settings_playback_group">Afspelen</string>
     <string name="settings_live_preview_description">Speel automatisch een zender af wanneer je deze focust</string>
     <string name="settings_preview_audio">Geluid bij voorvertoning</string>
     <string name="settings_preview_audio_description">Speel geluid af tijdens de livevoorvertoning</string>
+    <string name="settings_preview_on_ok">OK toont eerst het voorbeeld</string>
+    <string name="settings_preview_on_ok_description">OK speelt het kanaal af in het voorbeeld, nog een keer OK opent het schermvullend</string>
     <string name="settings_mini_player_root">Minispeler</string>
     <string name="settings_mini_player_root_description">Grootte en positie van de vastgezette minispeler</string>
-    <string name="settings_hdr_description">Gebruik HDR-uitvoer wanneer de video en tv dit ondersteunen. Alleen mpv: de ExoPlayer-engine ondersteunt deze instelling niet en geeft de HDR van de stream altijd ongewijzigd door.</string>
-    <string name="settings_hdr_description_mobile">Gebruik HDR-uitvoer wanneer de video en het scherm dit ondersteunen. Alleen mpv: de ExoPlayer-engine ondersteunt deze instelling niet en geeft de HDR van de stream altijd ongewijzigd door.</string>
-    <string name="settings_auto_frame_rate">Automatische beeldfrequentie</string>
-    <string name="settings_auto_frame_rate_description">Stem in volledig scherm de vernieuwingsfrequentie van de tv af op de video (24/25/50/60 fps), voor live-tv en VOD, en herstel deze bij afsluiten. Schakel dit uit als je tv of ontvanger bij elke zenderwissel de HDMI-verbinding hoorbaar opnieuw opbouwt.</string>
-    <string name="settings_auto_frame_rate_description_mobile">Stem in volledig scherm de vernieuwingsfrequentie van het scherm af op de video (24/25/50/60 fps), voor live-tv en VOD, en herstel deze bij afsluiten. Schakel dit uit als het scherm flikkert of zwart wordt wanneer een video start.</string>
+    <string name="settings_pip_on_leave">Beeld-in-beeld bij het verlaten van de app</string>
+    <string name="settings_pip_on_leave_description">De video speelt verder in een klein venster als je op Home drukt</string>
+    <string name="settings_prefer_sdr_description">Als een stream zowel een SDR- als een HDR-beeld biedt, wordt het SDR-beeld afgespeeld: voor een tv waarop HDR flets of te donker oogt. Een stream met alleen HDR blijft HDR. Alleen ExoPlayer.</string>
+    <string name="settings_auto_frame_rate_films">Automatische beeldfrequentie voor films en series</string>
+    <string name="settings_auto_frame_rate_films_description">Stem in volledig scherm de vernieuwingsfrequentie van de tv af op de film of aflevering (24/25/50/60 fps), en herstel deze bij afsluiten.</string>
+    <string name="settings_auto_frame_rate_live">Automatische beeldfrequentie voor live-tv</string>
+    <string name="settings_auto_frame_rate_live_description">Stem in volledig scherm de vernieuwingsfrequentie van de tv af op de zender (25/50/60 fps), en herstel deze bij afsluiten. Schakel dit uit als je tv of ontvanger bij elke zenderwissel de HDMI-verbinding hoorbaar opnieuw opbouwt.</string>
     <string name="settings_afr_pause">Pauzeren tijdens de beeldwissel</string>
     <string name="settings_afr_pause_description">Alleen films. Als de tv opnieuw moet synchroniseren op een nieuwe beeldmodus, wacht de film zo lang, zodat het begin niet in het zwarte beeld verloren gaat. Een naadloze wissel pauzeert nooit.</string>
     <string name="settings_afr_resolution">Resolutie aanpassen</string>
@@ -242,7 +256,10 @@
     <string name="settings_surround_description_mobile">Decodeer Dolby/DTS naar surround (5.1/7.1) voor een echte 5.1/7.1-ontvanger die op dit apparaat is aangesloten. Laat dit UIT voor de ingebouwde luidspreker, een koptelefoon of een stereosoundbar — meerkanaalsaudio kan achterlopen op het beeld. Als het geluid wegdrijft, pas je dit licht aan via het menu Audio van de speler → A/V-synchronisatie.</string>
     <string name="settings_audio_passthrough">Dolby- en DTS-passthrough</string>
     <string name="settings_audio_passthrough_description">Aan: Dolby en DTS gaan ongedecodeerd naar de tv, soundbar of receiver als die zegt ze te kunnen afspelen (ExoPlayer). Uit: de app decodeert ze, nog steeds als surround waar Surroundsound dat toestaat. mpv decodeert altijd. Niet gebruikt zolang Nachtmodus of Volume-egalisatie aan staat.</string>
-    <string name="settings_audio_passthrough_description_mobile">Aan: Dolby en DTS gaan ongedecodeerd naar een aangesloten tv of receiver als die zegt ze te kunnen afspelen (ExoPlayer). Uit: de app decodeert ze, nog steeds als surround waar Surroundsound dat toestaat. mpv decodeert altijd. Niet gebruikt zolang Nachtmodus of Volume-egalisatie aan staat.</string>
+    <string name="settings_ffmpeg_audio">FFmpeg-audio voor ExoPlayer</string>
+    <string name="settings_ffmpeg_audio_description">Aan: ExoPlayer kan ook geluid decoderen waarvoor het apparaat geen decoder heeft, zoals DTS, TrueHD of MP2. De eigen decoders van het apparaat gaan nog steeds voor. Uit: ExoPlayer gebruikt alleen de decoders van het apparaat. mpv decodeert altijd met FFmpeg. Wijzigen herstart OwnTV.</string>
+    <string name="settings_line_ffmpeg_audio">Voor geluid dat het apparaat niet kan decoderen</string>
+    <string name="settings_ffmpeg_audio_restart_message">De audiodecoder wisselt nadat OwnTV opnieuw is gestart.</string>
     <string name="settings_night_mode">Nachtmodus</string>
     <string name="settings_night_mode_description">Zet luide scènes zachter en zachte dialogen luider, om op laag volume te kijken.</string>
     <string name="settings_volume_leveling">Volume-egalisatie</string>
@@ -253,7 +270,6 @@
     <string name="settings_mobile_data_quality_description">Op een verbinding met datalimiet wordt hoogstens deze kwaliteit afgespeeld. Uit: hetzelfde als via wifi.</string>
     <string name="settings_tunneled_playback">Getunnelde weergave (experimenteel)</string>
     <string name="settings_tunneled_playback_description">Live-tv op ExoPlayer: de hardware van de tv houdt beeld en geluid zelf samen, met minder werk voor de processor. Werkt alleen op sommige tv\'s en schakelt zichzelf uit als een kanaal ermee mislukt. De audiosynchronisatie kan dan niet worden bijgesteld.</string>
-    <string name="settings_tunneled_playback_description_mobile">Live-tv op ExoPlayer: de hardware van het apparaat houdt beeld en geluid zelf samen, met minder werk voor de processor. Werkt alleen op sommige apparaten en schakelt zichzelf uit als een kanaal ermee mislukt. De audiosynchronisatie kan dan niet worden bijgesteld.</string>
     <string name="settings_tunneled_playback_failed">Uitgeschakeld nadat een kanaal er op dit apparaat mee mislukte.</string>
     <string name="settings_autoplay_next">Volgende aflevering automatisch afspelen</string>
     <string name="settings_autoplay_next_description">Wanneer een aflevering eindigt, wordt automatisch de volgende gestart — en daarna het volgende seizoen. Ook terugkijken gaat door naar het volgende programma.</string>
@@ -264,13 +280,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">Geen zenders voor terugkijken beschikbaar in deze afspeellijst</string>
     <string name="settings_device">Apparaat</string>
-    <string name="settings_video_player">Instellingen voor videospeler</string>
-    <string name="settings_video_player_description">Decoder, ondertiteling, synchronisatie</string>
     <string name="settings_playback_error_log">Foutenlogboek</string>
     <string name="settings_playback_speed">Afspeelsnelheid</string>
     <string name="settings_player_zoom">Zoomniveau van speler</string>
-    <string name="settings_playback_error_description">Crashes en afspeelfouten — details om te lezen of te melden</string>
-    <string name="settings_network_group">Netwerk</string>
     <string name="settings_app_group">App</string>
     <string name="settings_app_startup">Opstartgedrag van app</string>
     <string name="settings_app_startup_description">Wat OwnTV opent wanneer de app start</string>
@@ -278,13 +290,20 @@
     <string name="settings_check_updates_description">Download de nieuwste versie via GitHub Releases</string>
     <string name="settings_update_startup">Bij opstarten controleren op updates</string>
     <string name="settings_update_startup_description">Zoek naar een nieuwe versie wanneer de app wordt geopend</string>
+    <string name="settings_auto_start_boot">Automatisch starten bij opstarten</string>
+    <string name="settings_auto_start_boot_description">OwnTV openen wanneer de tv wordt aangezet</string>
+    <string name="settings_auto_start_wake">Automatisch starten bij ontwaken</string>
+    <string name="settings_auto_start_wake_description">OwnTV openen wanneer de tv uit de slaapstand komt</string>
+    <string name="settings_auto_start_needs_overlay">Vereist “Weergeven vóór andere apps”</string>
     <string name="settings_about">Over</string>
-    <string name="settings_about_description">Versie, licentie en projectinformatie</string>
     <string name="settings_live_latency">Livevertraging</string>
     <string name="settings_no_settings_match">Geen instellingen gevonden voor ‘<xliff:g id="query">%1$s</xliff:g>’</string>
+    <string name="settings_search_empty_hint">Typ de naam van een instelling</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">Startscherm</string>
     <string name="settings_startup_last_channel">Laatste zender</string>
+    <string name="settings_startup_last_channel_guide">Laatste zender · Tv-gids</string>
+    <string name="settings_startup_last_channel_live">Laatste zender · Live-tv</string>
     <string name="settings_startup_favorites">Live · Favorieten</string>
     <string name="settings_startup_specific_channel">Specifiek kanaal</string>
     <string name="settings_startup_channel_unavailable">Het startkanaal is niet beschikbaar. Home is geopend.</string>
@@ -301,11 +320,8 @@
     <string name="settings_color_picker">Kleurkiezer</string>
     <string name="settings_use_color">Deze kleur gebruiken</string>
     <string name="settings_about_version">Versie <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="settings_about_description_full_mobile">Je eigen IPTV-speler voor Android — een gratis, opensource-app die uitsluitend als speler dient. De app biedt geen zenders of inhoud; je gebruikt je eigen legaal toegankelijke bronnen.</string>
-    <string name="settings_about_license">© 2026 OwnTV · GPLv3-licentie</string>
     <string name="settings_join_telegram">Word lid op Telegram</string>
     <string name="settings_telegram_qr">QR-code van Telegram-groep</string>
-    <string name="settings_telegram_scan">Scan de QR-code om via je telefoon deel te nemen, of open de bovenstaande link.</string>
     <string name="settings_contributions">Bijdragen, bugrapporten en sterren zijn welkom op GitHub.</string>
     <string name="settings_playback_error_description_full">De laatste crash en de meest recente afspeelfouten (nieuwste eerst). Voeg deze details toe wanneer je een probleem meldt.</string>
     <string name="settings_loading">Laden…</string>
@@ -313,15 +329,8 @@
     <string name="settings_live">Live</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">Logboek wissen</string>
-    <string name="settings_browsing_title">Bladeren en lijsten</string>
     <string name="settings_browsing_description_full">Waarnaar live-tv, Films en Series terugkeren wanneer je terugkomt.</string>
-    <string name="settings_glass_surfaces">Glasoppervlakken</string>
-    <string name="settings_glass_surfaces_description">Kies welke delen van de app als glas worden weergegeven. Als je elk oppervlak uitschakelt, wordt glas uitgeschakeld.</string>
-    <string name="settings_all_surfaces_on">Alle oppervlakken: Aan</string>
-    <string name="settings_all_surfaces_off">Alle oppervlakken: Uit</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>: <xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">Hoeveel er door de panelen heen zichtbaar is (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Hoger is minder transparant.</string>
-    <string name="settings_catchup_description">Hoe tijdstempels voor terugkijken worden verzonden. Gebruik de tijdzone van je apparaat of stel de tijdsafwijking in die de server van je aanbieder verwacht.</string>
+    <string name="settings_catchup_timezone_description">Hoe tijdstempels voor terugkijken worden verzonden. Automatisch gebruikt de tijdzone die de server van je aanbieder doorgeeft, of die van je apparaat als hij er geen doorgeeft. Je kunt ook Apparaat kiezen of de tijdsafwijking zelf instellen.</string>
     <string name="settings_manual">Handmatig</string>
     <string name="settings_theme_dark">Donker</string>
     <string name="settings_theme_light">Licht</string>
@@ -344,34 +353,16 @@
     <string name="settings_group_summary_appearance">Thema, accent, glas, beweging en tekstgrootte</string>
     <string name="settings_group_summary_layout">Zijbalk, panelen, lijsten en het startscherm</string>
     <string name="settings_group_summary_content_metadata">Namen, afbeeldingen en ondertitelingsdiensten</string>
-    <string name="settings_group_summary_playback">De videospeler en het foutenlogboek</string>
-    <!-- Translators: Video player settings: name of the section holding volume, audio language and surround settings. -->
     <string name="settings_vp_section_sound">Geluid</string>
-    <!-- Translators: Video player settings: one-line summary under the "Subtitles" section name. -->
-    <string name="settings_vp_section_subtitles_summary">Grootte, kleur, positie</string>
-    <!-- Translators: Video player settings: one-line summary under the "Diagnostics" section name. -->
-    <string name="settings_vp_section_diagnostics_summary">Uitgebreide spelerlogboeken</string>
     <string name="settings_vp_cat_player">Speler</string>
-    <string name="settings_vp_cat_player_summary">Welke speler, per afspeellijst, externe apps</string>
     <string name="settings_vp_cat_picture">Beeld</string>
-    <string name="settings_vp_cat_picture_summary">Decoder, HDR, kwaliteit, zoom</string>
     <string name="settings_vp_cat_frame_rate">Beeldfrequentie</string>
     <string name="settings_vp_cat_frame_rate_summary">Scherm afstemmen op de video</string>
     <string name="settings_vp_cat_streaming">Streaming</string>
-    <string name="settings_vp_cat_streaming_summary">Buffer, time-out, herverbindingen</string>
-    <string name="settings_vp_cat_live_summary">Kanaalnummers, pauzeren en terugspoelen</string>
     <string name="settings_vp_cat_live_tuning">Live afstemmen</string>
-    <string name="settings_vp_cat_live_tuning_summary">Vertraging, voorbuffer, starttijd</string>
-    <string name="settings_vp_cat_controls">Bediening</string>
-    <string name="settings_vp_cat_controls_summary">Stappen voor overslaan en terugspoelen</string>
     <string name="settings_vp_cat_multiview">Multiview en minispeler</string>
     <string name="settings_vp_cat_multiview_summary_mobile">Meerdere live zenders tegelijk</string>
-    <string name="settings_vp_cat_sound_summary">Volume, surround, nachtmodus, synchronisatie</string>
     <string name="settings_vp_cat_languages">Talen en ondertitels</string>
-    <string name="settings_vp_cat_languages_summary">Audio- en ondertiteltaal, ondertitelstijl</string>
-    <string name="settings_vp_cat_resume">Hervatten en automatisch afspelen</string>
-    <string name="settings_vp_cat_resume_summary">Waar te beginnen, de volgende aflevering</string>
-    <string name="settings_group_summary_network">Proxy en DNS voor streamverbindingen</string>
     <string name="settings_group_summary_app">Taal, opstarten, updates en app-informatie</string>
     <string name="settings_group_quick">Snel</string>
     <string name="settings_group_summary_quick">De schakelaars die je het vaakst gebruikt</string>
@@ -383,7 +374,6 @@
     <string name="settings_search_keywords_epg">XMLTV gids feed programma</string>
     <string name="settings_search_keywords_logos">zender logo pictogram XMLTV gids picon afspeellijst</string>
     <string name="settings_search_keywords_customize">verbergen zichtbaar maken hernoemen herschikken categorieën</string>
-    <string name="settings_search_keywords_sidebar">zijbalk pictogrammen dynamisch statisch verbergen tonen aanpassen afspeellijst</string>
     <string name="settings_search_keywords_ch">zender omhoog omlaag overslaan bladeren lijst categorie zender</string>
     <string name="settings_search_keywords_browsing">onthouden positie scrollen categorie laatste item live films series reset bovenaan</string>
     <string name="settings_search_keywords_home">rijen prominent herschikken filteren</string>
@@ -400,7 +390,7 @@
     <string name="settings_search_keywords_audio">volume luid zacht lipsynchronisatie vertraging audiospoor taal</string>
     <string name="settings_search_keywords_channel_numbers">zender nummer direct afstemmen typen cijfers toetsenblok numeriek zappen lcn</string>
     <string name="settings_search_keywords_mini">vastgezet pip minispeler grootte positie schaal percentage hoek verplaatsen</string>
-    <string name="settings_search_keywords_hdr">hoog dynamisch bereik uitvoer</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr standaard dynamisch bereik flets donker beeld</string>
     <string name="settings_search_keywords_afr">afr vernieuwingsfrequentie hz schokken 24fps 25fps 50hz 60hz weergavemodus afstemmen</string>
     <string name="settings_search_keywords_surround">dolby DTS 5.1 7.1 ontvanger audio</string>
     <string name="settings_search_keywords_autoplay">automatisch afspelen series seizoen</string>
@@ -414,6 +404,7 @@
     <string name="settings_search_keywords_startup">starten openen beginpagina</string>
     <string name="settings_search_keywords_updates">github release versie</string>
     <string name="settings_search_keywords_update_auto">automatisch update nieuwe versie</string>
+    <string name="settings_search_keywords_auto_start">opstarten aanzetten ontwaken slaapstand stand-by automatisch openen starten</string>
     <string name="settings_language_default">Standaard (Engels)</string>
     <string name="settings_language_device">Taal van apparaat</string>
     <string name="settings_language_arabic">Arabisch</string>
@@ -459,7 +450,8 @@
     <string name="settings_language_vietnamese">Vietnamees</string>
     <string name="settings_hardware_decoding">Hardwaredecodering</string>
     <string name="settings_hardware_decoding_description">Gebruik de hardwaredecoder van de tv. Schakel dit uit als sommige streams haperen of beeldfouten vertonen.</string>
-    <string name="settings_hardware_decoding_description_mobile">Gebruik de hardwaredecoder van het apparaat. Schakel dit uit als sommige streams haperen of beeldfouten vertonen.</string>
+    <string name="settings_software_decode_above_1080p">Softwaredecodering boven 1080p</string>
+    <string name="settings_software_decode_above_1080p_description">Speelt 4K en andere video boven 1080p af via software als de hardwaredecoder van de tv uit staat of faalt. Vereist een snelle processor: op de meeste tv\'s hapert het.</string>
     <string name="settings_movies_series_player">Speler voor films en series</string>
     <string name="settings_live_tv_player">Speler voor live-tv</string>
     <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>, daarna <xliff:g id="second">%2$s</xliff:g></string>
@@ -469,37 +461,21 @@
     <string name="settings_external_player">Externe speler</string>
     <string name="settings_default_zoom">Standaardzoom</string>
     <string name="settings_default_zoom_description">Beeldverhouding/zoom die wordt toegepast wanneer het afspelen begint.</string>
-    <!-- Translators: Setting label for the volume level playback starts at. -->
     <string name="settings_default_volume">Standaardvolume</string>
-    <!-- Translators: Description of the default volume setting. -->
     <string name="settings_default_volume_description">Volume dat wordt toegepast wanneer het afspelen begint. Boven 100%% worden stille streams versterkt.</string>
-    <!-- Translators: Settings-row title for forgetting the zoom saved for individual items. -->
     <string name="settings_reset_saved_zoom">Opgeslagen zoom opnieuw instellen</string>
-    <!-- Translators: Description of the reset-saved-zoom setting row. -->
     <string name="settings_reset_saved_zoom_description">Als je de zoom in de speler wijzigt, wordt die bewaard voor dat kanaal, die film of aflevering. Na opnieuw instellen volgt alles weer de standaardzoom.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm">Opgeslagen zoom opnieuw instellen?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm_description">Elk kanaal, elke film en aflevering keert terug naar de standaardzoom. Opgeslagen volumes blijven behouden. Je kunt een afzonderlijke titel altijd opnieuw instellen vanuit de speler.</string>
-    <!-- Translators: Settings-row title for forgetting the volume saved for individual items. -->
     <string name="settings_reset_saved_volume">Opgeslagen volume opnieuw instellen</string>
-    <!-- Translators: Description of the reset-saved-volume setting row. -->
     <string name="settings_reset_saved_volume_description">Als je het volume in de speler wijzigt, wordt dat bewaard voor dat kanaal, die film of aflevering. Na opnieuw instellen volgt alles weer het standaardvolume.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm">Opgeslagen volume opnieuw instellen?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm_description">Elk kanaal, elke film en aflevering keert terug naar het standaardvolume. Opgeslagen zoominstellingen blijven behouden. Je kunt een afzonderlijke titel altijd opnieuw instellen vanuit de speler.</string>
-    <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">Opgeslagen A/V-synchronisatie opnieuw instellen</string>
-    <!-- Translators: Description of the reset-saved-audio-sync row. -->
     <string name="settings_reset_saved_audio_delay_description">Als je in de speler ‘Deze vertraging onthouden’ kiest, wordt de audiosynchronisatie voor dat kanaal, die film of die aflevering opgeslagen. Opnieuw instellen laat alles weer de instelling hierboven volgen.</string>
-    <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">Opgeslagen A/V-synchronisatie opnieuw instellen?</string>
-    <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">Elk kanaal, elke film en elke aflevering keert terug naar de audiosynchronisatie hierboven. Opgeslagen zoom en volume blijven behouden. Je kunt er altijd weer een afzonderlijk instellen vanuit de speler.</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">Zoekstap</string>
-    <!-- Translators: Description of the seek step setting. -->
     <string name="settings_seek_step_description">Hoe ver terug- en vooruitspoelen springen in een film of aflevering.</string>
     <string name="settings_vod_buffer">Filmbuffer</string>
     <string name="settings_vod_buffer_description">Hoe ver films, afleveringen en terugkijken vooruit worden geladen. Auto gebruikt wat bij dit apparaat past. Een langere buffer vangt een slechte verbinding beter op; het geheugen van dit apparaat blijft de grens, dus een film met hoge bitrate kan minder vasthouden dan gekozen.</string>
@@ -508,9 +484,7 @@
     <string name="settings_vod_reconnects">Verbindingspogingen</string>
     <string name="settings_vod_reconnects_description">Hoe vaak een film of aflevering die de verbinding verliest opnieuw wordt geopend waar hij stopte, voordat er een fout verschijnt. Een minuut ongestoord afspelen geeft de pogingen terug.</string>
     <string name="settings_vod_network_auto">Auto</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps inside a live channel's archive. -->
     <string name="settings_live_rewind_step">Live-terugspoelstap</string>
-    <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">Hoe ver terug- en vooruitspoelen gaan op een live-zender: in het terugkijkarchief, of in de kopie opgeslagen door Live-tv pauzeren en terugspoelen.</string>
     <string name="settings_resume_playback">Afspelen hervatten</string>
     <string name="settings_resume_playback_description">Wat er moet gebeuren wanneer een film of aflevering een opgeslagen positie heeft.</string>
@@ -541,12 +515,15 @@
     <string name="settings_preferred_audio_language">Voorkeurstaal voor audio</string>
     <string name="settings_audio_sync">Audiosynchronisatie</string>
     <string name="settings_audio_sync_description">Verschuif de audio naar voren of achteren zodat deze gelijkloopt met de video. Werkt met beide spelers (mpv en ExoPlayer).</string>
+    <string name="settings_output_audio_delay">Vertraging voor deze uitgang</string>
+    <string name="settings_output_audio_delay_description">Komt bovenop ‘Audiosynchronisatie’ en wordt per uitgang apart bewaard: HDMI, een soundbar via HDMI ARC, Bluetooth, de ingebouwde luidsprekers, een koptelefoon. Stel het in terwijl je via die uitgang luistert.</string>
+    <string name="settings_audio_output_speaker">Ingebouwde luidsprekers</string>
+    <string name="settings_audio_output_other">Koptelefoon of USB</string>
     <string name="settings_live_tv">Live-tv</string>
     <string name="settings_live_latency_description">Hoe dicht bij de live-uitzending wordt afgespeeld. Lager betekent dichter bij live, maar ook een kleinere buffer, waardoor zwakke streams vaker kunnen haperen of opnieuw verbinding kunnen maken. Geldt voor de volgende zender die u opent.</string>
     <string name="settings_live_latency_bitrate_note">Bij een kanaal met een zeer hoge bitrate — vooral in 4K — kan de buffer minder tijd bevatten dan je hebt ingesteld, omdat er een limiet zit op hoeveel video tegelijk in het geheugen past.</string>
     <string name="settings_channel_numbers">Zendernummers</string>
     <string name="settings_channel_numbers_description">Toon het zendernummer van uw aanbieder naast de naam in de live-tv-lijst, de overlay met de zenderlijst en de speler. U kunt tijdens afspelen op volledig scherm ook een nummer invoeren met de afstandsbediening om direct naar die zender te gaan (OK schakelt meteen over, Terug annuleert). Als dit uitstaat, worden alle nummers verborgen en de cijfertoetsen genegeerd; er gaat niets verloren en als u dit weer aanzet, worden ze hersteld.</string>
-    <string name="settings_channel_numbers_description_mobile">Toon het zendernummer van uw aanbieder naast de naam in de live-tv-lijst en de speler. Als dit uitstaat, worden alle nummers verborgen; er gaat niets verloren en als u dit weer aanzet, worden ze hersteld.</string>
     <string name="settings_live_left_right_rewinds">Links en rechts spoelen live-tv terug</string>
     <string name="settings_live_left_right_rewinds_description">Met verborgen bediening spoelen links en rechts terug en vooruit op zenders die je kunt terugspoelen (terugkijken, of opgeslagen door Live-tv pauzeren en terugspoelen), in plaats van de zenderlijst en de geschiedenis te openen.</string>
     <string name="settings_timeshift">Live-tv pauzeren en terugspoelen</string>
@@ -558,7 +535,6 @@
     <string name="settings_diagnostics">Diagnostiek</string>
     <string name="settings_measured_stats">Gemeten streamstatistieken</string>
     <string name="settings_measured_stats_description">Toon live de fps, bitsnelheid en overgeslagen frames in de overlay met streaminformatie (gemeten terwijl de overlay geopend is, voor streams die deze waarden niet opgeven). Schakel dit alleen uit als een minder krachtige tv hapert — het heeft nooit invloed op de video zelf, alleen op de diagnostische waarden.</string>
-    <string name="settings_measured_stats_description_mobile">Toon live de fps, bitsnelheid en overgeslagen frames in de overlay met streaminformatie (gemeten terwijl de overlay geopend is, voor streams die deze waarden niet opgeven). Schakel dit alleen uit als een minder krachtig apparaat hapert — het heeft nooit invloed op de video zelf, alleen op de diagnostische waarden.</string>
     <string name="settings_none_auto">Geen / Automatisch</string>
     <string name="settings_view_grid">Raster</string>
     <string name="settings_view_list">Lijst</string>
@@ -581,7 +557,6 @@
     <string name="settings_movies_player_description">mpv (aanbevolen) ondersteunt de meeste formaten — DTS/TrueHD-audio, ongebruikelijke bestanden. Op sommige tv’s speelt ExoPlayer streams af die mpv niet aankan, maar het decodeert geen DTS/TrueHD-audio. De gecombineerde opties proberen automatisch de andere speler zodra de eerste faalt; de opties met één speler doen dat nooit, wat een paar seconden zwart beeld scheelt als de tweede speler op jouw tv toch niet werkt.</string>
     <string name="settings_movies_player_description_mobile">mpv (aanbevolen) ondersteunt de meeste formaten — DTS/TrueHD-audio, ongebruikelijke bestanden. Op sommige apparaten speelt ExoPlayer streams af die mpv niet aankan, maar het decodeert geen DTS/TrueHD-audio. De gecombineerde opties proberen automatisch de andere speler zodra de eerste faalt; de opties met één speler doen dat nooit, wat een paar seconden zwart beeld scheelt als de tweede speler op jouw apparaat toch niet werkt.</string>
     <string name="settings_live_player_description">ExoPlayer (aanbevolen) opent zenders veel sneller en is de enige met ondertiteling bij live-tv. mpv speelt zenders af die ExoPlayer niet aankan, waaronder een aantal met ongebruikelijke audio. De gecombineerde opties proberen automatisch de andere speler zodra de eerste faalt; de opties met één speler doen dat nooit, wat een paar seconden zwart beeld scheelt als de tweede speler op jouw tv toch niet werkt. Bij een zender die je in de speler handmatig omschakelt, blijft je keuze in beide gevallen bewaard.</string>
-    <string name="settings_live_player_description_mobile">ExoPlayer (aanbevolen) opent zenders veel sneller en is de enige met ondertiteling bij live-tv. mpv speelt zenders af die ExoPlayer niet aankan, waaronder een aantal met ongebruikelijke audio. De gecombineerde opties proberen automatisch de andere speler zodra de eerste faalt; de opties met één speler doen dat nooit, wat een paar seconden zwart beeld scheelt als de tweede speler op jouw apparaat toch niet werkt. Bij een zender die je in de speler handmatig omschakelt, blijft je keuze in beide gevallen bewaard.</string>
     <string name="settings_reset_player_choices_description">Als je een afzonderlijke film of aflevering in de speler tussen mpv en ExoPlayer wisselt, wordt die keuze bewaard voor de volgende keer. Na opnieuw instellen volgt alles weer de instelling hierboven. Opgeslagen keuzes voor livekanalen blijven behouden.</string>
     <string name="settings_reset_player_choices_none">Niets opgeslagen</string>
     <plurals name="settings_reset_player_choices_count">
@@ -594,10 +569,6 @@
     <string name="settings_reset_live_player_choices_description">Als je een zender in de speler tussen ExoPlayer en mpv wisselt, wordt die keuze voor de zender bewaard. Na opnieuw instellen volgen alle zenders weer de instelling “Speler voor live-tv”. Opgeslagen keuzes voor films en afleveringen blijven behouden.</string>
     <string name="settings_reset_live_player_choices_confirm">Opgeslagen spelerkeuzes voor live-tv opnieuw instellen?</string>
     <string name="settings_reset_live_player_choices_confirm_description">Elke zender volgt weer de instelling “Speler voor live-tv”. Je kunt een afzonderlijke zender altijd opnieuw wisselen vanuit de speler.</string>
-    <string name="settings_forget_stream_fixes">Geleerde streamoplossingen vergeten</string>
-    <string name="settings_forget_stream_fixes_description">De speler leert wat de streams van elke aanbieder nodig hebben: mpv in plaats van ExoPlayer, een ander formaat, softwaredecodering voor terugkijken. Vergeet dit als een aanbieder zijn streams heeft gerepareerd. Wat over terugkijken is geleerd, wordt na 14 dagen ook vanzelf vergeten.</string>
-    <string name="settings_forget_stream_fixes_confirm">Geleerde streamoplossingen vergeten?</string>
-    <string name="settings_forget_stream_fixes_confirm_description">Zenders openen weer op de standaardmanier en de speler leert opnieuw wat een aanbieder nog nodig heeft. Het eerste afspelen van een betrokken zender kan een paar seconden langer duren.</string>
     <string name="settings_external_player_row_description">Open streams in een externe app (VLC, MX Player) in plaats van met de ingebouwde speler; dit wordt per sectie ingesteld. Handig voor streams die deze app niet kan decoderen, of als je liever een andere speler gebruikt. De hervatpositie en vorige/volgende zijn niet beschikbaar bij extern afspelen; streams waarvoor een aangepaste User-Agent of Referer-header nodig is, worden mogelijk niet afgespeeld.</string>
     <string name="settings_resume_always">Altijd hervatten</string>
     <string name="settings_resume_ask">Vragen om te hervatten</string>
@@ -614,7 +585,7 @@
     <string name="settings_delete_all_series">Alle series verwijderen</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
     <string name="settings_sync_guide_question">De programmagids nu synchroniseren?</string>
-    <string name="settings_sync_guide_description">Download de programmagids (EPG) voor “<xliff:g id="source">%1$s</xliff:g>”. U kunt dit later ook doen via Instellingen → EPG.</string>
+    <string name="settings_sync_guide_description">Download de programmagids (EPG) voor “<xliff:g id="source">%1$s</xliff:g>”. U kunt dit later ook doen via Instellingen → Bronnen en gids → EPG-bronnen.</string>
     <string name="settings_not_now">Niet nu</string>
     <string name="settings_sync_now">Nu synchroniseren</string>
     <string name="settings_syncing_guide">Programmagids synchroniseren…</string>
@@ -629,19 +600,13 @@
     <string name="settings_download_remote_title">Downloaden op een ander apparaat</string>
     <string name="settings_download_remote_description">Scan op een apparaat met een browser op hetzelfde wifi-netwerk — telefoon, computer of een andere tv — de QR-code (of open de URL), voer deze pincode in en download je back-upbestand om het veilig te bewaren.</string>
     <string name="settings_preparing_backup">Back-up voorbereiden…</string>
-    <string name="settings_background_on">Achtergrondafbeelding: aan</string>
-    <string name="settings_background_off">Achtergrondafbeelding: uit</string>
     <string name="settings_ui_zoom_range">Schaal de volledige interface (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Waarschuwing voor lage zoom</string>
     <string name="settings_low_zoom_warning">Met <xliff:g id="zoom">%1$d</xliff:g>%% zoom worden veel meer items tegelijk op het scherm weergegeven. Op apparaten met beperkt geheugen (bijvoorbeeld tv-sticks met 2 GB) kan dit de app instabiel maken of laten crashen, vooral bij grote afspeellijsten en veel EPG-gegevens.\n\nDruk op OK om door te gaan of op Terug om op <xliff:g id="safe_zoom">%2$d</xliff:g>%% te blijven.</string>
     <string name="settings_low_zoom_warning_mobile">Met <xliff:g id="zoom">%1$d</xliff:g>%% zoom worden veel meer items tegelijk op het scherm weergegeven. Op apparaten met beperkt geheugen kan dit de app instabiel maken of laten crashen, vooral bij grote afspeellijsten en veel EPG-gegevens.\n\nKies Annuleren om op <xliff:g id="safe_zoom">%2$d</xliff:g>%% te blijven.</string>
     <string name="settings_low_zoom_accept">Ik begrijp en aanvaard het risico</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">Oppervlakken: alle</string>
-    <plurals name="settings_surface_count">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> van <xliff:g id="total">%2$d</xliff:g> oppervlak</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> van <xliff:g id="total">%2$d</xliff:g> oppervlakken</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">Automatisch</string>
     <string name="settings_catchup_timezone_device">Apparaat</string>
     <string name="settings_catchup_player_ask">Altijd vragen</string>
     <string name="settings_catchup_player_internal">OwnTV-speler</string>
@@ -659,35 +624,35 @@
     <string name="settings_history_movies">Films</string>
     <string name="settings_history_series">Series</string>
     <string name="settings_history_all">alles</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">Glaseffect</string>
-    <string name="settings_glass_effect_description">Doorschijnende, gematteerde panelen over een achtergrondfoto of over de eigen achtergrond van de app.</string>
-    <string name="settings_transparency_title">Transparantie</string>
-    <string name="settings_blur_title">Vervaging / matglas</string>
-    <string name="settings_blur_description_enabled">Hoe mat de achtergrondafbeelding is (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Alleen boven een achtergrondafbeelding.</string>
-    <string name="settings_blur_description_disabled">Hoe mat de achtergrondafbeelding is (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Alleen boven een achtergrondafbeelding. Stel een achtergrondafbeelding in om dit in te schakelen.</string>
-    <string name="settings_glass_surface_panels">Inhoudspanelen</string>
-    <string name="settings_glass_surface_sidebar">Zijbalk</string>
-    <string name="settings_glass_surface_preview">Voorbeeldvensters</string>
-    <string name="settings_glass_surface_dialogs">Dialoogvensters en pop-ups</string>
-    <string name="settings_glass_surface_topbar">Bovenbalk</string>
-    <string name="settings_glass_surface_cards">Kaarten</string>
-    <string name="settings_glass_surface_miniplayer">Minispeler</string>
-    <string name="settings_glass_surface_player_controls">Spelerbediening</string>
-    <string name="settings_glass_surface_toasts">Schermberichten</string>
     <string name="settings_browsing_last_category">Laatste categorie onthouden</string>
     <string name="settings_browsing_last_category_description">Open het onderdeel opnieuw in de categorie die u hebt verlaten, niet in Alles.</string>
+    <string name="settings_guide_follows_live">Tv-gids volgt Live-tv</string>
+    <string name="settings_guide_follows_live_description">Open de tv-gids in de categorie van Live-tv.</string>
+    <string name="settings_help_guide_follows_live">Aan: de tv-gids opent in de categorie die Live-tv onthoudt, en een categorie die u in de tv-gids kiest, wordt ook die van Live-tv. Uit: de tv-gids houdt een eigen categorie.</string>
     <string name="settings_browsing_last_item">Laatste item onthouden</string>
     <string name="settings_browsing_last_item_description">Elke categorie behoudt zijn eigen scrollpositie in plaats van bovenaan te beginnen. Live-tv herstelt ook de laatst gefocuste zender.</string>
+    <string name="settings_browsing_live_categories">Live-tv-categorieën</string>
+    <string name="settings_browsing_live_categories_description">Getoond in Live-tv, de tv-gids, de speler en Multiview. Met Alle zenders uit opent Live-tv op je eerste categorie, of op Favorieten als je er geen hebt.</string>
     <string name="settings_catchup_player">Terugkijken afspelen in</string>
     <string name="settings_customize_title">Categorieën en items aanpassen</string>
     <string name="settings_customize_pin_locked">Dit scherm is met een PIN vergrendeld.</string>
     <string name="settings_customize_wrong_pin">Onjuiste PIN — probeer het opnieuw</string>
     <string name="settings_customize_enter_pin">Voer PIN in</string>
-    <string name="settings_customize_set_pin">🔒 PIN instellen</string>
-    <string name="settings_customize_change_pin">🔒 PIN wijzigen</string>
+    <string name="settings_customize_set_pin">🔒 Pincode voor categorievergrendeling instellen</string>
+    <string name="settings_customize_change_pin">🔒 Pincode voor categorievergrendeling wijzigen</string>
+    <string name="settings_customize_remove_pin">Pincode voor categorievergrendeling verwijderen</string>
     <string name="settings_customize_remove_lock">Vergrendeling verwijderen</string>
+    <string name="settings_lock">Instellingenvergrendeling</string>
+    <string name="settings_lock_description">Instellingen, Back-up en herstellen en Lokaal synchroniseren vragen om een eigen pincode. Elk profiel stelt zijn eigen in.</string>
+    <string name="settings_line_settings_lock">Een eigen pincode voor Instellingen</string>
+    <string name="settings_help_settings_lock">Een pincode voor dit profiel waarom Instellingen, Back-up en herstellen en Lokaal synchroniseren vragen voordat ze openen. Het is niet de profielpincode en niet de pincode voor categorievergrendeling: elke vergrendeling heeft een eigen pincode, en geen enkele opent een andere. Pincode wijzigen en Uitschakelen vragen om de huidige instellingenpincode.</string>
+    <string name="settings_lock_menus">Ook wijzigingen via lang indrukken vergrendelen</string>
+    <string name="settings_lock_menus_description">Verbergen, Verplaatsen, Naam wijzigen, een categorie vergrendelen en Uit kijkgeschiedenis verwijderen vragen ook om de instellingenpincode. Favorieten en Afspelen nooit.</string>
+    <string name="settings_line_settings_lock_menus">Wijzigingen via lang indrukken vragen om de instellingenpincode</string>
+    <string name="settings_help_settings_lock_menus">Als dit aan staat, vragen de wijzigingen via lang indrukken (Verbergen, Verplaatsen, Naam wijzigen, Categorie vergrendelen en Uit kijkgeschiedenis verwijderen) eerst om de instellingenpincode. Eén juiste pincode geeft ze vrij tot u de app verlaat of van profiel wisselt. Toevoegen aan favorieten en afspelen vragen er nooit om.</string>
+    <string name="settings_lock_change_pin">Pincode wijzigen</string>
+    <string name="settings_lock_turn_off">Uitschakelen</string>
+    <string name="settings_search_keywords_settings_lock">vergrendeling pincode wachtwoord ouderlijk toezicht instellingen</string>
     <string name="settings_customize_description">Verberg en toon zenders, films en series en wijzig de naam of volgorde van categorieën voor dit profiel. Blijft behouden na opnieuw synchroniseren.</string>
     <string name="settings_customize_new_category_behavior">Gedrag voor nieuwe categorieën</string>
     <string name="settings_customize_hide">Verbergen</string>
@@ -727,9 +692,12 @@
     <string name="settings_customize_filter_visible">Zichtbaar</string>
     <string name="settings_customize_filter_hidden">Verborgen</string>
     <string name="settings_customize_new_categories_button">Nieuwe categorieën: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">Standaard van afspeellijsten herstellen</string>
+    <string name="settings_customize_restore_defaults_title"><xliff:g id="section">%1$s</xliff:g> in <xliff:g id="playlist">%2$s</xliff:g> herstellen?</string>
+    <string name="settings_customize_restore_defaults_description">Verborgen categorieën en items worden weer zichtbaar, hernoemingen en eigen volgorde worden gewist en verplaatste items komen terug. Gecombineerde categorieën, favorieten en tv-gidskoppelingen blijven behouden.</string>
     <string name="settings_customize_rename_hint">Alleen voor dit profiel. Laat leeg om “<xliff:g id="name">%1$s</xliff:g>” te herstellen.</string>
-    <string name="settings_customize_remove_pin_title">PIN-vergrendeling verwijderen?</string>
-    <string name="settings_customize_remove_pin_message">Het scherm Aanpassen wordt voortaan geopend zonder opnieuw om een PIN te vragen.</string>
+    <string name="settings_customize_remove_pin_title">Pincode voor categorievergrendeling verwijderen?</string>
+    <string name="settings_customize_remove_pin_locks">Elke categorie die met deze PIN is vergrendeld, wordt ook ontgrendeld.</string>
     <string name="settings_customize_remove">Verwijderen</string>
     <string name="settings_customize_confirm_pin">Nieuwe PIN bevestigen</string>
     <string name="settings_customize_pin_mismatch">PINs komen niet overeen — voer ze opnieuw in</string>
@@ -748,7 +716,6 @@
     <string name="settings_span_ch_help">CH+ / CH− springen een pagina. Houd CH+ / CH− ingedrukt om naar het laatste of eerste item te gaan.</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">Bronnen</string>
-    <string name="settings_sources_description">Bronnen worden met alle profielen gedeeld.</string>
     <string name="settings_sources_empty">Nog geen bronnen. Voeg een M3U- of Xtream-bron toe.</string>
     <string name="settings_sources_add">Bron toevoegen</string>
     <string name="settings_sources_import_failed">Importeren mislukt</string>
@@ -773,7 +740,16 @@
     <string name="settings_sources_test_trial">Proefaccount</string>
     <string name="settings_sources_test_expiry_none">Geen vervaldatum opgegeven</string>
     <string name="settings_sources_info">Info</string>
+    <string name="settings_sources_clean_names">Namen</string>
+    <string name="settings_sources_clean_names_title">Zendernamen in “<xliff:g id="name">%1$s</xliff:g>”</string>
+    <string name="settings_sources_clean_names_description">Kortere zendernamen op elk scherm. De gids koppelt nog steeds op de namen die je provider stuurt, en zenders die je in Aanpassen hebt hernoemd houden jouw naam. Opslaan vernieuwt de playlist.</string>
+    <string name="settings_sources_clean_names_toggle">Zendernamen opschonen</string>
+    <string name="settings_sources_clean_names_example">Verwijdert een landvoorvoegsel en een kwaliteitslabel aan het eind: “UK| News One HD” wordt “News One”</string>
+    <string name="settings_sources_clean_names_custom">Ook verwijderen</string>
+    <string name="settings_sources_clean_names_custom_hint">Woorden gescheiden door ; bijv. VIP; Backup</string>
     <string name="settings_sources_retest">Opnieuw testen</string>
+    <string name="settings_sources_ignore_limit">Verbindingslimiet negeren</string>
+    <string name="settings_sources_ignore_limit_on">Verbindingslimiet genegeerd: Multiview en opnames kunnen meer streams openen dan deze playlist opgeeft. Een stream die de provider weigert, meldt dat nog steeds.</string>
     <string name="settings_sources_probe_title">Deze afspeellijst testen?</string>
     <string name="settings_sources_probe_warning">Veel providers zeggen nooit hoeveel kanalen je tegelijk mag kijken, dus OwnTV zoekt het uit door er een paar te openen en te kijken welke blijven werken. Alles wat nu speelt, stopt en dit kan tot twee minuten duren.</string>
     <string name="settings_sources_probe_running">Bezig met nagaan hoeveel kanalen deze provider toestaat… (<xliff:g id="current">%1$d</xliff:g> van <xliff:g id="total">%2$d</xliff:g>)</string>
@@ -828,7 +804,6 @@
     <string name="settings_epg_sources_name_hint">bijv. Britse gids</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">Laat leeg voor standaardwaarde</string>
-    <string name="settings_epg_sources_description">XMLTV-gidsfeeds die de programmagids vullen. Ze worden na toevoeging automatisch gesynchroniseerd en samengevoegd met de zenders uit uw afspeellijsten.</string>
     <string name="settings_epg_sources_delete_title">“<xliff:g id="name">%1$s</xliff:g>” verwijderen?</string>
     <string name="settings_epg_sources_delete_message">Verwijdert deze EPG-bron en de bijbehorende gidsgegevens. Uw zenders blijven behouden.</string>
     <string name="settings_epg_sources_syncing_percent">Synchroniseren: <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -840,6 +815,7 @@
     <string name="settings_epg_sources_auto_refresh_title">Automatisch vernieuwen</string>
     <string name="settings_epg_sources_auto_refresh_description">Uit, bij opstarten of wanneer gegevens verouderd zijn</string>
     <string name="settings_epg_sources_not_synced">Nog niet gesynchroniseerd</string>
+    <string name="settings_epg_sources_priority">Gidsprioriteit <xliff:g id="position">%1$d</xliff:g> van <xliff:g id="total">%2$d</xliff:g>. Als twee bronnen dezelfde zender bevatten, wordt de bron die hoger in deze lijst staat gebruikt.</string>
     <string name="settings_epg_refresh_1h">1 uur</string>
     <string name="settings_epg_refresh_3h">3 uur</string>
     <string name="settings_epg_refresh_6h">6 uur</string>
@@ -884,12 +860,9 @@
     <string name="settings_backup_kids_profile">Kinderprofiel</string>
     <string name="settings_backup_profile_current">“<xliff:g id="name">%1$s</xliff:g>” (huidig)</string>
     <string name="settings_backup_profile_locked">“<xliff:g id="name">%1$s</xliff:g>” is vergrendeld</string>
-    <string name="settings_backup_profile_pin">Profiel-PIN</string>
     <string name="settings_backup_pin_incorrect">PIN onjuist.</string>
     <string name="settings_backup_pin_locked">Met PIN vergrendeld</string>
     <string name="settings_backup_unlock">Ontgrendelen</string>
-    <string name="settings_backup_export_button">Back-up exporteren</string>
-    <string name="settings_backup_restore_button">Back-up herstellen</string>
     <string name="settings_backup_continue">Doorgaan</string>
     <string name="settings_backup_encrypt_export">Versleutelen en exporteren</string>
     <string name="settings_backup_export_unencrypted">Onversleuteld exporteren</string>
@@ -899,6 +872,7 @@
     <string name="settings_backup_skip_passwords">Overslaan (geen wachtwoorden)</string>
     <string name="settings_backup_section_sources">Bronnen</string>
     <string name="settings_backup_section_sources_desc">Afspeellijsten, EPG-feeds en inloggegevens</string>
+    <string name="settings_backup_no_sources_warning">Zonder Bronnen krijgt dit apparaat geen afspeellijsten en is er niets te kijken.</string>
     <string name="settings_backup_section_customize">Aanpassingen</string>
     <string name="settings_backup_section_customize_desc">Verborgen/hernoemde/opnieuw geordende categorieën en zenders, EPG-koppelingen en aangepaste TMDB-namen</string>
     <string name="settings_backup_section_favorites">Favorieten</string>
@@ -926,12 +900,22 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> bronnen zijn overgeslagen omdat de typen afspeellijsten niet worden ondersteund.</item>
     </plurals>
     <string name="settings_backup_export_error">Exporteren mislukt.</string>
+    <string name="settings_backup_no_file_app">Geen app op deze telefoon kan het bestand opslaan. Gebruik in plaats daarvan Delen.</string>
     <string name="settings_backup_read_error">Kan het back-upbestand niet lezen.</string>
     <string name="settings_backup_import_error">Importeren mislukt.</string>
     <string name="settings_backup_invalid_locale">Deze back-up bevatte een niet-ondersteunde app-taal. Het herstellen is gelukt, maar uw huidige taal is behouden.</string>
     <string name="settings_backup_which_profiles">Van welke profielen een back-up maken</string>
     <string name="settings_backup_selected_profiles">De back-up bevat alleen de geselecteerde profielen en hun gegevens. Voor vergrendelde profielen is de PIN vereist.</string>
     <string name="settings_backup_profile_pin_description">Dit is niet uw huidige profiel. Voer de PIN ervan in om het in de back-up op te nemen — zonder de PIN wordt geen back-up van de gegevens gemaakt.</string>
+    <string name="settings_backup_profile_clash_title">‘<xliff:g id="name">%1$s</xliff:g>’ staat al op dit apparaat</string>
+    <string name="settings_backup_profile_clash_body">De back-up heeft een profiel met dezelfde naam. Wat moet ermee gebeuren?</string>
+    <string name="settings_backup_profile_merge">Samenvoegen</string>
+    <string name="settings_backup_profile_merge_description">Houdt wat het hier heeft en voegt toe wat de back-up meebrengt.</string>
+    <string name="settings_backup_profile_replace">Vervangen</string>
+    <string name="settings_backup_profile_replace_description">Zijn favorieten, kijkgeschiedenis, hervatposities, aanpassingen en eigen volgorde hier worden eerst gewist, voor de delen die worden hersteld.</string>
+    <string name="settings_backup_profile_keep_both">Beide behouden</string>
+    <string name="settings_backup_profile_keep_both_description">Het profiel uit de back-up komt erbij als nieuw profiel: ‘<xliff:g id="name">%1$s</xliff:g>’.</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (hersteld)</string>
     <string name="settings_metadata_optional">optioneel</string>
     <string name="settings_metadata_test_title">Oppenheimer</string>
     <string name="settings_bulk_rename_title">Namen in bulk wijzigen</string>
@@ -1018,7 +1002,6 @@
     <string name="settings_move_category_keep">Ook in “<xliff:g id="name">%1$s</xliff:g>” behouden</string>
     <string name="settings_move_category_action">Verplaatsen</string>
     <string name="settings_dns_description">Een aangepaste DNS-server gebruiken om domeinnamen op te zoeken</string>
-    <string name="settings_dns_custom">Aangepaste DNS</string>
     <string name="settings_dns_toggle_description">Alle domeinnamen die OwnTV opzoekt via een aangepaste DNS-server laten omzetten.</string>
     <string name="settings_dns_use_custom">Aangepaste DNS gebruiken</string>
     <string name="settings_dns_server_missing">Aangepaste DNS is ingeschakeld, maar er is geen server geconfigureerd. Voer een serveradres in en selecteer Opslaan, of schakel deze optie uit.</string>
@@ -1068,13 +1051,9 @@
     <string name="settings_live_tune_timeout_description">Als een livekanaal binnen deze tijd geen beeld heeft laten zien, stopt OwnTV met proberen en laat het je weten, in plaats van een zwart scherm te tonen terwijl het alle spelers een voor een afgaat. ‘Nooit’ blijft proberen, wat op een kanaal dat je provider heeft verwijderd ruim een minuut kan duren. Wachttijden waar je provider zelf om vraagt, tellen niet mee.</string>
     <string name="settings_live_preroll_per_playlist">Vooraf bufferen per afspeellijst</string>
     <string name="settings_live_preroll_per_playlist_description">Overschrijf de bovenstaande instelling voor één afspeellijst terwijl je andere afspeellijsten snel blijven.</string>
-    <!-- Translators: Title of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist">Speler voor live-tv per afspeellijst</string>
-    <!-- Translators: Description of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist_description">Overschrijf de bovenstaande instelling voor één afspeellijst — voor een aanbieder waarvan de kanalen maar met één van de spelers goed werken.</string>
-    <!-- Translators: Title of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist">Livevertraging per afspeellijst</string>
-    <!-- Translators: Description of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist_description">Overschrijf de bovenstaande instelling voor één afspeellijst — voor een aanbieder die een grotere of kleinere buffer nodig heeft dan de andere.</string>
     <string name="settings_catchup_timezone_per_playlist">Catch-up-tijdzone per playlist</string>
     <string name="settings_catchup_timezone_per_playlist_description">Overschrijf de tijdzone hierboven voor één playlist, voor een aanbieder wiens archief op een andere klok loopt.</string>
@@ -1113,7 +1092,6 @@
     <string name="settings_playback_kind_error">Fout</string>
     <string name="settings_playback_kind_event">Gebeurtenis</string>
     <string name="settings_playback_kind_report">Rapport</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">Exporteren</string>
     <string name="settings_detailed_playback_logging_description">Leg een volledig spoor vast van wat de live-engine doet — elke afstemming, fallback en herverbinding — in Logcat en in het geëxporteerde rapport. Laat het uit staan tenzij je een probleem opspoort; het verandert nooit de weergave, alleen hoeveel er wordt vastgelegd.</string>
     <string name="settings_live_preroll_playlist_picker">Welke afspeellijst?</string>
@@ -1170,52 +1148,12 @@
     <string name="settings_font_system_sans">Systeem Sans</string>
     <string name="settings_font_monospace">Monospace</string>
     <string name="settings_subtitle_font">Lettertype voor ondertitels</string>
-    <string name="settings_glass_preset_title">Voorinstelling voor uiterlijk</string>
-    <string name="settings_glass_preset_clear">Helder</string>
-    <string name="settings_glass_preset_balanced">Gebalanceerd</string>
-    <string name="settings_glass_preset_tinted">Getint</string>
-    <string name="settings_glass_preset_custom">Aangepast</string>
-    <string name="settings_glass_preset_clear_description">Meer kleur van de achtergrond met matige vervaging.</string>
-    <string name="settings_glass_preset_balanced_description">Aanbevolen helderheid, diepte en leesbaarheid.</string>
-    <string name="settings_glass_preset_tinted_description">Sterkere oppervlakkleur voor drukke of heldere achtergronden.</string>
-    <string name="settings_glass_preset_custom_description">Gebruik je opgeslagen waarden voor transparantie en vervaging.</string>
     <string name="settings_ambient_glow">Omgevingsgloed</string>
     <string name="settings_ambient_glow_description">Voegt de gloed van de configuratie toe aan de effen interface</string>
     <string name="settings_ambient_glow_dialog_description">Voegt een zachte accentgloed toe aan de interface zonder glas. De langzame puls ademt rustig wanneer animaties zijn ingeschakeld.</string>
     <string name="settings_ambient_glow_effect">Gloed</string>
     <string name="settings_ambient_glow_pulse">Langzame puls</string>
-    <string name="settings_glass_preset_ultra_clear">Ultr helder</string>
-    <string name="settings_glass_preset_opaque">Ondoorzichtig</string>
-    <string name="settings_glass_preset_ultra_clear_description">Maximale achtergronddetails met lichte vervaging.</string>
-    <string name="settings_glass_preset_opaque_description">Maximale paneeldichtheid met de sterkste vervaging.</string>
-    <string name="settings_glass_preset_aurora">Aurora</string>
-    <string name="settings_glass_preset_aurora_description">Dun glas met de zwaarste matte laag — gemaakt voor een telefoon.</string>
-    <string name="settings_glass_highlight_title">Sterkte van lichtaccent</string>
-    <string name="settings_glass_highlight_description">Pas het licht en de rand van het geselecteerde glas aan.</string>
     <string name="settings_glass_live_preview">Livevoorbeeld</string>
-    <string name="settings_glass_screen_description">Doorschijnende panelen met matglaseffect, achtergrondafbeelding en transparantie</string>
-    <string name="settings_glass_master_description">Doorschijnende, gematteerde panelen over een achtergrondfoto of over de eigen achtergrond van de app.</string>
-    <string name="settings_glass_background_image">Achtergrondafbeelding kiezen</string>
-    <string name="settings_glass_background_blur_title">Vervaging / matglas</string>
-    <string name="settings_glass_section_appearance">Weergave</string>
-    <string name="settings_glass_section_fine_tuning">Geavanceerde opties</string>
-    <string name="settings_glass_section_behavior">Gedrag</string>
-    <string name="settings_glass_surface_all">Alles</string>
-    <string name="settings_glass_background_action_description">Achtergrondafbeelding kiezen</string>
-    <string name="settings_glass_transparency_short_description">20–100 · 5</string>
-    <string name="settings_glass_blur_short_description">0–100 · 10</string>
-    <string name="settings_glass_highlight_short_description">Pas het licht en de rand van het geselecteerde glas aan.</string>
-    <string name="settings_glass_full_transparency_short">Volledige transparantie toestaan</string>
-    <string name="settings_glass_full_transparency_short_description">Schakelt de automatische leesbaarheidsgrens uit voor het helderst mogelijke glas.</string>
-    <string name="settings_glass_depth_effects_short">Diepte en schaduwen</string>
-    <string name="settings_glass_depth_effects_short_description">Schakelt focuslicht, subtiele parallax en dieptebeweging in.</string>
-    <string name="settings_glass_shine_short">Lichtveeg</string>
-    <string name="settings_glass_shine_short_description">Een lichtband strijkt over een paneel wanneer het verschijnt.</string>
-    <string name="settings_glass_reset_balanced">Opnieuw instellen: Gebalanceerd</string>
-    <string name="settings_glass_full_transparency_title">Volledige transparantie toestaan</string>
-    <string name="settings_glass_full_transparency_description">Schakelt de automatische leesbaarheidsgrens uit voor het helderst mogelijke glas.</string>
-    <string name="settings_glass_depth_title">Diepte en schaduwen</string>
-    <string name="settings_glass_depth_description">Schakelt focuslicht, subtiele parallax en dieptebeweging in.</string>
     <string name="settings_row_menu_pin">Vastzetten in Snel</string>
     <string name="settings_row_menu_unpin">Verwijderen uit Snel</string>
     <string name="settings_row_menu_move_up">Omhoog</string>
@@ -1223,8 +1161,6 @@
     <string name="settings_quick_empty_title">Nog niets vastgezet</string>
     <string name="settings_quick_empty_hint">Houd OK ingedrukt op een instelling en kies “Vastzetten in Snel”.</string>
     <string name="settings_quick_empty_hint_touch">Houd een instelling ingedrukt en kies “Vastzetten in Snel”.</string>
-    <string name="settings_results_title">Resultaten</string>
-    <string name="settings_results_summary">Elke treffer, waar die ook staat — met het pad erbij</string>
     <plurals name="settings_setting_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> instelling</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> instellingen</item>
@@ -1239,45 +1175,29 @@
     <string name="settings_guide_width_summary">Zenderlijst %1$d%% · EPG-tijdlijn %2$d%%</string>
     <string name="settings_guide_width_help">• De zenderlijst en EPG-tijdlijn delen één rij en moeten daarom samen 100%% zijn.\n• Een bredere zenderlijst toont minder van de tijdlijn; programmaduur en tijdschaal blijven gelijk.\n• Beide kolommen blijven minimaal 10%% breed.\n• Herstellen zet de zenderlijst op 10%% en de EPG-tijdlijn op 90%%.\n• Aanpassing uitschakelen herstelt de standaardindeling zonder je waarden te verwijderen.</string>
     <string name="settings_guide_width_channels">Zenderlijst</string>
-    <string name="settings_guide_width_epg">EPG-tijdlijn</string>
     <string name="settings_selection_highlight">Selectiemarkering</string>
     <string name="settings_selection_highlight_description">Kleur en dikte van de rand rond het geselecteerde item</string>
-    <string name="settings_nav_bar_customization">Navigatiebalk aanpassen</string>
-    <string name="settings_playback_mobile">Mobiel</string>
-    <string name="settings_playback_tv_only_note">Livevoorbeeld en afstandsbedieningssneltoetsen zijn tv-functies — ze zijn niet beschikbaar op een telefoon.</string>
     <string name="settings_background_playback">Afspelen op de achtergrond</string>
     <string name="settings_background_playback_description">Geluid door laten spelen als je de app verlaat</string>
     <string name="settings_pip">Beeld-in-beeld</string>
-    <string name="settings_pip_description">De video verkleinen tot een zwevend venster als je de app verlaat</string>
     <string name="settings_data_saver">Databesparing</string>
     <string name="settings_data_saver_description">Niet streamen via mobiele data</string>
     <string name="settings_gesture_sensitivity">Gevoeligheid van gebaren</string>
-    <string name="settings_gesture_sensitivity_description">Hoe ver je veegt om volume, helderheid of positie te wijzigen</string>
     <string name="settings_downloads_wifi_only">Alleen downloaden via wifi</string>
     <string name="settings_downloads_wifi_only_description">Wachten op wifi in plaats van mobiele data gebruiken</string>
-    <string name="settings_search_keywords_background_playback">achtergrond audio geluid app verlaten doorspelen service</string>
-    <string name="settings_search_keywords_pip">beeld in beeld zwevend venster overlay klein</string>
-    <string name="settings_search_keywords_data_saver">databesparing mobiele data verbruik roaming besparen</string>
-    <string name="settings_search_keywords_gestures">gebaar vegen gevoeligheid aanraken slepen</string>
-    <string name="settings_mini_player_style">Stijl van de mini-speler</string>
     <string name="settings_mini_player_style_description">Hoe het spelen met je meegaat terwijl je rondkijkt</string>
     <string name="settings_mini_player_style_floating">Zwevend venster</string>
     <string name="settings_mini_player_style_docked">Vaste balk</string>
     <string name="settings_pip_size">Venstergrootte</string>
-    <string name="settings_pip_size_description">Hoe groot het zwevende venster begint. Knijp om het te veranderen.</string>
     <string name="settings_pip_size_small">Klein</string>
     <string name="settings_pip_size_medium">Middel</string>
     <string name="settings_pip_size_large">Groot</string>
     <string name="settings_pip_snap">Aan de randen kleven</string>
-    <string name="settings_pip_snap_description">Laat het venster los en het schuift tegen de dichtstbijzijnde rand</string>
     <string name="settings_audio_on_screen_off">Alleen geluid als het scherm uitgaat</string>
-    <string name="settings_audio_on_screen_off_description">Stop met het decoderen van beeld dat niemand ziet en spaar de accu</string>
     <string name="settings_audio_on_mobile_data">Alleen geluid op mobiele data</string>
     <string name="settings_audio_on_mobile_data_description">Zonder beeld beginnen als er geen wifi is</string>
     <string name="settings_audio_per_channel">Alleen geluid per kanaal onthouden</string>
-    <string name="settings_audio_per_channel_description">Een kanaal dat je zonder beeld keek, opent de volgende keer zo</string>
     <string name="local_sync_title">Lokaal synchroniseren</string>
-    <string name="local_sync_description">Deel je gegevens met je andere apparaat via wifi</string>
     <string name="local_sync_host_hint">Zet op je andere apparaat ook Synchronisatiemodus aan, tik op Verbinden en kies dit apparaat.</string>
     <string name="local_sync_qr_description">QR-code met het adres van dit apparaat</string>
     <string name="local_sync_pin_is">Pincode: <xliff:g id="pin">%1$s</xliff:g></string>
@@ -1327,18 +1247,42 @@
     <string name="local_sync_received_items">Ontvangen items: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">Je gegevens zijn verstuurd</string>
     <string name="local_sync_failed">Synchroniseren mislukt</string>
-    <string name="local_sync_error_unreachable">Dit apparaat was niet bereikbaar. Open daarop OwnTV → Instellingen → Gegevens → Lokaal synchroniseren en zet Synchronisatiemodus aan. Beide apparaten moeten op hetzelfde wifinetwerk zitten.</string>
+    <string name="local_sync_error_unreachable">Dit apparaat was niet bereikbaar. Open daarop OwnTV → Meer → Lokaal synchroniseren en zet Synchronisatiemodus aan. Beide apparaten moeten op hetzelfde wifinetwerk zitten.</string>
     <string name="local_sync_error_unauthorized">Het andere apparaat weigerde. De pincode klopt mogelijk niet, of het is dit apparaat vergeten.</string>
     <string name="local_sync_error_bad_payload">Wat binnenkwam kon niet worden gelezen. Als je een wachtwoord gebruikte, controleer of het op beide apparaten hetzelfde is.</string>
     <string name="local_sync_error_unknown">Er is iets misgegaan. Probeer het opnieuw.</string>
     <string name="local_sync_mode">Synchronisatiemodus</string>
-    <string name="local_sync_mode_description">Laat je andere apparaten dit apparaat vinden. Blijft aan zolang dit scherm open is.</string>
-    <string name="local_sync_mode_pill">Synchronisatiemodus aan</string>
     <string name="local_sync_connect">Verbinden</string>
     <string name="local_sync_connect_description">Zoek een ander apparaat waarop Synchronisatiemodus aan staat</string>
     <string name="local_sync_last_synced">Laatst gesynchroniseerd: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">Al gekoppeld</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">Alleen het profiel in gebruik synchroniseert: <xliff:g id="profile">%1$s</xliff:g> hier, met het profiel in gebruik op het andere apparaat.</string>
+    <string name="local_auto_sync_title">Automatisch synchroniseren</string>
+    <string name="local_auto_sync_for_device">Wat dit apparaat vanzelf met <xliff:g id="device">%1$s</xliff:g> synchroniseert, en hoe vaak.</string>
+    <string name="local_auto_sync_enable">Automatisch synchroniseren met dit apparaat</string>
+    <string name="local_auto_sync_enable_hint">Open Lokaal synchroniseren ook op het andere apparaat: daar wordt om toestemming gevraagd.</string>
+    <string name="local_auto_sync_waiting">Wachten tot <xliff:g id="device">%1$s</xliff:g> het toestaat…</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> heeft automatisch synchroniseren niet toegestaan.</string>
+    <string name="local_auto_sync_accept_title">Automatisch synchroniseren toestaan?</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g> wil vanzelf met dit apparaat synchroniseren wanneer OwnTV op beide open is. Alleen wat u op dit apparaat toestaat komt binnen, en elk van beide kan het uitzetten.</string>
+    <string name="local_auto_sync_accept">Toestaan</string>
+    <string name="local_auto_sync_decline">Niet toestaan</string>
+    <string name="local_auto_sync_what_to_sync">Wat dit apparaat synchroniseert</string>
+    <string name="local_auto_sync_when">Hoe vaak</string>
+    <string name="local_auto_sync_timing_immediately">Telkens wanneer een van de apps opent of sluit</string>
+    <string name="local_auto_sync_timing_daily">Dagelijks</string>
+    <string name="local_auto_sync_timing_weekly">Wekelijks</string>
+    <string name="local_auto_sync_note">Automatisch synchroniseren voegt in beide richtingen samen, en wat verwijderd is blijft verwijderd. Elk apparaat bepaalt wat het doorlaat: playlists met hun inloggegevens en Instellingen gaan alleen mee waar ze aangevinkt zijn.</string>
+    <string name="local_auto_sync_last_run">Laatste automatische synchronisatie: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> synchroniseert: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">Profielen: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">Koppelt dit profiel, <xliff:g id="profile">%1$s</xliff:g>, aan het profiel dat op <xliff:g id="device">%2$s</xliff:g> in gebruik is.</string>
+    <string name="local_auto_sync_turned_off">Automatisch synchroniseren uitgezet op <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_auto_sync_unreachable"><xliff:g id="device">%1$s</xliff:g> niet bereikbaar, wordt later opnieuw geprobeerd</string>
+    <string name="local_auto_sync_listen">Automatisch synchroniseren blijven ontvangen</string>
+    <string name="local_auto_sync_listen_description">Aan: gekoppelde apparaten kunnen met dit apparaat synchroniseren wanneer OwnTV hier open is. Uit: alleen terwijl de synchronisatiemodus aan staat.</string>
+    <string name="local_auto_sync_listening">Ontvangt</string>
     <string name="more_pane_last_backup">Laatste back-up</string>
     <string name="more_pane_encrypted">Versleuteld</string>
     <string name="more_group_your_things">Jouw dingen</string>
@@ -1347,13 +1291,18 @@
     <string name="more_fav_movies_series">Films en series</string>
     <string name="more_fav_empty_title">Nog geen favorieten</string>
     <string name="more_fav_empty_body">Houd OK ingedrukt op een zender, film of serie en kies ‘Toevoegen aan favorieten’.</string>
+    <string name="more_fav_empty_body_mobile">Houd een zender, film of serie ingedrukt en kies ‘Toevoegen aan favorieten’.</string>
     <string name="more_history_empty">Nog niets bekeken</string>
     <string name="more_backup_never_title">Nog nooit een back-up gemaakt</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> en alle aanpassingen staan alleen op deze tv.</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> en alle aanpassingen staan alleen op deze telefoon.</string>
     <string name="more_backup_now">Nu back-up maken</string>
     <string name="more_backup_now_body">Sla een bestand op deze tv op, of stuur het op afstand naar een ander apparaat</string>
+    <string name="more_backup_now_body_mobile">Sla een bestand op deze telefoon op, of stuur het naar een ander apparaat</string>
     <string name="more_backup_file_tv">Bestand op deze tv</string>
+    <string name="more_backup_file_tv_mobile">Bestand op deze telefoon</string>
     <string name="more_restore_body">Uit een bestand op deze tv, of op afstand vanaf een ander apparaat</string>
+    <string name="more_restore_body_mobile">Uit een bestand op deze telefoon, of op afstand vanaf een ander apparaat</string>
     <string name="more_backup_included">Wat erin zit</string>
     <string name="more_about_up_to_date">Up-to-date</string>
     <string name="more_about_checked">Gecontroleerd <xliff:g id="value">%1$s</xliff:g></string>
@@ -1375,7 +1324,9 @@
     <string name="more_sync_unpair">Ontkoppelen</string>
     <string name="more_about_license">GPLv3 · gratis en open source</string>
     <string name="more_about_description">Je eigen IPTV-speler voor Android TV. Hij levert geen zenders of inhoud; je gebruikt je eigen legaal toegankelijke bronnen.</string>
+    <string name="more_about_description_mobile">Je eigen IPTV-speler voor Android. Hij levert geen zenders of inhoud; je gebruikt je eigen legaal toegankelijke bronnen.</string>
     <string name="more_about_scan">Scan met je telefoon.</string>
+    <string name="more_about_scan_mobile">Scan, of tik om te openen</string>
     <plurals name="more_playlist_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> playlist</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> playlists</item>
@@ -1392,6 +1343,14 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> taal</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> talen</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> vastgezet</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> vastgezet</item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> bezig</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> bezig</item>
+    </plurals>
     <string name="settings_backup_location">Locatie</string>
     <string name="settings_multiview">Multiview</string>
     <string name="settings_multiview_description">Kijk naar meerdere livekanalen tegelijk. Je bepaalt elke keer hoeveel, tot deze limiet — elke tegel gebruikt een verbinding van je provider.</string>
@@ -1403,6 +1362,7 @@
     <string name="settings_multiview_use_anyway">Toch gebruiken</string>
     <string name="settings_app_icon">App-pictogram</string>
     <string name="settings_app_icon_summary">Kleur van het OwnTV-pictogram en -logo</string>
+    <string name="settings_app_icon_sheet_mobile">Hoe OwnTV op je startscherm verschijnt. De app start één keer opnieuw.</string>
     <string name="settings_brand_accent">Logo in accentkleur</string>
     <string name="app_icon_petrol">Petrol</string>
     <string name="app_icon_sunflower">Zonnebloem</string>
@@ -1426,8 +1386,21 @@
     <string name="settings_nav_hide_after_desc">Alleen zwevend: hoelang de balk wacht nadat de focus hem verlaat</string>
     <string name="settings_nav_widen">Verbreden bij focus</string>
     <string name="settings_nav_widen_desc">Vastgezet en compact: toont de namen over de inhoud zolang de balk focus heeft</string>
+    <string name="settings_nav_menu_labels">Menulabels</string>
+    <string name="settings_nav_menu_labels_desc">De sectienamen naast de pictogrammen: nooit, terwijl de balk focus heeft, of altijd</string>
+    <string name="settings_nav_menu_labels_focused">Bij focus</string>
+    <string name="settings_nav_menu_labels_always">Altijd</string>
+    <string name="settings_nav_menu_labels_summary">Labels: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">labels, namen, tekst, alleen pictogrammen, balk, zijbalk, menu, verbreden, breed</string>
     <string name="settings_nav_menu_items">Menu-items</string>
     <string name="settings_nav_menu_items_desc">Dynamisch: volgt de inhoud van de playlist · Statisch: je kiest zelf</string>
+    <string name="settings_nav_bar">Balk</string>
+    <string name="settings_nav_labels">Labels</string>
+    <string name="settings_nav_icons_only">Alleen pictogrammen</string>
+    <string name="settings_nav_hide_scrolling">Verbergen tijdens scrollen</string>
+    <string name="settings_nav_hide_scrolling_desc">De balk verdwijnt als je omlaag scrolt en komt terug als je omhoog scrolt</string>
+    <string name="settings_sheet_counts">Aantallen tonen</string>
+    <string name="settings_sheet_counts_desc">Aantal zenders en titels in de panelen</string>
     <string name="settings_search_keywords_navigation">balk, zijbalk, menu, navigatie, verbergen, zwevend, vast, grootte, compact, breed, lengte, volle hoogte</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">Compact: pictogrammen · Normaal: namen · Breed: namen en aantallen · Extra breed: met details</string>
@@ -1476,7 +1449,6 @@
     <string name="settings_part_guide_catchup">Gids en terugkijken</string>
     <string name="settings_vp_cat_controls_resume">Bediening en hervatten</string>
     <string name="settings_pinned_from">Vastgezet uit <xliff:g id="group">%1$s</xliff:g></string>
-    <string name="settings_forget">Vergeten</string>
     <string name="settings_check_now">Nu controleren</string>
     <string name="settings_line_epg_offset">Verschuif de hele gids als de tijden van een bron niet kloppen</string>
     <string name="settings_line_reminders">Wat er gebeurt als een herinnering afgaat</string>
@@ -1496,7 +1468,7 @@
     <string name="settings_line_guide_width">Zenderlijst en tijdlijn</string>
     <string name="settings_line_browsing">De laatste categorie en het laatste item onthouden</string>
     <string name="settings_line_home">Rijen kiezen, ordenen en filteren</string>
-    <string name="settings_line_content_menus">De acties in elk menu herschikken</string>
+    <string name="settings_line_content_menus">De acties in elk menu herschikken of verbergen</string>
     <string name="settings_line_remote_shortcuts">Vrije knoppen op de afstandsbediening toewijzen</string>
     <string name="settings_line_customize">Verbergen en tonen, hernoemen en ordenen</string>
     <string name="settings_line_metadata">Posters, verhalen, cast en beoordelingen voor films en series</string>
@@ -1509,14 +1481,14 @@
     <string name="settings_line_dns">Een eigen DNS-server</string>
     <string name="settings_line_quick_live_preview">Het geselecteerde kanaal afspelen in Live tv</string>
     <string name="settings_line_preview_sound">Geluid in het livevoorbeeld</string>
+    <string name="settings_line_preview_on_ok">Eerst voorbeeld, dan schermvullend</string>
     <string name="settings_line_quick_channel_numbers">Typ een nummer op de afstandsbediening om af te stemmen</string>
-    <string name="settings_line_hdr">Hoog dynamisch bereik op mpv</string>
+    <string name="settings_line_prefer_sdr">SDR als een stream beide biedt</string>
     <string name="settings_line_quick_autoplay">De volgende aflevering vanzelf starten</string>
     <string name="settings_line_live_engine">Welke speler zenders opent, en de reserve</string>
     <string name="settings_line_saved_live_choices">Zenders die je zelf hebt omgezet</string>
     <string name="settings_line_vod_engine">Welke speler films en afleveringen opent</string>
     <string name="settings_line_saved_choices">Films en afleveringen die je zelf hebt omgezet</string>
-    <string name="settings_line_learned_fixes">Wat de speler over elke aanbieder heeft geleerd</string>
     <string name="settings_line_external">VLC, MX Player… per onderdeel</string>
     <string name="settings_line_vod_buffer">Hoe ver vooruit films worden geladen</string>
     <string name="settings_line_vod_timeout">Wachten op een stille server</string>
@@ -1534,6 +1506,7 @@
     <string name="settings_line_night_mode">Harde scènes zachter, dialoog harder</string>
     <string name="settings_line_leveling">Elke zender even luid</string>
     <string name="settings_line_audio_sync">Geluid eerder of later zetten</string>
+    <string name="settings_line_output_audio_delay">Extra vertraging voor de huidige uitgang</string>
     <string name="settings_line_saved_audio_sync">Vertragingen die je in de speler hebt onthouden</string>
     <string name="settings_line_audio_lang">Speelt dit spoor als de stream het heeft</string>
     <string name="settings_line_sub_lang">Ondertitels in deze taal aanzetten</string>
@@ -1541,7 +1514,6 @@
     <string name="settings_title_fonts">Lettertypen en tekstgrootte</string>
     <string name="settings_title_saved_live_choices">Opgeslagen spelerkeuzes voor live tv</string>
     <string name="settings_title_saved_choices">Opgeslagen spelerkeuzes</string>
-    <string name="settings_title_learned_fixes">Geleerde streamcorrecties</string>
     <string name="settings_title_tunneled">Getunnelde weergave</string>
     <string name="settings_title_saved_zoom">Opgeslagen zoom</string>
     <string name="settings_title_saved_volume">Opgeslagen volume</string>
@@ -1560,6 +1532,7 @@
     <string name="settings_line_autoplay">En door naar het volgende seizoen</string>
     <string name="settings_line_tiles">Elke tegel is een extra stream</string>
     <string name="settings_line_mini">Grootte en positie</string>
+    <string name="settings_line_pip">Verder kijken in een klein venster</string>
     <string name="settings_line_rec_reserve">Nooit op alle verbindingen opnemen</string>
     <string name="settings_line_rec_watching">Geen tweede stream</string>
     <string name="settings_line_rec_pre_roll">Voordat het programma begint</string>
@@ -1570,7 +1543,7 @@
     <string name="settings_help_playlists">Voeg een afspeellijst toe via een link, een Xtream-login, een Stalker-portaal of een bestand, synchroniseer hem opnieuw of verwijder hem.</string>
     <string name="settings_help_epg_sources">Voeg een XMLTV-gidsbron toe via de link, vernieuw hem of verwijder hem. Bronnen vullen de tv-gids en de programmaregels in Live tv.</string>
     <string name="settings_help_guide_days">Hoeveel dagen aan programma’s de gids vooruit bewaart. Minder dagen maken het vernieuwen sneller en de database kleiner.</string>
-    <string name="settings_help_catchup">Terugkijken speelt programma’s af uit het archief van je aanbieder. De meeste aanbieders volgen de klok van de tv; kies een vaste UTC-verschuiving als terugkijken op het verkeerde moment begint. Hier kies je ook welke speler terugkijken gebruikt.</string>
+    <string name="settings_help_catchup_timezone">Terugkijken speelt programma’s af uit het archief van je aanbieder. Automatisch gebruikt de tijdzone die je aanbieder doorgeeft, of de klok van de tv als hij er geen doorgeeft; kies een vaste UTC-verschuiving als terugkijken nog steeds op het verkeerde moment begint. Hier kies je ook welke speler terugkijken gebruikt.</string>
     <string name="settings_help_theme">OwnTV is ontworpen voor donker. Systeem volgt de instelling van de tv, als die er is; licht past bij een lichte kamer.</string>
     <string name="settings_help_accent">Kleurt knoppen, de focusgloed, voortgangsbalken en accenten overal. Kies een voorinstelling of druk op OK voor het palet en elke hexcode.</string>
     <string name="settings_help_focus">De rand rond wat de focus heeft. Kies kleur en dikte zodat je hem vanaf de bank goed kunt volgen.</string>
@@ -1589,6 +1562,8 @@
     <string name="settings_help_startup">Wat OwnTV toont bij het starten: Start, het laatst bekeken kanaal, je favorieten of een kanaal naar keuze.</string>
     <string name="settings_help_check_updates">Zoekt nu op GitHub naar een nieuwere OwnTV en biedt aan die te installeren. Je afspeellijsten, favorieten en instellingen blijven zoals ze zijn.</string>
     <string name="settings_help_update_startup">Zoekt bij elke start van OwnTV naar een nieuwe versie en meldt het als die er is. Er wordt niets geïnstalleerd zonder te vragen.</string>
+    <string name="settings_help_auto_start_boot">Opent OwnTV vanzelf zodra de tv is opgestart, op het scherm dat bij Opstartgedrag van app is gekozen. Android laat een app alleen vanzelf openen als die vóór andere apps mag worden weergegeven; als je dit aanzet, opent daarom het scherm voor die toestemming. Sommige tv’s bieden dat niet, en daar kan automatisch starten niet werken.</string>
+    <string name="settings_help_auto_start_wake">Opent OwnTV telkens wanneer de tv uit de slaapstand komt, ook als je hem voor een andere app hebt gewekt. Opent Opstartgedrag van app een zender, dan start elke keer ontwaken die stream. Zolang dit aan staat, houdt OwnTV een kleine achtergronddienst met een stille melding actief. Net als automatisch starten bij opstarten is toestemming nodig om vóór andere apps te worden weergegeven.</string>
     <string name="settings_help_dns">Zoekt de adressen van je aanbieder op met een DNS-server naar keuze in plaats van die van je netwerk — handig als je netwerk ze blokkeert of omleidt.</string>
     <string name="settings_help_live_engine">ExoPlayer opent zenders veel sneller en is de enige met live-ondertitels. mpv speelt zenders af die ExoPlayer niet aankan, ook wat ongebruikelijk geluid. De gecombineerde opties proberen de andere speler als de eerste faalt.</string>
     <string name="settings_help_hw">Gebruikt de hardwaredecoder van de tv: vloeiende 4K en minder warmte. Zet het alleen uit als streams haperen of blokjes tonen; dan doet de softwaredecoder het werk.</string>
@@ -1599,9 +1574,11 @@
     <string name="settings_help_sub_lang">Ondertitels in deze taal gaan vanzelf aan als de stream ze heeft. Anders blijven ze uit tot je in de speler een spoor kiest.</string>
     <string name="settings_help_live_preview">Het geselecteerde kanaal speelt in het voorbeeld naast de Live tv-lijst, zodat je ziet wat er op is voordat je het opent. Vereist een indeling met ruimte voor het voorbeeld.</string>
     <string name="settings_help_preview_audio">Speelt het geluid van het voorbeeld af naast het beeld. Uit houdt bladeren stil.</string>
+    <string name="settings_help_preview_on_ok">Kies waar OK op een kanaal het eerst in het voorbeeld afspeelt en nog een keer OK op hetzelfde kanaal het schermvullend opent. In Live tv blijft het voorbeeld dan op dat kanaal terwijl je bladert. Waar het uit staat, opent OK het kanaal meteen schermvullend en volgt het voorbeeld de selectie.</string>
     <string name="settings_help_timeshift_window">Hoe ver Live tv pauzeren en terugspoelen terug kan op een zender zonder terugkijken. Langer bewaart meer van de zender in de opslag van dit apparaat.</string>
     <string name="settings_help_resume">Vragen biedt Hervatten of Opnieuw beginnen als een film of aflevering een opgeslagen positie heeft. Altijd hervatten gaat verder waar je was; Nooit hervatten begint vooraan.</string>
     <string name="settings_help_mini">De kleine speler die een zender in een hoek laat doorlopen terwijl je bladert. Kies de grootte en de hoek.</string>
+    <string name="settings_help_pip">Druk op Home of open een andere app terwijl een video schermvullend of in de minispeler speelt, en hij speelt verder in een klein venster boven de rest van de tv. Open OwnTV opnieuw om terug te gaan naar schermvullend; sluit het venster om het afspelen te stoppen. Multiview blijft in OwnTV.</string>
     <string name="settings_key_palette">Palet</string>
     <string name="settings_live_preview_note">Wijzigingen verschijnen hier terwijl je beweegt, nog voor je de rij verlaat.</string>
     <string name="settings_synced_at">Gesynchroniseerd <xliff:g id="when">%1$s</xliff:g></string>
@@ -1684,6 +1661,8 @@
     <string name="settings_remote_scan">Scannen of openen in een browser</string>
     <string name="settings_remote_or_open">of open</string>
     <string name="settings_remote_details_note">De gegevens verschijnen hier; je start de import met de afstandsbediening.</string>
+    <string name="settings_remote_edit_note">De wijzigingen vullen het bewerkscherm; je drukt op Opslaan met de afstandsbediening.</string>
+    <string name="settings_help_edit_from_phone">Opent deze playlist in een browser op een telefoon, tablet of computer op hetzelfde wifi-netwerk. Wachtwoorden, MAC-adressen en adressen van M3U-playlists worden daar nooit getoond: laat ze leeg om ze te houden. Wat je verzendt vult dit scherm, en er verandert niets tot je op Opslaan drukt.</string>
     <string name="settings_key_stop_back">Stoppen en terug</string>
     <string name="settings_source_type">Type</string>
     <string name="settings_line_source_type">Xtream, M3U of Stalker-portaal</string>
@@ -1705,6 +1684,8 @@
     <string name="settings_bg_picture">Afbeelding</string>
     <string name="settings_bg_plain">Effen</string>
     <string name="settings_line_bg_picture_none">Kies een afbeelding van deze tv of via Remote</string>
+    <string name="settings_line_bg_picture_none_mobile">Kies een afbeelding van deze telefoon</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · van deze telefoon</string>
     <string name="settings_bg_change">Wijzigen</string>
     <string name="settings_bg_none">Geen</string>
     <string name="settings_bg_look">Beeldstijl</string>
@@ -1725,9 +1706,109 @@
     <string name="settings_line_bg_accent_light">Je accentkleur gloeit in de hoek</string>
     <string name="settings_glass_section">Glas</string>
     <string name="settings_line_glass_switch">Balk, panelen, menu’s en pop-ups zijn mat</string>
+    <string name="settings_line_glass_switch_mobile">Balken, panelen, menu’s en pop-ups zijn mat</string>
     <string name="settings_help_glass_chrome">Maakt de zwevende delen mat: de balk, de categoriepanelen, menu’s, pop-ups en de knoppen bovenaan. Lijsten en posters blijven vlak.</string>
     <string name="settings_glass_opacity">Glasdekking</string>
     <string name="settings_line_glass_opacity">Lager toont meer van de achtergrond</string>
     <string name="settings_line_glass_reset">Stage-kleuren, glas aan, <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">Live tv met deze achtergrond. Wijzigingen zie je terwijl je beweegt.</string>
+    <string name="settings_root_hint_mobile">Houd een rij ingedrukt om die in Snel te zetten</string>
+    <string name="settings_card_layout_mobile">Navigatie, Start, lijsten, menu’s</string>
+    <string name="settings_card_watching_mobile">Spoelen, hervatten, minispeler, opnemen</string>
+    <string name="settings_line_live_preview_mobile">Het gekozen kanaal bovenaan Live-tv afspelen</string>
+    <string name="settings_line_hw_mobile">De eigen decoder van de telefoon gebruiken</string>
+    <string name="settings_line_surround_mobile">5.1 en 7.1 zoals de telefoon ze krijgt</string>
+    <string name="settings_line_passthrough_mobile">Ongedecodeerd naar een aangesloten receiver</string>
+    <string name="settings_line_navigation_mobile">De balk onderaan: labels, verbergen tijdens scrollen, onderdelen</string>
+    <string name="settings_vod_view_mobile">Weergave van Films en Series</string>
+    <string name="settings_line_vod_view_mobile">Hoe een categorie opent</string>
+    <string name="settings_guide_size_mobile">Grootte van de Tv-gids</string>
+    <string name="settings_line_guide_size_mobile">Hoeveel tijd het raster tegelijk toont</string>
+    <string name="settings_line_download_folder_mobile">Waar films, afleveringen en opnames heen gaan</string>
+    <string name="settings_browsing_value_both">Beide</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> rij</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> rijen</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> verborgen</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> verborgen</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">Tijdzone</string>
+    <string name="settings_help_add_from_phone_mobile">Open het adres of scan de code in een browser op een willekeurig apparaat op hetzelfde wifi-netwerk — een computer, tablet of tv —, vul daar je playlist in en stuur hem hierheen. Veel sneller dan een URL typen op een telefoon.</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U of Stalker</string>
+    <string name="setup_local_file_hint_mobile">.m3u of .m3u8 op deze telefoon</string>
+    <plurals name="settings_sources_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> bron</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> bronnen</item>
+    </plurals>
+    <string name="settings_sources_status_default">Standaard</string>
+    <string name="settings_epg_sources_addresses_note">Adressen worden getoond zonder gebruikersnaam en wachtwoord.</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> categorie</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> categorieën</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">Houd een rij ingedrukt: Naam wijzigen · Verplaatsen · Verbergen · of begin een reeks om er veel tegelijk te wijzigen.</string>
+    <string name="settings_line_quick_channel_numbers_mobile">Typ een nummer om te zappen</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker toevoegen, opnieuw synchroniseren of verwijderen</string>
+    <string name="settings_line_accent_mobile">Kleurt knoppen, markeringen en balken overal</string>
+    <string name="settings_line_glass_bg_mobile">Matglazen balken en panelen, achtergrondafbeelding</string>
+    <string name="settings_line_popup_size_mobile">Panelen en menu’s schalen zonder hun tekst te veranderen</string>
+    <string name="settings_line_animations_mobile">Uit voelt sneller op oudere telefoons</string>
+    <string name="settings_line_vod_buffer_mobile">Hoe ver films en terugkijken vooruit worden geladen</string>
+    <string name="settings_line_vod_timeout_mobile">Hoe lang op een stille server wordt gewacht</string>
+    <string name="settings_line_vod_reconnects_mobile">Hoe vaak een verloren stream opnieuw wordt geopend</string>
+    <string name="settings_line_sw_decode_mobile">Boven 1080p in software als de hardwaredecoder faalt</string>
+    <string name="settings_line_rec_mobile_data_mobile">Uit: een opname op mobiele data wordt overgeslagen</string>
+    <string name="settings_line_pip_mobile">Video verkleinen tot een venster als je de app verlaat</string>
+    <string name="settings_line_pip_size_mobile">Hoe groot het zwevende venster begint</string>
+    <string name="settings_line_pip_snap_mobile">Het venster zet zich vast aan de dichtstbijzijnde rand</string>
+    <string name="settings_line_audio_screen_off_mobile">Geen video decoderen die niemand ziet</string>
+    <string name="settings_line_audio_per_channel_mobile">Opent de volgende keer zo</string>
+    <string name="settings_line_seek_step_mobile">Hoe ver één tik terug of vooruit springt</string>
+    <string name="settings_line_rewind_step_mobile">Hoe ver één tik springt op een live kanaal</string>
+    <string name="settings_line_gesture_mobile">Hoe ver een veeg volume, helderheid of positie verandert</string>
+    <string name="settings_line_rec_watching_mobile">Een opnameknop in de speler</string>
+    <string name="settings_line_rec_pre_roll_mobile">Beginnen vóór de aangegeven start</string>
+    <string name="settings_line_rec_post_roll_mobile">Doorgaan na het aangegeven einde</string>
+    <string name="settings_line_sub_lang_mobile">Deze ondertitelspoor automatisch kiezen</string>
+    <string name="settings_line_sub_style_mobile">Grootte, lettertype, kleur, positie, achtergrond</string>
+    <string name="settings_customize_short_mobile">Aanpassen</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> programma</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> programma’s</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="one">terugkijken op <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="other">terugkijken op <xliff:g id="count">%1$s</xliff:g></item>
+    </plurals>
+    <string name="settings_skip_group">Intro en aftiteling overslaan</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Terugblik</string>
+    <string name="settings_skip_credits">Aftiteling</string>
+    <string name="settings_skip_preview">Vooruitblik</string>
+    <string name="settings_line_skip_part">Uit, een knop of automatisch overslaan</string>
+    <string name="settings_skip_part_description">Wat er gebeurt als dit deel speelt. De tijden komen van TheIntroDB, gedeeld door kijkers, voor films en afleveringen die met film- en seriedetails zijn gekoppeld.</string>
+    <string name="settings_skip_mode_button">Knop tonen</string>
+    <string name="settings_skip_mode_auto">Automatisch overslaan</string>
+    <string name="settings_skip_button_show">Overslaanknop</string>
+    <string name="settings_line_skip_button_show">Hoe lang de knop zichtbaar blijft</string>
+    <string name="settings_skip_button_start">Eerste 10 seconden</string>
+    <string name="settings_skip_button_whole">Hele deel</string>
+    <string name="settings_theintrodb_account">TheIntroDB-account</string>
+    <string name="settings_line_theintrodb">Optionele sleutel voor meer opzoekingen</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB-API-sleutel</string>
+    <string name="settings_theintrodb_key_steps">Niet nodig: de tijden werken zonder sleutel. Voor een eigen sleutel: log in op theintrodb.org, open ‘Docs’ en kopieer ‘Your API Key’.</string>
+    <string name="settings_theintrodb_check">Sleutel controleren</string>
+    <string name="settings_theintrodb_connected">Verbonden · inzendingen: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Geen sleutel · het gratis tegoed van dit netwerk</string>
+    <string name="settings_theintrodb_invalid">Sleutel niet geaccepteerd</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB is niet bereikbaar</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-sleutel ontvangen</string>
+    <string name="settings_theintrodb_attribution">De tijden om over te slaan komen van TheIntroDB en zijn community. Dit product wordt niet onderschreven door TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadata</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Intro, terugblik en aftiteling overslaan</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB heeft niet elke film en serie: de tijden worden door kijkers toegevoegd. Mist er een, dan kun je die zelf toevoegen: log in op theintrodb.org en stuur de tijden in, dan krijgt iedereen de overslaanknop.</string>
 </resources>

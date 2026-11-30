@@ -9,6 +9,8 @@
     <string name="profiles_avatar_own_picture">使用自己的圖片</string>
     <string name="profiles_kids">兒童使用者檔案</string>
     <string name="profiles_kids_description">簡化且安全的瀏覽體驗</string>
+    <string name="profiles_allow_downloads">允許下載</string>
+    <string name="profiles_allow_downloads_description">關閉後，此設定檔會隱藏所有下載按鈕</string>
     <string name="profiles_remove_pin">移除 PIN 鎖定</string>
     <string name="profiles_no_pin">此使用者檔案無須 PIN 即可開啟</string>
     <string name="profiles_change_pin">變更 PIN（留白表示保留原 PIN）</string>
@@ -19,12 +21,13 @@
     <string name="profiles_create">建立</string>
     <string name="profiles_save">儲存</string>
     <string name="profiles_gate_title">誰正在觀看？</string>
+    <string name="profiles_gate_subtitle">每個設定檔都有自己的收藏和觀看記錄</string>
     <string name="profiles_wrong_pin">PIN 錯誤——請再試一次</string>
     <string name="profiles_enter_pin"><xliff:g id="name">%1$s</xliff:g> — 輸入 PIN</string>
+    <string name="profiles_protected_edit">它設有使用者檔案鎖或設定鎖。輸入其中任一 PIN 即可變更。</string>
     <string name="profiles_kids_badge">兒童</string>
     <string name="profiles_add">新增使用者檔案</string>
     <string name="profiles_title">使用者檔案</string>
-    <string name="profiles_add_button">新增使用者檔案</string>
     <string name="profiles_delete_title">刪除「<xliff:g id="name">%1$s</xliff:g>」？</string>
     <string name="profiles_delete_message">將移除此使用者檔案及其我的最愛和觀看記錄。來源會保留。</string>
     <string name="profiles_kids_tag">兒童</string>
@@ -32,10 +35,7 @@
     <string name="search_title">搜尋</string>
     <string name="search_continue">繼續觀看</string>
     <string name="search_unwatched">尚未觀看</string>
-    <string name="search_hint">搜尋頻道、電影和影集…</string>
     <string name="search_recent">最近的搜尋</string>
-    <string name="search_recent_empty">您最近的搜尋會顯示在這裡。</string>
-    <string name="search_no_results"><xliff:g id="query">%1$s</xliff:g> — 找不到結果。</string>
     <string name="search_nothing_in_list"><xliff:g id="list">%1$s</xliff:g> 目前還沒有任何內容。</string>
     <string name="search_clear">清除</string>
     <string name="search_jump_to">前往</string>
@@ -43,14 +43,17 @@
     <string name="search_movie">電影</string>
     <string name="search_series">影集</string>
     <string name="search_channels">頻道</string>
+    <string name="search_on_tv">電視節目</string>
     <string name="search_go_to_channel">前往頻道</string>
     <string name="search_go_to_movie">前往電影</string>
     <string name="search_clear_recent">清除最近搜尋</string>
     <string name="search_field_hint">頻道、電影和影集</string>
+    <string name="search_voice">語音搜尋</string>
+    <string name="search_voice_prompt">說出頻道、電影或影集名稱</string>
     <string name="search_card_title">在你的播放清單中尋找任何內容</string>
-    <string name="search_card_body">來自你顯示的所有播放清單的頻道、電影和影集。選擇一個結果即可直接前往，並在那裡播放、下載或開啟其選項。</string>
+    <string name="search_card_body">來自你顯示的所有播放清單的頻道、電影和影集。選擇一個結果即可直接前往，並在那裡播放、下載或開啟其選項。正在播出或今天稍後播出的電視節目也能依標題找到。</string>
     <string name="search_nothing_found">找不到「<xliff:g id="query">%1$s</xliff:g>」的結果</string>
-    <string name="search_nothing_found_body">搜尋會查找你顯示的播放清單中的頻道、電影和影集名稱。隱藏的分類不會被搜尋。</string>
+    <string name="search_nothing_found_body">搜尋會查找你顯示的播放清單中的頻道、電影和影集名稱。隱藏的分類不會被搜尋。電視節目會在已下載的節目表中依標題搜尋。</string>
     <string name="search_query_quoted">「<xliff:g id="query">%1$s</xliff:g>」</string>
     <plurals name="search_result_count">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 個結果</item>
@@ -63,6 +66,10 @@
     <string name="launcher_recent_live_description">最近觀看的直播頻道</string>
     <string name="launcher_movie_type">電影</string>
     <string name="launcher_episode_number">第 <xliff:g id="episode">%1$d</xliff:g> 集</string>
+    <plurals name="home_library_loading">
+        <item quantity="other">正在載入你的媒體庫 · 目前已有 <xliff:g id="count">%1$s</xliff:g> 部作品</item>
+    </plurals>
+    <string name="home_library_loading_trending">「目前熱門」會隨著媒體庫載入逐步顯示。</string>
     <string name="home_no_preview">目前還沒有可預覽的內容。</string>
     <string name="home_no_rows">所有主畫面列都已隱藏。</string>
     <string name="home_enable_rows">前往「設定」→「主畫面」重新開啟各列。</string>
@@ -84,12 +91,16 @@
     <string name="home_row_continue_series">繼續觀看影集</string>
     <string name="home_row_recent_channels">最近觀看的頻道</string>
     <string name="home_row_favorite_channels">最愛頻道</string>
+    <string name="home_row_favorite_movies">最愛電影</string>
+    <string name="home_row_favorite_series">最愛影集</string>
     <string name="home_row_on_now">現正播出</string>
     <string name="home_row_hero_description">頂端的大型預覽列</string>
     <string name="home_row_continue_movies_description">有已儲存播放進度的電影</string>
     <string name="home_row_continue_series_description">可繼續播放或播放下一集的內容</string>
     <string name="home_row_recent_description">您最近收看的直播頻道</string>
     <string name="home_row_favorite_description">已加入我的最愛的直播頻道</string>
+    <string name="home_row_favorite_movies_description">已加入我的最愛的電影</string>
+    <string name="home_row_favorite_series_description">已加入我的最愛的影集</string>
     <string name="update_title">應用程式更新</string>
     <string name="update_checking">正在檢查更新…</string>
     <string name="update_whats_new">更新內容</string>
@@ -147,12 +158,7 @@
     </plurals>
     <string name="home_trending_movie">電影</string>
     <string name="home_trending_series">影集</string>
-    <string name="home_trending_section_label">現正熱門 · 同步快照</string>
     <string name="home_trending_provider_match">供應商相符項目</string>
-    <string name="home_trending_language_choice"><xliff:g id="language">%1$s</xliff:g> 語言選擇</string>
-    <string name="home_trending_english_fallback">英文備用選擇</string>
-    <string name="home_trending_untagged_fallback">無標籤備用選擇</string>
-    <string name="home_trending_other_fallback"><xliff:g id="language">%1$s</xliff:g> 備用選擇</string>
     <string name="home_trending_why_label">此項目出現的原因</string>
     <string name="home_trending_reason_title">TMDB 排名第 <xliff:g id="rank">%1$d</xliff:g> 名 <xliff:g id="media_type">%2$s</xliff:g> + 供應商相符項目</string>
     <string name="home_trending_reason_preferred">所選的 <xliff:g id="language">%1$s</xliff:g> 供應商版本優先於其他語言的項目。</string>
@@ -167,12 +173,12 @@
     <string name="home_trending_trailer">預告片</string>
     <string name="home_trending_more_details">更多詳細資料</string>
     <string name="home_trending_all_versions">所有版本</string>
-    <string name="home_trending_previous">上一個</string>
+    <string name="home_trending_why_menu">為什麼顯示此作品</string>
     <string name="home_trending_pause">暫停</string>
-    <string name="home_trending_resume">繼續</string>
-    <string name="home_trending_next">下一個</string>
     <string name="home_trending_unavailable">此版本已無法使用</string>
     <string name="recording_notification_title">錄製中</string>
+    <string name="auto_start_notification_channel">喚醒時自動啟動</string>
+    <string name="auto_start_notification_text">電視喚醒時將開啟 OwnTV</string>
     <string name="recording_failed_no_space">已停止：儲存空間不足</string>
     <string name="recording_failed_no_connection">供應商沒有可用的連線</string>
     <string name="recording_failed_clash">另一項錄製正在使用連線</string>
@@ -181,21 +187,30 @@
     <string name="recording_failed_channel_gone">該頻道已不在您的播放清單中</string>
     <string name="recording_failed_unknown">未能錄製</string>
     <string name="recording_title">錄影</string>
-    <string name="recording_description">儲存在本裝置上的直播電視。</string>
-    <string name="recording_empty">尚未錄製任何內容。開啟電視指南，選擇一個節目並按「錄影」。</string>
+    <string name="recording_empty">尚無錄影。在電視節目表中對節目按錄影，或長按頻道來錄影或預約時間。</string>
     <string name="recording_group_now">正在錄影</string>
     <string name="recording_group_scheduled">已排程</string>
     <string name="recording_group_completed">已錄影</string>
     <string name="recording_group_failed">失敗</string>
     <string name="recording_group_missed">已錯過</string>
+    <string name="recording_group_series">每一次播出</string>
     <string name="recording_record">錄影</string>
     <string name="recording_stop">停止錄影</string>
+    <string name="recording_delete_message">從此裝置移除該錄影及其檔案。此動作無法復原。</string>
     <string name="recording_record_series">錄下每一次播出</string>
     <string name="recording_stop_series">不再錄下每一次播出</string>
     <string name="recording_from_archive">從回看錄影</string>
+    <string name="recording_schedule">預約錄影…</string>
+    <string name="recording_schedule_hint">選擇日期、開始和結束時間。即使此頻道沒有電視節目表也會錄影。</string>
+    <string name="recording_schedule_start">開始</string>
+    <string name="recording_schedule_end">結束</string>
+    <string name="recording_schedule_next_day">隔天</string>
+    <string name="recording_schedule_past">該時間已經過了</string>
     <string name="recording_scheduled_for">將於 <xliff:g id="time">%1$s</xliff:g> 錄影</string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">正在錄影 <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">已停止錄影：<xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_pill_line_locked">正在從已鎖定的分類錄影</string>
     <string name="recording_clash_with">與 <xliff:g id="programme">%1$s</xliff:g> 衝突</string>
     <string name="recording_settings_group">錄影</string>
     <string name="settings_recording_reserve">保留一條連線用於觀看</string>
@@ -212,13 +227,12 @@
     <string name="recording_failed_drm">此頻道受 DRM 保護，可以觀看但無法錄製。此保護來自你的服務供應商，而非 OwnTV。</string>
     <string name="recording_failed_metered">未透過行動數據錄影</string>
     <string name="recording_card_empty_title">尚無錄影</string>
-    <string name="recording_card_body">在電視節目表中選擇任一節目，然後選擇「錄影」。即使你正在看其他內容，錄影也會出現在這裡。</string>
+    <string name="recording_card_body">在電視節目表中選擇節目並選擇錄影，或長按頻道並預約時間。即使你在看其他內容，錄影也會出現在這裡。</string>
     <string name="recording_open_guide">開啟電視節目表</string>
     <plurals name="recording_card_count">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 個錄影</item>
     </plurals>
     <string name="settings_recording_mobile_data">使用行動數據錄影</string>
-    <string name="settings_recording_mobile_data_description">關閉後，不在 Wi-Fi 下到點的錄影會被略過而不是等待——直播節目不會重來。</string>
     <string name="settings_record_watching">錄下我正在看的內容</string>
     <string name="settings_record_watching_description">在播放器中加入一個錄影按鈕，儲存你正在觀看的頻道。它會自行取得頻道，因此錄影期間會佔用供應商的一個連線，並且在你換台或離開播放器後繼續錄影。</string>
     <string name="settings_record_watching_warning_title">只有一條連線</string>
@@ -227,4 +241,295 @@
     <string name="settings_record_watching_turn_on">開啟</string>
     <string name="player_recording_conflict">你的供應商一次只允許一條串流，而錄影正在使用它。</string>
     <string name="player_keep_watching_stop_recording">繼續觀看（將停止錄影）</string>
+    <string name="sports_channel_goal_alerts">進球提醒</string>
+    <string name="sports_channel_live_match">直播比賽</string>
+    <string name="sports_channel_match_reminders">比賽提醒</string>
+    <string name="sports_score_line"><xliff:g id="home">%1$s</xliff:g> <xliff:g id="home_score">%2$s</xliff:g>–<xliff:g id="away_score">%3$s</xliff:g> <xliff:g id="away">%4$s</xliff:g></string>
+    <string name="sports_pair"><xliff:g id="home">%1$s</xliff:g> – <xliff:g id="away">%2$s</xliff:g></string>
+    <string name="sports_alert_goal">⚽ 進球！<xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_wicket">出局！<xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_red_card">紅牌 · <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_half_time">半場 · <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_full_time">全場結束 · <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_kickoff">開球 · <xliff:g id="match">%1$s</xliff:g></string>
+    <string name="sports_alert_postponed">延期 · <xliff:g id="match">%1$s</xliff:g></string>
+    <string name="sports_alert_cancelled">取消 · <xliff:g id="match">%1$s</xliff:g></string>
+    <string name="sports_alert_corrected">比分更正 · <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_detail"><xliff:g id="what">%1$s</xliff:g> · <xliff:g id="competition">%2$s</xliff:g></string>
+    <plurals name="sports_reminder_title">
+        <item quantity="other"><xliff:g id="minutes">%1$d</xliff:g> 分鐘後開賽：<xliff:g id="match">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sports_reminder_on">在 <xliff:g id="channel">%1$s</xliff:g></string>
+    <plurals name="sports_reminder_on_more">
+        <item quantity="other">在 <xliff:g id="channel">%1$s</xliff:g> 及另外 <xliff:g id="count">%2$d</xliff:g> 個頻道</item>
+    </plurals>
+    <string name="sports_action_stop_updates">停止更新</string>
+    <string name="sports_title">體育</string>
+    <plurals name="sports_hub_live">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 場直播</item>
+    </plurals>
+    <plurals name="sports_hub_matches">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 場比賽</item>
+    </plurals>
+    <string name="sports_scores_espn">比分：ESPN</string>
+    <string name="sports_my_teams">我的球隊</string>
+    <string name="sports_live_now">正在直播</string>
+    <string name="sports_not_on_channels">你的頻道未播出</string>
+    <string name="sports_on_channels_now">你的頻道正在播的體育</string>
+    <string name="sports_on_channels_now_mobile">你的頻道上的體育</string>
+    <string name="sports_on_channels_now_hint">來自你的節目表 — 包含 ESPN 不提供的運動</string>
+    <string name="sports_starting_soon">即將開始</string>
+    <string name="sports_hint_match_page">比賽頁面</string>
+    <string name="sports_hint_follow_remind">關注 · 提醒</string>
+    <string name="sports_hint_day_matches">當天比賽</string>
+    <string name="sports_hint_day">天</string>
+    <string name="sports_hint_week">週</string>
+    <string name="sports_hint_show_score">顯示比分</string>
+    <string name="sports_hint_back_to_day">返回日期</string>
+    <string name="sports_hint_open_league">開啟聯賽</string>
+    <string name="sports_hint_sport_chips">運動按鈕</string>
+    <string name="sports_hint_league_chips">聯賽按鈕</string>
+    <string name="sports_hint_follow_unfollow">關注 · 取消關注</string>
+    <string name="sports_reminder_set">提醒</string>
+    <string name="sports_until">至 <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="sports_set">第 <xliff:g id="set">%1$d</xliff:g> 盤</string>
+    <string name="sports_overs"><xliff:g id="overs">%1$s</xliff:g> 輪</string>
+    <string name="sports_empty_nothing">你關注的內容今天沒有比賽</string>
+    <string name="sports_empty_unreachable">暫時無法取得比分。你的頻道仍可使用。</string>
+    <string name="sports_paused">比分已暫停 — 幾分鐘後重試</string>
+    <string name="sports_sport_soccer">足球</string>
+    <string name="sports_sport_basketball">籃球</string>
+    <string name="sports_sport_tennis">網球</string>
+    <string name="sports_sport_cricket">板球</string>
+    <string name="sports_sport_hockey">冰球</string>
+    <string name="sports_sport_football">NFL</string>
+    <string name="sports_sport_mma">綜合格鬥</string>
+    <string name="sports_sport_baseball">棒球</string>
+    <string name="sports_sport_golf">高爾夫</string>
+    <string name="sports_sport_rugby">橄欖球</string>
+    <string name="sports_sport_rugby_league">聯盟式橄欖球</string>
+    <string name="sports_sport_aussie_rules">澳式足球</string>
+    <string name="sports_sport_volleyball">排球</string>
+    <string name="sports_sport_lacrosse">長曲棍球</string>
+    <string name="sports_sport_handball">手球</string>
+    <string name="sports_sport_motorsport">賽車</string>
+    <string name="sports_sport_darts">飛鏢</string>
+    <string name="sports_sport_snooker">斯諾克</string>
+    <string name="sports_sport_cycling">自行車</string>
+    <string name="sports_sport_combat">格鬥</string>
+    <string name="sports_sport_american_football">美式足球</string>
+    <string name="sports_sport_athletics">田徑</string>
+    <string name="sports_sport_winter">冬季運動</string>
+    <string name="sports_sport_other">體育</string>
+    <string name="sports_tab_timeline">時間軸</string>
+    <string name="sports_tab_stats">統計</string>
+    <string name="sports_tab_lineups">陣容</string>
+    <string name="sports_tab_table">積分榜</string>
+    <string name="sports_tab_standings">排名</string>
+    <string name="sports_following">已關注</string>
+    <string name="sports_follow">關注</string>
+    <string name="sports_event_goal">進球 · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_own_goal">烏龍球 · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_penalty">點球 · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_yellow">黃牌 · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_red">紅牌 · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_sub">換人 · <xliff:g id="player_on">%1$s</xliff:g> ↔ <xliff:g id="player_off">%2$s</xliff:g></string>
+    <string name="sports_event_assist">助攻 <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_wicket">出局 · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_kickoff">開球</string>
+    <string name="sports_event_half_time">半場</string>
+    <string name="sports_event_full_time">全場結束</string>
+    <string name="sports_stat_red_cards">紅牌</string>
+    <string name="sports_watch_live">觀看直播</string>
+    <plurals name="sports_watch_live_count">
+        <item quantity="other">觀看直播 · <xliff:g id="count">%1$d</xliff:g> 個頻道</item>
+    </plurals>
+    <string name="sports_language_first"><xliff:g id="language">%1$s</xliff:g> 優先 · 來自設定</string>
+    <string name="sports_any_country">任何國家</string>
+    <string name="sports_reason_guide">節目表：<xliff:g id="programme">%1$s</xliff:g></string>
+    <string name="sports_reason_event">賽事頻道 · 名稱包含雙方球隊</string>
+    <string name="sports_reason_pick">你為 <xliff:g id="competition">%1$s</xliff:g> 選的頻道</string>
+    <string name="sports_reason_likely">通常播出 <xliff:g id="competition">%1$s</xliff:g></string>
+    <string name="sports_confirmed">節目表已確認</string>
+    <plurals name="sports_hidden">
+        <item quantity="other">+ <xliff:g id="count">%1$d</xliff:g> 個被篩選隱藏</item>
+    </plurals>
+    <string name="sports_watch_full_screen">全螢幕觀看</string>
+    <string name="sports_preview_another">預覽其他頻道</string>
+    <string name="sports_always_use"><xliff:g id="competition">%1$s</xliff:g> 一律用這個</string>
+    <string name="sports_filter_title">篩選頻道</string>
+    <string name="sports_showing_of">顯示 <xliff:g id="shown">%1$d</xliff:g> / <xliff:g id="total">%2$d</xliff:g></string>
+    <string name="sports_filter_country">國家</string>
+    <string name="sports_filter_match">比賽</string>
+    <string name="sports_unknown">未知</string>
+    <string name="sports_any">不限</string>
+    <string name="sports_all_playlists">所有播放清單</string>
+    <string name="sports_quality_hd">高畫質以上</string>
+    <string name="sports_quality_fhd">全高畫質以上</string>
+    <string name="sports_quality_uhd">僅 4K</string>
+    <string name="sports_only_confirmed">僅顯示節目表確認的頻道</string>
+    <string name="sports_only_confirmed_description">隱藏「可能」和已記住的頻道</string>
+    <string name="sports_only_confirmed_mobile">僅節目表確認</string>
+    <string name="sports_remember_filters">為所有比賽記住這些篩選</string>
+    <string name="sports_remember_filters_description">儲存到此個人檔案的 設定 → 體育</string>
+    <string name="sports_remember_filters_mobile">所有比賽都記住</string>
+    <plurals name="sports_show_channels">
+        <item quantity="other">顯示 <xliff:g id="count">%1$d</xliff:g> 個頻道</item>
+    </plurals>
+    <string name="sports_filter_only_this">僅此項</string>
+    <string name="sports_filter_toggle">切換</string>
+    <string name="sports_goal_toast">你關注的球隊進球了</string>
+    <string name="sports_switch">切換</string>
+    <string name="sports_other_channels">其他頻道</string>
+    <string name="sports_other_channels_count">其他頻道 · <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="sports_other_channels_title">此比賽的其他頻道</string>
+    <string name="sports_playing_now">正在播放</string>
+    <string name="sports_switch_channel">切換頻道</string>
+    <string name="sports_tab_fixtures">賽程</string>
+    <string name="sports_tab_games">比賽</string>
+    <string name="sports_tab_results">賽果</string>
+    <string name="sports_tab_scores">比分</string>
+    <string name="sports_tab_calendar">行事曆</string>
+    <string name="sports_tab_leagues">聯賽</string>
+    <string name="sports_previous_month">上個月</string>
+    <string name="sports_next_month">下個月</string>
+    <string name="sports_next">下一場：<xliff:g id="match">%1$s</xliff:g></string>
+    <string name="sports_next_badge">下一場</string>
+    <string name="sports_no_table_series">無積分榜 — 系列賽每週更換</string>
+    <string name="sports_follow_league">關注聯賽</string>
+    <string name="sports_unfollow_league">取消關注聯賽</string>
+    <string name="sports_no_matches_on"><xliff:g id="day">%1$s</xliff:g>你關注的項目沒有比賽</string>
+    <string name="sports_nothing_on_day">這一天沒有賽事</string>
+    <string name="sports_nothing_in_sport">這一天沒有<xliff:g id="sport">%1$s</xliff:g>賽事</string>
+    <string name="sports_change_leagues_hint">在 設定 → 體育 中新增或移除聯賽</string>
+    <string name="sports_loading_month">正在載入<xliff:g id="month">%1$s</xliff:g>…</string>
+    <string name="sports_offline_saved">顯示的是<xliff:g id="time">%1$s</xliff:g>儲存的內容 — 無法連線到 ESPN</string>
+    <string name="sports_team_page">球隊頁面</string>
+    <string name="sports_next_match">下一場比賽</string>
+    <string name="sports_last_five">近五場</string>
+    <string name="sports_league_position">聯賽排名</string>
+    <string name="sports_in_my_teams">已在我的球隊中</string>
+    <string name="sports_open_match_page">開啟比賽頁面</string>
+    <string name="sports_open_team_page">開啟球隊頁面</string>
+    <string name="sports_my_teams_leagues">你的球隊參加的聯賽</string>
+    <string name="sports_tab_drivers">車手</string>
+    <string name="sports_tab_constructors">車隊</string>
+    <string name="sports_tab_races">分站賽</string>
+    <string name="sports_tab_rankings">排名</string>
+    <string name="sports_tab_matches">比賽</string>
+    <string name="sports_next_race_weekend">下一個比賽週末</string>
+    <string name="sports_last_weekend">上週末</string>
+    <string name="sports_session_practice_1">一練</string>
+    <string name="sports_session_practice_2">二練</string>
+    <string name="sports_session_practice_3">三練</string>
+    <string name="sports_session_sprint_qualifying">衝刺排位賽</string>
+    <string name="sports_session_qualifying">排位賽</string>
+    <string name="sports_session_sprint">衝刺賽</string>
+    <string name="sports_session_race">正賽</string>
+    <string name="sports_table_team">球隊</string>
+    <string name="sports_table_played">場</string>
+    <string name="sports_table_won">勝</string>
+    <string name="sports_table_drawn">和</string>
+    <string name="sports_table_lost">負</string>
+    <string name="sports_table_difference">淨勝</string>
+    <string name="sports_table_points">積分</string>
+    <string name="sports_table_tied">和</string>
+    <string name="sports_table_ot_losses">延長敗</string>
+    <string name="sports_table_win_percent">勝率</string>
+    <string name="sports_table_games_behind">勝差</string>
+    <string name="sports_table_form">近況</string>
+    <string name="sports_this_matchday">本輪</string>
+    <string name="sports_settings_what">顯示內容</string>
+    <string name="sports_show_in_menu">在選單中顯示體育</string>
+    <string name="sports_show_in_menu_description">預設開啟，有無播放清單皆可</string>
+    <string name="sports_leagues">運動與聯賽</string>
+    <plurals name="sports_league_count">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 個聯賽</item>
+    </plurals>
+    <string name="sports_spoiler_free">防劇透</string>
+    <string name="sports_spoiler_free_description">按 OK 前隱藏比分</string>
+    <string name="sports_spoiler_free_description_mobile">輕觸比分即可顯示</string>
+    <string name="sports_settings_watching">觀看</string>
+    <string name="sports_languages">偏好解說語言</string>
+    <string name="sports_languages_mobile">解說語言</string>
+    <string name="sports_languages_description">在「觀看直播」中排在前面</string>
+    <string name="sports_countries">偏好國家</string>
+    <string name="sports_countries_description">來自頻道前綴，如「DE|」</string>
+    <string name="sports_picture_description">隱藏低於此畫質的頻道</string>
+    <string name="sports_settings_while_watching">觀看時</string>
+    <string name="sports_score_info_bar">在資訊列顯示比分</string>
+    <string name="sports_score_info_bar_description">僅在資訊列開啟時顯示，不會劇透進球</string>
+    <string name="sports_score_info_bar_description_mobile">僅在資訊列開啟時</string>
+    <string name="sports_goal_alerts_description">我的球隊，在觀看其他內容時</string>
+    <string name="sports_match_reminders_description">開賽前提醒，附最佳頻道</string>
+    <string name="sports_remembered_channels">已記住的頻道</string>
+    <string name="sports_remembered_one"><xliff:g id="competition">%1$s</xliff:g> → <xliff:g id="channel">%2$s</xliff:g></string>
+    <plurals name="sports_remembered_summary">
+        <item quantity="other"><xliff:g id="competition">%1$s</xliff:g> → <xliff:g id="channel">%2$s</xliff:g> · 另 <xliff:g id="count">%3$d</xliff:g> 項</item>
+    </plurals>
+    <string name="sports_show_likely">顯示「可能」的頻道</string>
+    <string name="sports_show_likely_description">節目表未確認的體育頻道</string>
+    <string name="sports_settings_data">資料</string>
+    <string name="sports_live_refresh">直播重新整理</string>
+    <string name="sports_live_refresh_description">僅在顯示體育頁面或比分時</string>
+    <string name="sports_about">關於體育資料</string>
+    <string name="sports_about_summary">比分：ESPN · 頻道：你的播放清單和節目表</string>
+    <string name="sports_alerts_when_closed">OwnTV 關閉時也提醒</string>
+    <string name="sports_alerts_when_closed_description">只會要求一次通知權限</string>
+    <string name="sports_alert_me_about">提醒我</string>
+    <string name="sports_kind_goals">進球和出局</string>
+    <string name="sports_kind_kickoff_full_time">開球和終場</string>
+    <string name="sports_alerts_for">提醒對象</string>
+    <string name="sports_followed_leagues">已關注的聯賽</string>
+    <string name="sports_followed_leagues_description">每場比賽，可能會很多</string>
+    <string name="sports_live_card">即時比分卡片</string>
+    <string name="sports_live_card_offer">提供即時比分卡片</string>
+    <string name="sports_live_card_description">每 30 秒更新至終場；從比賽頁開啟</string>
+    <string name="sports_alerts_footnote">OwnTV 關閉時，提醒通常在一分鐘內送達。若手機長時間靜置且螢幕關閉，Android 可能會延遲最多約 15 分鐘。即時比分卡片不受影響。</string>
+    <string name="sports_search_teams">搜尋球隊、球員、聯賽</string>
+    <string name="sports_suggested">根據你的觀看推薦</string>
+    <plurals name="sports_watched_matches">
+        <item quantity="other">你看過他們 <xliff:g id="count">%1$d</xliff:g> 場比賽</item>
+    </plurals>
+    <string name="sports_league_label">聯賽</string>
+    <string name="sports_no_playlist_title">新增播放清單即可觀看比賽</string>
+    <string name="sports_no_playlist_body">沒有播放清單也能查看比分、積分榜和提醒。新增後，OwnTV 會找出播出這場比賽的所有頻道。</string>
+    <string name="sports_add_playlist">新增播放清單</string>
+    <string name="sports_home_row">體育直播</string>
+    <string name="sports_home_row_description">關注的比賽，在有比賽直播或即將開始時顯示</string>
+    <string name="sports_empty_nothing_followed">尚未選擇任何運動或聯賽</string>
+    <string name="sports_empty_choose_in">請在 設定 → 應用程式 → 體育 → 運動與聯賽 中選擇。</string>
+    <string name="sports_load_time_warning">選擇的運動和聯賽越多，載入和建立所需的時間就越長。</string>
+    <string name="sports_sport_buttons">運動按鈕</string>
+    <string name="sports_sport_buttons_mine">我的運動</string>
+    <string name="sports_sport_buttons_all">全部運動</string>
+    <string name="sports_sport_buttons_description">我的運動：僅你選擇的內容。全部運動：OwnTV 已知的所有聯賽，載入時間更長。</string>
+    <string name="sports_auto_rebuild">自動重建</string>
+    <string name="sports_auto_rebuild_description">比分、比賽詳情和積分榜自動重新取得的頻率</string>
+    <plurals name="sports_auto_rebuild_hours">
+        <item quantity="other">每 <xliff:g id="count">%1$d</xliff:g> 小時</item>
+    </plurals>
+    <string name="sports_auto_rebuild_app_start">每次啟動應用程式時</string>
+    <string name="sports_calendar_refresh">行事曆重新整理</string>
+    <string name="sports_calendar_refresh_description">已儲存月份的重新取得頻率</string>
+    <plurals name="sports_calendar_refresh_days">
+        <item quantity="other">每 <xliff:g id="count">%1$d</xliff:g> 天</item>
+    </plurals>
+    <string name="sports_find_channels">尋找頻道</string>
+    <string name="sports_find_channels_description">在你的節目表和頻道名稱中搜尋這場比賽。播放清單較大時可能需要一些時間。</string>
+    <string name="sports_finding_channels">正在搜尋你的頻道…</string>
+    <string name="sports_strict_filter">嚴格篩選</string>
+    <string name="sports_strict_filter_description">開啟：僅列出符合篩選條件的頻道。關閉：列出所有頻道，符合條件的排在前面。</string>
+    <string name="sports_rebuilding">正在重建體育資料…</string>
+    <string name="sports_rebuild_failed">無法更新體育資料</string>
+    <string name="sports_refresh_data_now">立即重新整理體育資料</string>
+    <string name="sports_last_updated">上次更新：<xliff:g id="time">%1$s</xliff:g></string>
+    <string name="sports_find_channels_from">可從 <xliff:g id="time">%1$s</xliff:g> 起尋找頻道，即開賽前 30 分鐘。</string>
+    <string name="sports_find_channels_ended">這場比賽已結束，無需尋找頻道。</string>
+    <string name="sports_tab_broadcasts">轉播</string>
+    <string name="sports_broadcasts_guide">你的節目表中</string>
+    <string name="sports_broadcasts_espn">來自 ESPN（僅限美國）</string>
+    <string name="sports_broadcasts_find_first">使用「尋找頻道」列出節目表中轉播這場比賽的頻道。</string>
+    <string name="sports_broadcasts_none">暫無</string>
+    <string name="sports_move_instructions">▲/▼ 選擇 · OK 拿起或放下 · 完成後儲存</string>
 </resources>

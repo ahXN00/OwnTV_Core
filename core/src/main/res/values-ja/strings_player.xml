@@ -8,6 +8,7 @@
     <string name="player_zoom_original">オリジナル（1:1）</string>
     <string name="player_zoom_force_16_9">16:9に固定</string>
     <string name="player_zoom_force_4_3">4:3に固定</string>
+    <string name="player_zoom_force_20_9">20:9に固定</string>
     <string name="player_mini_top_left">左上</string>
     <string name="player_mini_top_center">上中央</string>
     <string name="player_mini_top_right">右上</string>
@@ -22,38 +23,26 @@
     <string name="player_timeshift_resume_title">中断したところから再開しますか？</string>
     <string name="player_timeshift_resume_message">離れている間、このチャンネルは保存されていました。</string>
     <string name="player_previous_channel">前のチャンネル</string>
-    <!-- Translators: The bubble above the live scrub bar while rewinding a channel: the clock time being scrubbed to, then the name of the programme on air then. Placeholders are the time and the programme title. -->
+    <string name="player_tool_sources">ソース</string>
+    <string name="player_sources_none">このチャンネルの別のバージョンは見つかりませんでした。</string>
+    <string name="player_next_channel_in_list">次のチャンネル</string>
+    <string name="player_previous_channel_in_list">リスト内の前のチャンネル</string>
     <string name="player_live_scrub_at"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g></string>
-    <!-- Translators: Label under the volume button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_volume">音量</string>
-    <!-- Translators: Label under the brightness button on the phone player's control bar, and the label on the slider a vertical swipe on the left of the picture shows. Keep this very short (14 characters maximum) — it sits inside a small button. -->
     <string name="player_tool_brightness">明るさ</string>
-    <!-- Translators: Spoken label for the phone player's skip-backwards button, which jumps back by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_back">巻き戻し</string>
-    <!-- Translators: Spoken label for the phone player's skip-forwards button, which jumps forward by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_forward">早送り</string>
-    <!-- Translators: Label under the audio-track button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio">音声</string>
-    <!-- Translators: Label under the subtitles button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_subtitles">字幕</string>
-    <!-- Translators: Label under the favourite button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_favorite">お気に入り</string>
-    <!-- Translators: Label under the catch-up button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_catchup">見逃し</string>
-    <!-- Translators: Label under the playback-speed button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_speed">速度</string>
-    <!-- Translators: Label under the aspect-ratio/zoom button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_aspect">画面比</string>
     <string name="player_tool_quality">画質</string>
-    <!-- Translators: Label under the mini-player button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_mini">ミニ</string>
-    <!-- Translators: Label under the audio-only button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio_only">音声のみ</string>
-    <!-- Translators: Label under the playback-engine button on the player control bar, shown when it has focus. The engine name (MPV/EXO) is shown beside it as the value, so this is just the word for the player itself. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_engine">プレーヤー</string>
-    <!-- Translators: Label under the stream-info button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_info">情報</string>
-    <!-- Translators: Label under the report-stream button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_report">レポート</string>
     <string name="player_channel_not_found">チャンネルが見つかりません</string>
     <string name="player_channel_number_entry">チャンネル番号</string>
@@ -68,10 +57,16 @@
     <string name="player_adjust">調整</string>
     <string name="player_search_subtitles">OpenSubtitlesを検索</string>
     <string name="player_select_local_subtitle">端末内の字幕ファイルを選択</string>
+    <string name="player_subtitle_find_in_folder">フォルダーから探す</string>
+    <string name="player_subtitle_folder_title">フォルダー内の字幕</string>
+    <string name="player_subtitle_folder_choose">字幕フォルダーを選択</string>
+    <string name="player_subtitle_folder_change">フォルダーを変更</string>
+    <string name="player_subtitle_folder_empty">このフォルダーに字幕ファイルがありません</string>
+    <string name="player_subtitle_folder_auto">一致する字幕を自動で読み込む</string>
+    <string name="player_subtitle_folder_auto_description">字幕のない映画やエピソードには、名前が一致するこのフォルダー内の唯一のファイルが読み込まれます。複数が一致する場合は読み込まれません。</string>
     <string name="player_no_tracks">利用可能なトラックはありません。</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · 画像形式</string>
     <string name="player_av_sync">A/V同期</string>
-    <!-- Translators: Player audio menu action that stores the current A/V-sync offset for this item. -->
     <string name="player_av_sync_remember">この遅延を記憶する</string>
     <string name="player_no_offset">ずれなし</string>
     <string name="player_subtitles_later">字幕を遅く表示</string>
@@ -101,6 +96,7 @@
     <string name="player_time_remaining">−<xliff:g id="time">%1$s</xliff:g></string>
     <string name="player_switch_exo">ExoPlayerに切り替えました</string>
     <string name="player_switch_mpv">mpvに切り替えました</string>
+    <string name="player_smoothness_hint">このチャンネルではフレーム落ちが発生しています。プレーヤーをmpvに切り替えると、より滑らかに再生できる場合があります。</string>
     <string name="player_error_image_subtitle_audio">このビデオの音声形式では、画像形式の字幕を利用できません。</string>
     <string name="player_error_both_engines_exo_first">両方のビデオエンジンで再生に失敗しました（ExoPlayer、次にmpv）。ファイルが破損しているか、このテレビで再生できない形式が使用されている可能性があります。</string>
     <string name="player_error_both_engines_mpv_first">両方のビデオエンジンで再生に失敗しました（mpvとExoPlayer）。ファイルが破損しているか、このテレビで再生できない形式が使用されている可能性があります。（<xliff:g id="error">%1$s</xliff:g>）</string>
@@ -113,8 +109,6 @@
     <string name="player_error_image_format">このファイル形式では、画像形式の字幕を利用できません。</string>
     <string name="player_error_image_show">このファイルの画像形式の字幕を表示できませんでした。</string>
     <string name="player_external_could_not_open">このストリームを開けませんでした。</string>
-    <string name="player_external_play_with">再生に使用するアプリ</string>
-    <string name="player_external_play_with_item">「<xliff:g id="channel">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g>」を再生するアプリ…</string>
     <string name="player_external_not_found">外部プレーヤーが見つかりません — VLCまたはMX Playerをインストールしてください。</string>
     <string name="player_error_audio_no_video">音声は再生されていますが、このデバイスでは映像を表示できませんでした。</string>
     <string name="player_error_file_corrupt">このビデオのファイルは形式が不正か破損しているため、再生できません。</string>
@@ -122,8 +116,10 @@
     <string name="player_error_decoder_busy">このテレビのビデオデコーダーは使用中です。しばらくしてからもう一度お試しください。</string>
     <string name="player_error_no_internet">インターネットに接続されていません。ネットワークを確認して、もう一度お試しください。</string>
     <string name="player_error_stream_unavailable">このストリームを再生できませんでした。ソースがオフラインか、未対応の形式が使用されている可能性があります。<xliff:g id="hint">%1$s</xliff:g></string>
+    <string name="player_error_account_in_use">このアカウントは別のデバイスまたはアプリですでに再生中です。そちらで停止してから、再試行を押してください。</string>
     <string name="player_error_mpv_open_decode">mpvでこのファイルを開くかデコードできませんでした。</string>
     <string name="player_error_mpv_stream_never_started">数回再試行しましたが、mpvでストリームが開始されませんでした。</string>
+    <string name="player_error_fairplay">このストリームは Apple FairPlay で保護されているため、Android 端末では再生できません。このプレイリストは Apple 端末向けです。</string>
     <string name="player_error_surround">この音声出力ではサラウンドを利用できないため、ステレオに切り替えました。</string>
     <string name="player_error_hardware_fallback">このストリームの形式は、このテレビでハードウェアデコードできなかったため、ソフトウェアデコードに切り替えましたが、テレビに過剰な負荷をかけずに<xliff:g id="resolution">%1$s</xliff:g>を処理することはできません。このテレビでも他の4Kコンテンツは正常に再生できる可能性があり、問題はこのストリーム固有の形式にあります。</string>
     <string name="player_error_hardware_disabled">ハードウェアデコードがオフになっているため、ソフトウェアデコードでは<xliff:g id="resolution">%1$s</xliff:g>ビデオを処理できません。「設定」→「ビデオプレーヤー」で有効にしてください。</string>
@@ -172,9 +168,7 @@
     <string name="player_stream_khz"><xliff:g id="value">%1$s</xliff:g> kHz</string>
     <string name="player_stream_kbps"><xliff:g id="value">%1$s</xliff:g> kbps</string>
     <string name="player_stream_seconds"><xliff:g id="value">%1$s</xliff:g>秒分をバッファ済み</string>
-    <!-- Translators: Heading of the plate shown over the black video area when the item being played has no video track at all (a radio channel, a music-only file). This is NOT an error - playback is working. -->
     <string name="player_audio_only_title">音声のみ</string>
-    <!-- Translators: Body of the "Audio only" plate. Reassures the user that nothing is broken: the item simply contains no picture. -->
     <string name="player_audio_only_body">この項目には音声だけがあり、映像はありません。故障ではなく、正常に再生されています。</string>
     <string name="player_audio_mono">モノラル</string>
     <string name="player_audio_stereo">ステレオ</string>
@@ -247,7 +241,6 @@
     <string name="player_subtitles_enter_credentials">OpenSubtitlesのユーザー名とパスワードを入力してください。</string>
     <string name="player_subtitles_invalid_credentials">入力したアカウント情報ではOpenSubtitlesにログインできませんでした。</string>
     <string name="player_subtitles_sign_in_network_error">OpenSubtitlesに接続できませんでした。インターネット接続を確認して、もう一度お試しください。</string>
-    <!-- Translators: Error when OpenSubtitles answers the sign-in with an HTTP error code (e.g. 403, 429, 500). The placeholder is that code. -->
     <string name="player_subtitles_sign_in_server_error">OpenSubtitlesがリクエストを拒否しました（エラー <xliff:g id="code">%1$d</xliff:g>）。インターネット接続は正常です。しばらくしてからもう一度お試しください。問題を報告する際はこの番号をお知らせください。</string>
     <string name="player_subtitles_refresh_network_error">OpenSubtitlesを更新できませんでした。インターネット接続を確認してください。</string>
     <string name="player_subtitles_no_matches_all_languages">一致する字幕が見つかりませんでした。検索タイトルを編集してみてください。</string>
@@ -279,12 +272,13 @@
     <string name="player_subtitles_search_language_description">検索結果にはこの言語の字幕のみが表示されます。結果内の「すべての言語」を押せば、1回の検索で全言語を確認できます。</string>
     <string name="player_subtitles_language_not_set">未設定</string>
     <string name="player_frame_rate_prompt_title">このチャンネルはカクつく可能性があります</string>
-    <string name="player_frame_rate_prompt_description">このチャンネルは <xliff:g id="fps">%1$d</xliff:g> fps で再生されますが、TVは <xliff:g id="current_hz">%2$d</xliff:g> Hz で動作しているため、フレームを均等に表示できず、動きがややカクついて見えます。\n\n自動フレームレートは、視聴中にTVを <xliff:g id="target_hz">%3$d</xliff:g> Hz に切り替え、終了後に元に戻します。レート変更時に一瞬画面が暗くなるTVもあります。設定 → ビデオプレーヤー で再度オフにできます。</string>
+    <string name="player_frame_rate_prompt_description">このチャンネルは <xliff:g id="fps">%1$d</xliff:g> fps で再生されますが、TVは <xliff:g id="current_hz">%2$d</xliff:g> Hz で動作しているため、フレームを均等に表示できず、動きがややカクついて見えます。\n\n自動フレームレートは、視聴中にTVを <xliff:g id="target_hz">%3$d</xliff:g> Hz に切り替え、終了後に元に戻します。レート変更時に一瞬画面が暗くなるTVもあります。設定 → 映像 → フレームレート で再度オフにできます。</string>
     <string name="player_frame_rate_turn_on">オンにする</string>
     <string name="player_reason_live_fallback">ライブ再生はフォールバックに切り替わりました</string>
     <string name="player_reason_live_no_fallback">ライブ再生に失敗しました — フォールバックは残っていません</string>
     <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> <xliff:g id="seconds">%3$d</xliff:g>秒後に再試行します。</string>
     <string name="player_provider_busy">プロバイダーが混み合っています。</string>
+    <string name="player_reconnecting">ストリームが中断されました。再接続しています…</string>
     <string name="player_error_data_saver">データセーバーがオンのため、モバイルデータでの再生は行いません。Wi-Fi に接続するか、設定でデータセーバーをオフにしてください。</string>
     <string name="player_sleep_timer">スリープタイマー</string>
     <string name="player_sleep_timer_end_of_programme">番組の終わり</string>
@@ -323,4 +317,17 @@
     <string name="player_trailer_blocked_title">この予告編は OwnTV では再生できません</string>
     <string name="player_trailer_blocked_body">所有者が YouTube での再生のみを許可しています。</string>
     <string name="player_trailer_open_youtube">YouTube で開く</string>
+    <string name="player_lock_screen">画面をロック</string>
+    <string name="player_hold_to_unlock">長押しでロック解除</string>
+    <string name="player_skip_intro">イントロをスキップ</string>
+    <string name="player_skip_recap">あらすじをスキップ</string>
+    <string name="player_skip_credits">クレジットをスキップ</string>
+    <string name="player_skip_preview">予告をスキップ</string>
+    <string name="player_skipped_intro">イントロをスキップしました</string>
+    <string name="player_skipped_recap">あらすじをスキップしました</string>
+    <string name="player_skipped_credits">クレジットをスキップしました</string>
+    <string name="player_skipped_preview">予告をスキップしました</string>
+    <string name="player_watch_credits">クレジットを見る</string>
+    <string name="player_keep_credits">クレジットを見るには任意のキーを押してください</string>
+    <string name="player_keep_credits_mobile">タップしてクレジットを見る</string>
 </resources>

@@ -6,6 +6,7 @@ import android.util.Xml
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.xmlpull.v1.XmlPullParser
+import java.io.IOException
 import java.io.InputStream
 import java.io.PushbackInputStream
 import java.util.zip.GZIPInputStream
@@ -83,7 +84,18 @@ object XmltvParser {
                 }
             }
             ctx.ensureActive()
-            event = try { parser.next() } catch (e: Exception) { break } // unrecoverable position → stop, keep what we have
+            event = try {
+                parser.next()
+            } catch (e: IOException) {
+                // A dropped connection or a cut gzip is not the end of the feed. Ending quietly here made
+                // a half guide look complete: the caller then pruned everything after the cut and kept
+                // the cut file as the trusted cache. Thrown, the caller keeps the rows read so far and
+                // neither prunes nor caches.
+                Log.w(TAG, "parse read failed channels=$channels programmes=$programmes: ${e.message}")
+                throw e
+            } catch (_: Exception) {
+                break // malformed past recovery → stop, keep what we have
+            }
         }
         Log.d(
             TAG,
@@ -159,6 +171,8 @@ object XmltvParser {
             }
         } catch (c: kotlin.coroutines.cancellation.CancellationException) {
             throw c
+        } catch (e: IOException) {
+            throw e // the stream failed, not this element — see parse()
         } catch (e: Exception) {
             if (trackedKey) seenChannelIds.remove(key)
             recoverElement(parser, startDepth)
@@ -211,7 +225,7 @@ object XmltvParser {
         val stopMs = parseTime(parser.getAttributeValue(null, "stop"))
         var title = ""
         var desc: String? = null
-        // The details line (G1). Created only when a programme has an element other than title/desc:
+        // The details line. Created only when a programme has an element other than title/desc:
         // most feeds carry none, and the guide reader must stay as fast for them as before.
         var details: DetailReader? = null
         try {
@@ -232,6 +246,8 @@ object XmltvParser {
             }
         } catch (c: kotlin.coroutines.cancellation.CancellationException) {
             throw c
+        } catch (e: IOException) {
+            throw e // the stream failed, not this element — see parse()
         } catch (e: Exception) {
             recoverElement(parser, startDepth)
             Log.w(TAG, "Skipping malformed <programme> element", e)
@@ -303,6 +319,8 @@ object XmltvParser {
             ctx.ensureActive()
             val event = try {
                 parser.next()
+            } catch (e: IOException) {
+                throw e // the stream failed, not this element — see parse()
             } catch (_: Exception) {
                 return
             }
@@ -324,6 +342,8 @@ object XmltvParser {
             ctx.ensureActive()
             val event = try {
                 parser.next()
+            } catch (e: IOException) {
+                throw e // the stream failed, not this element — see parse()
             } catch (_: Exception) {
                 return
             }
@@ -341,7 +361,7 @@ object XmltvParser {
     /**
      * XMLTV time is `yyyyMMddHHmmss` optionally followed by a ` +0000` style offset.
      * See [parseXmltvTime] — this used to build a `SimpleDateFormat` per timestamp, which is two
-     * per programme and ~200,000 on a large guide (E2).
+     * per programme and ~200,000 on a large guide.
      */
     private fun parseTime(raw: String?): Long = parseXmltvTime(raw)
 

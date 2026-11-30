@@ -55,17 +55,10 @@
     <!-- Translators: Visual drag indicator shown next to the active item during reorder mode. This is a symbol, not translatable text. -->
     <string name="setup_move_indicator">\u2195</string>
 
-    <!-- Translators: Subtitle on the first-run welcome screen, below the OwnTV brand lockup. -->
-    <string name="setup_welcome_to">WELCOME TO</string>
-    <string name="setup_welcome_tagline">Your own IPTV player.</string>
     <!-- Translators: Primary action button on the first-run welcome screen. -->
     <string name="setup_get_started">Get Started</string>
     <!-- Translators: Heading on the first-run step where the user sets interface and text size before the rest of setup. -->
     <string name="setup_display_size_title">Make it comfortable to read</string>
-    <!-- Translators: Description under the heading on the first-run display-size step. "Settings" refers to the app's Settings screen. -->
-    <string name="setup_display_size_description">Set how big the interface and its text are. You can change both later in Settings.</string>
-    <!-- Translators: Sample sentence shown on the first-run display-size step; it scales live so the user can judge readability from the sofa. -->
-    <string name="setup_display_size_preview">If you can read this easily from your seat, the size is right.</string>
     <!-- Translators: Heading on the first-run disclaimer screen shown before the user can proceed. -->
     <string name="setup_before_you_start">Before you start</string>
     <!-- Translators: Body text on the first-run disclaimer screen. "OwnTV", "Xtream", "M3U" are brand/protocol names that must not be translated. -->
@@ -80,8 +73,6 @@
     <string name="setup_new_profile">New profile</string>
     <!-- Translators: Description text beneath the "New profile" choice card on the setup-choice screen. -->
     <string name="setup_create_profile_add_sources">Create a profile and add sources</string>
-    <!-- Translators: ChoiceCard title on the setup-choice screen for restoring from a backup. -->
-    <string name="setup_restore_backup">Restore backup</string>
     <!-- Translators: Description text beneath the "Restore backup" choice card. -->
     <string name="setup_import_profiles_playlists">Import profiles &amp; playlists from a file</string>
     <!-- Translators: ChoiceCard title on the setup-choice screen for copying everything from another OwnTV device on the same Wi-Fi. -->
@@ -92,10 +83,6 @@
     <string name="setup_add_playlist">Add a playlist</string>
     <!-- Translators: Description on the "add a playlist" step. -->
     <string name="setup_add_playlist_description">Add a source for this profile, or set one up later.</string>
-    <!-- Translators: ChoiceCard title for creating a new M3U/Xtream source from scratch. -->
-    <string name="setup_new">New</string>
-    <!-- Translators: Description beneath the "New" choice card. "M3U" and "Xtream" are protocol/brand names that must not be translated. -->
-    <string name="setup_add_m3u_xtream">Add an M3U, Xtream or Stalker source</string>
     <!-- Translators: ChoiceCard title for reusing playlists from another profile. Only shown when other profiles already have sources. -->
     <string name="setup_existing">Existing</string>
     <!-- Translators: Description beneath the "Existing" choice card. Only shown when other profiles have sources. -->
@@ -170,6 +157,10 @@
     </plurals>
     <!-- Translators: Info text shown on import success when passwords were not restored (user skipped or backup was partially encrypted). -->
     <string name="setup_passwords_omitted">Re-enter any saved passwords afterwards.</string>
+    <!-- Translators: Shown after a restore. "names" is a comma-separated list of playlist names whose password was not in the backup; those playlists are not loaded until the password is entered in the playlist's edit form in Settings. -->
+    <string name="setup_need_password">No saved password, so not loaded yet: <xliff:g id="names">%1$s</xliff:g>. Open the playlist in Settings and enter its password.</string>
+    <!-- Translators: Name given to a new playlist when another playlist already has the same name, e.g. "My IPTV 2". "name" is the playlist name, "number" counts up from 2. -->
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <!-- Translators: Plural warning shown on import success when some sources were skipped due to unsupported playlist types. "count" is the number of skipped sources. -->
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> source was skipped because this version doesn\'t support its playlist type.</item>
@@ -189,6 +180,8 @@
     <string name="setup_add_source">Add a source</string>
     <!-- Translators: Heading on the AddSourceScreen when editing an existing source. -->
     <string name="setup_edit_source">Edit source</string>
+    <!-- Translators: Row on the TV's Edit source screen that opens a page in a browser on a phone, tablet or computer on the same Wi-Fi, to change this playlist's details there. Matches "Send from another device". -->
+    <string name="setup_edit_from_phone">Edit from another device</string>
     <!-- Translators: Description on the AddSourceScreen when editing an existing source. -->
     <string name="setup_edit_source_description">Update this source\'s details, or change its auto-refresh setting.</string>
     <!-- Translators: Description on the AddSourceScreen when adding a new source. "OwnTV", "Xtream", "M3U", "Stalker" are brand/protocol names that must not be translated. -->
@@ -332,20 +325,6 @@
     <!-- Translators: Error text on the companion PIN entry page when the entered PIN does not match. -->
     <string name="companion_pin_mismatch">That PIN did not match \u2014 try again.</string>
     <!-- Translators: Page title in the companion browser tab for the add-source page. "OwnTV" is a brand name. -->
-    <!-- Translators: Browser tab title for the page the remote device uses to send a TMDB key to the TV. -->
-    <string name="companion_tmdb_page_title">Send TMDB key</string>
-    <!-- Translators: Heading on that page. -->
-    <string name="companion_tmdb_heading">Send your TMDB key</string>
-    <!-- Translators: Instructions on that page. -->
-    <string name="companion_tmdb_description">Sign in to TMDB below, copy your API key (v3 auth), paste it here and send it to your TV. A personal key is free and has practically no daily limit.</string>
-    <!-- Translators: Link to TMDB's API settings page. -->
-    <string name="companion_tmdb_get_key">Open TMDB API settings</string>
-    <!-- Translators: Error when the pasted text does not look like a TMDB API key. -->
-    <string name="companion_tmdb_invalid">That does not look like a TMDB API key. Copy the \"API Key (v3 auth)\" value.</string>
-    <!-- Translators: Confirmation shown on the remote device after the key reaches the TV. -->
-    <string name="companion_tmdb_sent_body">Your TMDB key is now on the TV. Press Save there to start using it.</string>
-    <!-- Translators: Link back to the form to send another key. -->
-    <string name="companion_tmdb_sent_link">Send a different key</string>
     <string name="companion_service_config_empty">Enter an API key, a Worker URL, or both.</string>
     <string name="companion_service_config_invalid_key">That API key does not look valid.</string>
     <string name="companion_service_config_invalid_url">Enter a valid HTTPS Worker URL.</string>
@@ -378,6 +357,18 @@
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> is now on the TV\'s Add source screen. Check the details there and press Start Import on the remote.</string>
     <!-- Translators: Button on the companion success page to send another source. -->
     <string name="companion_saved_send_another">Send another source</string>
+    <!-- Translators: Browser tab title of the companion page that edits one existing source. OwnTV is the app name. -->
+    <string name="companion_edit_page_title">OwnTV \u2014 Edit source</string>
+    <!-- Translators: Heading on the companion edit page. "name" is the name of the source being edited. -->
+    <string name="companion_edit_heading">Edit <xliff:g id="name">%1$s</xliff:g></string>
+    <!-- Translators: Description on the companion edit page. Send to TV is the button on this page; Save is the button on the TV's edit screen. -->
+    <string name="companion_edit_description">Change what you need and press Send to TV. A field left empty keeps its current value. The changes appear on the TV \u2014 press Save there with the remote.</string>
+    <!-- Translators: Placeholder inside an empty field on the companion edit page (password, MAC address, playlist address): typing nothing keeps the value the TV already has. -->
+    <string name="companion_keep_current">Leave empty to keep the current one</string>
+    <!-- Translators: Body text on the companion success page after an edit was sent. "name" is the source name. Save is the button on the TV's edit screen. -->
+    <string name="companion_saved_edit_body">The changes to <xliff:g id="name">%1$s</xliff:g> are now on the TV\'s edit screen. Check them there and press Save on the remote.</string>
+    <!-- Translators: Link on the companion success page that opens the edit page again. -->
+    <string name="companion_saved_edit_again">Change something else</string>
     <!-- Translators: Body text on the companion success page when a backup was sent. -->
     <string name="companion_saved_backup_body">Your backup is now on the TV. Pick up the remote and choose which parts to restore.</string>
     <!-- Translators: Link text on the companion success page to send a different backup file. -->
@@ -461,11 +452,15 @@
     <!-- Translators: Toggle label for preferring HLS streams when an Xtream source offers multiple Live TV formats. -->
     <string name="setup_prefer_hls_live_tv">Prefer HLS for Live TV</string>
     <!-- Translators: Description of the HLS preference. HLS, .m3u8 and MPEG-TS are protocol names and stay unchanged. Catch-up is not affected by this setting. -->
-    <string name="setup_prefer_hls_description">Prioritize HLS (.m3u8) over MPEG-TS for Live TV. Falls back to MPEG-TS if HLS fails. Catch-up always uses MPEG-TS.</string>
+    <string name="setup_prefer_hls_description">Prioritize HLS (.m3u8) over MPEG-TS for Live TV. Falls back to MPEG-TS if HLS fails.</string>
     <!-- Translators: HLS preference description when the provider explicitly reports HLS support. HLS, .m3u8 and MPEG-TS stay unchanged. Catch-up is not affected by this setting. -->
-    <string name="setup_prefer_hls_description_supported">Prioritize HLS (.m3u8) over MPEG-TS for Live TV. Falls back to MPEG-TS if HLS fails. Catch-up always uses MPEG-TS. Your provider reports HLS support.</string>
+    <string name="setup_prefer_hls_description_supported">Prioritize HLS (.m3u8) over MPEG-TS for Live TV. Falls back to MPEG-TS if HLS fails. Your provider reports HLS support.</string>
     <!-- Translators: HLS preference description when the provider does not report HLS support. The user may still enable it because some providers under-report support. -->
-    <string name="setup_prefer_hls_description_unsupported">Prioritize HLS (.m3u8) over MPEG-TS for Live TV. Falls back to MPEG-TS if HLS fails. Catch-up always uses MPEG-TS. Your provider does not report HLS support — you can still try it.</string>
+    <string name="setup_prefer_hls_description_unsupported">Prioritize HLS (.m3u8) over MPEG-TS for Live TV. Falls back to MPEG-TS if HLS fails. Your provider does not report HLS support — you can still try it.</string>
+    <!-- Translators: Toggle label for asking a playlist for catch-up programmes as HLS instead of MPEG-TS. HLS stays unchanged. -->
+    <string name="setup_prefer_hls_catchup">Prefer HLS for catch-up</string>
+    <!-- Translators: Description of the catch-up HLS preference. HLS, .m3u8 and MPEG-TS are protocol names and stay unchanged. -->
+    <string name="setup_prefer_hls_catchup_description">Ask for catch-up programmes as HLS (.m3u8) instead of MPEG-TS. Falls back to MPEG-TS if HLS fails. Only some providers offer catch-up as HLS.</string>
 
     <!-- Translators: Button that checks whether an Xtream provider can serve HLS streams. -->
     <string name="setup_hls_test_support">Test HLS support</string>
@@ -517,14 +512,23 @@
     <string name="setup_welcome_title">Welcome to OwnTV</string>
     <!-- Translators: Text under Welcome to OwnTV. -->
     <string name="setup_welcome_sub">Your own IPTV player. Choose a language to begin — you can change it later in Settings.</string>
+    <!-- Translators: First-run Welcome step, the Language row's line: how many languages the app offers. -->
+    <plurals name="setup_languages_all">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> language</item>
+        <item quantity="other">All <xliff:g id="count">%1$d</xliff:g> languages</item>
+    </plurals>
     <!-- Translators: Text under the display size step's title. -->
     <string name="setup_display_sub">How big the interface and its text are on this TV. The row below changes as you go.</string>
+    <!-- Translators: Phone version of setup_display_sub: first-run Display step, under the title. -->
+    <string name="setup_display_sub_mobile">How big the interface and its text are on this phone. The row below changes as you go.</string>
     <!-- Translators: Line under UI zoom in setup. -->
     <string name="setup_line_zoom">Everything on screen</string>
     <!-- Translators: Line under Font size in setup. -->
     <string name="setup_line_font">Text only</string>
     <!-- Translators: Line under App icon in setup. -->
     <string name="setup_line_app_icon">How OwnTV appears on the TV’s home screen</string>
+    <!-- Translators: Phone version of setup_line_app_icon: the App icon row's line on the first-run Display step. -->
+    <string name="setup_line_app_icon_mobile">How OwnTV appears on your home screen</string>
     <!-- Translators: Line on the Restore a backup card in setup. -->
     <string name="setup_restore_card_line">From a file, or by Remote from another device</string>
     <!-- Translators: Line under Searching the network in setup. -->

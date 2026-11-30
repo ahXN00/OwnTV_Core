@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Původní (1:1)</string>
     <string name="player_zoom_force_16_9">Vynutit 16:9</string>
     <string name="player_zoom_force_4_3">Vynutit 4:3</string>
+    <string name="player_zoom_force_20_9">Vynutit 20:9</string>
     <string name="player_mini_top_left">Vlevo nahoře</string>
     <string name="player_mini_top_center">Uprostřed nahoře</string>
     <string name="player_mini_top_right">Vpravo nahoře</string>
@@ -22,38 +23,26 @@
     <string name="player_timeshift_resume_title">Pokračovat tam, kde jste skončili?</string>
     <string name="player_timeshift_resume_message">Tento kanál se během vaší nepřítomnosti ukládal.</string>
     <string name="player_previous_channel">Předchozí kanál</string>
-    <!-- Translators: The bubble above the live scrub bar while rewinding a channel: the clock time being scrubbed to, then the name of the programme on air then. Placeholders are the time and the programme title. -->
+    <string name="player_tool_sources">Zdroje</string>
+    <string name="player_sources_none">Jiná verze tohoto kanálu nebyla nalezena.</string>
+    <string name="player_next_channel_in_list">Další kanál</string>
+    <string name="player_previous_channel_in_list">Předchozí kanál v seznamu</string>
     <string name="player_live_scrub_at"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g></string>
-    <!-- Translators: Label under the volume button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_volume">Hlasitost</string>
-    <!-- Translators: Label under the brightness button on the phone player's control bar, and the label on the slider a vertical swipe on the left of the picture shows. Keep this very short (14 characters maximum) — it sits inside a small button. -->
     <string name="player_tool_brightness">Jas</string>
-    <!-- Translators: Spoken label for the phone player's skip-backwards button, which jumps back by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_back">Přeskočit zpět</string>
-    <!-- Translators: Spoken label for the phone player's skip-forwards button, which jumps forward by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_forward">Přeskočit vpřed</string>
-    <!-- Translators: Label under the audio-track button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio">Zvuk</string>
-    <!-- Translators: Label under the subtitles button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_subtitles">Titulky</string>
-    <!-- Translators: Label under the favourite button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_favorite">Oblíbené</string>
-    <!-- Translators: Label under the catch-up button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_catchup">Ze záznamu</string>
-    <!-- Translators: Label under the playback-speed button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_speed">Rychlost</string>
-    <!-- Translators: Label under the aspect-ratio/zoom button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_aspect">Poměr</string>
     <string name="player_tool_quality">Kvalita</string>
-    <!-- Translators: Label under the mini-player button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_mini">Mini</string>
-    <!-- Translators: Label under the audio-only button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio_only">Pouze zvuk</string>
-    <!-- Translators: Label under the playback-engine button on the player control bar, shown when it has focus. The engine name (MPV/EXO) is shown beside it as the value, so this is just the word for the player itself. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_engine">Přehrávač</string>
-    <!-- Translators: Label under the stream-info button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_info">Info</string>
-    <!-- Translators: Label under the report-stream button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_report">Hlášení</string>
     <string name="player_channel_not_found">Kanál nebyl nalezen</string>
     <string name="player_channel_number_entry">Číslo kanálu</string>
@@ -68,10 +57,16 @@
     <string name="player_adjust">UPRAVIT</string>
     <string name="player_search_subtitles">Vyhledat na OpenSubtitles</string>
     <string name="player_select_local_subtitle">Vybrat místní soubor s titulky</string>
+    <string name="player_subtitle_find_in_folder">Najít ve složce</string>
+    <string name="player_subtitle_folder_title">Titulky ve složce</string>
+    <string name="player_subtitle_folder_choose">Vybrat složku s titulky</string>
+    <string name="player_subtitle_folder_change">Změnit složku</string>
+    <string name="player_subtitle_folder_empty">V této složce nejsou žádné soubory s titulky</string>
+    <string name="player_subtitle_folder_auto">Automaticky načíst odpovídající titulky</string>
+    <string name="player_subtitle_folder_auto_description">Film nebo epizoda bez vlastních titulků dostane jediný soubor odsud, který odpovídá jejímu názvu. Pokud odpovídá více souborů, nenačte se žádný.</string>
     <string name="player_no_tracks">Nejsou dostupné žádné stopy.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · obrazové</string>
     <string name="player_av_sync">Synchronizace A/V</string>
-    <!-- Translators: Player audio menu action that stores the current A/V-sync offset for this item. -->
     <string name="player_av_sync_remember">Zapamatovat toto zpoždění</string>
     <string name="player_no_offset">Bez posunu</string>
     <string name="player_subtitles_later">Titulky zobrazeny později</string>
@@ -101,6 +96,7 @@
     <string name="player_time_remaining">−<xliff:g id="time">%1$s</xliff:g></string>
     <string name="player_switch_exo">Přepnuto na ExoPlayer</string>
     <string name="player_switch_mpv">Přepnuto na mpv</string>
+    <string name="player_smoothness_hint">Tento kanál zahazuje snímky. Přepnutí přehrávače na mpv může zajistit plynulejší přehrávání.</string>
     <string name="player_error_image_subtitle_audio">Obrazové titulky nejsou pro zvukový formát tohoto videa dostupné.</string>
     <string name="player_error_both_engines_exo_first">Přehrávání selhalo v obou přehrávacích jádrech (nejprve ExoPlayer, poté mpv). Soubor může být poškozený nebo používat formát, který tento televizor nedokáže přehrát.</string>
     <string name="player_error_both_engines_mpv_first">Přehrávání selhalo v obou přehrávacích jádrech (mpv a ExoPlayer). Soubor může být poškozený nebo používat formát, který tento televizor nedokáže přehrát. (<xliff:g id="error">%1$s</xliff:g>)</string>
@@ -113,8 +109,6 @@
     <string name="player_error_image_format">Obrazové titulky nejsou pro formát tohoto souboru dostupné.</string>
     <string name="player_error_image_show">Obrazové titulky pro tento soubor se nepodařilo zobrazit.</string>
     <string name="player_external_could_not_open">Tento stream se nepodařilo otevřít.</string>
-    <string name="player_external_play_with">Přehrát pomocí</string>
-    <string name="player_external_play_with_item">Přehrát „<xliff:g id="channel">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g>“ pomocí…</string>
     <string name="player_external_not_found">Nebyl nalezen žádný externí přehrávač — nainstalujte VLC nebo MX Player.</string>
     <string name="player_error_audio_no_video">Zvuk se přehrává, ale video se na tomto zařízení nepodařilo vykreslit.</string>
     <string name="player_error_file_corrupt">Soubor tohoto videa je poškozený nebo má nesprávnou strukturu a nelze ho přehrát.</string>
@@ -122,8 +116,10 @@
     <string name="player_error_decoder_busy">Videodekodér tohoto televizoru je zaneprázdněný. Zkuste to za chvíli znovu.</string>
     <string name="player_error_no_internet">Není k dispozici připojení k internetu. Zkontrolujte síť a zkuste to znovu.</string>
     <string name="player_error_stream_unavailable">Tento stream se nepodařilo přehrát. Zdroj může být bez připojení nebo používat nepodporovaný formát. <xliff:g id="hint">%1$s</xliff:g></string>
+    <string name="player_error_account_in_use">Tento účet už přehrává na jiném zařízení nebo v jiné aplikaci. Zastavte přehrávání tam a stiskněte Zkusit znovu.</string>
     <string name="player_error_mpv_open_decode">mpv nedokázal tento soubor otevřít nebo dekódovat.</string>
     <string name="player_error_mpv_stream_never_started">Stream se v mpv nespustil ani po několika pokusech.</string>
+    <string name="player_error_fairplay">Tento stream je chráněn technologií Apple FairPlay, kterou zařízení s Androidem nedokážou přehrát. Seznam je určen pro zařízení Apple.</string>
     <string name="player_error_surround">Tento zvukový výstup nepodporuje prostorový zvuk — přepnuto na stereo.</string>
     <string name="player_error_hardware_fallback">Formát tohoto streamu se na tomto televizoru nepodařilo hardwarově dekódovat, proto se přešlo na softwarové dekódování — to však nedokáže plynule zpracovat <xliff:g id="resolution">%1$s</xliff:g> bez přetížení televizoru. Televizor přesto může jiný obsah v rozlišení 4K přehrávat bez problémů; příčinou je formát tohoto konkrétního streamu.</string>
     <string name="player_error_hardware_disabled">Hardwarové dekódování je vypnuté — softwarové dekódování nezvládne video v rozlišení <xliff:g id="resolution">%1$s</xliff:g>. Zapněte ho v nabídce Nastavení → Přehrávač videa.</string>
@@ -172,9 +168,7 @@
     <string name="player_stream_khz"><xliff:g id="value">%1$s</xliff:g> kHz</string>
     <string name="player_stream_kbps"><xliff:g id="value">%1$s</xliff:g> kbps</string>
     <string name="player_stream_seconds"><xliff:g id="value">%1$s</xliff:g> s v mezipaměti</string>
-    <!-- Translators: Heading of the plate shown over the black video area when the item being played has no video track at all (a radio channel, a music-only file). This is NOT an error - playback is working. -->
     <string name="player_audio_only_title">Pouze zvuk</string>
-    <!-- Translators: Body of the "Audio only" plate. Reassures the user that nothing is broken: the item simply contains no picture. -->
     <string name="player_audio_only_body">Tato položka má zvuk, ale žádný obraz. Nic není rozbité — přehrávání funguje normálně.</string>
     <string name="player_audio_mono">mono</string>
     <string name="player_audio_stereo">stereo</string>
@@ -268,7 +262,6 @@
     <string name="player_subtitles_enter_credentials">Zadejte své uživatelské jméno a heslo pro OpenSubtitles.</string>
     <string name="player_subtitles_invalid_credentials">OpenSubtitles se pomocí těchto údajů účtu nepodařilo přihlásit.</string>
     <string name="player_subtitles_sign_in_network_error">Ke službě OpenSubtitles se nepodařilo připojit. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
-    <!-- Translators: Error when OpenSubtitles answers the sign-in with an HTTP error code (e.g. 403, 429, 500). The placeholder is that code. -->
     <string name="player_subtitles_sign_in_server_error">OpenSubtitles požadavek odmítl (chyba <xliff:g id="code">%1$d</xliff:g>). Vaše internetové připojení funguje – zkuste to znovu později a při hlášení problému uveďte toto číslo.</string>
     <string name="player_subtitles_refresh_network_error">Relaci OpenSubtitles se nepodařilo obnovit. Zkontrolujte připojení k internetu.</string>
     <string name="player_subtitles_no_matches_all_languages">Nebyly nalezeny žádné odpovídající titulky. Zkuste upravit hledaný název.</string>
@@ -300,12 +293,13 @@
     <string name="player_subtitles_search_language_description">Ve výsledcích vyhledávání se zobrazí pouze titulky v tomto jazyce. Ve výsledcích můžete stále stisknout „Všechny jazyky“, abyste viděli vše pro jedno vyhledávání.</string>
     <string name="player_subtitles_language_not_set">Nenastaveno</string>
     <string name="player_frame_rate_prompt_title">U tohoto kanálu se může obraz trhat</string>
-    <string name="player_frame_rate_prompt_description">Vysílání běží rychlostí <xliff:g id="fps">%1$d</xliff:g> fps, zatímco vaše televize pracuje na <xliff:g id="current_hz">%2$d</xliff:g> Hz, a proto nemůže tyto snímky zobrazovat rovnoměrně – pohyb vypadá mírně trhaně.\n\nAutomatické přepínání snímkové frekvence přepne televizi na <xliff:g id="target_hz">%3$d</xliff:g> Hz, dokud se díváte, a poté ji vrátí zpět. U některých televizí se při změně frekvence obraz na chvíli zčerná; můžete to znovu vypnout v Nastavení → Přehrávač videa.</string>
+    <string name="player_frame_rate_prompt_description">Vysílání běží rychlostí <xliff:g id="fps">%1$d</xliff:g> fps, zatímco vaše televize pracuje na <xliff:g id="current_hz">%2$d</xliff:g> Hz, a proto nemůže tyto snímky zobrazovat rovnoměrně – pohyb vypadá mírně trhaně.\n\nAutomatické přepínání snímkové frekvence přepne televizi na <xliff:g id="target_hz">%3$d</xliff:g> Hz, dokud se díváte, a poté ji vrátí zpět. U některých televizí se při změně frekvence obraz na chvíli zčerná; můžete to znovu vypnout v Nastavení → Obraz → Snímková frekvence.</string>
     <string name="player_frame_rate_turn_on">Zapnout</string>
     <string name="player_reason_live_fallback">Přehrávání živého vysílání přešlo na záložní možnost</string>
     <string name="player_reason_live_no_fallback">Přehrávání živého vysílání selhalo — nezbývá žádná záložní možnost</string>
     <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> Opakování za <xliff:g id="seconds">%3$d</xliff:g> s.</string>
     <string name="player_provider_busy">Poskytovatel je zaneprázdněn.</string>
+    <string name="player_reconnecting">Stream byl přerušen. Probíhá opětovné připojení…</string>
     <string name="player_error_data_saver">Spořič dat je zapnutý, takže přehrávání přes mobilní data je vypnuté. Připoj se k Wi-Fi nebo spořič dat v nastavení vypni.</string>
     <string name="player_sleep_timer">Časovač vypnutí</string>
     <string name="player_sleep_timer_end_of_programme">Konec pořadu</string>
@@ -350,4 +344,17 @@
     <string name="player_trailer_blocked_title">Tento trailer nelze v OwnTV přehrát</string>
     <string name="player_trailer_blocked_body">Vlastník povoluje přehrávání pouze na YouTube.</string>
     <string name="player_trailer_open_youtube">Otevřít v YouTube</string>
+    <string name="player_lock_screen">Zamknout obrazovku</string>
+    <string name="player_hold_to_unlock">Podržením odemknete</string>
+    <string name="player_skip_intro">Přeskočit úvod</string>
+    <string name="player_skip_recap">Přeskočit shrnutí</string>
+    <string name="player_skip_credits">Přeskočit titulky</string>
+    <string name="player_skip_preview">Přeskočit upoutávku</string>
+    <string name="player_skipped_intro">Úvod přeskočen</string>
+    <string name="player_skipped_recap">Shrnutí přeskočeno</string>
+    <string name="player_skipped_credits">Titulky přeskočeny</string>
+    <string name="player_skipped_preview">Upoutávka přeskočena</string>
+    <string name="player_watch_credits">Sledovat titulky</string>
+    <string name="player_keep_credits">Stiskněte libovolné tlačítko pro sledování titulků</string>
+    <string name="player_keep_credits_mobile">Klepnutím zůstanete u titulků</string>
 </resources>

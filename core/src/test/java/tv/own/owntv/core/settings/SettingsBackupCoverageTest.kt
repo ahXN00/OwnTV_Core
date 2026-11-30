@@ -19,11 +19,17 @@ class SettingsBackupCoverageTest {
     /** Keys the settings whitelist deliberately leaves out, each with its reason. */
     private val notInSettingsBackup = setOf(
         // Internal state and one-shot migration flags.
-        "avatar_id", "active_profile_id", "default_source_id", "refresh_migration_done", "epg_refill_checked",
-        "restore_in_progress", "font_jakarta_migrated", "live_latency_reset_416", "auto_frame_rate_reset_416",
+        "active_profile_id", "default_source_id", "refresh_migration_done", "epg_refill_checked",
+        "m3u_vod_resort_checked",
+        "restore_in_progress", "font_jakarta_migrated", "list_orders_reset", "live_latency_reset_416", "auto_frame_rate_reset_416",
         "auto_frame_rate_reset_pre12", "metadata_match_heal_version", "stage_defaults_applied",
-        // A fact about this device's decoders (tunneled playback failed here, N19), not a choice.
+        // A fact about this device's decoders (tunneled playback failed here), not a choice.
         "tunneling_failed",
+        // The latency of this device's own outputs; another device's HDMI or Bluetooth path differs.
+        "audio_delay_by_output",
+        // The subtitle folder is a path or a storage grant on this device, meaningless on another one,
+        // and its automatic loading means nothing without it.
+        "subtitle_folder", "subtitle_folder_auto_load",
         "last_backup_at", "last_backup_bytes", "last_backup_encrypted", "last_backup_path",
         // When this device last asked for an update: restoring it elsewhere would claim a check that never ran.
         "last_update_check_at",
@@ -31,10 +37,10 @@ class SettingsBackupCoverageTest {
         "last_live_channel",
         // Backed up in their own BackupManager blocks, remapped to this device's playlists / EPG sources.
         "playlist_auto_refresh", "epg_auto_refresh", "epg_use_logos", "refresh_source_ids",
-        // Exported only in their portable forms (backupLastCategoryKeys).
-        "last_live_category", "last_movies_category", "last_series_category",
+        // Exported only in their portable forms, per profile (the backup's "lastCategories" block).
+        "last_live_category", "last_movies_category", "last_series_category", "last_guide_category",
         // Secrets: sealed into the encrypted section, or never written in plain text.
-        "proxy_pass", "tmdb_api_key", "open_subtitles_api_key",
+        "proxy_pass", "tmdb_api_key", "open_subtitles_api_key", "theintrodb_api_key",
     )
 
     private fun allKeys(): List<Preferences.Key<*>> =
@@ -93,5 +99,15 @@ class SettingsBackupCoverageTest {
         assertFalse(BackupKeys.exports(Keys.RESUME_LAST_CHANNEL, mutablePreferencesOf(Keys.RESUME_LAST_CHANNEL to false)))
         // Current keys are always exported.
         assertTrue(BackupKeys.exports(Keys.MULTIVIEW_ENABLED, mutablePreferencesOf()))
+    }
+
+    @Test
+    fun `the Live TV category switches are backed up and restored`() {
+        // Export and import both iterate BackupKeys.bools.
+        listOf(Keys.LIVE_SHOW_ALL_RAIL to "live_show_all_rail", Keys.LIVE_SHOW_CATCHUP_RAIL to "live_show_catchup_rail").forEach { (key, name) ->
+            assertTrue(key.name in BackupKeys.bools.map { it.name })
+            assertTrue(BackupKeys.exports(key, mutablePreferencesOf(key to false)))
+            assertEquals(name, key.name)
+        }
     }
 }

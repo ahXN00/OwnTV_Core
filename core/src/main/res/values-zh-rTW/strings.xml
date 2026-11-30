@@ -13,6 +13,7 @@
     <string name="common_ok">確定</string>
     <string name="common_on">開啟</string>
     <string name="common_off">關閉</string>
+    <string name="common_share">分享</string>
     <string name="common_never">永不</string>
     <string name="common_exit">離開</string>
     <string name="common_resume">繼續</string>
@@ -23,9 +24,6 @@
     <string name="common_title">標題</string>
     <string name="common_search_hint">搜尋…</string>
     <string name="common_search">搜尋</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">搜尋</string>
     <string name="common_nav_home">主畫面</string>
     <string name="common_nav_live_tv">電視直播</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">影集</string>
     <string name="common_nav_downloads">下載內容</string>
     <string name="common_nav_guide">節目表</string>
+    <string name="common_nav_guide_short">節目表</string>
     <string name="common_nav_library">媒體庫</string>
     <string name="common_nav_more">更多</string>
     <string name="common_cast">投放</string>
     <string name="common_nav_settings">設定</string>
     <string name="shell_no_source">無來源</string>
     <string name="shell_now_playing">正在播放</string>
-    <string name="common_something_went_wrong">發生錯誤</string>
-    <string name="common_move_instructions">▲/▼ 移動 · 確定儲存 · 返回取消</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -83,6 +80,8 @@
     <string name="sync_status_cancelled">同步已取消 · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download">正在下載 <xliff:g id="title">%1$s</xliff:g></string>
     <string name="sync_status_download_with_progress">正在下載 <xliff:g id="title">%1$s</xliff:g> · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">正在從已鎖定的分類下載</string>
+    <string name="sync_status_download_locked_with_progress">正在從已鎖定的分類下載 · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_phase_live">電視直播</string>
     <string name="sync_phase_movies">電影</string>
     <string name="sync_phase_series">影集</string>
@@ -115,6 +114,7 @@
     <string name="sync_error_secure">安全連線失敗——伺服器的憑證可能無效。</string>
     <string name="sync_error_malformed_guide">伺服器傳來的節目表資料格式不正確。部分資料可能仍已載入——請再試一次，或檢查電子節目表網址。</string>
     <string name="sync_error_guide_empty">此節目表目前是空的。供應商可能尚未發佈 — 請稍後再試。</string>
+    <string name="sync_error_guide_no_matching_channels">此節目表中的頻道目前與你的播放清單頻道都不相符。請開啟電視節目表，使用「自動配對電子節目表」依名稱配對。</string>
     <string name="common_minutes">分鐘</string>
     <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
     <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
@@ -164,4 +164,8 @@
     <string name="shell_now_playing_audio">音訊</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">忽略</string>
+    <string name="database_migration_title">正在遷移資料庫</string>
+    <string name="database_migration_body">此版本會以新的資料庫格式儲存你的頻道、電影和影集。此操作只會進行一次，播放清單較大時最多可能需要 2 分鐘。</string>
+    <string name="database_migration_keep">你的播放清單、收藏和觀看記錄都會保留，不會重新下載任何內容。請勿關閉電視或結束應用程式。</string>
+    <string name="database_migration_keep_mobile">你的播放清單、收藏和觀看記錄都會保留，不會重新下載任何內容。請保持應用程式開啟。</string>
 </resources>

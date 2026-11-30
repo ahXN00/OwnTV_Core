@@ -3,15 +3,13 @@
     <!-- British English overrides for the canonical en-US source. Resource names remain stable. -->
     <string name="content_add_favourite">Add to Favourites</string>
     <string name="content_remove_favourite">Remove from Favourites</string>
+    <string name="content_favourite_added_named">Added to Favourites: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Removed from Favourites: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_favorited">Favourited</string>
     <string name="content_favorite">Favourite</string>
     <string name="content_catchup_prompt">Pick a recent programme to replay from the start.</string>
     <string name="content_category_favorites">Favourites</string>
     <string name="content_epg_matched_no_programmes">Matched — but this guide channel has no current programmes in the EPG feed yet.</string>
-    <plurals name="content_epg_stats_programmes">
-        <item quantity="one">The guide contains <xliff:g id="programmes">%1$d</xliff:g> programme.</item>
-        <item quantity="other">The guide contains <xliff:g id="programmes">%1$d</xliff:g> programmes.</item>
-    </plurals>
     <string name="content_epg_no_programme">No programme at this time.</string>
     <string name="content_epg_add_description">Add an EPG (XMLTV) source to fill the guide with programmes.</string>
     <string name="content_epg_add_favourite">Add to favourites</string>
@@ -22,4 +20,5 @@
     <string name="content_menu_group_organise">Organise</string>
     <string name="content_epg_sort_favorites_first">Favourites first</string>
     <string name="content_key_programmes">Programmes</string>
+    <string name="content_programme_details">Programme details</string>
 </resources>

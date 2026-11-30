@@ -18,9 +18,7 @@
     <string name="settings_movies_keep_watching_description">Filmlere devam etme kartlarını öne çıkanlar satırında gösterin.</string>
     <string name="settings_series_keep_watching">İzlemeye Devam Et satırındaki diziler</string>
     <string name="settings_series_keep_watching_description">Bölümlere devam etme kartlarını öne çıkanlar satırında gösterin.</string>
-    <!-- Translators: Toggle label for playing the highlighted Home item's video in the hero row. -->
     <string name="settings_hero_preview">Öne çıkanlar satırında videoyu oynat</string>
-    <!-- Translators: Description of the hero-row video preview toggle. -->
     <string name="settings_hero_preview_description">Seçili öğenin video önizlemesi kısa bir süre sonra oynatılır. Ana ekranda gezinirken güç ve bellekten tasarruf etmek için kapatın.</string>
     <string name="settings_android_tv_home">Android TV ana ekranı</string>
     <string name="settings_android_tv_home_description">İzlemeye Devam Et içeriklerini ve son izlenen canlı kanalları TV ana ekranında gösterin.</string>
@@ -30,11 +28,8 @@
     <string name="settings_done_check">Tamamlandı ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">Gizli</string>
-    <string name="settings_nav_dynamic_description">Dinamik — simgeler, etkin oynatma listenizin sunduklarına göre uyarlanır. Ana ekran ve Ayarlar her zaman gösterilir.</string>
-    <string name="settings_nav_static_description">Statik — aşağıda hangi simgelerin görüneceğini elle seçin.</string>
     <string name="settings_static">Statik</string>
     <string name="settings_dynamic">Dinamik</string>
-    <string name="settings_http_proxy">HTTP Proxy</string>
     <string name="settings_use_proxy">Proxy kullan</string>
     <string name="settings_proxy_description">Tüm OwnTV trafiğini ve oynatmayı bir HTTP proxy üzerinden gönderin.</string>
     <string name="settings_host">Sunucu</string>
@@ -75,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">Uzun basış</string>
     <string name="settings_remote_shortcuts_unknown_button">Kumanda tuşu %1$d</string>
     <string name="settings_remote_shortcuts_help">• Varsayılan olarak CH+/CH− ve geri/ileri listelerde sayfalar; basılı tutmak ilk veya son öğeye gider.\n• Kısa ve uzun basışlar ayrı ayrı atanabilir.\n• Çok büyük “Tümü” listelerinde sona atlama kapalı kalır.\n• Geriye uzun basmak her zaman Şimdi Oynatılıyor alanına odaklanır ve değiştirilemez.\n• Genellikle kırmızı/yeşil/sarı/mavi, sayılar, CH+/CH− ve geri/ileri sarma atanabilir.\n• Geri, yön tuşları, OK, ses, Ana Ekran ve güç korunur.\n• Sayı kısayolları gezinirken çalışır; tam ekranda kanal numarası girişi önceliklidir.</string>
+    <string name="settings_player_buttons">Oynatıcı düğmeleri</string>
+    <string name="settings_player_hold_ok">Oynatıcıda OK basılı tut</string>
+    <string name="settings_player_hold_ok_description">Kontroller gizliyken OK basılı tutulunca ne açılır</string>
+    <string name="settings_help_player_hold_ok">Tam ekran canlı oynatıcıda, kontroller gizliyken kanal listesini, rehberi veya program bilgisini açmak için OK düğmesini basılı tutun. Kapalı, OK\'yi her zamanki gibi bırakır. Bu açıkken kısa OK, bıraktığınızda çalışır. Filmler ve bölümler her zamanki OK\'yi korur.</string>
+    <string name="settings_player_short_ok">Kontroller gizliyken OK</string>
+    <string name="settings_player_short_ok_description">Tam ekran oynatıcıda kısa OK basışının yaptığı</string>
+    <string name="settings_help_player_short_ok">Tam ekran oynatıcıda kısa OK basışı kontrolleri gösterir. Canlı kanallarda bunun yerine onu açmak için Kanal listesi veya Rehber\'i seçin; oynatıcının kullanmadığı diğer düğmeler yine kontrolleri gösterir. Filmler ve bölümler her zaman kontrolleri gösterir.</string>
+    <string name="settings_player_swap_channel_keys">Kanal yukarı/aşağı değiştir</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ ve Yukarı önceki kanala gider</string>
+    <string name="settings_help_player_swap_channel_keys">Normalde CH+ ve Yukarı sonraki kanala, CH− ve Aşağı önceki kanala gider. İzlerken, tam ekranda ve mini oynatıcıda bunları değiştirmek için açın. Göz atma listeleri etkilenmez.</string>
+    <string name="settings_player_number_keys_tune">Rakam tuşları kanal değiştirir</string>
+    <string name="settings_player_number_keys_tune_description">Canlı oynatıcıda kanal numarası yazın</string>
+    <string name="settings_help_player_number_keys_tune">O kanala geçmek için tam ekran canlı oynatıcıda kumandadan bir kanal numarası yazın. Rakam tuşlarını kumanda kısayollarınıza bırakmak için kapatın. Numara yazmak için ayrıca Canlı TV ayarlarında Kanal numaraları açık olmalıdır.</string>
+    <string name="settings_player_dpad_up_down">Yön tuşu Yukarı/Aşağı</string>
+    <string name="settings_player_dpad_up_down_description">Canlı oynatıcıda Yukarı ve Aşağı ne yapar</string>
+    <string name="settings_help_player_dpad_up_down">Tam ekran canlı oynatıcıda Yukarı ve Aşağı kanal değiştirir. Aşağı ile kontrolleri göstermek ve Yukarı ile son izlenen kanalları açmak için Kontroller ve son izlenenler\'i, iki tuşun da hiçbir şey yapmaması için Kapalı\'yı seçin. CH+ ve CH− her zaman kanal değiştirir.</string>
+    <string name="settings_player_dpad_zap">Kanal değiştir</string>
+    <string name="settings_player_dpad_controls_history">Kontroller ve son izlenenler</string>
+    <string name="settings_player_ok_channel_list">Kanal listesi</string>
+    <string name="settings_player_ok_guide">Rehber</string>
+    <string name="settings_player_ok_programme_info">Program bilgisi</string>
+    <string name="settings_player_ok_show_controls">Kontrolleri göster</string>
     <string name="settings_remote_button_channel_up">Kanal +</string>
     <string name="settings_remote_button_channel_down">Kanal −</string>
     <string name="settings_remote_button_rewind">Geri sar</string>
@@ -96,19 +113,19 @@
     <string name="settings_remote_action_page_last">Son öğelere doğru sayfala</string>
     <string name="settings_remote_action_jump_first">İlk öğeye git</string>
     <string name="settings_remote_action_jump_last">Son öğeye git</string>
+    <string name="settings_remote_action_toggle_favorite">Favorilere ekle veya kaldır</string>
+    <string name="settings_remote_action_record_or_download">Kaydet veya indir</string>
     <string name="settings_large_skips_warning">Büyük atlama değerleri kısa listelerin sonunu aşar ve düşük donanımlı TV\'lerde geçişlerin fazla sıçramalı hissedilmesine neden olabilir.</string>
     <string name="settings_weather">Hava durumu</string>
     <string name="settings_show_weather">Hava durumunu göster</string>
     <string name="settings_show_weather_description">Güncel hava durumunu üst çubukta gösterin.</string>
     <string name="settings_custom_location">Özel konum</string>
-    <string name="settings_custom_location_description">Hava durumu için kullanılan şehri değiştirin. Otomatik algılama için boş bırakın veya bir şehir (ör. Londra) ya da “enlem,boylam” (ör. 51.5,-0.12) girin. Otomatik algılamanın sunucunun şehrini bulduğu VPN bağlantılarında kullanışlıdır.</string>
-    <string name="settings_use_device_location">Bu cihazın konumunu kullan</string>
-    <string name="settings_use_device_location_description">Hava durumu telefonun bulunduğu yeri izler. Şehri kendiniz girmek için kapatın.</string>
+    <string name="settings_custom_location_description">Hava durumu için kullanılan şehri değiştirin. Otomatik algılama için boş bırakın veya bir şehir (ör. Londra) ya da \"enlem,boylam\" (ör. 51.5,-0.12) girin. Otomatik algılamanın sunucunun şehrini bulduğu VPN bağlantılarında kullanışlıdır.</string>
     <string name="settings_temperature_unit">Sıcaklık birimi</string>
     <string name="settings_temperature_description">Sıcaklığı Celsius veya Fahrenheit cinsinden gösterin.</string>
     <string name="settings_auto">Otomatik</string>
     <string name="settings_city_latlon">Şehir veya enlem,boylam</string>
-    <string name="settings_location_hint">Genel IP adresinizden otomatik algılanması için boş bırakın. Bir şehir (ör. Londra) veya “enlem,boylam” (ör. 51.5,-0.12) girin.</string>
+    <string name="settings_location_hint">Genel IP adresinizden otomatik algılanması için boş bırakın. Bir şehir (ör. Londra) veya \"enlem,boylam\" (ör. 51.5,-0.12) girin.</string>
     <string name="settings_metadata">Meta veri (TMDB)</string>
     <string name="settings_metadata_source">Meta veri kaynağı</string>
     <string name="settings_metadata_source_description">Film ve dizi ayrıntılarının nereden alınacağını seçin.</string>
@@ -123,6 +140,7 @@
     <string name="settings_allowance_minute">Dakika</string>
     <string name="settings_allowance_hour">Saat</string>
     <string name="settings_allowance_day">Gün</string>
+    <string name="settings_allowance_unlimited">Günlük sınır yok</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> kaldı</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> kaldı</item>
@@ -147,7 +165,7 @@
     <string name="settings_tmdb_api_key">TMDB API anahtarı (v3)</string>
     <string name="settings_metadata_empty_title">Aramak için bir başlık girin.</string>
     <string name="settings_metadata_server_unavailable">Meta veri sunucusuna ulaşılamadı — ağı / anahtarı / URL\'yi kontrol edin.</string>
-    <string name="settings_metadata_no_match">“<xliff:g id="query">%1$s</xliff:g>” için TMDB eşleşmesi bulunamadı.</string>
+    <string name="settings_metadata_no_match">\"<xliff:g id="query">%1$s</xliff:g>\" için TMDB eşleşmesi bulunamadı.</string>
     <string name="settings_metadata_lookup_failed">Arama başarısız oldu.</string>
     <string name="settings_metadata_match_result"><xliff:g id="title">%1$s</xliff:g><xliff:g id="year">%2$s</xliff:g> · tmdb #<xliff:g id="id">%3$d</xliff:g></string>
     <string name="settings_metadata_year">(<xliff:g id="year">%1$d</xliff:g>)</string>
@@ -165,10 +183,9 @@
     <string name="settings_quick_live_preview">Canlı önizleme</string>
     <string name="settings_quick_preview_sound">Önizleme sesi</string>
     <string name="settings_quick_channel_numbers">Kanal numaraları</string>
-    <string name="settings_quick_hdr">HDR (yalnızca mpv)</string>
+    <string name="settings_quick_prefer_sdr">SDR tercih et</string>
     <string name="settings_quick_autoplay">Otomatik oynatma</string>
     <string name="settings_quick_check_update">Güncellemeleri denetle</string>
-    <string name="settings_search_hint">Ayarlarda ara…</string>
     <string name="settings_language">Dil</string>
     <string name="settings_language_description">Uygulamanın görüntüleme dili</string>
     <string name="settings_language_system_default">Sistem varsayılanı</string>
@@ -181,17 +198,14 @@
     <string name="settings_playlists_description">M3U / Xtream oynatma listeleri ekleyin, yeniden eşitleyin veya kaldırın</string>
     <string name="settings_epg_sources">EPG Kaynakları</string>
     <string name="settings_epg_sources_nav_description">TV program rehberi için XMLTV rehber akışları ekleyin</string>
-    <string name="settings_customize">Kategorileri ve Ögeleri Özelleştir</string>
+    <string name="settings_customize">Kategorileri ve ögeleri özelleştir</string>
     <string name="settings_customize_nav_description">Ögeleri gizleyin ve gösterin, kategorileri yeniden adlandırın ve sıralayın</string>
-    <string name="settings_sidebar_description_root">Kenar simgelerini oynatma listenize göre otomatik uyarlayın veya belirli simgeleri gizleyin</string>
     <string name="settings_ch_paging">Kumanda kısayolları</string>
     <string name="settings_ch_paging_description">Kumandanın boş tuşlarına gezinme, oynatma ve liste işlemleri atayın. Temel gezinme tuşları korunur.</string>
-    <!-- Translators: Settings navigation label for the long-press content menus. -->
     <string name="settings_content_menus_title">Uzun basma menüleri</string>
-    <!-- Translators: Description of the long-press content menus settings. -->
-    <string name="settings_content_menus_description">Kanal, film, dizi ve bölüm menülerindeki eylemleri yeniden sıralayın</string>
-    <!-- Translators: Hint shown above the list when arranging a long-press menu. -->
-    <string name="settings_content_menus_hint">Bir eylemi almak için üzerinde OK tuşunu basılı tutun, sonra Yukarı ve Aşağı ile taşıyın. Bırakmak için tekrar OK’a basın.</string>
+    <string name="settings_content_menus_description">Kanal, film, dizi ve bölüm menülerindeki eylemleri yeniden sıralayın veya gizleyin</string>
+    <string name="settings_content_menus_hint">Bir eylemi göstermek veya gizlemek için üzerinde OK’a basın. Almak için OK’u basılı tutun, Yukarı ve Aşağı ile taşıyın, bırakmak için tekrar OK’a basın.</string>
+    <string name="settings_content_menus_note">Bazı eylemler yalnızca geçerli oldukları yerde görünür.</string>
     <string name="settings_browsing_lists">Gezinme ve listeler</string>
     <string name="settings_browsing_description">Canlı TV, Filmler ve Diziler bölümlerindeki son kategoriyi ve son ögeyi hatırlayın</string>
     <string name="settings_home_root">Ana ekran</string>
@@ -199,7 +213,6 @@
     <string name="settings_metadata_root_description">Filmler ve Diziler için afişler, özetler, oyuncu kadroları ve puanlar</string>
     <string name="settings_download_folder">İndirme klasörü</string>
     <string name="settings_backup_restore">Yedekleme ve Geri Yükleme</string>
-    <string name="settings_backup_restore_description">Profilleri ve kaynakları dışa aktarın veya geri yükleyin</string>
     <string name="settings_clear_history">İzleme geçmişini temizle</string>
     <string name="settings_appearance_group">Görünüm</string>
     <string name="settings_theme">Tema</string>
@@ -215,25 +228,26 @@
     <string name="settings_focus_width_thick">Kalın</string>
     <string name="settings_focus_width_extra">Çok kalın</string>
     <string name="settings_focus_highlight_sample">Odakta</string>
-    <string name="settings_glass_effect">Cam Efekti</string>
-    <string name="settings_glass_description">Yarı saydam buzlu paneller, arka plan görseli ve şeffaflık</string>
-    <string name="settings_ui_zoom">Arayüz Yakınlaştırması</string>
+    <string name="settings_ui_zoom">Arayüz yakınlaştırması</string>
     <string name="settings_ui_zoom_description">Tüm arayüzü ölçeklendirin</string>
     <string name="settings_animations">Animasyonlar</string>
     <string name="settings_animations_description">Arayüz hareketlerini açın veya kapatın — Kapalı seçeneği, düşük donanımlı TV kutularında daha hızlı hissettirir</string>
-    <string name="settings_animations_description_mobile">Arayüz hareketlerini açın veya kapatın — Kapalı seçeneği, eski telefon ve tabletlerde daha hızlı hissettirir</string>
     <string name="settings_weather_description_root">Üst çubuktaki hava durumu çipi: gösterin veya gizleyin, özel konumu ve Celsius / Fahrenheit birimini ayarlayın.</string>
     <string name="settings_playback_group">Oynatma</string>
     <string name="settings_live_preview_description">Odaklandığınız kanalı otomatik olarak oynatın</string>
     <string name="settings_preview_audio">Önizleme sesi</string>
     <string name="settings_preview_audio_description">Canlı önizlemede ses çalın</string>
+    <string name="settings_preview_on_ok">OK önce önizleme gösterir</string>
+    <string name="settings_preview_on_ok_description">OK kanalı önizlemede oynatır, ikinci OK tam ekranda açar</string>
     <string name="settings_mini_player_root">Mini oynatıcı</string>
     <string name="settings_mini_player_root_description">Sabitlenmiş mini oynatıcının boyutu ve konumu</string>
-    <string name="settings_hdr_description">Video ve TV desteklediğinde HDR çıkışı kullanın. Yalnızca mpv: ExoPlayer motoru bu ayarı desteklemez ve yayının HDR’ını her zaman olduğu gibi iletir.</string>
-    <string name="settings_hdr_description_mobile">Video ve ekran desteklediğinde HDR çıkışı kullanın. Yalnızca mpv: ExoPlayer motoru bu ayarı desteklemez ve yayının HDR’ını her zaman olduğu gibi iletir.</string>
-    <string name="settings_auto_frame_rate">Otomatik kare hızı</string>
-    <string name="settings_auto_frame_rate_description">Canlı TV ve VOD içeriklerinde tam ekrandayken TV\'nin yenileme hızını videoyla (24/25/50/60 fps) eşleştirin ve çıkışta eski hâline getirin. TV\'niz veya alıcınız her kanal değişikliğinde HDMI el sıkışmasını gürültülü biçimde tekrarlıyorsa bu seçeneği kapatın.</string>
-    <string name="settings_auto_frame_rate_description_mobile">Canlı TV ve VOD içeriklerinde tam ekrandayken ekranın yenileme hızını videoyla (24/25/50/60 fps) eşleştirin ve çıkışta eski hâline getirin. Bir video başladığında ekran titriyor veya kararıyorsa bu seçeneği kapatın.</string>
+    <string name="settings_pip_on_leave">Uygulamadan çıkınca pencere içinde pencere</string>
+    <string name="settings_pip_on_leave_description">Ana Ekran’a bastığınızda video küçük bir pencerede oynamaya devam eder</string>
+    <string name="settings_prefer_sdr_description">Bir yayın hem SDR hem HDR görüntü sunuyorsa SDR oynatılır: HDR görüntünün soluk veya çok karanlık göründüğü TV’ler için. Yalnızca HDR olan yayın HDR kalır. Yalnızca ExoPlayer.</string>
+    <string name="settings_auto_frame_rate_films">Filmler ve diziler için otomatik kare hızı</string>
+    <string name="settings_auto_frame_rate_films_description">Tam ekrandayken TV\'nin yenileme hızını filme veya bölüme (24/25/50/60 fps) eşleştirin ve çıkışta eski hâline getirin.</string>
+    <string name="settings_auto_frame_rate_live">Canlı TV için otomatik kare hızı</string>
+    <string name="settings_auto_frame_rate_live_description">Tam ekrandayken TV\'nin yenileme hızını kanala (25/50/60 fps) eşleştirin ve çıkışta eski hâline getirin. TV\'niz veya alıcınız her kanal değişikliğinde HDMI el sıkışmasını gürültülü biçimde tekrarlıyorsa bu seçeneği kapatın.</string>
     <string name="settings_afr_pause">Ekran geçişinde duraklat</string>
     <string name="settings_afr_pause_description">Yalnızca filmler. Televizyonun yeni bir ekran moduna yeniden eşitlenmesi gerektiğinde, film bu süre kadar bekler; böylece başlangıcı siyah ekranda kaybolmaz. Kesintisiz bir geçiş hiç duraklatmaz.</string>
     <string name="settings_afr_resolution">Çözünürlüğü eşleştir</string>
@@ -242,7 +256,10 @@
     <string name="settings_surround_description_mobile">Bu cihaza bağlı gerçek bir 5.1/7.1 alıcı için Dolby/DTS sesini çevresel sese (5.1/7.1) dönüştürün. Dahili hoparlör, kulaklık veya stereo soundbar kullanıyorsanız KAPALI bırakın — çok kanallı ses, sesin görüntünün gerisinde kalmasına yol açabilir. Eşitleme kayarsa oynatıcının Ses menüsü → A/V eşitleme ayarını hafifçe değiştirin.</string>
     <string name="settings_audio_passthrough">Dolby ve DTS doğrudan aktarım</string>
     <string name="settings_audio_passthrough_description">Açık: TV, soundbar veya alıcı oynatabildiğini bildirdiğinde Dolby ve DTS ona çözülmeden gönderilir (ExoPlayer). Kapalı: uygulama bunları çözer; Çevresel ses izin verdiği yerde yine çok kanallı olarak. mpv her zaman çözer. Gece modu veya Ses seviyesi dengeleme açıkken kullanılmaz.</string>
-    <string name="settings_audio_passthrough_description_mobile">Açık: bağlı bir TV veya alıcı oynatabildiğini bildirdiğinde Dolby ve DTS ona çözülmeden gönderilir (ExoPlayer). Kapalı: uygulama bunları çözer; Çevresel ses izin verdiği yerde yine çok kanallı olarak. mpv her zaman çözer. Gece modu veya Ses seviyesi dengeleme açıkken kullanılmaz.</string>
+    <string name="settings_ffmpeg_audio">ExoPlayer için FFmpeg ses</string>
+    <string name="settings_ffmpeg_audio_description">Açık: ExoPlayer, cihazın kod çözücüsü olmayan sesleri de (ör. DTS, TrueHD veya MP2) çözebilir. Cihazın kendi kod çözücüleri yine önceliklidir. Kapalı: ExoPlayer yalnızca cihazın kod çözücülerini kullanır. mpv her zaman FFmpeg ile çözer. Değiştirmek OwnTV uygulamasını yeniden başlatır.</string>
+    <string name="settings_line_ffmpeg_audio">Cihazın çözemediği sesler için</string>
+    <string name="settings_ffmpeg_audio_restart_message">Ses kod çözücüsü OwnTV yeniden başladıktan sonra değişir.</string>
     <string name="settings_night_mode">Gece modu</string>
     <string name="settings_night_mode_description">Yüksek sahneleri kısar, alçak diyalogları açar; düşük seste izlemek için.</string>
     <string name="settings_volume_leveling">Ses seviyesi dengeleme</string>
@@ -253,7 +270,6 @@
     <string name="settings_mobile_data_quality_description">Ölçülü bağlantıda en fazla bu kaliteyi oynatır. Kapalı: Wi-Fi ile aynı.</string>
     <string name="settings_tunneled_playback">Tünelli oynatma (deneysel)</string>
     <string name="settings_tunneled_playback_description">ExoPlayer\'da canlı TV: TV\'nin kendi donanımı görüntü ve sesi birlikte tutar, işlemciye daha az iş düşer. Yalnızca bazı TV\'lerde çalışır ve bir kanal bununla başarısız olursa kendini kapatır. Açıkken ses senkronu ayarlanamaz.</string>
-    <string name="settings_tunneled_playback_description_mobile">ExoPlayer\'da canlı TV: cihazın kendi donanımı görüntü ve sesi birlikte tutar, işlemciye daha az iş düşer. Yalnızca bazı cihazlarda çalışır ve bir kanal bununla başarısız olursa kendini kapatır. Açıkken ses senkronu ayarlanamaz.</string>
     <string name="settings_tunneled_playback_failed">Bu cihazda bir kanal bununla başarısız olduktan sonra kapatıldı.</string>
     <string name="settings_autoplay_next">Sonraki bölümü otomatik oynat</string>
     <string name="settings_autoplay_next_description">Bir bölüm sona erdiğinde sonraki bölümü otomatik olarak başlatın — sezon bitince sonraki sezona geçin. Geri izleme de sonraki programla devam eder.</string>
@@ -264,13 +280,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">Bu oynatma listesinde geri izlemeyi destekleyen kanal yok</string>
     <string name="settings_device">Cihaz</string>
-    <string name="settings_video_player">Video Oynatıcı Ayarları</string>
-    <string name="settings_video_player_description">Kod çözücü, altyazılar, eşitleme</string>
     <string name="settings_playback_error_log">Hata günlüğü</string>
     <string name="settings_playback_speed">Oynatma Hızı</string>
     <string name="settings_player_zoom">Oynatıcı Yakınlaştırması</string>
-    <string name="settings_playback_error_description">Uygulama çökmeleri ve oynatma hataları — okunacak veya bildirilecek ayrıntılar</string>
-    <string name="settings_network_group">Ağ</string>
     <string name="settings_app_group">Uygulama</string>
     <string name="settings_app_startup">Uygulama başlangıcı</string>
     <string name="settings_app_startup_description">OwnTV başlatıldığında açılacak bölüm</string>
@@ -278,13 +290,20 @@
     <string name="settings_check_updates_description">En son sürümü GitHub Releases üzerinden alın</string>
     <string name="settings_update_startup">Başlangıçta güncellemeleri denetle</string>
     <string name="settings_update_startup_description">Uygulama açıldığında yeni sürüm olup olmadığını denetleyin</string>
+    <string name="settings_auto_start_boot">Açılışta otomatik başlat</string>
+    <string name="settings_auto_start_boot_description">TV açıldığında OwnTV’yi aç</string>
+    <string name="settings_auto_start_wake">Uyanınca otomatik başlat</string>
+    <string name="settings_auto_start_wake_description">TV uyku modundan çıktığında OwnTV’yi aç</string>
+    <string name="settings_auto_start_needs_overlay">“Diğer uygulamaların üzerinde göster” gerekli</string>
     <string name="settings_about">Hakkında</string>
-    <string name="settings_about_description">Sürüm, lisans ve proje bilgileri</string>
     <string name="settings_live_latency">Canlı yayın gecikmesi</string>
     <string name="settings_no_settings_match">“<xliff:g id="query">%1$s</xliff:g>” ile eşleşen ayar yok</string>
+    <string name="settings_search_empty_hint">Bir ayarın adını yazın</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">Ana ekran</string>
     <string name="settings_startup_last_channel">Son kanal</string>
+    <string name="settings_startup_last_channel_guide">Son kanal · TV Rehberi</string>
+    <string name="settings_startup_last_channel_live">Son kanal · Canlı TV</string>
     <string name="settings_startup_favorites">Canlı · Favoriler</string>
     <string name="settings_startup_specific_channel">Belirli kanal</string>
     <string name="settings_startup_channel_unavailable">Başlangıç kanalı kullanılamıyor. Ana sayfa açıldı.</string>
@@ -301,11 +320,8 @@
     <string name="settings_color_picker">Renk seçici</string>
     <string name="settings_use_color">Bu rengi kullan</string>
     <string name="settings_about_version">Sürüm <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="settings_about_description_full_mobile">Android için kendi IPTV oynatıcınız — ücretsiz, açık kaynaklı ve yalnızca oynatıcı işlevi sunan bir uygulama. Herhangi bir kanal veya içerik sağlamaz; yasal olarak erişebildiğiniz kaynakları kendiniz eklersiniz.</string>
-    <string name="settings_about_license">© 2026 OwnTV · GPLv3 Lisansı</string>
     <string name="settings_join_telegram">Telegram topluluğumuza katılın</string>
     <string name="settings_telegram_qr">Telegram grubu QR kodu</string>
-    <string name="settings_telegram_scan">Telefonunuzdan katılmak için QR kodunu tarayın veya yukarıdaki bağlantıyı açın.</string>
     <string name="settings_contributions">Katkılar, hata bildirimleri ve yıldızlar GitHub\'da memnuniyetle karşılanır.</string>
     <string name="settings_playback_error_description_full">Son çökme ve en son oynatma hataları (en yeniden eskiye). Bir sorun bildirirken bu ayrıntıları ekleyin.</string>
     <string name="settings_loading">Yükleniyor…</string>
@@ -313,15 +329,8 @@
     <string name="settings_live">Canlı</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">Günlüğü temizle</string>
-    <string name="settings_browsing_title">Gezinme ve listeler</string>
     <string name="settings_browsing_description_full">Canlı TV, Filmler ve Diziler bölümlerine döndüğünüzde hangi konuma gidileceği.</string>
-    <string name="settings_glass_surfaces">Cam yüzeyler</string>
-    <string name="settings_glass_surfaces_description">Uygulamanın hangi bölümlerinin cam olarak görüntüleneceğini seçin. Tüm yüzeylerin kapatılması cam efektini kapatır.</string>
-    <string name="settings_all_surfaces_on">Tüm yüzeyler: Açık</string>
-    <string name="settings_all_surfaces_off">Tüm yüzeyler: Kapalı</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>: <xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">Panellerin arkasının ne kadar görüneceği (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Değer yükseldikçe panel daha opak olur.</string>
-    <string name="settings_catchup_description">Geri izleme zaman damgalarının nasıl gönderileceği. Cihazınızın saat dilimini kullanın veya sağlayıcınızın sunucusunun beklediği zaman farkını ayarlayın.</string>
+    <string name="settings_catchup_timezone_description">Geri izleme zaman damgalarının nasıl gönderileceği. Otomatik, sağlayıcınızın sunucusunun bildirdiği saat dilimini, bildirmiyorsa cihazınızın saat dilimini kullanır. Cihaz seçeneğini de seçebilir veya zaman farkını kendiniz ayarlayabilirsiniz.</string>
     <string name="settings_manual">Manuel</string>
     <string name="settings_theme_dark">Koyu</string>
     <string name="settings_theme_light">Açık</string>
@@ -344,34 +353,16 @@
     <string name="settings_group_summary_appearance">Tema, vurgu, cam, hareket ve yazı boyutu</string>
     <string name="settings_group_summary_layout">Kenar çubuğu, paneller, listeler ve Ana ekran</string>
     <string name="settings_group_summary_content_metadata">Adlandırma, görseller ve altyazı hizmetleri</string>
-    <string name="settings_group_summary_playback">Video oynatıcı ve hata kaydı</string>
-    <!-- Translators: Video player settings: name of the section holding volume, audio language and surround settings. -->
     <string name="settings_vp_section_sound">Ses</string>
-    <!-- Translators: Video player settings: one-line summary under the "Subtitles" section name. -->
-    <string name="settings_vp_section_subtitles_summary">Boyut, renk, konum</string>
-    <!-- Translators: Video player settings: one-line summary under the "Diagnostics" section name. -->
-    <string name="settings_vp_section_diagnostics_summary">Ayrıntılı oynatıcı günlükleri</string>
     <string name="settings_vp_cat_player">Oynatıcı</string>
-    <string name="settings_vp_cat_player_summary">Hangi oynatıcı, oynatma listesine göre, harici uygulamalar</string>
     <string name="settings_vp_cat_picture">Görüntü</string>
-    <string name="settings_vp_cat_picture_summary">Kod çözücü, HDR, kalite, yakınlaştırma</string>
     <string name="settings_vp_cat_frame_rate">Kare hızı</string>
     <string name="settings_vp_cat_frame_rate_summary">Ekranı videoya uydur</string>
     <string name="settings_vp_cat_streaming">Akış</string>
-    <string name="settings_vp_cat_streaming_summary">Arabellek, zaman aşımı, yeniden bağlanma</string>
-    <string name="settings_vp_cat_live_summary">Kanal numaraları, duraklatma ve geri sarma</string>
     <string name="settings_vp_cat_live_tuning">Canlı ayar</string>
-    <string name="settings_vp_cat_live_tuning_summary">Gecikme, ön arabellek, başlama süresi</string>
-    <string name="settings_vp_cat_controls">Kontroller</string>
-    <string name="settings_vp_cat_controls_summary">Atlama ve geri sarma adımları</string>
     <string name="settings_vp_cat_multiview">Çoklu görüntü ve mini oynatıcı</string>
     <string name="settings_vp_cat_multiview_summary_mobile">Aynı anda birden çok canlı kanal</string>
-    <string name="settings_vp_cat_sound_summary">Ses düzeyi, surround, gece modu, senkron</string>
     <string name="settings_vp_cat_languages">Diller ve altyazılar</string>
-    <string name="settings_vp_cat_languages_summary">Ses ve altyazı dili, altyazı stili</string>
-    <string name="settings_vp_cat_resume">Devam etme ve otomatik oynatma</string>
-    <string name="settings_vp_cat_resume_summary">Nereden başlanacağı, sonraki bölüm</string>
-    <string name="settings_group_summary_network">Yayın bağlantıları için proxy ve DNS</string>
     <string name="settings_group_summary_app">Dil, açılış, güncellemeler ve uygulama bilgisi</string>
     <string name="settings_group_quick">Hızlı</string>
     <string name="settings_group_summary_quick">En sık kullandığınız anahtarlar</string>
@@ -383,7 +374,6 @@
     <string name="settings_search_keywords_epg">XMLTV rehber akış program</string>
     <string name="settings_search_keywords_logos">kanal logo simge XMLTV rehber picon oynatma listesi</string>
     <string name="settings_search_keywords_customize">gizle göster yeniden adlandır sırala kategoriler</string>
-    <string name="settings_search_keywords_sidebar">kenar şerit simgeler dinamik statik gizle göster uyarla oynatma listesi</string>
     <string name="settings_search_keywords_ch">kanal yukarı aşağı atla sayfa liste kategori kanal</string>
     <string name="settings_search_keywords_browsing">hatırla konum kaydır kategori son öge canlı filmler diziler sıfırla başa</string>
     <string name="settings_search_keywords_home">satırlar öne çıkan yeniden sırala filtrele</string>
@@ -400,7 +390,7 @@
     <string name="settings_search_keywords_audio">ses düzeyi yüksek alçak dudak senkronu gecikme ses parçası dil</string>
     <string name="settings_search_keywords_channel_numbers">kanal numara doğrudan ayarla yaz rakamlar tuş takımı sayısal geçiş lcn</string>
     <string name="settings_search_keywords_mini">sabitlenmiş pip mini oynatıcı boyut konum ölçek yüzde köşe taşı</string>
-    <string name="settings_search_keywords_hdr">yüksek dinamik aralık çıkış</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr standart dinamik aralık soluk karanlık görüntü</string>
     <string name="settings_search_keywords_afr">afr yenileme hızı hz titreme 24fps 25fps 50hz 60hz ekran modu eşleştirme</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 alıcı ses</string>
     <string name="settings_search_keywords_autoplay">otomatik oynatma dizi sezon</string>
@@ -414,6 +404,7 @@
     <string name="settings_search_keywords_startup">başlat aç giriş</string>
     <string name="settings_search_keywords_updates">github sürüm</string>
     <string name="settings_search_keywords_update_auto">otomatik güncelleme yeni sürüm</string>
+    <string name="settings_search_keywords_auto_start">açılış başlatma uyanma uyku bekleme otomatik aç</string>
     <string name="settings_language_default">Varsayılan (İngilizce)</string>
     <string name="settings_language_device">Cihaz dili</string>
     <string name="settings_language_arabic">Arapça</string>
@@ -459,7 +450,8 @@
     <string name="settings_language_vietnamese">Vietnamca</string>
     <string name="settings_hardware_decoding">Donanımla kod çözme</string>
     <string name="settings_hardware_decoding_description">TV\'nin donanım kod çözücüsünü kullanın. Bazı akışlar takılıyor veya görüntü bozuklukları gösteriyorsa kapatın.</string>
-    <string name="settings_hardware_decoding_description_mobile">Cihazın donanım kod çözücüsünü kullanın. Bazı akışlar takılıyor veya görüntü bozuklukları gösteriyorsa kapatın.</string>
+    <string name="settings_software_decode_above_1080p">1080p üzeri yazılımla kod çözme</string>
+    <string name="settings_software_decode_above_1080p_description">TV\'nin donanım kod çözücüsü kapalıyken veya başarısız olduğunda 4K ve 1080p üzerindeki diğer videoları yazılımla oynatır. Hızlı bir işlemci gerekir: çoğu TV\'de takılır.</string>
     <string name="settings_movies_series_player">Film ve Dizi oynatıcısı</string>
     <string name="settings_live_tv_player">Canlı TV oynatıcısı</string>
     <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>, sonra <xliff:g id="second">%2$s</xliff:g></string>
@@ -469,37 +461,21 @@
     <string name="settings_external_player">Harici oynatıcı</string>
     <string name="settings_default_zoom">Varsayılan yakınlaştırma</string>
     <string name="settings_default_zoom_description">Oynatma başladığında uygulanacak en-boy oranı/yakınlaştırma.</string>
-    <!-- Translators: Setting label for the volume level playback starts at. -->
     <string name="settings_default_volume">Varsayılan ses düzeyi</string>
-    <!-- Translators: Description of the default volume setting. -->
     <string name="settings_default_volume_description">Oynatma başladığında uygulanacak ses düzeyi. %%100\'ün üzerinde sesi düşük yayınlar yükseltilir.</string>
-    <!-- Translators: Settings-row title for forgetting the zoom saved for individual items. -->
     <string name="settings_reset_saved_zoom">Kaydedilen yakınlaştırmayı sıfırla</string>
-    <!-- Translators: Description of the reset-saved-zoom setting row. -->
     <string name="settings_reset_saved_zoom_description">Oynatıcıda yakınlaştırmayı değiştirmek, bunu ilgili kanal, film ya da bölüm için kaydeder. Sıfırlama her şeyin yeniden varsayılan yakınlaştırmayı izlemesini sağlar.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm">Kaydedilen yakınlaştırma sıfırlansın mı?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm_description">Her kanal, film ve bölüm varsayılan yakınlaştırmaya döner. Kaydedilen ses düzeyleri korunur. Tek bir öğeyi istediğiniz zaman oynatıcıdan yeniden ayarlayabilirsiniz.</string>
-    <!-- Translators: Settings-row title for forgetting the volume saved for individual items. -->
     <string name="settings_reset_saved_volume">Kaydedilen ses düzeyini sıfırla</string>
-    <!-- Translators: Description of the reset-saved-volume setting row. -->
     <string name="settings_reset_saved_volume_description">Oynatıcıda ses düzeyini değiştirmek, bunu ilgili kanal, film ya da bölüm için kaydeder. Sıfırlama her şeyin yeniden varsayılan ses düzeyini izlemesini sağlar.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm">Kaydedilen ses düzeyi sıfırlansın mı?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm_description">Her kanal, film ve bölüm varsayılan ses düzeyine döner. Kaydedilen yakınlaştırma ayarları korunur. Tek bir öğeyi istediğiniz zaman oynatıcıdan yeniden ayarlayabilirsiniz.</string>
-    <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">Kaydedilen ses/görüntü eşitlemesini sıfırla</string>
-    <!-- Translators: Description of the reset-saved-audio-sync row. -->
     <string name="settings_reset_saved_audio_delay_description">Oynatıcıda “Bu gecikmeyi hatırla” seçildiğinde ses eşitlemesi o kanal, film veya bölüm için kaydedilir. Sıfırlama her şeyin yeniden üstteki ayarı izlemesini sağlar.</string>
-    <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">Kaydedilen ses/görüntü eşitlemesi sıfırlansın mı?</string>
-    <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">Her kanal, film ve bölüm üstteki ses eşitlemesine döner. Kaydedilen yakınlaştırma ve ses düzeyi korunur. Tek tek olanı istediğiniz zaman oynatıcıdan yeniden ayarlayabilirsiniz.</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">Atlama adımı</string>
-    <!-- Translators: Description of the seek step setting. -->
     <string name="settings_seek_step_description">Bir filmde veya bölümde geri ve ileri sarmanın ne kadar atladığı.</string>
     <string name="settings_vod_buffer">Film arabelleği</string>
     <string name="settings_vod_buffer_description">Filmlerin, bölümlerin ve geri izlemenin ne kadar önceden yükleneceği. Otomatik, bu cihaza uygun olanı kullanır. Daha uzun bir arabellek kötü bir bağlantıyı daha iyi atlatır; sınırı yine cihazın belleği belirler, bu yüzden yüksek bit hızlı bir film seçilenden azını tutabilir.</string>
@@ -508,9 +484,7 @@
     <string name="settings_vod_reconnects">Yeniden bağlanma denemeleri</string>
     <string name="settings_vod_reconnects_description">Bağlantısı kopan bir film veya bölümün, hata gösterilmeden önce kaldığı yerden kaç kez yeniden açılacağı. Bir dakika kesintisiz oynatma denemeleri geri verir.</string>
     <string name="settings_vod_network_auto">Otomatik</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps inside a live channel's archive. -->
     <string name="settings_live_rewind_step">Canlı geri sarma adımı</string>
-    <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">Canlı bir kanalda geri ve ileri sarmanın ne kadar ilerlediği: geri izleme arşivinde veya Canlı TV’yi duraklat ve geri sar ile kaydedilen kopyada.</string>
     <string name="settings_resume_playback">Oynatmaya devam et</string>
     <string name="settings_resume_playback_description">Bir filmin veya bölümün kayıtlı oynatma konumu olduğunda ne yapılacağı.</string>
@@ -541,12 +515,15 @@
     <string name="settings_preferred_audio_language">Tercih edilen ses dili</string>
     <string name="settings_audio_sync">Ses eşitleme</string>
     <string name="settings_audio_sync_description">Görüntüyle eşleşmesi için sesi öne veya geriye kaydırın. Her iki oynatıcıda da çalışır (mpv ve ExoPlayer).</string>
+    <string name="settings_output_audio_delay">Bu çıkış için gecikme</string>
+    <string name="settings_output_audio_delay_description">“Ses eşitleme” ayarına eklenir ve her çıkış için ayrı saklanır: HDMI, HDMI ARC üzerinden soundbar, Bluetooth, dahili hoparlörler, kulaklık. İlgili çıkıştan dinlerken ayarlayın.</string>
+    <string name="settings_audio_output_speaker">Dahili hoparlörler</string>
+    <string name="settings_audio_output_other">Kulaklık veya USB</string>
     <string name="settings_live_tv">Canlı TV</string>
     <string name="settings_live_latency_description">Yayının canlı yayın noktasına ne kadar yakın oynatılacağı. Daha düşük değer canlı yayına daha yakın ancak daha küçük bir arabellek anlamına gelir; bu nedenle zayıf akışlar daha sık takılabilir veya yeniden bağlanabilir. Açacağınız bir sonraki kanalda uygulanır.</string>
     <string name="settings_live_latency_bitrate_note">Çok yüksek bit hızına sahip bir kanalda (özellikle 4K) arabellek, istediğinden daha kısa bir süreyi tutabilir; çünkü aynı anda bellekte tutulabilecek video miktarı sınırlıdır.</string>
     <string name="settings_channel_numbers">Kanal numaraları</string>
     <string name="settings_channel_numbers_description">Sağlayıcınızın kanal numarasını Canlı TV listesindeki, kanal listesi ekran katmanındaki ve oynatıcıdaki adın yanında gösterin; ayrıca tam ekran oynatma sırasında doğrudan o kanala geçmek için uzaktan kumandadan bir numara girin (OK anında kanala geçer, Geri iptal eder). Kapalıyken tüm numaralar gizlenir ve sayı tuşları yok sayılır; hiçbir veri kaybolmaz ve tekrar açıldığında numaralar geri gelir.</string>
-    <string name="settings_channel_numbers_description_mobile">Sağlayıcınızın kanal numarasını Canlı TV listesindeki ve oynatıcıdaki adın yanında gösterin. Kapalıyken tüm numaralar gizlenir; hiçbir veri kaybolmaz ve tekrar açıldığında numaralar geri gelir.</string>
     <string name="settings_live_left_right_rewinds">Sol ve sağ canlı TV’yi geri sarar</string>
     <string name="settings_live_left_right_rewinds_description">Kontroller gizliyken, geri sarılabilen kanallarda (geri izleme veya Canlı TV’yi duraklat ve geri sar ile kaydedilen) sol ve sağ, kanal listesini ve geçmişi açmak yerine geri ve ileri sarar.</string>
     <string name="settings_timeshift">Canlı TV’yi duraklat ve geri sar</string>
@@ -558,7 +535,6 @@
     <string name="settings_diagnostics">Tanılama</string>
     <string name="settings_measured_stats">Ölçülen akış istatistikleri</string>
     <string name="settings_measured_stats_description">Akış bilgisi ekran katmanında anlık fps, bit hızı ve atlanan kareleri gösterin (bu değerleri bildirmeyen akışlarda, ekran katmanı açıkken ölçülür). Yalnızca düşük donanımlı bir TV takılıyorsa kapatın — gerçek görüntüyü hiçbir zaman etkilemez, yalnızca tanılama sayılarını etkiler.</string>
-    <string name="settings_measured_stats_description_mobile">Akış bilgisi ekran katmanında anlık fps, bit hızı ve atlanan kareleri gösterin (bu değerleri bildirmeyen akışlarda, ekran katmanı açıkken ölçülür). Yalnızca düşük donanımlı bir cihaz takılıyorsa kapatın — gerçek görüntüyü hiçbir zaman etkilemez, yalnızca tanılama sayılarını etkiler.</string>
     <string name="settings_none_auto">Yok / Otomatik</string>
     <string name="settings_view_grid">Izgara</string>
     <string name="settings_view_list">Liste</string>
@@ -581,7 +557,6 @@
     <string name="settings_movies_player_description">mpv (önerilir) en geniş biçim desteğine sahiptir — DTS/TrueHD ses, alışılmadık dosyalar. Bazı televizyonlarda ExoPlayer, mpv’nin açamadığı yayınları oynatır; ancak DTS/TrueHD sesi çözemez. Birleşik seçenekler ilki başarısız olduğunda diğer oynatıcıyı otomatik dener; tek oynatıcılı seçenekler bunu hiç yapmaz; ikinci oynatıcı televizyonunuzda zaten çalışmıyorsa bu, birkaç saniyelik siyah ekrandan kurtarır.</string>
     <string name="settings_movies_player_description_mobile">mpv (önerilir) en geniş biçim desteğine sahiptir — DTS/TrueHD ses, alışılmadık dosyalar. Bazı cihazlarda ExoPlayer, mpv’nin açamadığı yayınları oynatır; ancak DTS/TrueHD sesi çözemez. Birleşik seçenekler ilki başarısız olduğunda diğer oynatıcıyı otomatik dener; tek oynatıcılı seçenekler bunu hiç yapmaz; ikinci oynatıcı cihazınızda zaten çalışmıyorsa bu, birkaç saniyelik siyah ekrandan kurtarır.</string>
     <string name="settings_live_player_description">ExoPlayer (önerilir) kanalları çok daha hızlı açar ve canlı altyazıyı destekleyen tek oynatıcıdır. mpv, ExoPlayer’ın açamadığı kanalları, alışılmadık sese sahip bazıları dahil, oynatır. Birleşik seçenekler ilki başarısız olduğunda diğer oynatıcıyı otomatik dener; tek oynatıcılı seçenekler bunu hiç yapmaz; ikinci oynatıcı televizyonunuzda zaten çalışmıyorsa bu, birkaç saniyelik siyah ekrandan kurtarır. Oynatıcıda elle değiştirdiğiniz bir kanalda seçiminiz her iki durumda da korunur.</string>
-    <string name="settings_live_player_description_mobile">ExoPlayer (önerilir) kanalları çok daha hızlı açar ve canlı altyazıyı destekleyen tek oynatıcıdır. mpv, ExoPlayer’ın açamadığı kanalları, alışılmadık sese sahip bazıları dahil, oynatır. Birleşik seçenekler ilki başarısız olduğunda diğer oynatıcıyı otomatik dener; tek oynatıcılı seçenekler bunu hiç yapmaz; ikinci oynatıcı cihazınızda zaten çalışmıyorsa bu, birkaç saniyelik siyah ekrandan kurtarır. Oynatıcıda elle değiştirdiğiniz bir kanalda seçiminiz her iki durumda da korunur.</string>
     <string name="settings_reset_player_choices_description">Oynatıcıda tek bir filmi veya bölümü mpv ile ExoPlayer arasında değiştirmek, bu seçimi bir sonraki sefer için kaydeder. Sıfırlama her şeyin yeniden yukarıdaki ayarı izlemesini sağlar. Canlı kanallar için kaydedilen seçimler korunur.</string>
     <string name="settings_reset_player_choices_none">Kayıtlı seçim yok</string>
     <plurals name="settings_reset_player_choices_count">
@@ -594,10 +569,6 @@
     <string name="settings_reset_live_player_choices_description">Oynatıcıda bir kanalı ExoPlayer ile mpv arasında değiştirmek, bu seçimi o kanal için kaydeder. Sıfırlama tüm kanalların yeniden “Canlı TV oynatıcısı” ayarını izlemesini sağlar. Filmler ve bölümler için kaydedilen seçimler korunur.</string>
     <string name="settings_reset_live_player_choices_confirm">Canlı TV oynatıcısı için kaydedilen seçimler sıfırlansın mı?</string>
     <string name="settings_reset_live_player_choices_confirm_description">Her kanal yeniden “Canlı TV oynatıcısı” ayarını izler. Tek bir kanalı istediğiniz zaman oynatıcıdan yeniden değiştirebilirsiniz.</string>
-    <string name="settings_forget_stream_fixes">Öğrenilen yayın düzeltmelerini unut</string>
-    <string name="settings_forget_stream_fixes_description">Oynatıcı, her sağlayıcının yayınlarının neye ihtiyaç duyduğunu öğrenir: ExoPlayer yerine mpv, başka bir biçim, geçmiş yayınlar için yazılımla kod çözme. Bir sağlayıcı yayınlarını düzelttiyse bunu unutturun. Geçmiş yayınlarla ilgili öğrenilenler de 14 gün sonra kendiliğinden unutulur.</string>
-    <string name="settings_forget_stream_fixes_confirm">Öğrenilen yayın düzeltmeleri unutulsun mu?</string>
-    <string name="settings_forget_stream_fixes_confirm_description">Kanallar yeniden standart şekilde açılır ve oynatıcı, bir sağlayıcının hâlâ ihtiyaç duyduğu şeyi yeniden öğrenir. Etkilenen bir kanalın ilk oynatılması birkaç saniye daha uzun sürebilir.</string>
     <string name="settings_external_player_row_description">Akışları yerleşik oynatıcı yerine her kısım için ayrı seçilen harici bir uygulamada (VLC, MX Player) açın. Bu uygulamanın kodunu çözemediği akışlar için veya başka bir oynatıcıyı tercih ediyorsanız kullanışlıdır. Harici oynatma sırasında devam konumu ve önceki/sonraki özellikleri kullanılamaz; özel bir User-Agent veya yönlendiren bilgisi gerektiren akışlar oynatılamayabilir.</string>
     <string name="settings_resume_always">Her zaman devam et</string>
     <string name="settings_resume_ask">Devam etmeden önce sor</string>
@@ -614,7 +585,7 @@
     <string name="settings_delete_all_series">Tüm dizi altyazılarını sil</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
     <string name="settings_sync_guide_question">Program rehberi şimdi eşitlensin mi?</string>
-    <string name="settings_sync_guide_description">“<xliff:g id="source">%1$s</xliff:g>” için program rehberini (EPG) indirin. Bunu daha sonra Ayarlar → EPG bölümünden de yapabilirsiniz.</string>
+    <string name="settings_sync_guide_description">“<xliff:g id="source">%1$s</xliff:g>” için program rehberini (EPG) indirin. Bunu daha sonra Ayarlar → Kaynaklar ve rehber → EPG Kaynakları bölümünden de yapabilirsiniz.</string>
     <string name="settings_not_now">Şimdi değil</string>
     <string name="settings_sync_now">Şimdi eşitle</string>
     <string name="settings_syncing_guide">Program rehberi eşitleniyor…</string>
@@ -629,19 +600,13 @@
     <string name="settings_download_remote_title">Başka bir cihaza indir</string>
     <string name="settings_download_remote_description">Aynı Wi-Fi’daki tarayıcılı herhangi bir cihazda — telefon, bilgisayar veya başka bir TV — QR kodunu tarayın (veya URL’yi açın), bu PIN’i girin ve yedek dosyanızı güvende tutmak için indirin.</string>
     <string name="settings_preparing_backup">Yedekleme hazırlanıyor…</string>
-    <string name="settings_background_on">Arka plan görseli: Açık</string>
-    <string name="settings_background_off">Arka plan görseli: Kapalı</string>
     <string name="settings_ui_zoom_range">Tüm arayüzü ölçeklendirin (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Düşük yakınlaştırma uyarısı</string>
     <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% yakınlaştırma, ekranda aynı anda çok daha fazla öğe gösterir. Sınırlı belleğe sahip cihazlarda (örneğin 2 GB belleğe sahip TV çubuklarında), özellikle büyük oynatma listeleri ve EPG verileri kullanılırken bu durum uygulamanın kararsızlaşmasına veya çökmesine neden olabilir.\n\nDevam etmek için OK düğmesine, <xliff:g id="safe_zoom">%2$d</xliff:g>%% düzeyinde kalmak için Geri düğmesine basın.</string>
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%% yakınlaştırma, ekranda aynı anda çok daha fazla öğe gösterir. Sınırlı belleğe sahip cihazlarda, özellikle büyük oynatma listeleri ve EPG verileri kullanılırken bu durum uygulamanın kararsızlaşmasına veya çökmesine neden olabilir.\n\n<xliff:g id="safe_zoom">%2$d</xliff:g>%% düzeyinde kalmak için İptal\'i seçin.</string>
     <string name="settings_low_zoom_accept">Anlıyorum ve riski kabul ediyorum</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">Yüzeyler: Tümü</string>
-    <plurals name="settings_surface_count">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> / <xliff:g id="total">%2$d</xliff:g> yüzey</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> / <xliff:g id="total">%2$d</xliff:g> yüzey</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">Otomatik</string>
     <string name="settings_catchup_timezone_device">Cihaz</string>
     <string name="settings_catchup_player_ask">Her zaman sor</string>
     <string name="settings_catchup_player_internal">OwnTV oynatıcı</string>
@@ -659,35 +624,35 @@
     <string name="settings_history_movies">Filmler</string>
     <string name="settings_history_series">Diziler</string>
     <string name="settings_history_all">tümü</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">Cam Efekti</string>
-    <string name="settings_glass_effect_description">Bir arka plan fotoğrafının veya uygulamanın kendi arka planının üzerinde yarı saydam buzlu paneller.</string>
-    <string name="settings_transparency_title">Saydamlık</string>
-    <string name="settings_blur_title">Bulanıklık / Buzlanma</string>
-    <string name="settings_blur_description_enabled">Arka plan görselinin ne kadar buzlu görüneceği (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Yalnızca bir arka plan görseli üzerinde uygulanır.</string>
-    <string name="settings_blur_description_disabled">Arka plan görselinin ne kadar buzlu görüneceği (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Yalnızca bir arka plan görseli üzerinde uygulanır. Etkinleştirmek için bir arka plan görseli ayarlayın.</string>
-    <string name="settings_glass_surface_panels">İçerik panelleri</string>
-    <string name="settings_glass_surface_sidebar">Kenar çubuğu</string>
-    <string name="settings_glass_surface_preview">Ön izleme bölmeleri</string>
-    <string name="settings_glass_surface_dialogs">İletişim kutuları ve açılır pencereler</string>
-    <string name="settings_glass_surface_topbar">Üst çubuk</string>
-    <string name="settings_glass_surface_cards">Kartlar</string>
-    <string name="settings_glass_surface_miniplayer">Mini oynatıcı</string>
-    <string name="settings_glass_surface_player_controls">Oynatıcı denetimleri</string>
-    <string name="settings_glass_surface_toasts">Ekran mesajları</string>
     <string name="settings_browsing_last_category">Son kategoriyi hatırla</string>
     <string name="settings_browsing_last_category_description">Bölümü Tümü yerine bıraktığınız kategoride yeniden açın.</string>
+    <string name="settings_guide_follows_live">TV Rehberi Canlı TV’yi izlesin</string>
+    <string name="settings_guide_follows_live_description">TV Rehberi’ni Canlı TV’nin kategorisinde aç.</string>
+    <string name="settings_help_guide_follows_live">Açık: TV Rehberi, Canlı TV’nin hatırladığı kategoride açılır ve TV Rehberi’nde seçtiğiniz kategori Canlı TV’nin de kategorisi olur. Kapalı: TV Rehberi kendi kategorisini korur.</string>
     <string name="settings_browsing_last_item">Son öğeyi hatırla</string>
     <string name="settings_browsing_last_item_description">Her kategori, en baştan başlamak yerine kendi kaydırma konumunu korur. Canlı TV ayrıca son odaklanılan kanalı geri getirir.</string>
+    <string name="settings_browsing_live_categories">Canlı TV kategorileri</string>
+    <string name="settings_browsing_live_categories_description">Canlı TV’de, TV Rehberinde, oynatıcıda ve Çoklu görünümde gösterilir. Tüm kanallar kapalıyken Canlı TV ilk kategorinizde, hiç kategoriniz yoksa Favorilerde açılır.</string>
     <string name="settings_catchup_player">Geri izlemeyi şununla oynat</string>
     <string name="settings_customize_title">Kategorileri ve Öğeleri Özelleştir</string>
     <string name="settings_customize_pin_locked">Bu ekran PIN ile kilitli.</string>
     <string name="settings_customize_wrong_pin">Yanlış PIN — tekrar deneyin</string>
     <string name="settings_customize_enter_pin">PIN\'i girin</string>
-    <string name="settings_customize_set_pin">🔒 PIN ayarla</string>
-    <string name="settings_customize_change_pin">🔒 PIN\'i değiştir</string>
+    <string name="settings_customize_set_pin">🔒 Kategori kilidi PIN’ini ayarla</string>
+    <string name="settings_customize_change_pin">🔒 Kategori kilidi PIN’ini değiştir</string>
+    <string name="settings_customize_remove_pin">Kategori kilidi PIN’ini kaldır</string>
     <string name="settings_customize_remove_lock">Kilidi kaldır</string>
+    <string name="settings_lock">Ayarlar kilidi</string>
+    <string name="settings_lock_description">Ayarlar, Yedekleme ve Geri Yükleme ile Yerel eşitleme kendilerine ait bir PIN ister. Her profil kendi PIN’ini belirler.</string>
+    <string name="settings_line_settings_lock">Ayarlar için ayrı bir PIN</string>
+    <string name="settings_help_settings_lock">Ayarlar, Yedekleme ve Geri Yükleme ile Yerel eşitleme açılmadan önce bu profil için istenen PIN. Profil PIN’i de kategori kilidi PIN’i de değildir: her kilidin kendi PIN’i vardır ve hiçbiri diğerini açmaz. PIN’i değiştir ve Kapat, geçerli ayarlar PIN’ini ister.</string>
+    <string name="settings_lock_menus">Uzun basma menüsü değişikliklerini de kilitle</string>
+    <string name="settings_lock_menus_description">Gizle, Taşı, Yeniden adlandır, bir kategoriyi kilitleme ve İzleme geçmişinden kaldır da ayarlar PIN’ini ister. Favoriler ve Oynat asla istemez.</string>
+    <string name="settings_line_settings_lock_menus">Uzun basma değişiklikleri ayarlar PIN’ini ister</string>
+    <string name="settings_help_settings_lock_menus">Bu açıkken uzun basma değişiklikleri (Gizle, Taşı, Yeniden adlandır, Kategoriyi kilitle ve İzleme geçmişinden kaldır) önce ayarlar PIN’ini ister. Doğru bir PIN, uygulamadan çıkana veya profil değiştirene kadar bunları açar. Favorilere ekleme ve oynatma asla istemez.</string>
+    <string name="settings_lock_change_pin">PIN’i değiştir</string>
+    <string name="settings_lock_turn_off">Kapat</string>
+    <string name="settings_search_keywords_settings_lock">kilit pin şifre ebeveyn ayarlar</string>
     <string name="settings_customize_description">Bu profil için kanalları, filmleri ve dizileri gizleyin veya yeniden gösterin; kategorileri yeniden adlandırın ya da sıralayın. Yeniden eşitlemelerden etkilenmez.</string>
     <string name="settings_customize_new_category_behavior">Yeni kategori davranışı</string>
     <string name="settings_customize_hide">Gizle</string>
@@ -727,9 +692,12 @@
     <string name="settings_customize_filter_visible">Görünür</string>
     <string name="settings_customize_filter_hidden">Gizli</string>
     <string name="settings_customize_new_categories_button">Yeni kategoriler: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">Oynatma listesi varsayılanlarını geri yükle</string>
+    <string name="settings_customize_restore_defaults_title"><xliff:g id="playlist">%2$s</xliff:g> içindeki <xliff:g id="section">%1$s</xliff:g> geri yüklensin mi?</string>
+    <string name="settings_customize_restore_defaults_description">Gizli kategoriler ve öğeler yeniden gösterilir, ad değişiklikleri ve özel sıralama temizlenir, taşınan öğeler geri döner. Birleşik kategoriler, favoriler ve rehber eşleşmeleri korunur.</string>
     <string name="settings_customize_rename_hint">Yalnızca bu profil için geçerlidir. “<xliff:g id="name">%1$s</xliff:g>” adını geri yüklemek için boş bırakın.</string>
-    <string name="settings_customize_remove_pin_title">PIN kilidi kaldırılsın mı?</string>
-    <string name="settings_customize_remove_pin_message">Özelleştirme ekranı artık PIN sormadan açılacak.</string>
+    <string name="settings_customize_remove_pin_title">Kategori kilidi PIN’i kaldırılsın mı?</string>
+    <string name="settings_customize_remove_pin_locks">Bu PIN ile kilitlenen tüm kategorilerin kilidi de açılır.</string>
     <string name="settings_customize_remove">Kaldır</string>
     <string name="settings_customize_confirm_pin">Yeni PIN\'i doğrulayın</string>
     <string name="settings_customize_pin_mismatch">PIN\'ler eşleşmiyor — yeniden girin</string>
@@ -748,7 +716,6 @@
     <string name="settings_span_ch_help">CH+ / CH− bir sayfa atlar. Son veya ilk öğeye gitmek için CH+ / CH− tuşunu basılı tutun.</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">Kaynaklar</string>
-    <string name="settings_sources_description">Kaynaklar tüm profiller arasında paylaşılır.</string>
     <string name="settings_sources_empty">Henüz kaynak yok. Bir M3U veya Xtream kaynağı ekleyin.</string>
     <string name="settings_sources_add">Kaynak ekle</string>
     <string name="settings_sources_import_failed">İçe aktarma başarısız oldu</string>
@@ -773,7 +740,16 @@
     <string name="settings_sources_test_trial">Deneme hesabı</string>
     <string name="settings_sources_test_expiry_none">Bitiş tarihi bildirilmedi</string>
     <string name="settings_sources_info">Bilgi</string>
+    <string name="settings_sources_clean_names">Adlar</string>
+    <string name="settings_sources_clean_names_title">“<xliff:g id="name">%1$s</xliff:g>” içindeki kanal adları</string>
+    <string name="settings_sources_clean_names_description">Her ekranda daha kısa kanal adları. Rehber yine sağlayıcınızın gönderdiği adlarla eşleşir ve Özelleştir’de yeniden adlandırdığınız kanallar sizin adınızı korur. Kaydetmek oynatma listesini yeniler.</string>
+    <string name="settings_sources_clean_names_toggle">Kanal adlarını temizle</string>
+    <string name="settings_sources_clean_names_example">Baştaki ülke ön ekini ve sondaki kalite etiketini kaldırır: “UK| News One HD” “News One” olarak görünür</string>
+    <string name="settings_sources_clean_names_custom">Bunları da kaldır</string>
+    <string name="settings_sources_clean_names_custom_hint">; ile ayrılmış sözcükler, örn. VIP; Backup</string>
     <string name="settings_sources_retest">Yeniden test et</string>
+    <string name="settings_sources_ignore_limit">Bağlantı sınırını yok say</string>
+    <string name="settings_sources_ignore_limit_on">Bağlantı sınırı yok sayılıyor: Çoklu görünüm ve kayıtlar bu oynatma listesinin bildirdiğinden fazla yayın açabilir. Sağlayıcının reddettiği bir yayın bunu yine bildirir.</string>
     <string name="settings_sources_probe_title">Bu oynatma listesi test edilsin mi?</string>
     <string name="settings_sources_probe_warning">Birçok sağlayıcı aynı anda kaç kanal izleyebileceğinizi hiç belirtmez; bu yüzden OwnTV birkaç kanal açıp hangilerinin devam ettiğine bakarak bunu kendisi bulur. Şu anda oynatılan her şey duracak ve bu işlem iki dakikaya kadar sürebilir.</string>
     <string name="settings_sources_probe_running">Bu sağlayıcının kaç kanala izin verdiği kontrol ediliyor… (<xliff:g id="current">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g>)</string>
@@ -828,7 +804,6 @@
     <string name="settings_epg_sources_name_hint">ör. Birleşik Krallık Rehberi</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">Varsayılan için boş bırakın</string>
-    <string name="settings_epg_sources_description">Program rehberini dolduran XMLTV rehber akışlarıdır. Eklendiklerinde otomatik olarak eşitlenir ve oynatma listelerinizdeki kanallarla birleştirilir.</string>
     <string name="settings_epg_sources_delete_title">“<xliff:g id="name">%1$s</xliff:g>” silinsin mi?</string>
     <string name="settings_epg_sources_delete_message">Bu EPG kaynağını ve rehber verilerini kaldırır. Kanallarınız kalır.</string>
     <string name="settings_epg_sources_syncing_percent">Eşitleniyor: <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -840,6 +815,7 @@
     <string name="settings_epg_sources_auto_refresh_title">Otomatik yenileme</string>
     <string name="settings_epg_sources_auto_refresh_description">Kapalı, başlangıçta veya veriler eskidiğinde</string>
     <string name="settings_epg_sources_not_synced">Henüz eşitlenmedi</string>
+    <string name="settings_epg_sources_priority">Rehber önceliği: <xliff:g id="position">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g>. İki kaynak aynı kanalı içerdiğinde bu listede daha yukarıda olan kullanılır.</string>
     <string name="settings_epg_refresh_1h">1 saat</string>
     <string name="settings_epg_refresh_3h">3 saat</string>
     <string name="settings_epg_refresh_6h">6 saat</string>
@@ -884,12 +860,9 @@
     <string name="settings_backup_kids_profile">Çocuk profili</string>
     <string name="settings_backup_profile_current">“<xliff:g id="name">%1$s</xliff:g>” (geçerli)</string>
     <string name="settings_backup_profile_locked">“<xliff:g id="name">%1$s</xliff:g>” kilitli</string>
-    <string name="settings_backup_profile_pin">Profil PIN\'i</string>
     <string name="settings_backup_pin_incorrect">PIN yanlış.</string>
     <string name="settings_backup_pin_locked">PIN ile kilitli</string>
     <string name="settings_backup_unlock">Kilidi aç</string>
-    <string name="settings_backup_export_button">Yedeklemeyi dışa aktar</string>
-    <string name="settings_backup_restore_button">Yedeklemeyi geri yükle</string>
     <string name="settings_backup_continue">Devam et</string>
     <string name="settings_backup_encrypt_export">Şifrele ve dışa aktar</string>
     <string name="settings_backup_export_unencrypted">Şifrelemeden dışa aktar</string>
@@ -899,6 +872,7 @@
     <string name="settings_backup_skip_passwords">Atla (parolalar olmadan)</string>
     <string name="settings_backup_section_sources">Kaynaklar</string>
     <string name="settings_backup_section_sources_desc">Oynatma listeleri, EPG akışları ve kimlik bilgileri</string>
+    <string name="settings_backup_no_sources_warning">Kaynaklar seçilmezse bu cihaz hiç oynatma listesi almaz ve izlenecek bir şey olmaz.</string>
     <string name="settings_backup_section_customize">Özelleştirmeler</string>
     <string name="settings_backup_section_customize_desc">Gizlenen/yeniden adlandırılan/yeniden sıralanan kategoriler, kanallar, EPG eşleşmeleri ve özel TMDB adları</string>
     <string name="settings_backup_section_favorites">Favoriler</string>
@@ -926,12 +900,22 @@
         <item quantity="other">Oynatma listesi türleri desteklenmediği için <xliff:g id="count">%1$d</xliff:g> kaynak atlandı.</item>
     </plurals>
     <string name="settings_backup_export_error">Dışa aktarma başarısız oldu.</string>
+    <string name="settings_backup_no_file_app">Bu telefonda dosyayı kaydedebilecek bir uygulama yok. Bunun yerine Paylaş\'ı kullanın.</string>
     <string name="settings_backup_read_error">Yedekleme dosyası okunamadı.</string>
     <string name="settings_backup_import_error">İçe aktarma başarısız oldu.</string>
     <string name="settings_backup_invalid_locale">Bu yedekleme desteklenmeyen bir uygulama dili içeriyordu. Geri yükleme başarılı oldu ancak geçerli diliniz korundu.</string>
     <string name="settings_backup_which_profiles">Yedeklenecek profiller</string>
     <string name="settings_backup_selected_profiles">Yedekleme yalnızca seçilen profilleri ve verilerini içerecek. Kilitli profiller için PIN gerekir.</string>
     <string name="settings_backup_profile_pin_description">Bu, geçerli profiliniz değil. Yedeklemeye eklemek için profilin PIN\'ini girin — PIN olmadan verileri yedeklenmez.</string>
+    <string name="settings_backup_profile_clash_title">“<xliff:g id="name">%1$s</xliff:g>” bu cihazda zaten var</string>
+    <string name="settings_backup_profile_clash_body">Yedekte aynı adda bir profil var. Ona ne olsun?</string>
+    <string name="settings_backup_profile_merge">Onunla birleştir</string>
+    <string name="settings_backup_profile_merge_description">Buradakileri korur ve yedeğin getirdiklerini ekler.</string>
+    <string name="settings_backup_profile_replace">Onu değiştir</string>
+    <string name="settings_backup_profile_replace_description">Buradaki favorileri, izleme geçmişi, devam noktaları, özelleştirmeleri ve elle sıralaması geri yüklenen bölümler için önce temizlenir.</string>
+    <string name="settings_backup_profile_keep_both">İkisini de tut</string>
+    <string name="settings_backup_profile_keep_both_description">Yedekteki profil yeni bir profil olarak gelir: “<xliff:g id="name">%1$s</xliff:g>”.</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (geri yüklendi)</string>
     <string name="settings_metadata_optional">isteğe bağlı</string>
     <string name="settings_metadata_test_title">Oppenheimer</string>
     <string name="settings_bulk_rename_title">Toplu yeniden adlandırma</string>
@@ -1018,7 +1002,6 @@
     <string name="settings_move_category_keep">“<xliff:g id="name">%1$s</xliff:g>” kategorisinde de tut</string>
     <string name="settings_move_category_action">Taşı</string>
     <string name="settings_dns_description">Alan adı sorguları için özel bir DNS sunucusu kullanın</string>
-    <string name="settings_dns_custom">Özel DNS</string>
     <string name="settings_dns_toggle_description">Tüm OwnTV alan adı sorguları özel bir DNS sunucusu üzerinden çözümlenir.</string>
     <string name="settings_dns_use_custom">Özel DNS kullan</string>
     <string name="settings_dns_server_missing">Özel DNS etkin ancak hiçbir sunucu yapılandırılmadı. Bir sunucu adresi girip Kaydet’i seçin veya bu seçeneği kapatın.</string>
@@ -1068,13 +1051,9 @@
     <string name="settings_live_tune_timeout_description">Bir canlı kanal bu süre içinde görüntü vermediyse, OwnTV tüm oynatıcılarını tek tek denerken siyah ekran bırakmak yerine denemeyi bırakır ve size söyler. “Asla” denemeyi sürdürür; sağlayıcınızın kaldırdığı bir kanalda bu bir dakikayı rahatça aşabilir. Sağlayıcınızın istediği bekleme süreleri sayılmaz.</string>
     <string name="settings_live_preroll_per_playlist">Yayın listesi başına ön arabellek</string>
     <string name="settings_live_preroll_per_playlist_description">Üstteki ayarı bir yayın listesi için geçersiz kılarken diğer yayın listelerinizin hızlı kalmasını sağlar.</string>
-    <!-- Translators: Title of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist">Yayın listesi başına canlı TV oynatıcısı</string>
-    <!-- Translators: Description of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist_description">Üstteki ayarı bir yayın listesi için geçersiz kılar — kanalları yalnızca oynatıcılardan biriyle düzgün çalışan bir sağlayıcı için.</string>
-    <!-- Translators: Title of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist">Yayın listesi başına canlı yayın gecikmesi</string>
-    <!-- Translators: Description of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist_description">Üstteki ayarı bir yayın listesi için geçersiz kılar — diğerlerinden daha büyük veya daha küçük bir arabellek gereken bir sağlayıcı için.</string>
     <string name="settings_catchup_timezone_per_playlist">Oynatma listesine göre catch-up saat dilimi</string>
     <string name="settings_catchup_timezone_per_playlist_description">Yukarıdaki saat dilimini tek bir oynatma listesi için değiştirin; arşivi başka bir saate göre çalışan sağlayıcılar için.</string>
@@ -1113,7 +1092,6 @@
     <string name="settings_playback_kind_error">Hata</string>
     <string name="settings_playback_kind_event">Olay</string>
     <string name="settings_playback_kind_report">Rapor</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">Dışa aktar</string>
     <string name="settings_detailed_playback_logging_description">Canlı yayın motorunun yaptığı her şeyin tam izini — her kanal seçimini, yedek akışa geçişi ve yeniden bağlanmayı — Logcat\'te ve dışa aktarılan raporda tutar. Bir sorunu araştırmıyorsanız kapalı bırakın; oynatmayı asla değiştirmez, yalnızca ne kadar yazıldığını etkiler.</string>
     <string name="settings_live_preroll_playlist_picker">Hangi yayın listesi?</string>
@@ -1170,52 +1148,12 @@
     <string name="settings_font_system_sans">Sistem Sans</string>
     <string name="settings_font_monospace">Eş aralıklı</string>
     <string name="settings_subtitle_font">Altyazı yazı tipi</string>
-    <string name="settings_glass_preset_title">Görünüm ön ayarı</string>
-    <string name="settings_glass_preset_clear">Şeffaf</string>
-    <string name="settings_glass_preset_balanced">Dengeli</string>
-    <string name="settings_glass_preset_tinted">Renkli</string>
-    <string name="settings_glass_preset_custom">Özel</string>
-    <string name="settings_glass_preset_clear_description">Orta düzey bulanıklıkla daha fazla duvar kâğıdı rengi.</string>
-    <string name="settings_glass_preset_balanced_description">Önerilen netlik, derinlik ve okunabilirlik.</string>
-    <string name="settings_glass_preset_tinted_description">Yoğun veya parlak arka planlar için daha güçlü yüzey rengi.</string>
-    <string name="settings_glass_preset_custom_description">Kayıtlı şeffaflık ve bulanıklık değerlerinizi kullanın.</string>
     <string name="settings_ambient_glow">Ortam ışıması</string>
     <string name="settings_ambient_glow_description">Düz arayüze kurulum tarzı bir ışıma ekler</string>
     <string name="settings_ambient_glow_dialog_description">Cam olmayan arayüze yumuşak bir vurgu ışıması ekler. Animasyonlar açıkken yavaş nabız hafifçe nefes alır.</string>
     <string name="settings_ambient_glow_effect">Işıma</string>
     <string name="settings_ambient_glow_pulse">Yavaş nabız</string>
-    <string name="settings_glass_preset_ultra_clear">Ultra Net</string>
-    <string name="settings_glass_preset_opaque">Opak</string>
-    <string name="settings_glass_preset_ultra_clear_description">Hafif bulanıklıkla en yüksek duvar kâğıdı ayrıntısı.</string>
-    <string name="settings_glass_preset_opaque_description">En güçlü bulanıklıkla en yüksek panel yoğunluğu.</string>
-    <string name="settings_glass_preset_aurora">Aurora</string>
-    <string name="settings_glass_preset_aurora_description">En yoğun buzlanmaya sahip ince cam — telefon için tasarlandı.</string>
-    <string name="settings_glass_highlight_title">Vurgu gücü</string>
-    <string name="settings_glass_highlight_description">Odaktaki camın ışığını ve kenarını ayarlayın.</string>
     <string name="settings_glass_live_preview">Canlı önizleme</string>
-    <string name="settings_glass_screen_description">Yarı saydam buzlu paneller, arka plan görseli ve şeffaflık</string>
-    <string name="settings_glass_master_description">Bir arka plan fotoğrafının veya uygulamanın kendi arka planının üzerinde yarı saydam buzlu paneller.</string>
-    <string name="settings_glass_background_image">Bir arka plan görseli seçin</string>
-    <string name="settings_glass_background_blur_title">Bulanıklık / Buzlanma</string>
-    <string name="settings_glass_section_appearance">Görünüm</string>
-    <string name="settings_glass_section_fine_tuning">Gelişmiş seçenekler</string>
-    <string name="settings_glass_section_behavior">Davranış</string>
-    <string name="settings_glass_surface_all">Tümü</string>
-    <string name="settings_glass_background_action_description">Bir arka plan görseli seçin</string>
-    <string name="settings_glass_transparency_short_description">20–100 · 5</string>
-    <string name="settings_glass_blur_short_description">0–100 · 10</string>
-    <string name="settings_glass_highlight_short_description">Odaktaki camın ışığını ve kenarını ayarlayın.</string>
-    <string name="settings_glass_full_transparency_short">Tam şeffaflığa izin ver</string>
-    <string name="settings_glass_full_transparency_short_description">Mümkün olan en şeffaf cam için otomatik okunabilirlik sınırını kapatır.</string>
-    <string name="settings_glass_depth_effects_short">Derinlik ve gölgeler</string>
-    <string name="settings_glass_depth_effects_short_description">Odak geçişi ışığını, hafif paralaksı ve derinlik hareketini açar.</string>
-    <string name="settings_glass_shine_short">Kayan parıltı</string>
-    <string name="settings_glass_shine_short_description">Panel göründüğünde üzerinden bir ışık şeridi geçer.</string>
-    <string name="settings_glass_reset_balanced">Sıfırla: Dengeli</string>
-    <string name="settings_glass_full_transparency_title">Tam şeffaflığa izin ver</string>
-    <string name="settings_glass_full_transparency_description">Mümkün olan en şeffaf cam için otomatik okunabilirlik sınırını kapatır.</string>
-    <string name="settings_glass_depth_title">Derinlik ve gölgeler</string>
-    <string name="settings_glass_depth_description">Odak geçişi ışığını, hafif paralaksı ve derinlik hareketini açar.</string>
     <string name="settings_row_menu_pin">Hızlı’ya sabitle</string>
     <string name="settings_row_menu_unpin">Hızlı’dan kaldır</string>
     <string name="settings_row_menu_move_up">Yukarı taşı</string>
@@ -1223,8 +1161,6 @@
     <string name="settings_quick_empty_title">Henüz hiçbir şey sabitlenmedi</string>
     <string name="settings_quick_empty_hint">Herhangi bir ayarda OK tuşunu basılı tutun ve “Hızlı’ya sabitle” seçeneğini seçin.</string>
     <string name="settings_quick_empty_hint_touch">Herhangi bir ayara uzun basın ve “Hızlı’ya sabitle” seçeneğini seçin.</string>
-    <string name="settings_results_title">Sonuçlar</string>
-    <string name="settings_results_summary">Nerede olursa olsun her eşleşme — yoluyla birlikte</string>
     <plurals name="settings_setting_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ayar</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ayar</item>
@@ -1239,45 +1175,29 @@
     <string name="settings_guide_width_summary">Kanal listesi %1$d%% · EPG zaman çizelgesi %2$d%%</string>
     <string name="settings_guide_width_help">• Kanal listesi ve EPG zaman çizelgesi aynı satırı paylaşır; toplamları 100%% olmalıdır.\n• Kanal listesini genişletmek zaman çizelgesinin daha azını gösterir; program süreleri ve zaman ölçeği değişmez.\n• Her iki sütun da en az 10%% genişliğinde kalır.\n• Sıfırla, kanal listesini 10%% ve EPG zaman çizelgesini 90%% yapar.\n• Özelleştirmeyi kapatmak, değerlerinizi silmeden standart düzeni geri yükler.</string>
     <string name="settings_guide_width_channels">Kanal listesi</string>
-    <string name="settings_guide_width_epg">EPG zaman çizelgesi</string>
     <string name="settings_selection_highlight">Seçim vurgusu</string>
     <string name="settings_selection_highlight_description">Seçili öğenin çevresindeki çerçevenin rengi ve kalınlığı</string>
-    <string name="settings_nav_bar_customization">Gezinme çubuğunu özelleştirme</string>
-    <string name="settings_playback_mobile">Mobil</string>
-    <string name="settings_playback_tv_only_note">Canlı önizleme ve uzaktan kumanda kısayolları televizyon özellikleridir; telefonda bulunmaz.</string>
     <string name="settings_background_playback">Arka planda oynatma</string>
     <string name="settings_background_playback_description">Uygulamadan çıktığında ses çalmaya devam etsin</string>
     <string name="settings_pip">Pencere içinde pencere</string>
-    <string name="settings_pip_description">Uygulamadan çıktığında videoyu küçük bir pencereye küçült</string>
     <string name="settings_data_saver">Veri tasarrufu</string>
     <string name="settings_data_saver_description">Mobil veriyle yayın açma</string>
     <string name="settings_gesture_sensitivity">Hareket hassasiyeti</string>
-    <string name="settings_gesture_sensitivity_description">Ses, parlaklık veya konumu değiştirmek için ne kadar kaydırman gerektiği</string>
     <string name="settings_downloads_wifi_only">Yalnızca Wi-Fi ile indir</string>
     <string name="settings_downloads_wifi_only_description">Mobil veri kullanmak yerine Wi-Fi bekle</string>
-    <string name="settings_search_keywords_background_playback">arka plan ses audio uygulamadan cikma devam servis</string>
-    <string name="settings_search_keywords_pip">pencere icinde pencere yuzen kucuk kaplama</string>
-    <string name="settings_search_keywords_data_saver">veri tasarrufu mobil veri kota dolasim</string>
-    <string name="settings_search_keywords_gestures">hareket kaydirma hassasiyet dokunma surukleme</string>
-    <string name="settings_mini_player_style">Mini oynatıcı stili</string>
     <string name="settings_mini_player_style_description">Gezinirken oynatmanın sizi nasıl izlediği</string>
     <string name="settings_mini_player_style_floating">Yüzen pencere</string>
     <string name="settings_mini_player_style_docked">Sabit çubuk</string>
     <string name="settings_pip_size">Pencere boyutu</string>
-    <string name="settings_pip_size_description">Yüzen pencerenin başlangıç boyutu. Boyutunu parmakla değiştirin.</string>
     <string name="settings_pip_size_small">Küçük</string>
     <string name="settings_pip_size_medium">Orta</string>
     <string name="settings_pip_size_large">Büyük</string>
     <string name="settings_pip_snap">Kenarlara yapış</string>
-    <string name="settings_pip_snap_description">Pencereyi bırakın, en yakın kenara oturur</string>
     <string name="settings_audio_on_screen_off">Ekran kapanınca yalnızca ses</string>
-    <string name="settings_audio_on_screen_off_description">Kimsenin görmediği videoyu çözmeyi bırakır, pil tasarrufu sağlar</string>
     <string name="settings_audio_on_mobile_data">Mobil veride yalnızca ses</string>
     <string name="settings_audio_on_mobile_data_description">Wi-Fi yoksa görüntüsüz başla</string>
     <string name="settings_audio_per_channel">Kanal başına yalnızca sesi hatırla</string>
-    <string name="settings_audio_per_channel_description">Görüntüsüz izlenen kanal bir dahaki sefere öyle açılır</string>
     <string name="local_sync_title">Yerel eşitleme</string>
-    <string name="local_sync_description">Verilerinizi Wi-Fi üzerinden diğer cihazınızla paylaşın</string>
     <string name="local_sync_host_hint">Diğer cihazınızda da Eşitleme modunu açın, Bağlan\'a dokunun ve bu cihazı seçin.</string>
     <string name="local_sync_qr_description">Bu cihazın adresini içeren QR kodu</string>
     <string name="local_sync_pin_is">PIN: <xliff:g id="pin">%1$s</xliff:g></string>
@@ -1327,18 +1247,42 @@
     <string name="local_sync_received_items">Alınan öğeler: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">Verileriniz gönderildi</string>
     <string name="local_sync_failed">Eşitleme başarısız oldu</string>
-    <string name="local_sync_error_unreachable">Bu cihaza ulaşılamadı. O cihazda OwnTV → Ayarlar → Veriler → Yerel eşitleme yolunu açıp Eşitleme modunu açın. Her iki cihaz da aynı Wi-Fi ağında olmalıdır.</string>
+    <string name="local_sync_error_unreachable">Bu cihaza ulaşılamadı. O cihazda OwnTV → Daha fazla → Yerel eşitleme yolunu açıp Eşitleme modunu açın. Her iki cihaz da aynı Wi-Fi ağında olmalıdır.</string>
     <string name="local_sync_error_unauthorized">Diğer cihaz reddetti. PIN yanlış olabilir ya da bu cihazı unutmuş olabilir.</string>
     <string name="local_sync_error_bad_payload">Gelen veri okunamadı. Parola kullandıysanız her iki cihazda da aynı olduğunu kontrol edin.</string>
     <string name="local_sync_error_unknown">Bir şeyler ters gitti. Tekrar deneyin.</string>
     <string name="local_sync_mode">Eşitleme modu</string>
-    <string name="local_sync_mode_description">Diğer cihazlarınızın bu cihazı bulmasını sağlar. Bu ekran açık kaldığı sürece açık kalır.</string>
-    <string name="local_sync_mode_pill">Eşitleme modu açık</string>
     <string name="local_sync_connect">Bağlan</string>
     <string name="local_sync_connect_description">Eşitleme modu açık olan başka bir cihaz bulun</string>
     <string name="local_sync_last_synced">Son eşitleme: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">Zaten eşleştirildi</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">Yalnızca kullanılan profil eşitlenir: burada <xliff:g id="profile">%1$s</xliff:g>, diğer cihazda kullanılan profille.</string>
+    <string name="local_auto_sync_title">Otomatik eşitleme</string>
+    <string name="local_auto_sync_for_device">Bu cihazın <xliff:g id="device">%1$s</xliff:g> ile kendiliğinden neleri ne sıklıkla eşitlediği.</string>
+    <string name="local_auto_sync_enable">Bu cihazla otomatik eşitleme</string>
+    <string name="local_auto_sync_enable_hint">Diğer cihazda da Yerel eşitlemeyi açın: izin vermesi istenir.</string>
+    <string name="local_auto_sync_waiting"><xliff:g id="device">%1$s</xliff:g> izin vermesi bekleniyor…</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> otomatik eşitlemeye izin vermedi.</string>
+    <string name="local_auto_sync_accept_title">Otomatik eşitlemeye izin verilsin mi?</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g>, OwnTV her ikisinde de açıkken bu cihazla kendiliğinden eşitlemek istiyor. Yalnızca bu cihazda izin verdikleriniz gelir ve iki cihazdan biri onu kapatabilir.</string>
+    <string name="local_auto_sync_accept">İzin ver</string>
+    <string name="local_auto_sync_decline">İzin verme</string>
+    <string name="local_auto_sync_what_to_sync">Bu cihazın eşitledikleri</string>
+    <string name="local_auto_sync_when">Ne sıklıkla</string>
+    <string name="local_auto_sync_timing_immediately">Uygulamalardan biri her açılıp kapandığında</string>
+    <string name="local_auto_sync_timing_daily">Günlük</string>
+    <string name="local_auto_sync_timing_weekly">Haftalık</string>
+    <string name="local_auto_sync_note">Otomatik eşitleme her iki yönde birleştirir ve silinenler silinmiş kalır. Her cihaz neyi geçireceğine kendisi karar verir: girişleriyle birlikte oynatma listeleri ve Ayarlar yalnızca işaretli oldukları yere gider.</string>
+    <string name="local_auto_sync_last_run">Son otomatik eşitleme: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> eşitliyor: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">Profiller: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">Bu profili, <xliff:g id="profile">%1$s</xliff:g>, <xliff:g id="device">%2$s</xliff:g> cihazında kullanılan profille eşler.</string>
+    <string name="local_auto_sync_turned_off"><xliff:g id="device">%1$s</xliff:g> üzerinde otomatik eşitleme kapatıldı</string>
+    <string name="local_auto_sync_unreachable"><xliff:g id="device">%1$s</xliff:g> cihazına ulaşılamadı, yeniden denenecek</string>
+    <string name="local_auto_sync_listen">Otomatik eşitlemeyi dinlemeye devam et</string>
+    <string name="local_auto_sync_listen_description">Açık: eşleştirilmiş cihazlar, OwnTV burada açıkken bununla eşitleme yapabilir. Kapalı: yalnızca eşitleme modu açıkken.</string>
+    <string name="local_auto_sync_listening">Dinliyor</string>
     <string name="more_pane_last_backup">Son yedek</string>
     <string name="more_pane_encrypted">Şifreli</string>
     <string name="more_group_your_things">Senin içeriklerin</string>
@@ -1347,13 +1291,18 @@
     <string name="more_fav_movies_series">Filmler ve diziler</string>
     <string name="more_fav_empty_title">Henüz favori yok</string>
     <string name="more_fav_empty_body">Bir kanal, film veya dizide OK tuşunu basılı tutup “Favorilere ekle” seçeneğini seçin.</string>
+    <string name="more_fav_empty_body_mobile">Bir kanala, filme veya diziye basılı tutup “Favorilere ekle” seçeneğini seçin.</string>
     <string name="more_history_empty">Henüz bir şey izlenmedi</string>
     <string name="more_backup_never_title">Hiç yedeklenmedi</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> ve tüm özelleştirmeler yalnızca bu TV’de.</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> ve tüm özelleştirmeler yalnızca bu telefonda.</string>
     <string name="more_backup_now">Şimdi yedekle</string>
     <string name="more_backup_now_body">Bu TV’ye bir dosya kaydedin veya uzaktan başka bir cihaza gönderin</string>
+    <string name="more_backup_now_body_mobile">Bu telefona bir dosya kaydedin veya başka bir cihaza gönderin</string>
     <string name="more_backup_file_tv">Bu TV’de dosya</string>
+    <string name="more_backup_file_tv_mobile">Bu telefonda dosya</string>
     <string name="more_restore_body">Bu TV’deki bir dosyadan ya da başka bir cihazdan uzaktan</string>
+    <string name="more_restore_body_mobile">Bu telefondaki bir dosyadan ya da başka bir cihazdan uzaktan</string>
     <string name="more_backup_included">Neler dahil</string>
     <string name="more_about_up_to_date">Güncel</string>
     <string name="more_about_checked">Kontrol edildi: <xliff:g id="value">%1$s</xliff:g></string>
@@ -1375,7 +1324,9 @@
     <string name="more_sync_unpair">Eşleşmeyi kaldır</string>
     <string name="more_about_license">GPLv3 · ücretsiz ve açık kaynak</string>
     <string name="more_about_description">Android TV için kendi IPTV oynatıcınız. Kanal veya içerik sunmaz; yasal olarak erişilebilen kendi kaynaklarınızı eklersiniz.</string>
+    <string name="more_about_description_mobile">Android için kendi IPTV oynatıcınız. Kanal veya içerik sunmaz; yasal olarak erişilebilen kendi kaynaklarınızı eklersiniz.</string>
     <string name="more_about_scan">Telefonunuzla tarayın.</string>
+    <string name="more_about_scan_mobile">Tarayın veya açmak için dokunun</string>
     <plurals name="more_playlist_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> oynatma listesi</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> oynatma listesi</item>
@@ -1392,6 +1343,14 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> dil</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> dil</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> sabitlendi</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> sabitlendi</item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> sürüyor</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> sürüyor</item>
+    </plurals>
     <string name="settings_backup_location">Konum</string>
     <string name="settings_multiview">Çoklu görünüm</string>
     <string name="settings_multiview_description">Aynı anda birden fazla canlı kanal izleyin. Kaç tane olacağına her seferinde siz karar verirsiniz, bu sınıra kadar — her kutucuk sağlayıcınızın bir bağlantısını kullanır.</string>
@@ -1403,6 +1362,7 @@
     <string name="settings_multiview_use_anyway">Yine de kullan</string>
     <string name="settings_app_icon">Uygulama simgesi</string>
     <string name="settings_app_icon_summary">OwnTV simgesinin ve logosunun rengi</string>
+    <string name="settings_app_icon_sheet_mobile">OwnTV’nin ana ekranınızda nasıl göründüğü. Uygulama bir kez yeniden başlar.</string>
     <string name="settings_brand_accent">Vurgu renginde logo</string>
     <string name="app_icon_petrol">Petrol Mavisi</string>
     <string name="app_icon_sunflower">Ayçiçeği</string>
@@ -1426,8 +1386,21 @@
     <string name="settings_nav_hide_after_desc">Yalnızca yüzen: odak ayrıldıktan sonra çubuğun ne kadar bekleyeceği</string>
     <string name="settings_nav_widen">Odakta genişlet</string>
     <string name="settings_nav_widen_desc">Sabit ve kompakt: menü odaktayken adları içeriğin üzerinde gösterir</string>
+    <string name="settings_nav_menu_labels">Menü etiketleri</string>
+    <string name="settings_nav_menu_labels_desc">Simgelerin yanındaki bölüm adları: hiçbir zaman, çubuk odaktayken veya her zaman</string>
+    <string name="settings_nav_menu_labels_focused">Odaktayken</string>
+    <string name="settings_nav_menu_labels_always">Her zaman</string>
+    <string name="settings_nav_menu_labels_summary">Etiketler: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">etiketler, adlar, metin, yalnızca simgeler, çubuk, kenar çubuğu, menü, genişlet, geniş</string>
     <string name="settings_nav_menu_items">Menü öğeleri</string>
     <string name="settings_nav_menu_items_desc">Dinamik: çalma listesinin içeriğine göre · Sabit: kendiniz seçin</string>
+    <string name="settings_nav_bar">Çubuk</string>
+    <string name="settings_nav_labels">Etiketler</string>
+    <string name="settings_nav_icons_only">Yalnızca simgeler</string>
+    <string name="settings_nav_hide_scrolling">Kaydırırken gizle</string>
+    <string name="settings_nav_hide_scrolling_desc">Aşağı kaydırınca çubuk kaybolur, yukarı kaydırınca geri gelir</string>
+    <string name="settings_sheet_counts">Sayıları göster</string>
+    <string name="settings_sheet_counts_desc">Panellerde kanal ve başlık sayıları</string>
     <string name="settings_search_keywords_navigation">çubuk, kenar çubuğu, menü, gezinme, gizle, yüzen, sabit, boyut, kompakt, geniş, uzunluk, tam yükseklik</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">Kompakt: simgeler · Normal: adlar · Geniş: adlar ve sayılar · Çok geniş: ayrıntılarla</string>
@@ -1476,7 +1449,6 @@
     <string name="settings_part_guide_catchup">Rehber ve geriye dönük izleme</string>
     <string name="settings_vp_cat_controls_resume">Kontroller ve devam ettirme</string>
     <string name="settings_pinned_from"><xliff:g id="group">%1$s</xliff:g> grubundan sabitlendi</string>
-    <string name="settings_forget">Unut</string>
     <string name="settings_check_now">Şimdi denetle</string>
     <string name="settings_line_epg_offset">Bir kaynağın saatleri yanlışsa tüm rehberi kaydırın</string>
     <string name="settings_line_reminders">Hatırlatıcı zamanı geldiğinde ne olacağı</string>
@@ -1496,7 +1468,7 @@
     <string name="settings_line_guide_width">Kanal listesi ve zaman çizelgesi</string>
     <string name="settings_line_browsing">Son kategoriyi ve öğeyi hatırlayın</string>
     <string name="settings_line_home">Satırları seçin, sıralayın ve süzün</string>
-    <string name="settings_line_content_menus">Her menüdeki işlemleri yeniden düzenleyin</string>
+    <string name="settings_line_content_menus">Her menüdeki işlemleri yeniden düzenleyin veya gizleyin</string>
     <string name="settings_line_remote_shortcuts">Boştaki kumanda tuşlarını atayın</string>
     <string name="settings_line_customize">Gizleyin ve gösterin, yeniden adlandırın ve sıralayın</string>
     <string name="settings_line_metadata">Filmler ve diziler için afiş, konu, oyuncular ve puanlar</string>
@@ -1509,14 +1481,14 @@
     <string name="settings_line_dns">Özel bir DNS sunucusu</string>
     <string name="settings_line_quick_live_preview">Canlı TV’de odaktaki kanalı oynatın</string>
     <string name="settings_line_preview_sound">Canlı önizlemede ses</string>
+    <string name="settings_line_preview_on_ok">Önce önizleme, sonra tam ekran</string>
     <string name="settings_line_quick_channel_numbers">Kanal açmak için kumandada bir numara girin</string>
-    <string name="settings_line_hdr">mpv’de yüksek dinamik aralık</string>
+    <string name="settings_line_prefer_sdr">Yayında ikisi de varsa SDR</string>
     <string name="settings_line_quick_autoplay">Sonraki bölümü kendiliğinden başlatın</string>
     <string name="settings_line_live_engine">Kanalları hangi motorun açacağı ve yedeği</string>
     <string name="settings_line_saved_live_choices">Elle değiştirdiğiniz kanallar</string>
     <string name="settings_line_vod_engine">Filmleri ve bölümleri hangi motorun açacağı</string>
     <string name="settings_line_saved_choices">Elle değiştirdiğiniz filmler ve bölümler</string>
-    <string name="settings_line_learned_fixes">Oynatıcının her sağlayıcı hakkında öğrendikleri</string>
     <string name="settings_line_external">VLC, MX Player… bölüm bazında</string>
     <string name="settings_line_vod_buffer">Filmlerin ne kadar önceden yükleneceği</string>
     <string name="settings_line_vod_timeout">Yanıt vermeyen sunucuyu bekleme</string>
@@ -1534,6 +1506,7 @@
     <string name="settings_line_night_mode">Yüksek sahneler kısılır, diyalog yükselir</string>
     <string name="settings_line_leveling">Her kanal aynı ses yüksekliğinde</string>
     <string name="settings_line_audio_sync">Sesi öne veya geriye kaydırın</string>
+    <string name="settings_line_output_audio_delay">Geçerli çıkış için ek gecikme</string>
     <string name="settings_line_saved_audio_sync">Oynatıcıda hatırlattığınız gecikmeler</string>
     <string name="settings_line_audio_lang">Yayında varsa bu parçayı oynatır</string>
     <string name="settings_line_sub_lang">Bu dilde altyazıyı açın</string>
@@ -1541,7 +1514,6 @@
     <string name="settings_title_fonts">Yazı tipleri ve metin boyutu</string>
     <string name="settings_title_saved_live_choices">Kaydedilen canlı TV oynatıcı seçimleri</string>
     <string name="settings_title_saved_choices">Kaydedilen oynatıcı seçimleri</string>
-    <string name="settings_title_learned_fixes">Öğrenilen yayın düzeltmeleri</string>
     <string name="settings_title_tunneled">Tünelli oynatma</string>
     <string name="settings_title_saved_zoom">Kaydedilen yakınlaştırma</string>
     <string name="settings_title_saved_volume">Kaydedilen ses düzeyi</string>
@@ -1560,6 +1532,7 @@
     <string name="settings_line_autoplay">Ve sonraki sezona da</string>
     <string name="settings_line_tiles">Her döşeme başka bir yayındır</string>
     <string name="settings_line_mini">Boyut ve konum</string>
+    <string name="settings_line_pip">Küçük bir pencerede izlemeye devam edin</string>
     <string name="settings_line_rec_reserve">Asla tüm bağlantılarda kayıt yapma</string>
     <string name="settings_line_rec_watching">İkinci bir yayın olmadan</string>
     <string name="settings_line_rec_pre_roll">Program başlamadan önce</string>
@@ -1570,7 +1543,7 @@
     <string name="settings_help_playlists">Bir bağlantıdan, Xtream girişinden, Stalker portalından veya dosyadan oynatma listesi ekleyin, yeniden eşitleyin ya da kaldırın.</string>
     <string name="settings_help_epg_sources">Bir XMLTV rehber kaynağını bağlantısıyla ekleyin, yenileyin veya kaldırın. Kaynaklar TV Rehberi’ni ve Canlı TV’deki program satırlarını doldurur.</string>
     <string name="settings_help_guide_days">Rehberin ileriye dönük kaç günlük programı sakladığı. Daha az gün, daha hızlı yenileme ve daha küçük veritabanı demektir.</string>
-    <string name="settings_help_catchup">Geriye dönük izleme, programları sağlayıcınızın arşivinden oynatır. Çoğu sağlayıcı TV’nin kendi saatini kullanır; yanlış saatte başlıyorsa sabit bir UTC farkı seçin. Hangi oynatıcının kullanılacağını da burada seçersiniz.</string>
+    <string name="settings_help_catchup_timezone">Geriye dönük izleme, programları sağlayıcınızın arşivinden oynatır. Otomatik, sağlayıcınızın bildirdiği saat dilimini, bildirmiyorsa TV’nin kendi saatini kullanır; yine de yanlış saatte başlıyorsa sabit bir UTC farkı seçin. Hangi oynatıcının kullanılacağını da burada seçersiniz.</string>
     <string name="settings_help_theme">OwnTV koyu tema için tasarlandı. Sistem, varsa TV’nin kendi ayarını izler; açık tema aydınlık bir oda için uygundur.</string>
     <string name="settings_help_accent">Düğmeleri, odak parıltısını, ilerleme çubuklarını ve vurguları her yerde renklendirir. Hazır bir renk seçin veya palet ve istediğiniz onaltılık kod için OK’ye basın.</string>
     <string name="settings_help_focus">Odaktaki öğenin çevresindeki halka. Kanepeden kolayca izlenebilmesi için rengini ve kalınlığını seçin.</string>
@@ -1589,6 +1562,8 @@
     <string name="settings_help_startup">OwnTV başlarken ne gösterecek: Ana sayfa, en son izlediğiniz kanal, favorileriniz veya seçtiğiniz bir kanal.</string>
     <string name="settings_help_check_updates">GitHub’da şimdi daha yeni bir OwnTV arar ve yüklemeyi önerir. Oynatma listeleriniz, favorileriniz ve ayarlarınız olduğu gibi kalır.</string>
     <string name="settings_help_update_startup">OwnTV her başladığında yeni bir sürüm arar ve varsa size bildirir. Sormadan hiçbir şey yüklenmez.</string>
+    <string name="settings_help_auto_start_boot">TV açıldıktan sonra OwnTV’yi Uygulama başlangıcı ayarında seçilen ekranda kendiliğinden açar. Android bir uygulamanın kendiliğinden açılmasına yalnızca diğer uygulamaların üzerinde gösterilebiliyorsa izin verir; bu yüzden bunu açtığınızda o iznin ekranı açılır. Bazı TV’ler bu izni sunmaz ve orada otomatik başlatma çalışamaz.</string>
+    <string name="settings_help_auto_start_wake">TV uyku modundan her çıktığında OwnTV’yi açar; TV’yi başka bir uygulama için uyandırdığınızda da. Uygulama başlangıcı bir kanal açıyorsa her uyanış o yayını başlatır. Bu açıkken OwnTV, sessiz bir bildirimle küçük bir arka plan hizmeti çalıştırır. Açılışta otomatik başlatma gibi, diğer uygulamaların üzerinde gösterme izni gerekir.</string>
     <string name="settings_help_dns">Sağlayıcınızın adreslerini ağınızın kendi DNS’i yerine seçtiğiniz bir DNS sunucusuyla çözer; ağınız bunları engellediğinde veya yönlendirdiğinde işe yarar.</string>
     <string name="settings_help_live_engine">ExoPlayer kanalları çok daha hızlı açar ve canlı altyazıyı destekleyen tek oynatıcıdır. mpv, ExoPlayer’ın açamadığı kanalları, bazı alışılmadık seslerle birlikte oynatır. Birleşik seçenekler, ilki başarısız olunca diğer oynatıcıyı dener.</string>
     <string name="settings_help_hw">TV’nin donanım kod çözücüsünü kullanır: akıcı 4K ve daha az ısı. Yalnızca bazı yayınlar takılır veya bloklar gösterirse kapatın; o zaman işi yazılım kod çözücüsü yapar.</string>
@@ -1599,9 +1574,11 @@
     <string name="settings_help_sub_lang">Yayında varsa bu dildeki altyazılar kendiliğinden açılır. Yoksa oynatıcıda bir parça seçene kadar altyazılar kapalı kalır.</string>
     <string name="settings_help_live_preview">Odaktaki kanal Canlı TV listesinin yanındaki önizlemede oynar; açmadan önce ne yayınlandığını görürsünüz. Önizleme için yeri olan bir düzen gerekir.</string>
     <string name="settings_help_preview_audio">Önizlemenin görüntüsüyle birlikte sesini de oynatır. Kapalıyken gezinme sessiz kalır.</string>
+    <string name="settings_help_preview_on_ok">Bir kanalda OK’nin onu önce önizlemede oynatacağı, aynı kanalda ikinci OK’nin ise tam ekranda açacağı yerleri seçin. Canlı TV’de önizleme siz gezinirken o kanalda kalır. Kapalı olduğu yerlerde OK kanalı hemen tam ekranda açar ve önizleme seçimi izler.</string>
     <string name="settings_help_timeshift_window">Canlı TV’yi duraklat ve geri sar özelliğinin geriye dönük izlemesi olmayan bir kanalda ne kadar geri gidebileceği. Daha uzun süre, kanalın daha fazlasını cihaz depolamasında tutar.</string>
     <string name="settings_help_resume">Sor seçeneği, film veya bölümün kaydedilmiş konumu varsa Devam et ya da Baştan başlat sunar. Her zaman devam et kaldığınız yerden sürdürür; Asla devam etme baştan başlatır.</string>
     <string name="settings_help_mini">Gezinirken bir köşede kanalı oynatmaya devam eden küçük oynatıcı. Boyutunu ve köşesini seçin.</string>
+    <string name="settings_help_pip">Bir video tam ekranda veya mini oynatıcıda oynarken Ana Ekran’a basın ya da başka bir uygulama açın; video, TV’nin geri kalanının üzerinde küçük bir pencerede oynamaya devam eder. Tam ekrana döndürmek için OwnTV’yi yeniden açın; oynatmayı durdurmak için pencereyi kapatın. Çoklu görünüm OwnTV’de kalır.</string>
     <string name="settings_key_palette">Palet</string>
     <string name="settings_live_preview_note">Değişiklikler, satırdan ayrılmadan önce siz ilerlerken burada görünür.</string>
     <string name="settings_synced_at"><xliff:g id="when">%1$s</xliff:g> eşitlendi</string>
@@ -1684,6 +1661,8 @@
     <string name="settings_remote_scan">Tarayın veya tarayıcıda açın</string>
     <string name="settings_remote_or_open">veya açın</string>
     <string name="settings_remote_details_note">Bilgiler burada görünür; içe aktarmayı kumandayla başlatırsınız.</string>
+    <string name="settings_remote_edit_note">Değişiklikler düzenleme ekranını doldurur; Kaydet’e kumandayla siz basarsınız.</string>
+    <string name="settings_help_edit_from_phone">Bu oynatma listesini aynı Wi-Fi ağındaki bir telefon, tablet veya bilgisayarın tarayıcısında açar. Parolalar, MAC adresleri ve M3U liste adresleri orada asla gösterilmez: korumak için boş bırakın. Gönderdikleriniz bu ekranı doldurur ve siz Kaydet’e basana kadar hiçbir şey değişmez.</string>
     <string name="settings_key_stop_back">Durdur ve geri dön</string>
     <string name="settings_source_type">Tür</string>
     <string name="settings_line_source_type">Xtream, M3U veya Stalker portalı</string>
@@ -1705,6 +1684,8 @@
     <string name="settings_bg_picture">Resim</string>
     <string name="settings_bg_plain">Düz</string>
     <string name="settings_line_bg_picture_none">Bu TV’den veya Remote ile bir resim seçin</string>
+    <string name="settings_line_bg_picture_none_mobile">Bu telefondan bir resim seçin</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · bu telefondan</string>
     <string name="settings_bg_change">Değiştir</string>
     <string name="settings_bg_none">Yok</string>
     <string name="settings_bg_look">Resim görünümü</string>
@@ -1725,9 +1706,109 @@
     <string name="settings_line_bg_accent_light">Vurgu renginiz köşede parlar</string>
     <string name="settings_glass_section">Cam</string>
     <string name="settings_line_glass_switch">Çubuk, paneller, menüler ve açılır pencereler buzlu</string>
+    <string name="settings_line_glass_switch_mobile">Çubuklar, paneller, menüler ve açılır pencereler buzlu</string>
     <string name="settings_help_glass_chrome">Yüzen parçaları buzlu yapar: çubuk, kategori panelleri, menüler, açılır pencereler ve üstteki düğmeler. Listeler ve afişler düz kalır.</string>
     <string name="settings_glass_opacity">Cam opaklığı</string>
     <string name="settings_line_glass_opacity">Düşük değer arka planı daha çok gösterir</string>
     <string name="settings_line_glass_reset">Stage renkleri, cam açık, <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">Bu arka planla Canlı TV. Değişiklikler siz gezindikçe görünür.</string>
+    <string name="settings_root_hint_mobile">Bir satırı Hızlı’ya sabitlemek için basılı tutun</string>
+    <string name="settings_card_layout_mobile">Gezinme, Ana sayfa, listeler, menüler</string>
+    <string name="settings_card_watching_mobile">Atlama, devam, mini oynatıcı, kayıt</string>
+    <string name="settings_line_live_preview_mobile">Seçilen kanalı Canlı TV’nin üstünde oynatın</string>
+    <string name="settings_line_hw_mobile">Telefonun kendi kod çözücüsünü kullanın</string>
+    <string name="settings_line_surround_mobile">Telefona geldiği gibi 5.1 ve 7.1</string>
+    <string name="settings_line_passthrough_mobile">Kodu çözülmeden bağlı bir alıcıya</string>
+    <string name="settings_line_navigation_mobile">Alttaki çubuk: etiketler, kaydırırken gizle, öğeler</string>
+    <string name="settings_vod_view_mobile">Filmler ve Diziler görünümü</string>
+    <string name="settings_line_vod_view_mobile">Bir kategorinin nasıl açılacağı</string>
+    <string name="settings_guide_size_mobile">TV Rehberi boyutu</string>
+    <string name="settings_line_guide_size_mobile">Izgaranın tek seferde ne kadar zaman gösterdiği</string>
+    <string name="settings_line_download_folder_mobile">Filmlerin, bölümlerin ve kayıtların gideceği yer</string>
+    <string name="settings_browsing_value_both">İkisi de</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> satır</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> satır</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> gizli</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> gizli</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">Saat dilimi</string>
+    <string name="settings_help_add_from_phone_mobile">Aynı Wi-Fi’daki herhangi bir cihazın — bilgisayar, tablet veya TV — tarayıcısında adresi açın ya da kodu tarayın, oynatma listenizi orada doldurup buraya gönderin. Telefonda URL yazmaktan çok daha hızlı.</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U veya Stalker</string>
+    <string name="setup_local_file_hint_mobile">Bu telefondaki .m3u veya .m3u8</string>
+    <plurals name="settings_sources_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kaynak</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kaynak</item>
+    </plurals>
+    <string name="settings_sources_status_default">Varsayılan</string>
+    <string name="settings_epg_sources_addresses_note">Adresler kullanıcı adı ve şifre olmadan gösterilir.</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kategori</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kategori</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">Bir satırı basılı tutun: Yeniden adlandır · Taşı · Gizle · ya da birçoğunu birden değiştirmek için bir aralık başlatın.</string>
+    <string name="settings_line_quick_channel_numbers_mobile">Kanal değiştirmek için bir numara yazın</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker ekle, yeniden eşitle veya kaldır</string>
+    <string name="settings_line_accent_mobile">Düğmeleri, vurguları ve çubukları her yerde renklendirir</string>
+    <string name="settings_line_glass_bg_mobile">Buzlu çubuklar ve paneller, arka plan resmi</string>
+    <string name="settings_line_popup_size_mobile">Panelleri ve menüleri metni değiştirmeden ölçekler</string>
+    <string name="settings_line_animations_mobile">Kapalı, eski telefonlarda daha akıcı</string>
+    <string name="settings_line_vod_buffer_mobile">Filmlerin ve geçmiş yayının ne kadar önden yükleneceği</string>
+    <string name="settings_line_vod_timeout_mobile">Sessiz bir sunucu için ne kadar bekleneceği</string>
+    <string name="settings_line_vod_reconnects_mobile">Kopan bir yayının kaç kez yeniden açılacağı</string>
+    <string name="settings_line_sw_decode_mobile">Donanım kod çözücü başarısız olursa 1080p üstü yazılımla</string>
+    <string name="settings_line_rec_mobile_data_mobile">Kapalı: mobil veride düşen kayıt atlanır</string>
+    <string name="settings_line_pip_mobile">Uygulamadan çıkınca videoyu bir pencereye küçült</string>
+    <string name="settings_line_pip_size_mobile">Kayan pencerenin başlangıç boyutu</string>
+    <string name="settings_line_pip_snap_mobile">Pencere en yakın kenara oturur</string>
+    <string name="settings_line_audio_screen_off_mobile">Kimsenin görmediği videonun kodunu çözmeyi bırak</string>
+    <string name="settings_line_audio_per_channel_mobile">Bir dahaki sefere böyle açılır</string>
+    <string name="settings_line_seek_step_mobile">Geri veya ileri bir dokunuşun ne kadar atladığı</string>
+    <string name="settings_line_rewind_step_mobile">Canlı kanalda bir dokunuşun ne kadar atladığı</string>
+    <string name="settings_line_gesture_mobile">Bir kaydırmanın sesi, parlaklığı veya konumu ne kadar değiştirdiği</string>
+    <string name="settings_line_rec_watching_mobile">Oynatıcıda bir kayıt düğmesi</string>
+    <string name="settings_line_rec_pre_roll_mobile">Belirtilen başlangıçtan önce başla</string>
+    <string name="settings_line_rec_post_roll_mobile">Belirtilen bitişten sonra devam et</string>
+    <string name="settings_line_sub_lang_mobile">Bu altyazı parçasını otomatik seç</string>
+    <string name="settings_line_sub_style_mobile">Boyut, yazı tipi, renk, konum, arka plan</string>
+    <string name="settings_customize_short_mobile">Özelleştir</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> program</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> program</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> kanalda geçmiş yayın</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> kanalda geçmiş yayın</item>
+    </plurals>
+    <string name="settings_skip_group">Giriş ve jeneriği atla</string>
+    <string name="settings_skip_intro">Giriş</string>
+    <string name="settings_skip_recap">Özet</string>
+    <string name="settings_skip_credits">Kapanış jeneriği</string>
+    <string name="settings_skip_preview">Fragman</string>
+    <string name="settings_line_skip_part">Kapalı, bir düğme veya otomatik atla</string>
+    <string name="settings_skip_part_description">Bu bölüm oynarken ne olacağı. Süreler, izleyicilerin paylaştığı TheIntroDB’den gelir; film ve dizi ayrıntılarıyla eşleşen filmler ve bölümler için.</string>
+    <string name="settings_skip_mode_button">Düğme göster</string>
+    <string name="settings_skip_mode_auto">Otomatik atla</string>
+    <string name="settings_skip_button_show">Atla düğmesi</string>
+    <string name="settings_line_skip_button_show">Düğmenin ekranda ne kadar kalacağı</string>
+    <string name="settings_skip_button_start">İlk 10 saniye</string>
+    <string name="settings_skip_button_whole">Tüm bölüm</string>
+    <string name="settings_theintrodb_account">TheIntroDB hesabı</string>
+    <string name="settings_line_theintrodb">Daha fazla sorgu için isteğe bağlı anahtar</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API anahtarı</string>
+    <string name="settings_theintrodb_key_steps">Gerekmez: süreler anahtarsız çalışır. Kendi anahtarınızı kullanmak için theintrodb.org’da oturum açın, “Docs” sayfasını açın ve “Your API Key” değerini kopyalayın.</string>
+    <string name="settings_theintrodb_check">Anahtarı denetle</string>
+    <string name="settings_theintrodb_connected">Bağlı · gönderimler: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Anahtar yok · bu ağın ücretsiz kotası</string>
+    <string name="settings_theintrodb_invalid">Anahtar kabul edilmedi</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB’ye ulaşılamadı</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB anahtarı alındı</string>
+    <string name="settings_theintrodb_attribution">Atlama süreleri TheIntroDB ve topluluğu tarafından sağlanır. Bu ürün TheIntroDB tarafından onaylanmamıştır.</string>
+    <string name="settings_heading_metadata">Meta veriler</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Giriş, özet ve jeneriği atla</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB’de her film ve dizi yok: süreleri izleyiciler ekliyor. Eksik biri varsa kendin ekleyebilirsin; theintrodb.org’da oturum açıp süreleri gönder, herkes atla düğmesini alsın.</string>
 </resources>

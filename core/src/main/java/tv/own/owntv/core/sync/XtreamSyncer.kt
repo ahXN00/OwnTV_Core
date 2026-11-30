@@ -16,15 +16,16 @@ import tv.own.owntv.core.database.entity.MovieEntity
 import tv.own.owntv.core.database.entity.SeriesEntity
 import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.model.MediaType
+import tv.own.owntv.core.network.HttpClient
 import tv.own.owntv.core.parser.XtCategory
 import tv.own.owntv.core.parser.XtreamClient
 import kotlin.coroutines.CoroutineContext
 
 /**
- * The Xtream import flow (split out of SyncManager, Phase 0 of the Stalker plan): re-syncs preserve
+ * The Xtream import flow (split out of SyncManager): re-syncs preserve
  * existing rows until a phase succeeds — rows are matched by provider remote id, unchanged rows are
  * skipped, changed rows keep their local id, and stale rows are pruned only after the full phase
- * completes. Series episodes are intentionally fetched lazily later (Phase 9), not during sync.
+ * completes. Series episodes are intentionally fetched lazily on open, not during sync.
  */
 internal class XtreamSyncer(
     private val xtream: XtreamClient,
@@ -33,6 +34,7 @@ internal class XtreamSyncer(
 ) {
     suspend fun sync(s: SourceEntity, progress: SyncCounters, stats: SyncStatsCollector, contentTypes: SyncContentTypes) {
         val details = runCatching { xtream.fetchAccountDetails(s) }.getOrNull()
+        requireAccepted(details)
         if (details != null) {
             // Only a panel that actually answered gets to settle this: `details == null` is a network or
             // parse failure, and leaving the row UNKNOWN is the honest record of that.
@@ -41,12 +43,17 @@ internal class XtreamSyncer(
                 tv.own.owntv.core.model.HlsSupport.of(details.hlsSupported),
             )
             // The panel states its session limit up front; the app used to learn it only by failing a
-            // tune and reading the 458 back (F30). Stored, so it also survives a restart.
-            support.sourceDao.updateMaxConnections(s.id, details.maxConnections)
-            if (details.maxConnections == 1) tv.own.owntv.core.player.LiveSessionLimit.singleSession(s.url)
+            // tune and reading the 458 back. Stored, so it also survives a restart. A limit the user
+            // measured (Re-test) is kept: it outranks the panel's number, which is why it was measured.
+            support.sourceDao.updateMaxConnectionsUnlessMeasured(s.id, details.maxConnections)
+            if (details.maxConnections == 1 && s.maxConnectionsProbedAt <= 0) {
+                tv.own.owntv.core.player.LiveSessionLimit.singleSession(s.url)
+            }
+            // The zone its timeshift `start` is written in — catch-up's Automatic time zone.
+            support.sourceDao.updateServerTimeZone(s.id, details.serverTimeZone)
         }
         val semaphore = Semaphore(PHASE_CONCURRENCY)
-        Log.i(TAG, "Xtream sync scheduling sourceId=${s.id} contentTypes=$contentTypes concurrency=$PHASE_CONCURRENCY hlsSupported=${details?.hlsSupported} maxConnections=${details?.maxConnections}")
+        Log.i(TAG, "Xtream sync scheduling sourceId=${s.id} contentTypes=$contentTypes concurrency=$PHASE_CONCURRENCY hlsSupported=${details?.hlsSupported} maxConnections=${details?.maxConnections} serverTimeZone=${details?.serverTimeZone}")
         coroutineScope {
             if (contentTypes.live) async { semaphore.withPermit { syncLive(s, progress, stats) } }
             if (contentTypes.movies) async { semaphore.withPermit { syncMovies(s, progress, stats) } }
@@ -54,7 +61,7 @@ internal class XtreamSyncer(
         }
     }
 
-    // C5: the three Xtream phases share one generic scaffolding (syncXtreamPhase) — they differ only
+    // The three Xtream phases share one generic scaffolding (syncXtreamPhase) — they differ only
     // in phase/table names, the entity mapper, and per-entity DAO lambdas (ContentAdapter). Live is
     // NOT wrapped in guardStep (a live failure fails the whole sync, as before); movies/series are.
 
@@ -80,7 +87,7 @@ internal class XtreamSyncer(
                         archiveDays: Int,
                         directSource: String? ->
                         seenCategory(categoryId)
-                        ChannelEntity(
+                        tv.own.owntv.core.customize.ChannelNameCleanup.apply(s, ChannelEntity(
                             sourceId = s.id, categoryId = catMap[categoryId], name = name,
                             logoUrl = icon, streamUrl = xtream.liveUrl(s, streamId),
                             epgChannelId = epgChannelId, number = num, remoteId = streamId,
@@ -89,11 +96,16 @@ internal class XtreamSyncer(
                             // Stored, never tuned — the last-resort retry only. See the field's KDoc for
                             // why preferring it over `liveUrl` would break working channels.
                             directSource = directSource?.takeIf { it != xtream.liveUrl(s, streamId) },
-                        )
+                        ))
                     }
                     XtreamStreams(
                         bulk = { add -> xtream.streamLive(s, transform = toChannel, onItem = add, onProgress = SyncSupport.IgnoreByteProgress) },
-                        byCategory = { cat, add -> xtream.streamLive(s, cat.id, transform = toChannel, onItem = add, onProgress = SyncSupport.IgnoreByteProgress) },
+                        // A per-category answer is that category's list, so an item it returns with a
+                        // blank or unknown `category_id` belongs to it, not to no folder at all. The same
+                        // holds for movies and series below.
+                        byCategory = { cat, add ->
+                            xtream.streamLive(s, cat.id, transform = toChannel, onItem = { add(if (it.categoryId == null) it.copy(categoryId = catMap[cat.id]) else it) }, onProgress = SyncSupport.IgnoreByteProgress)
+                        },
                     )
                 },
             ),
@@ -132,7 +144,9 @@ internal class XtreamSyncer(
                         }
                         XtreamStreams(
                             bulk = { add -> xtream.streamVod(s, transform = toMovie, onItem = add, onProgress = SyncSupport.IgnoreByteProgress) },
-                            byCategory = { cat, add -> xtream.streamVod(s, cat.id, transform = toMovie, onItem = add, onProgress = SyncSupport.IgnoreByteProgress) },
+                            byCategory = { cat, add ->
+                                xtream.streamVod(s, cat.id, transform = toMovie, onItem = { add(if (it.categoryId == null) it.copy(categoryId = catMap[cat.id]) else it) }, onProgress = SyncSupport.IgnoreByteProgress)
+                            },
                         )
                     },
                 ),
@@ -173,7 +187,9 @@ internal class XtreamSyncer(
                         }
                         XtreamStreams(
                             bulk = { add -> xtream.streamSeries(s, transform = toSeries, onItem = add, onProgress = SyncSupport.IgnoreByteProgress) },
-                            byCategory = { cat, add -> xtream.streamSeries(s, cat.id, transform = toSeries, onItem = add, onProgress = SyncSupport.IgnoreByteProgress) },
+                            byCategory = { cat, add ->
+                                xtream.streamSeries(s, cat.id, transform = toSeries, onItem = { add(if (it.categoryId == null) it.copy(categoryId = catMap[cat.id]) else it) }, onProgress = SyncSupport.IgnoreByteProgress)
+                            },
                         )
                     },
                 ),
@@ -205,7 +221,7 @@ internal class XtreamSyncer(
     )
 
     /**
-     * One Xtream content phase (C5 — extracted from the three near-identical copies):
+     * One Xtream content phase (extracted from three near-identical copies):
      * category refresh → bulk stream (fresh insert or hash-diffed stable upsert) → per-category
      * fallback when the bulk list errors/truncates → prune (only after a COMPLETE bulk pass).
      */
@@ -241,7 +257,11 @@ internal class XtreamSyncer(
             { rows -> support.upsertStable(rows, hashDeferred!!, p.adapter) }
         }
         val total = intArrayOf(0)
-        val remoteIds = if (freshSource) null else HashSet<String>()
+        // Every stream id seen this pass. Filters duplicates on a fresh import too: panels list one film
+        // under several categories, the insert keeps only the first, and without the filter the
+        // "unique" count reported to the import screen counted every copy (123,602 for 118,363 films).
+        // Only a re-sync prunes against it.
+        val remoteIds = HashSet<String>()
         var done = false
         bulkInsertHelper.withOptimizedBulkInsert(
             p.table,
@@ -279,7 +299,7 @@ internal class XtreamSyncer(
                 }
             }
             if (!freshSource && done && !backfillIncomplete) {
-                support.pruneRemoteIds(label, s.id, remoteIds!!, stats, p.adapter.remoteIdsForSource, p.adapter.deleteByRemoteIds)
+                support.pruneRemoteIds(label, s.id, remoteIds, stats, p.adapter.remoteIdsForSource, p.adapter.deleteByRemoteIds)
                 support.pruneCategories(s.id, p.type, categories.seenRemoteIds, label, stats)
             } else if (!freshSource) {
                 Log.i(TAG, "$label prune skipped sourceId=${s.id} reason=incomplete_bulk")
@@ -295,7 +315,7 @@ internal class XtreamSyncer(
                 streams.byCategory(cat, add)
             }
             Log.i(TAG, "$label fallback end sourceId=${s.id} unique=${total[0]} ms=${SystemClock.elapsedRealtime() - fallbackStart}")
-            // Plan N2d. Until now this path produced "Success" and nothing else: a ten-minute sync
+            // Until now this path produced "Success" and nothing else: a ten-minute sync
             // recovering from a dropped connection looked exactly like a clean thirty-second one.
             // The warning carries where the cut fell and whether the fallback made it whole.
             stats.addWarning(
@@ -308,7 +328,7 @@ internal class XtreamSyncer(
                     count = total[0],
                 ),
             )
-            if (!freshSource) pruneAfterFallback(s, p, label, categories, outcome, remoteIds!!, stats)
+            if (!freshSource) pruneAfterFallback(s, p, label, categories, outcome, remoteIds, stats)
         }
         progress.update(p.phase, total[0])
         p.timingKey?.let { stats.phaseTiming[it] = System.currentTimeMillis() - phaseStart }
@@ -317,7 +337,7 @@ internal class XtreamSyncer(
     }
 
     /**
-     * Prune after a per-category fallback (S2). Before this, a fallback run never pruned at all, so
+     * Prune after a per-category fallback. Before this, a fallback run never pruned at all, so
      * titles the provider had removed stayed in the catalog forever on any panel that can't serve the
      * bulk list.
      *
@@ -325,7 +345,7 @@ internal class XtreamSyncer(
      * That is not just caution about partial failures: a per-category request can never return an
      * item that has no category, so a source-wide prune here would delete every uncategorized row.
      * Scoping also gives partial pruning for free — a run where half the categories failed still
-     * cleans the half that succeeded. The Phase 0 catalog-shrink guard applies on top, with the
+     * cleans the half that succeeded. The catalog-shrink guard applies on top, with the
      * scoped row count as its denominator.
      */
     private suspend fun <T> pruneAfterFallback(
@@ -393,7 +413,7 @@ internal class XtreamSyncer(
         }
 
     /**
-     * Fallback for when a provider truncates the single bulk list (issue #15): re-fetch one category at
+     * Fallback for when a provider truncates the single bulk list: re-fetch one category at
      * a time (`&category_id=X`, tiny payloads) and upsert progressively. The table is NOT cleared first,
      * so any items the partial bulk already inserted (incl. uncategorized ones missing from the category
      * list) survive — the unique `(sourceId, remoteId)` index dedupes the overlap. [total] is shared with
@@ -506,5 +526,18 @@ internal class XtreamSyncer(
             seenRemoteIds: Set<String>,
         ): List<XtCategory> =
             if (seenRemoteIds.isEmpty()) emptyList() else categories.filter { it.id !in seenRemoteIds }
+
+        /**
+         * Fails the sync when the panel answered `user_info.auth: 0`. A panel that rejects the
+         * credentials still answers every list call — with an error object instead of an array, which
+         * reads as a complete, empty list — so without this the pass "succeeds" with nothing, gets
+         * stamped synced, and a later password fix never triggers a fetch. Shaped as an HTTP 401 so
+         * the playlist row shows the wrong-credentials message. `null` (no answer) is left alone.
+         */
+        internal fun requireAccepted(details: XtreamClient.XtAccountDetails?) {
+            if (details != null && !details.authOk) {
+                throw HttpClient.HttpStatusException(401, "HTTP 401: panel rejected the username or password")
+            }
+        }
     }
 }

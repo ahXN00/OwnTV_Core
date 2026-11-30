@@ -4,7 +4,7 @@ import org.json.JSONObject
 import tv.own.owntv.core.network.StreamHeaders
 
 /**
- * The DRM a stream needs, as an M3U playlist declares it (#115).
+ * The DRM a stream needs, as an M3U playlist declares it.
  *
  * Kodi's `#KODIPROP:inputstream.adaptive.*` convention is what playlists in the wild use, and it is
  * how self-hosted proxies (JioTV-Go and friends) publish protected channels:
@@ -26,14 +26,25 @@ import tv.own.owntv.core.network.StreamHeaders
  */
 data class DrmConfig(
     val scheme: Scheme,
-    /** Licence server URL. Always an `http(s)` URL — see [fromKodiProps]. */
+    /** Licence server URL. An `http(s)` URL, or empty when [clearKeys] carries the keys inline. */
     val licenseUrl: String,
     /** Extra headers for the LICENCE request, which is a separate call from the manifest's. */
     val headers: Map<String, String> = emptyMap(),
+    /**
+     * ClearKey keys the playlist gives inline, lowercase hex key ID → lowercase hex key. Non-empty
+     * means there is no licence server: the player answers the CDM's key request from these itself.
+     */
+    val clearKeys: Map<String, String> = emptyMap(),
 ) {
     enum class Scheme(val key: String) {
         WIDEVINE("widevine"),
         CLEARKEY("clearkey"),
+
+        /**
+         * Apple's DRM. No Android device has a FairPlay CDM, so nothing can decrypt it; the scheme is
+         * stored only so the player can say exactly that instead of failing like a broken stream.
+         */
+        FAIRPLAY("fairplay"),
     }
 
     companion object {
@@ -45,6 +56,7 @@ data class DrmConfig(
                 put(KEY_SCHEME, c.scheme.key)
                 put(KEY_LICENSE, c.licenseUrl)
                 if (c.headers.isNotEmpty()) put(KEY_HEADERS, JSONObject(c.headers))
+                if (c.clearKeys.isNotEmpty()) put(KEY_CLEAR_KEYS, JSONObject(c.clearKeys))
             }.toString()
         }
 
@@ -58,7 +70,14 @@ data class DrmConfig(
             return runCatching {
                 val o = JSONObject(text)
                 val scheme = Scheme.entries.firstOrNull { it.key == o.optString(KEY_SCHEME) } ?: return null
-                val license = o.optString(KEY_LICENSE).takeIf { it.isNotBlank() } ?: return null
+                val clearKeys = o.optJSONObject(KEY_CLEAR_KEYS)?.let { k ->
+                    k.keys().asSequence().associateWith { k.optString(it) }
+                }.orEmpty()
+                if (scheme != Scheme.CLEARKEY && clearKeys.isNotEmpty()) return null
+                if (clearKeys.any { (kid, key) -> !isHex128(kid) || !isHex128(key) }) return null
+                val license = o.optString(KEY_LICENSE)
+                if (scheme == Scheme.FAIRPLAY) return DrmConfig(scheme, licenseUrl = "")
+                if (license.isBlank() && clearKeys.isEmpty()) return null
                 val headers = o.optJSONObject(KEY_HEADERS)?.let { h ->
                     val out = LinkedHashMap<String, String>(4)
                     h.keys().forEach { k ->
@@ -67,7 +86,7 @@ data class DrmConfig(
                     }
                     out
                 } ?: emptyMap()
-                DrmConfig(scheme, license, headers)
+                DrmConfig(scheme, license, headers, clearKeys)
             }.getOrNull()
         }
 
@@ -80,21 +99,34 @@ data class DrmConfig(
          * a missing config fails exactly as it does today:
          *
          *  - Only Widevine and ClearKey. PlayReady is untestable here and nobody has asked.
-         *  - Only an `http(s)` licence URL. Kodi also allows an inline ClearKey key (`kid:key` or a
-         *    JWK blob), which needs a local licence callback rather than a licence server — a
-         *    different mechanism, not a variation of this one.
+         *  - FairPlay (`com.apple.fps…`, `fairplay`): inline `kid:key` or JWK keys under it are the same
+         *    key material as ClearKey and are stored as ClearKey. Anything else is real FairPlay, which
+         *    no Android device can decrypt; it is stored as [Scheme.FAIRPLAY] so the player names it.
+         *  - An `http(s)` licence URL, or — ClearKey only — the keys inline, as Kodi allows: hex
+         *    `kid:key` pairs separated by commas, or a JWK set `{"keys":[{"kty":"oct","kid":…,"k":…}]}`.
+         *    Every key must be a 128-bit one; a single malformed pair drops the whole declaration.
          *  - Only the plain passthrough request/response templates. Kodi's `license_key` may carry
          *    `url|headers|postDataTemplate|responseTemplate`; anything but an empty or `R{SSM}`/`B`
          *    template means the portal expects a request body we do not build.
+         *
+         * Newer playlists write the same thing the way inputstream.adaptive 21 documents it, and those
+         * are read first: `drm_legacy=<key system>|<licence URL or kid:key pairs>|<headers>`, and
+         * `drm={"<key system>":{"license":{"server_url":…,"req_headers":…,"keyids":{kid:key}}}}`. The
+         * same rules hold: one we cannot fully honour falls back to the older lines, else to nothing.
          */
         fun fromKodiProps(props: Map<String, String>): DrmConfig? {
-            val type = props[PROP_LICENSE_TYPE]?.lowercase().orEmpty()
-            val scheme = when {
-                type.contains("widevine") -> Scheme.WIDEVINE
-                type.contains("clearkey") -> Scheme.CLEARKEY
-                else -> return null
+            props[PROP_DRM]?.let(::fromDrmJson)?.let { return it }
+            props[PROP_DRM_LEGACY]?.let(::fromDrmLegacy)?.let { return it }
+            val scheme = schemeOf(props[PROP_LICENSE_TYPE].orEmpty()) ?: return null
+            val raw = props[PROP_LICENSE_KEY]?.trim()?.takeIf { it.isNotEmpty() }
+            if (scheme == Scheme.FAIRPLAY) {
+                raw?.let(::inlineClearKeys)?.let { return DrmConfig(Scheme.CLEARKEY, licenseUrl = "", clearKeys = it) }
+                return DrmConfig(Scheme.FAIRPLAY, licenseUrl = "")
             }
-            val raw = props[PROP_LICENSE_KEY]?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+            if (raw == null) return null
+            if (scheme == Scheme.CLEARKEY) {
+                inlineClearKeys(raw)?.let { return DrmConfig(scheme, licenseUrl = "", clearKeys = it) }
+            }
             // `|` splits the Kodi licence spec, but an unsplit value is just the URL.
             val parts = raw.split('|')
             val url = parts[0].trim()
@@ -105,6 +137,124 @@ data class DrmConfig(
             val headers = parts.getOrNull(1)?.let { parseLicenseHeaders(it) } ?: emptyMap()
             return DrmConfig(scheme, url, headers)
         }
+
+        private fun schemeOf(keySystem: String): Scheme? {
+            val type = keySystem.lowercase()
+            return when {
+                type.contains("widevine") -> Scheme.WIDEVINE
+                type.contains("clearkey") -> Scheme.CLEARKEY
+                type.contains("fairplay") || type.contains("com.apple.fps") -> Scheme.FAIRPLAY
+                else -> null
+            }
+        }
+
+        /**
+         * A key system with its licence [target] — an `http(s)` URL, or inline keys — as a config.
+         * FairPlay with inline keys is ClearKey key material (see [fromKodiProps]).
+         */
+        private fun configFor(scheme: Scheme, target: String, headers: Map<String, String>): DrmConfig? {
+            if (scheme == Scheme.FAIRPLAY) {
+                inlineClearKeys(target)?.let { return DrmConfig(Scheme.CLEARKEY, licenseUrl = "", clearKeys = it) }
+                return DrmConfig(Scheme.FAIRPLAY, licenseUrl = "")
+            }
+            if (scheme == Scheme.CLEARKEY) {
+                inlineClearKeys(target)?.let { return DrmConfig(scheme, licenseUrl = "", clearKeys = it) }
+            }
+            if (!target.startsWith("http://", ignoreCase = true) && !target.startsWith("https://", ignoreCase = true)) return null
+            return DrmConfig(scheme, target, headers)
+        }
+
+        /** `org.w3.clearkey|kid:key,kid:key` or `com.widevine.alpha|https://host/licence|Header=Value&…`. */
+        private fun fromDrmLegacy(value: String): DrmConfig? {
+            val parts = value.trim().split('|')
+            if (parts.size > 3) return null
+            val scheme = schemeOf(parts[0].trim()) ?: return null
+            val target = parts.getOrNull(1)?.trim().orEmpty()
+            val headers = parts.getOrNull(2)?.let(::parseLicenseHeaders).orEmpty()
+            return configFor(scheme, target, headers)
+        }
+
+        /**
+         * `{"<key system>":{"license":{…}}, …}`: the key systems are tried in their own `priority`
+         * order (1 first), else as written, as Kodi does; the first one we can honour wins.
+         */
+        private fun fromDrmJson(value: String): DrmConfig? {
+            val root = runCatching { JSONObject(value.trim()) }.getOrNull() ?: return null
+            val systems = root.keys().asSequence().toList().mapIndexedNotNull { index, name ->
+                val entry = root.optJSONObject(name) ?: return@mapIndexedNotNull null
+                Triple(name, entry, entry.optInt("priority", Int.MAX_VALUE) to index)
+            }.sortedWith(compareBy({ it.third.first }, { it.third.second }))
+            for ((name, entry, _) in systems) {
+                val scheme = schemeOf(name) ?: continue
+                drmJsonEntry(scheme, entry)?.let { return it }
+            }
+            return null
+        }
+
+        private fun drmJsonEntry(scheme: Scheme, entry: JSONObject): DrmConfig? {
+            val license = entry.optJSONObject("license")
+            if (license == null) return if (scheme == Scheme.FAIRPLAY) DrmConfig(Scheme.FAIRPLAY, licenseUrl = "") else null
+            // A request body, query parameters or a wrapped answer we would have to build or unwrap:
+            // the portal expects more than a plain licence request, as with the older templates.
+            if (license.optString("req_data").let { it.isNotBlank() && !isPassthroughTemplate(it) && !isPassthroughTemplate(base64Text(it)) }) return null
+            if (license.optString("req_params").isNotBlank() || license.optString("unwrapper").isNotBlank()) return null
+            val keys = license.optJSONObject("keyids")?.let { k ->
+                k.keys().asSequence().joinToString(",") { kid -> "$kid:${k.optString(kid)}" }
+            }
+            if (!keys.isNullOrEmpty() && (scheme == Scheme.CLEARKEY || scheme == Scheme.FAIRPLAY)) {
+                return configFor(scheme, keys, emptyMap())
+            }
+            // `Key=Value&…` as in the older spec, or an object of header names to values.
+            val headerObject = license.optJSONObject("req_headers")
+            val headers = if (headerObject != null) {
+                buildMap {
+                    headerObject.keys().forEach { k ->
+                        val name = StreamHeaders.canonicalName(k) ?: return@forEach
+                        headerObject.optString(k).trim().takeIf { it.isNotEmpty() }?.let { put(name, it) }
+                    }
+                }
+            } else {
+                parseLicenseHeaders(license.optString("req_headers"))
+            }
+            return configFor(scheme, license.optString("server_url").trim(), headers)
+        }
+
+        private fun base64Text(value: String): String =
+            runCatching { String(java.util.Base64.getDecoder().decode(value.trim()), Charsets.UTF_8) }.getOrDefault("")
+
+        /**
+         * Inline ClearKey keys → hex key ID to hex key, or null when [raw] is not inline key data
+         * (a licence URL) or any key in it is malformed. Key IDs written as a UUID lose their dashes.
+         */
+        private fun inlineClearKeys(raw: String): Map<String, String>? {
+            val pairs = if (raw.startsWith("{")) {
+                val keys = runCatching { JSONObject(raw).getJSONArray("keys") }.getOrNull() ?: return null
+                (0 until keys.length()).map { i ->
+                    val jwk = keys.optJSONObject(i) ?: return null
+                    val kid = base64UrlToHex(jwk.optString("kid")) ?: return null
+                    val key = base64UrlToHex(jwk.optString("k")) ?: return null
+                    kid to key
+                }
+            } else {
+                raw.split(',').map { pair ->
+                    val colon = pair.indexOf(':')
+                    if (colon <= 0) return null
+                    pair.substring(0, colon).trim().replace("-", "").lowercase() to
+                        pair.substring(colon + 1).trim().lowercase()
+                }
+            }
+            if (pairs.isEmpty() || pairs.any { (kid, key) -> !isHex128(kid) || !isHex128(key) }) return null
+            return pairs.toMap()
+        }
+
+        private fun base64UrlToHex(value: String): String? {
+            val bytes = runCatching { java.util.Base64.getUrlDecoder().decode(value.trimEnd('=')) }.getOrNull()
+                ?: return null
+            return bytes.joinToString("") { "%02x".format(it) }
+        }
+
+        private fun isHex128(value: String): Boolean =
+            value.length == 32 && value.all { it in '0'..'9' || it in 'a'..'f' }
 
         /** `Key=Value&Key=Value`, percent-encoded — the same encoding as `…stream_headers`. */
         private fun parseLicenseHeaders(raw: String): Map<String, String> {
@@ -135,11 +285,14 @@ data class DrmConfig(
 
         const val PROP_LICENSE_TYPE = "license_type"
         const val PROP_LICENSE_KEY = "license_key"
+        const val PROP_DRM = "drm"
+        const val PROP_DRM_LEGACY = "drm_legacy"
 
-        private val DRM_PROPS = setOf(PROP_LICENSE_TYPE, PROP_LICENSE_KEY)
+        private val DRM_PROPS = setOf(PROP_LICENSE_TYPE, PROP_LICENSE_KEY, PROP_DRM, PROP_DRM_LEGACY)
 
         private const val KEY_SCHEME = "scheme"
         private const val KEY_LICENSE = "license"
         private const val KEY_HEADERS = "headers"
+        private const val KEY_CLEAR_KEYS = "clearKeys"
     }
 }

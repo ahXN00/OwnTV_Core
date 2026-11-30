@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Исходный размер (1:1)</string>
     <string name="player_zoom_force_16_9">Принудительно 16:9</string>
     <string name="player_zoom_force_4_3">Принудительно 4:3</string>
+    <string name="player_zoom_force_20_9">Принудительно 20:9</string>
     <string name="player_mini_top_left">Сверху слева</string>
     <string name="player_mini_top_center">Сверху по центру</string>
     <string name="player_mini_top_right">Сверху справа</string>
@@ -22,38 +23,26 @@
     <string name="player_timeshift_resume_title">Продолжить с того же места?</string>
     <string name="player_timeshift_resume_message">Пока вас не было, канал сохранялся.</string>
     <string name="player_previous_channel">Предыдущий канал</string>
-    <!-- Translators: The bubble above the live scrub bar while rewinding a channel: the clock time being scrubbed to, then the name of the programme on air then. Placeholders are the time and the programme title. -->
+    <string name="player_tool_sources">Источники</string>
+    <string name="player_sources_none">Другой версии этого канала не найдено.</string>
+    <string name="player_next_channel_in_list">Следующий канал</string>
+    <string name="player_previous_channel_in_list">Предыдущий канал в списке</string>
     <string name="player_live_scrub_at"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g></string>
-    <!-- Translators: Label under the volume button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_volume">Громкость</string>
-    <!-- Translators: Label under the brightness button on the phone player's control bar, and the label on the slider a vertical swipe on the left of the picture shows. Keep this very short (14 characters maximum) — it sits inside a small button. -->
     <string name="player_tool_brightness">Яркость</string>
-    <!-- Translators: Spoken label for the phone player's skip-backwards button, which jumps back by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_back">Назад</string>
-    <!-- Translators: Spoken label for the phone player's skip-forwards button, which jumps forward by the user's own seek step. Keep this very short (16 characters maximum). -->
     <string name="player_skip_forward">Вперёд</string>
-    <!-- Translators: Label under the audio-track button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio">Звук</string>
-    <!-- Translators: Label under the subtitles button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_subtitles">Субтитры</string>
-    <!-- Translators: Label under the favourite button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_favorite">Избранное</string>
-    <!-- Translators: Label under the catch-up button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_catchup">Архив</string>
-    <!-- Translators: Label under the playback-speed button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_speed">Скорость</string>
-    <!-- Translators: Label under the aspect-ratio/zoom button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_aspect">Формат</string>
     <string name="player_tool_quality">Качество</string>
-    <!-- Translators: Label under the mini-player button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_mini">Мини</string>
-    <!-- Translators: Label under the audio-only button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_audio_only">Только звук</string>
-    <!-- Translators: Label under the playback-engine button on the player control bar, shown when it has focus. The engine name (MPV/EXO) is shown beside it as the value, so this is just the word for the player itself. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_engine">Плеер</string>
-    <!-- Translators: Label under the stream-info button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_info">Сведения</string>
-    <!-- Translators: Label under the report-stream button on the player control bar, shown when it has focus. Keep this very short (14 characters maximum) — it sits inside the button on the remote-driven player bar. -->
     <string name="player_tool_report">Отчёт</string>
     <string name="player_channel_not_found">Канал не найден</string>
     <string name="player_channel_number_entry">Номер канала</string>
@@ -68,10 +57,16 @@
     <string name="player_adjust">НАСТРОЙКА</string>
     <string name="player_search_subtitles">Поиск в OpenSubtitles</string>
     <string name="player_select_local_subtitle">Выбрать локальный файл субтитров</string>
+    <string name="player_subtitle_find_in_folder">Найти в папке</string>
+    <string name="player_subtitle_folder_title">Субтитры в папке</string>
+    <string name="player_subtitle_folder_choose">Выбрать папку с субтитрами</string>
+    <string name="player_subtitle_folder_change">Сменить папку</string>
+    <string name="player_subtitle_folder_empty">В этой папке нет файлов субтитров</string>
+    <string name="player_subtitle_folder_auto">Автоматически загружать подходящие субтитры</string>
+    <string name="player_subtitle_folder_auto_description">Фильм или серия без собственных субтитров получает единственный файл отсюда, совпадающий с названием. Если совпадает несколько, ничего не загружается.</string>
     <string name="player_no_tracks">Нет доступных дорожек.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · графические</string>
     <string name="player_av_sync">Синхронизация аудио и видео</string>
-    <!-- Translators: Player audio menu action that stores the current A/V-sync offset for this item. -->
     <string name="player_av_sync_remember">Запомнить эту задержку</string>
     <string name="player_no_offset">Без задержки</string>
     <string name="player_subtitles_later">Субтитры показываются позже</string>
@@ -101,6 +96,7 @@
     <string name="player_time_remaining">−<xliff:g id="time">%1$s</xliff:g></string>
     <string name="player_switch_exo">Переключено на ExoPlayer</string>
     <string name="player_switch_mpv">Переключено на mpv</string>
+    <string name="player_smoothness_hint">Этот канал теряет кадры. Переключение плеера на mpv может сделать воспроизведение плавнее.</string>
     <string name="player_error_image_subtitle_audio">Графические субтитры недоступны для аудиоформата этого видео.</string>
     <string name="player_error_both_engines_exo_first">Воспроизведение не удалось в обоих видеодвижках (сначала ExoPlayer, затем mpv). Возможно, файл повреждён или использует формат, который этот телевизор не поддерживает.</string>
     <string name="player_error_both_engines_mpv_first">Воспроизведение не удалось в обоих видеодвижках (mpv и ExoPlayer). Возможно, файл повреждён или использует формат, который этот телевизор не поддерживает. (<xliff:g id="error">%1$s</xliff:g>)</string>
@@ -113,8 +109,6 @@
     <string name="player_error_image_format">Графические субтитры недоступны для формата этого файла.</string>
     <string name="player_error_image_show">Не удалось показать графические субтитры для этого файла.</string>
     <string name="player_external_could_not_open">Не удалось открыть этот поток.</string>
-    <string name="player_external_play_with">Воспроизвести с помощью</string>
-    <string name="player_external_play_with_item">Воспроизвести «<xliff:g id="channel">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g>» с помощью…</string>
     <string name="player_external_not_found">Внешний плеер не найден — установите VLC или MX Player.</string>
     <string name="player_error_audio_no_video">Звук воспроизводится, но видео не удалось отобразить на этом устройстве.</string>
     <string name="player_error_file_corrupt">Файл этого видео имеет неверную структуру или повреждён и не может быть воспроизведён.</string>
@@ -122,8 +116,10 @@
     <string name="player_error_decoder_busy">Видеодекодер этого телевизора занят. Повторите попытку через некоторое время.</string>
     <string name="player_error_no_internet">Нет подключения к интернету. Проверьте сеть и повторите попытку.</string>
     <string name="player_error_stream_unavailable">Не удалось воспроизвести этот поток. Возможно, источник не в сети или использует неподдерживаемый формат. <xliff:g id="hint">%1$s</xliff:g></string>
+    <string name="player_error_account_in_use">Эта учётная запись уже воспроизводит на другом устройстве или в другом приложении. Остановите воспроизведение там и нажмите «Повторить».</string>
     <string name="player_error_mpv_open_decode">mpv не удалось открыть или декодировать этот файл.</string>
     <string name="player_error_mpv_stream_never_started">После нескольких попыток поток так и не запустился в mpv.</string>
+    <string name="player_error_fairplay">Этот поток защищён Apple FairPlay, который устройства Android не могут воспроизвести. Плейлист рассчитан на устройства Apple.</string>
     <string name="player_error_surround">Этот аудиовыход не поддерживает многоканальный звук — выполнено переключение на стерео.</string>
     <string name="player_error_hardware_fallback">Формат этого потока не удалось декодировать аппаратно на данном телевизоре, поэтому было использовано программное декодирование, которое не справляется с <xliff:g id="resolution">%1$s</xliff:g> без перегрузки телевизора. При этом телевизор может нормально воспроизводить другой контент в 4K; проблема связана с форматом именно этого потока.</string>
     <string name="player_error_hardware_disabled">Аппаратное декодирование отключено — программное декодирование не справляется с видео в разрешении <xliff:g id="resolution">%1$s</xliff:g>. Включите аппаратное декодирование в разделе «Настройки → Видеоплеер».</string>
@@ -172,9 +168,7 @@
     <string name="player_stream_khz"><xliff:g id="value">%1$s</xliff:g> кГц</string>
     <string name="player_stream_kbps"><xliff:g id="value">%1$s</xliff:g> кбит/с</string>
     <string name="player_stream_seconds"><xliff:g id="value">%1$s</xliff:g> с в буфере</string>
-    <!-- Translators: Heading of the plate shown over the black video area when the item being played has no video track at all (a radio channel, a music-only file). This is NOT an error - playback is working. -->
     <string name="player_audio_only_title">Только звук</string>
-    <!-- Translators: Body of the "Audio only" plate. Reassures the user that nothing is broken: the item simply contains no picture. -->
     <string name="player_audio_only_body">Здесь есть звук, но нет изображения. Это не ошибка — воспроизведение идёт нормально.</string>
     <string name="player_audio_mono">моно</string>
     <string name="player_audio_stereo">стерео</string>
@@ -268,7 +262,6 @@
     <string name="player_subtitles_enter_credentials">Введите имя пользователя и пароль OpenSubtitles.</string>
     <string name="player_subtitles_invalid_credentials">OpenSubtitles не удалось выполнить вход с указанными данными учётной записи.</string>
     <string name="player_subtitles_sign_in_network_error">Не удалось подключиться к OpenSubtitles. Проверьте подключение к интернету и повторите попытку.</string>
-    <!-- Translators: Error when OpenSubtitles answers the sign-in with an HTTP error code (e.g. 403, 429, 500). The placeholder is that code. -->
     <string name="player_subtitles_sign_in_server_error">OpenSubtitles отклонил запрос (ошибка <xliff:g id="code">%1$d</xliff:g>). Подключение к интернету работает — повторите попытку позже и укажите этот номер, если сообщите о проблеме.</string>
     <string name="player_subtitles_refresh_network_error">Не удалось обновить OpenSubtitles. Проверьте подключение к интернету.</string>
     <string name="player_subtitles_no_matches_all_languages">Подходящих субтитров не найдено. Попробуйте изменить название для поиска.</string>
@@ -300,12 +293,13 @@
     <string name="player_subtitles_search_language_description">В результатах поиска будут только субтитры на этом языке. Вы по-прежнему можете нажать «Все языки» в результатах, чтобы увидеть всё для одного поиска.</string>
     <string name="player_subtitles_language_not_set">Не выбран</string>
     <string name="player_frame_rate_prompt_title">На этом канале возможны рывки изображения</string>
-    <string name="player_frame_rate_prompt_description">Канал воспроизводится со скоростью <xliff:g id="fps">%1$d</xliff:g> fps, а ваш телевизор работает с частотой <xliff:g id="current_hz">%2$d</xliff:g> Гц, поэтому не может показывать эти кадры равномерно — движение выглядит слегка прерывистым.\n\nАвтопереключение частоты кадров переводит телевизор на <xliff:g id="target_hz">%3$d</xliff:g> Гц, пока вы смотрите, а затем возвращает обратно. Некоторые телевизоры на мгновение гаснут при смене частоты; вы можете снова отключить эту функцию в разделе «Настройки» → «Видеоплеер».</string>
+    <string name="player_frame_rate_prompt_description">Канал воспроизводится со скоростью <xliff:g id="fps">%1$d</xliff:g> fps, а ваш телевизор работает с частотой <xliff:g id="current_hz">%2$d</xliff:g> Гц, поэтому не может показывать эти кадры равномерно — движение выглядит слегка прерывистым.\n\nАвтопереключение частоты кадров переводит телевизор на <xliff:g id="target_hz">%3$d</xliff:g> Гц, пока вы смотрите, а затем возвращает обратно. Некоторые телевизоры на мгновение гаснут при смене частоты; вы можете снова отключить эту функцию в разделе «Настройки» → «Изображение» → «Частота кадров».</string>
     <string name="player_frame_rate_turn_on">Включить</string>
     <string name="player_reason_live_fallback">Воспроизведение прямого эфира переключено на резервный вариант</string>
     <string name="player_reason_live_no_fallback">Воспроизведение прямого эфира не удалось — резервных вариантов не осталось</string>
     <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> Повторная попытка через <xliff:g id="seconds">%3$d</xliff:g> с.</string>
     <string name="player_provider_busy">Провайдер занят.</string>
+    <string name="player_reconnecting">Трансляция прервана. Переподключение…</string>
     <string name="player_error_data_saver">Экономия трафика включена, поэтому воспроизведение через мобильный интернет отключено. Подключитесь к Wi-Fi или выключите экономию трафика в настройках.</string>
     <string name="player_sleep_timer">Таймер сна</string>
     <string name="player_sleep_timer_end_of_programme">Конец передачи</string>
@@ -350,4 +344,17 @@
     <string name="player_trailer_blocked_title">Этот трейлер нельзя воспроизвести в OwnTV</string>
     <string name="player_trailer_blocked_body">Владелец разрешает воспроизведение только на YouTube.</string>
     <string name="player_trailer_open_youtube">Открыть в YouTube</string>
+    <string name="player_lock_screen">Заблокировать экран</string>
+    <string name="player_hold_to_unlock">Удерживайте, чтобы разблокировать</string>
+    <string name="player_skip_intro">Пропустить заставку</string>
+    <string name="player_skip_recap">Пропустить пересказ</string>
+    <string name="player_skip_credits">Пропустить титры</string>
+    <string name="player_skip_preview">Пропустить анонс</string>
+    <string name="player_skipped_intro">Заставка пропущена</string>
+    <string name="player_skipped_recap">Пересказ пропущен</string>
+    <string name="player_skipped_credits">Титры пропущены</string>
+    <string name="player_skipped_preview">Анонс пропущен</string>
+    <string name="player_watch_credits">Смотреть титры</string>
+    <string name="player_keep_credits">Нажмите любую кнопку, чтобы смотреть титры</string>
+    <string name="player_keep_credits_mobile">Коснитесь, чтобы смотреть титры</string>
 </resources>

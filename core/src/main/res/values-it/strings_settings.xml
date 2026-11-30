@@ -18,9 +18,7 @@
     <string name="settings_movies_keep_watching_description">Mostra nella riga principale le schede per riprendere i film.</string>
     <string name="settings_series_keep_watching">Serie in Continua a guardare</string>
     <string name="settings_series_keep_watching_description">Mostra nella riga principale le schede per riprendere gli episodi.</string>
-    <!-- Translators: Toggle label for playing the highlighted Home item's video in the hero row. -->
     <string name="settings_hero_preview">Riproduci il video nella riga principale</string>
-    <!-- Translators: Description of the hero-row video preview toggle. -->
     <string name="settings_hero_preview_description">L\'anteprima video dell\'elemento selezionato parte dopo un istante. Disattivala per risparmiare energia e memoria mentre esplori la schermata Home.</string>
     <string name="settings_android_tv_home">Schermata Home di Android TV</string>
     <string name="settings_android_tv_home_description">Mostra Continua a guardare e i canali in diretta recenti nella schermata Home della TV.</string>
@@ -30,11 +28,8 @@
     <string name="settings_done_check">Fatto ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">Nascosto</string>
-    <string name="settings_nav_dynamic_description">Dinamico — le icone si adattano ai contenuti disponibili nella playlist attiva. Home e Impostazioni sono sempre visibili.</string>
-    <string name="settings_nav_static_description">Statico — scegli manualmente quali icone mostrare qui sotto.</string>
     <string name="settings_static">Statico</string>
     <string name="settings_dynamic">Dinamico</string>
-    <string name="settings_http_proxy">Proxy HTTP</string>
     <string name="settings_use_proxy">Usa proxy</string>
     <string name="settings_proxy_description">Instrada tutto il traffico e la riproduzione di OwnTV attraverso un proxy HTTP.</string>
     <string name="settings_host">Host</string>
@@ -75,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">Pressione prolungata</string>
     <string name="settings_remote_shortcuts_unknown_button">Tasto del telecomando %1$d</string>
     <string name="settings_remote_shortcuts_help">• Per impostazione predefinita CH+/CH− e indietro/avanti scorrono gli elenchi; tenendoli premuti si passa al primo o ultimo elemento.\n• Pressione breve e prolungata si assegnano separatamente.\n• Il salto all’ultimo resta disattivato negli elenchi «Tutti» molto grandi.\n• La pressione prolungata di Indietro seleziona sempre In riproduzione e non è modificabile.\n• I tasti normalmente assegnabili sono rosso/verde/giallo/blu, numeri, CH+/CH− e indietro/avanti.\n• Indietro, D-pad, OK, volume, Home e accensione restano protetti.\n• Le scorciatoie numeriche funzionano durante la navigazione; a schermo intero ha priorità il numero del canale.</string>
+    <string name="settings_player_buttons">Tasti del lettore</string>
+    <string name="settings_player_hold_ok">Tieni premuto OK nel lettore</string>
+    <string name="settings_player_hold_ok_description">Cosa apre tenere premuto OK mentre i controlli sono nascosti</string>
+    <string name="settings_help_player_hold_ok">Tieni premuto OK nel lettore in diretta a schermo intero, con i controlli nascosti, per aprire l’elenco canali, la guida o le info sul programma. Disattivato lascia OK come sempre. Finché è attivo, una pressione breve di OK agisce al rilascio. Film ed episodi mantengono il solito OK.</string>
+    <string name="settings_player_short_ok">OK con i controlli nascosti</string>
+    <string name="settings_player_short_ok_description">Cosa fa una pressione breve di OK nel lettore a schermo intero</string>
+    <string name="settings_help_player_short_ok">Una pressione breve di OK nel lettore a schermo intero mostra i controlli. Scegli Elenco canali o Guida per aprire quello sui canali in diretta; qualsiasi altro tasto che il lettore non usa mostra comunque i controlli. Film ed episodi mostrano sempre i controlli.</string>
+    <string name="settings_player_swap_channel_keys">Inverti canale su/giù</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ e Su vanno al canale precedente</string>
+    <string name="settings_help_player_swap_channel_keys">Di solito CH+ e Su vanno al canale successivo, CH− e Giù al precedente. Attivalo per invertirli durante la visione, a schermo intero e nel mini player. Gli elenchi di navigazione non cambiano.</string>
+    <string name="settings_player_number_keys_tune">I numeri cambiano canale</string>
+    <string name="settings_player_number_keys_tune_description">Digita un numero di canale nel lettore in diretta</string>
+    <string name="settings_help_player_number_keys_tune">Digita un numero di canale sul telecomando nel lettore in diretta a schermo intero per passare a quel canale. Disattivalo per lasciare i tasti numerici liberi per le scorciatoie del telecomando. Per digitare un numero serve anche Numeri dei canali attivo nelle impostazioni TV in diretta.</string>
+    <string name="settings_player_dpad_up_down">Su/Giù del D-pad</string>
+    <string name="settings_player_dpad_up_down_description">Cosa fanno Su e Giù nel lettore in diretta</string>
+    <string name="settings_help_player_dpad_up_down">Nel lettore in diretta a schermo intero, Su e Giù cambiano canale. Scegli Controlli e visti di recente per mostrare i controlli con Giù e aprire i canali visti di recente con Su, oppure Disattivato perché nessuno dei due tasti faccia nulla. CH+ e CH− cambiano sempre canale.</string>
+    <string name="settings_player_dpad_zap">Cambia canale</string>
+    <string name="settings_player_dpad_controls_history">Controlli e visti di recente</string>
+    <string name="settings_player_ok_channel_list">Elenco canali</string>
+    <string name="settings_player_ok_guide">Guida</string>
+    <string name="settings_player_ok_programme_info">Info sul programma</string>
+    <string name="settings_player_ok_show_controls">Mostra controlli</string>
     <string name="settings_remote_button_channel_up">Canale +</string>
     <string name="settings_remote_button_channel_down">Canale −</string>
     <string name="settings_remote_button_rewind">Riavvolgi</string>
@@ -96,14 +113,14 @@
     <string name="settings_remote_action_page_last">Pagina verso gli ultimi elementi</string>
     <string name="settings_remote_action_jump_first">Vai al primo elemento</string>
     <string name="settings_remote_action_jump_last">Vai all’ultimo elemento</string>
+    <string name="settings_remote_action_toggle_favorite">Aggiungi o rimuovi dai preferiti</string>
+    <string name="settings_remote_action_record_or_download">Registra o scarica</string>
     <string name="settings_large_skips_warning">I salti ampi superano la fine degli elenchi brevi e possono risultare bruschi sui TV meno potenti.</string>
     <string name="settings_weather">Meteo</string>
     <string name="settings_show_weather">Mostra meteo</string>
     <string name="settings_show_weather_description">Mostra le condizioni meteo attuali nella barra superiore.</string>
     <string name="settings_custom_location">Località personalizzata</string>
     <string name="settings_custom_location_description">Sostituisci la città usata per il meteo. Lascia vuoto per rilevarla automaticamente oppure inserisci una città (ad es. Londra) o \"lat,lon\" (ad es. 51.5,-0.12). È utile con una VPN, quando il rilevamento automatico individua la città del server.</string>
-    <string name="settings_use_device_location">Usa la posizione di questo dispositivo</string>
-    <string name="settings_use_device_location_description">Il meteo segue la posizione del telefono. Disattivalo per inserire tu una città.</string>
     <string name="settings_temperature_unit">Unità di temperatura</string>
     <string name="settings_temperature_description">Mostra la temperatura in gradi Celsius o Fahrenheit.</string>
     <string name="settings_auto">Automatico</string>
@@ -123,6 +140,7 @@
     <string name="settings_allowance_minute">Minuto</string>
     <string name="settings_allowance_hour">Ora</string>
     <string name="settings_allowance_day">Giorno</string>
+    <string name="settings_allowance_unlimited">Nessun limite giornaliero</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> rimanenti</item>
         <item quantity="many"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> rimanenti</item>
@@ -166,10 +184,9 @@
     <string name="settings_quick_live_preview">Anteprima in diretta</string>
     <string name="settings_quick_preview_sound">Audio dell\'anteprima</string>
     <string name="settings_quick_channel_numbers">Numeri dei canali</string>
-    <string name="settings_quick_hdr">HDR (solo mpv)</string>
+    <string name="settings_quick_prefer_sdr">Preferisci SDR</string>
     <string name="settings_quick_autoplay">Riproduzione automatica</string>
     <string name="settings_quick_check_update">Controlla aggiornamenti</string>
-    <string name="settings_search_hint">Cerca nelle impostazioni…</string>
     <string name="settings_language">Lingua</string>
     <string name="settings_language_description">Lingua di visualizzazione dell\'app</string>
     <string name="settings_language_system_default">Impostazione predefinita di sistema</string>
@@ -184,15 +201,12 @@
     <string name="settings_epg_sources_nav_description">Aggiungi feed XMLTV per la guida TV</string>
     <string name="settings_customize">Personalizza categorie ed elementi</string>
     <string name="settings_customize_nav_description">Nascondi e mostra elementi, rinomina e riordina le categorie</string>
-    <string name="settings_sidebar_description_root">Adatta automaticamente le icone laterali alla tua playlist oppure nascondine alcune</string>
     <string name="settings_ch_paging">Scorciatoie del telecomando</string>
     <string name="settings_ch_paging_description">Assegna i tasti liberi a navigazione, riproduzione e consultazione. I tasti essenziali restano protetti.</string>
-    <!-- Translators: Settings navigation label for the long-press content menus. -->
     <string name="settings_content_menus_title">Menu con pressione prolungata</string>
-    <!-- Translators: Description of the long-press content menus settings. -->
-    <string name="settings_content_menus_description">Riordina le azioni nei menu di canali, film, serie ed episodi</string>
-    <!-- Translators: Hint shown above the list when arranging a long-press menu. -->
-    <string name="settings_content_menus_hint">Tieni premuto OK su un’azione per prenderla, poi spostala con Su e Giù. Premi di nuovo OK per rilasciarla.</string>
+    <string name="settings_content_menus_description">Riordina o nascondi le azioni nei menu di canali, film, serie ed episodi</string>
+    <string name="settings_content_menus_hint">Premi OK su un\'azione per mostrarla o nasconderla. Tieni premuto OK per prenderla, spostala con Su e Giù e premi di nuovo OK per rilasciarla.</string>
+    <string name="settings_content_menus_note">Alcune azioni compaiono solo dove servono.</string>
     <string name="settings_browsing_lists">Navigazione ed elenchi</string>
     <string name="settings_browsing_description">Ricorda l\'ultima categoria e l\'ultimo elemento in TV in diretta, Film e Serie</string>
     <string name="settings_home_root">Schermata Home</string>
@@ -200,7 +214,6 @@
     <string name="settings_metadata_root_description">Locandine, trame, cast e valutazioni per film e serie</string>
     <string name="settings_download_folder">Cartella dei download</string>
     <string name="settings_backup_restore">Backup e ripristino</string>
-    <string name="settings_backup_restore_description">Esporta o ripristina profili e fonti</string>
     <string name="settings_clear_history">Cancella cronologia di visione</string>
     <string name="settings_appearance_group">Aspetto</string>
     <string name="settings_theme">Tema</string>
@@ -216,25 +229,26 @@
     <string name="settings_focus_width_thick">Spesso</string>
     <string name="settings_focus_width_extra">Molto spesso</string>
     <string name="settings_focus_highlight_sample">Selezionato</string>
-    <string name="settings_glass_effect">Effetto vetro</string>
-    <string name="settings_glass_description">Pannelli traslucidi satinati, immagine di sfondo e trasparenza</string>
     <string name="settings_ui_zoom">Zoom interfaccia</string>
     <string name="settings_ui_zoom_description">Ridimensiona l\'intera interfaccia</string>
     <string name="settings_animations">Animazioni</string>
     <string name="settings_animations_description">Attiva o disattiva i movimenti dell\'interfaccia — la disattivazione offre maggiore reattività sui TV box meno potenti</string>
-    <string name="settings_animations_description_mobile">Attiva o disattiva i movimenti dell\'interfaccia — la disattivazione offre maggiore reattività su telefoni e tablet meno recenti</string>
     <string name="settings_weather_description_root">Chip del meteo nella barra superiore: mostra o nascondi, località personalizzata e gradi Celsius/Fahrenheit.</string>
     <string name="settings_playback_group">Riproduzione</string>
     <string name="settings_live_preview_description">Riproduci automaticamente un canale quando lo evidenzi</string>
     <string name="settings_preview_audio">Audio dell\'anteprima</string>
     <string name="settings_preview_audio_description">Riproduci l\'audio nell\'anteprima in diretta</string>
+    <string name="settings_preview_on_ok">OK mostra prima l’anteprima</string>
+    <string name="settings_preview_on_ok_description">OK riproduce il canale nell’anteprima, un altro OK lo apre a schermo intero</string>
     <string name="settings_mini_player_root">Mini player</string>
     <string name="settings_mini_player_root_description">Dimensione e posizione del mini player agganciato</string>
-    <string name="settings_hdr_description">Usa l\'uscita HDR quando è supportata dal video e dalla TV. Solo mpv: il motore ExoPlayer non supporta questa impostazione e trasmette sempre l’HDR del flusso così com’è.</string>
-    <string name="settings_hdr_description_mobile">Usa l\'uscita HDR quando è supportata dal video e dallo schermo. Solo mpv: il motore ExoPlayer non supporta questa impostazione e trasmette sempre l’HDR del flusso così com’è.</string>
-    <string name="settings_auto_frame_rate">Frequenza fotogrammi automatica</string>
-    <string name="settings_auto_frame_rate_description">Adatta la frequenza di aggiornamento della TV al video (24/25/50/60 fps) a schermo intero, per TV in diretta e VOD, e ripristinala all\'uscita. Disattiva questa opzione se la TV o il ricevitore ripete l\'handshake HDMI in modo fastidioso a ogni cambio di canale.</string>
-    <string name="settings_auto_frame_rate_description_mobile">Adatta la frequenza di aggiornamento dello schermo al video (24/25/50/60 fps) a schermo intero, per TV in diretta e VOD, e ripristinala all\'uscita. Disattiva questa opzione se lo schermo sfarfalla o diventa nero quando si avvia un video.</string>
+    <string name="settings_pip_on_leave">Picture-in-picture quando esci dall’app</string>
+    <string name="settings_pip_on_leave_description">Il video continua in una piccola finestra quando premi Home</string>
+    <string name="settings_prefer_sdr_description">Se un flusso offre sia un’immagine SDR sia una HDR, viene riprodotta quella SDR: per i televisori in cui l’HDR appare slavato o troppo scuro. Un flusso solo HDR resta in HDR. Solo ExoPlayer.</string>
+    <string name="settings_auto_frame_rate_films">Frequenza fotogrammi automatica per film e serie</string>
+    <string name="settings_auto_frame_rate_films_description">Adatta la frequenza di aggiornamento della TV al film o all\'episodio (24/25/50/60 fps) a schermo intero, e ripristinala all\'uscita.</string>
+    <string name="settings_auto_frame_rate_live">Frequenza fotogrammi automatica per la TV in diretta</string>
+    <string name="settings_auto_frame_rate_live_description">Adatta la frequenza di aggiornamento della TV al canale (25/50/60 fps) a schermo intero, e ripristinala all\'uscita. Disattiva questa opzione se la TV o il ricevitore ripete l\'handshake HDMI in modo fastidioso a ogni cambio di canale.</string>
     <string name="settings_afr_pause">Pausa durante il cambio di schermo</string>
     <string name="settings_afr_pause_description">Solo film. Quando il televisore deve risincronizzarsi su una nuova modalità dello schermo, il film attende questo tempo perché l’inizio non vada perso nello schermo nero. Un cambio senza interruzioni non mette mai in pausa.</string>
     <string name="settings_afr_resolution">Adatta la risoluzione</string>
@@ -243,7 +257,10 @@
     <string name="settings_surround_description_mobile">Decodifica Dolby/DTS in surround (5.1/7.1) per un vero ricevitore 5.1/7.1 collegato a questo dispositivo. Lascia l\'opzione DISATTIVATA per l\'altoparlante integrato, le cuffie o una soundbar stereo — l\'audio multicanale può risultare in ritardo rispetto al video. Se perde la sincronizzazione, regola leggermente Menu Audio del player → Sincronizzazione A/V.</string>
     <string name="settings_audio_passthrough">Passthrough Dolby e DTS</string>
     <string name="settings_audio_passthrough_description">Attivo: Dolby e DTS vengono inviati non decodificati al TV, alla soundbar o al ricevitore se dichiara di poterli riprodurre (ExoPlayer). Disattivo: l\'app li decodifica, sempre in surround dove Audio surround lo consente. mpv decodifica sempre. Non usato finché Modalità notte o Livellamento del volume è attivo.</string>
-    <string name="settings_audio_passthrough_description_mobile">Attivo: Dolby e DTS vengono inviati non decodificati a un TV o ricevitore collegato se dichiara di poterli riprodurre (ExoPlayer). Disattivo: l\'app li decodifica, sempre in surround dove Audio surround lo consente. mpv decodifica sempre. Non usato finché Modalità notte o Livellamento del volume è attivo.</string>
+    <string name="settings_ffmpeg_audio">Audio FFmpeg per ExoPlayer</string>
+    <string name="settings_ffmpeg_audio_description">Attivo: ExoPlayer può decodificare anche l\'audio per cui il dispositivo non ha un decoder, come DTS, TrueHD o MP2. I decoder del dispositivo restano prioritari. Disattivo: ExoPlayer usa solo i decoder del dispositivo. mpv decodifica sempre con FFmpeg. Modificarlo riavvia OwnTV.</string>
+    <string name="settings_line_ffmpeg_audio">Per l\'audio che il dispositivo non sa decodificare</string>
+    <string name="settings_ffmpeg_audio_restart_message">Il decoder audio cambia dopo il riavvio di OwnTV.</string>
     <string name="settings_night_mode">Modalità notte</string>
     <string name="settings_night_mode_description">Abbassa le scene forti e alza i dialoghi deboli, per guardare a volume basso.</string>
     <string name="settings_volume_leveling">Livellamento del volume</string>
@@ -254,7 +271,6 @@
     <string name="settings_mobile_data_quality_description">Su una connessione a consumo, riproduce al massimo questa qualità. Disattivo: come in Wi-Fi.</string>
     <string name="settings_tunneled_playback">Riproduzione in tunnel (sperimentale)</string>
     <string name="settings_tunneled_playback_description">TV in diretta con ExoPlayer: l\'hardware del TV tiene insieme immagine e audio da solo, con meno lavoro per il processore. Funziona solo su alcuni TV e si disattiva da solo se un canale fallisce con esso. La sincronizzazione audio non si può regolare mentre è attivo.</string>
-    <string name="settings_tunneled_playback_description_mobile">TV in diretta con ExoPlayer: l\'hardware del dispositivo tiene insieme immagine e audio da solo, con meno lavoro per il processore. Funziona solo su alcuni dispositivi e si disattiva da solo se un canale fallisce con esso. La sincronizzazione audio non si può regolare mentre è attivo.</string>
     <string name="settings_tunneled_playback_failed">Disattivato dopo che un canale ha fallito con esso su questo dispositivo.</string>
     <string name="settings_autoplay_next">Riproduci automaticamente l\'episodio successivo</string>
     <string name="settings_autoplay_next_description">Al termine di un episodio, avvia automaticamente quello successivo — passando anche alla stagione seguente. Anche la visione in differita prosegue con il programma successivo.</string>
@@ -266,13 +282,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">Nessun canale con visione in differita disponibile in questa playlist</string>
     <string name="settings_device">Dispositivo</string>
-    <string name="settings_video_player">Impostazioni del player video</string>
-    <string name="settings_video_player_description">Decoder, sottotitoli, sincronizzazione</string>
     <string name="settings_playback_error_log">Registro degli errori</string>
     <string name="settings_playback_speed">Velocità di riproduzione</string>
     <string name="settings_player_zoom">Zoom del player</string>
-    <string name="settings_playback_error_description">Arresti anomali ed errori di riproduzione — dettagli da leggere o segnalare</string>
-    <string name="settings_network_group">Rete</string>
     <string name="settings_app_group">App</string>
     <string name="settings_app_startup">Avvio dell\'app</string>
     <string name="settings_app_startup_description">Cosa apre OwnTV all\'avvio</string>
@@ -280,13 +292,20 @@
     <string name="settings_check_updates_description">Scarica la versione più recente da GitHub Releases</string>
     <string name="settings_update_startup">Controlla aggiornamenti all\'avvio</string>
     <string name="settings_update_startup_description">Cerca una nuova versione all\'apertura dell\'app</string>
+    <string name="settings_auto_start_boot">Avvio automatico all’accensione</string>
+    <string name="settings_auto_start_boot_description">Apri OwnTV quando la TV si accende</string>
+    <string name="settings_auto_start_wake">Avvio automatico al risveglio</string>
+    <string name="settings_auto_start_wake_description">Apri OwnTV quando la TV esce dallo standby</string>
+    <string name="settings_auto_start_needs_overlay">Richiede “Mostra sopra altre app”</string>
     <string name="settings_about">Informazioni</string>
-    <string name="settings_about_description">Versione, licenza e informazioni sul progetto</string>
     <string name="settings_live_latency">Latenza della diretta</string>
     <string name="settings_no_settings_match">Nessuna impostazione corrisponde a “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="settings_search_empty_hint">Digita il nome di un’impostazione</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">Home</string>
     <string name="settings_startup_last_channel">Ultimo canale</string>
+    <string name="settings_startup_last_channel_guide">Ultimo canale · Guida TV</string>
+    <string name="settings_startup_last_channel_live">Ultimo canale · TV in diretta</string>
     <string name="settings_startup_favorites">Diretta · Preferiti</string>
     <string name="settings_startup_specific_channel">Canale specifico</string>
     <string name="settings_startup_channel_unavailable">Il canale di avvio non è disponibile. È stata aperta la Home.</string>
@@ -303,11 +322,8 @@
     <string name="settings_color_picker">Selettore di colore</string>
     <string name="settings_use_color">Usa questo colore</string>
     <string name="settings_about_version">Versione <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="settings_about_description_full_mobile">Il tuo player IPTV per Android: un\'app gratuita e open source dedicata esclusivamente alla riproduzione. Non fornisce canali né contenuti: sei tu ad aggiungere le fonti a cui puoi accedere legalmente.</string>
-    <string name="settings_about_license">© 2026 OwnTV · Licenza GPLv3</string>
     <string name="settings_join_telegram">Unisciti a noi su Telegram</string>
     <string name="settings_telegram_qr">Codice QR del gruppo Telegram</string>
-    <string name="settings_telegram_scan">Scansiona il codice QR per unirti dal telefono oppure apri il link qui sopra.</string>
     <string name="settings_contributions">Contributi, segnalazioni di bug e stelle sono benvenuti su GitHub.</string>
     <string name="settings_playback_error_description_full">L\'ultimo arresto anomalo e gli errori di riproduzione più recenti (dal più recente). Includi questi dettagli quando segnali un problema.</string>
     <string name="settings_loading">Caricamento…</string>
@@ -315,15 +331,8 @@
     <string name="settings_live">Diretta</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">Cancella registro</string>
-    <string name="settings_browsing_title">Navigazione ed elenchi</string>
     <string name="settings_browsing_description_full">L\'elemento a cui tornano TV in diretta, Film e Serie quando li riapri.</string>
-    <string name="settings_glass_surfaces">Superfici con effetto vetro</string>
-    <string name="settings_glass_surfaces_description">Scegli quali parti dell\'app mostrare con effetto vetro. Disattivando tutte le superfici, l\'effetto vetro viene disattivato.</string>
-    <string name="settings_all_surfaces_on">Tutte le superfici: attive</string>
-    <string name="settings_all_surfaces_off">Tutte le superfici: disattivate</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>: <xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">Quanto è visibile attraverso i pannelli (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Un valore più alto rende i pannelli più opachi.</string>
-    <string name="settings_catchup_description">Modalità di invio dei timestamp per la visione in differita. Usa il fuso orario del dispositivo oppure imposta la differenza prevista dal server del fornitore.</string>
+    <string name="settings_catchup_timezone_description">Modalità di invio dei timestamp per la visione in differita. Automatico usa il fuso orario indicato dal server del fornitore oppure, se non ne indica uno, quello del dispositivo. Puoi anche scegliere Dispositivo o impostare tu la differenza.</string>
     <string name="settings_manual">Manuale</string>
     <string name="settings_theme_dark">Scuro</string>
     <string name="settings_theme_light">Chiaro</string>
@@ -346,34 +355,16 @@
     <string name="settings_group_summary_appearance">Tema, accento, vetro, animazioni e dimensione del testo</string>
     <string name="settings_group_summary_layout">Barra laterale, pannelli, elenchi e schermata Home</string>
     <string name="settings_group_summary_content_metadata">Nomi, immagini e servizi di sottotitoli</string>
-    <string name="settings_group_summary_playback">Il lettore video e il suo registro errori</string>
-    <!-- Translators: Video player settings: name of the section holding volume, audio language and surround settings. -->
     <string name="settings_vp_section_sound">Audio</string>
-    <!-- Translators: Video player settings: one-line summary under the "Subtitles" section name. -->
-    <string name="settings_vp_section_subtitles_summary">Dimensione, colore, posizione</string>
-    <!-- Translators: Video player settings: one-line summary under the "Diagnostics" section name. -->
-    <string name="settings_vp_section_diagnostics_summary">Log dettagliati del lettore</string>
     <string name="settings_vp_cat_player">Lettore</string>
-    <string name="settings_vp_cat_player_summary">Quale lettore, per playlist, app esterne</string>
     <string name="settings_vp_cat_picture">Immagine</string>
-    <string name="settings_vp_cat_picture_summary">Decoder, HDR, qualità, zoom</string>
     <string name="settings_vp_cat_frame_rate">Frequenza fotogrammi</string>
     <string name="settings_vp_cat_frame_rate_summary">Adatta lo schermo al video</string>
     <string name="settings_vp_cat_streaming">Streaming</string>
-    <string name="settings_vp_cat_streaming_summary">Buffer, timeout, riconnessioni</string>
-    <string name="settings_vp_cat_live_summary">Numeri dei canali, pausa e riavvolgimento</string>
     <string name="settings_vp_cat_live_tuning">Regolazione della diretta</string>
-    <string name="settings_vp_cat_live_tuning_summary">Latenza, pre-buffer, tempo di avvio</string>
-    <string name="settings_vp_cat_controls">Controlli</string>
-    <string name="settings_vp_cat_controls_summary">Passi di salto e riavvolgimento</string>
     <string name="settings_vp_cat_multiview">Multiview e mini-lettore</string>
     <string name="settings_vp_cat_multiview_summary_mobile">Più canali in diretta insieme</string>
-    <string name="settings_vp_cat_sound_summary">Volume, surround, modalità notte, sincronizzazione</string>
     <string name="settings_vp_cat_languages">Lingue e sottotitoli</string>
-    <string name="settings_vp_cat_languages_summary">Lingua audio e dei sottotitoli, stile dei sottotitoli</string>
-    <string name="settings_vp_cat_resume">Ripresa e riproduzione automatica</string>
-    <string name="settings_vp_cat_resume_summary">Da dove riprendere, l’episodio successivo</string>
-    <string name="settings_group_summary_network">Proxy e DNS per le connessioni ai flussi</string>
     <string name="settings_group_summary_app">Lingua, avvio, aggiornamenti e info sull’app</string>
     <string name="settings_group_quick">Rapide</string>
     <string name="settings_group_summary_quick">Gli interruttori che usi di più</string>
@@ -385,7 +376,6 @@
     <string name="settings_search_keywords_epg">XMLTV guida feed programma</string>
     <string name="settings_search_keywords_logos">canale logo icona XMLTV guida picon playlist</string>
     <string name="settings_search_keywords_customize">nascondi mostra rinomina riordina categorie</string>
-    <string name="settings_search_keywords_sidebar">barra laterale icone dinamico statico nascondi mostra adatta playlist</string>
     <string name="settings_search_keywords_ch">canale su giù salto pagina elenco categoria canale</string>
     <string name="settings_search_keywords_browsing">ricorda posizione scorrimento categoria ultimo elemento diretta film serie reimposta inizio</string>
     <string name="settings_search_keywords_home">righe principale riordina filtra</string>
@@ -402,7 +392,7 @@
     <string name="settings_search_keywords_audio">volume alto basso sincronizzazione labiale ritardo traccia audio lingua</string>
     <string name="settings_search_keywords_channel_numbers">canale numero sintonizzazione diretta digita cifre tastierino numerico zap lcn</string>
     <string name="settings_search_keywords_mini">agganciato PiP mini player dimensione posizione scala percentuale angolo sposta</string>
-    <string name="settings_search_keywords_hdr">alta gamma dinamica uscita</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr gamma dinamica standard immagine slavata scura</string>
     <string name="settings_search_keywords_afr">AFR frequenza aggiornamento Hz scatti 24fps 25fps 50Hz 60Hz modalità schermo corrispondenza</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 ricevitore audio</string>
     <string name="settings_search_keywords_autoplay">riproduzione automatica serie stagione</string>
@@ -416,6 +406,7 @@
     <string name="settings_search_keywords_startup">avvio apertura schermata iniziale</string>
     <string name="settings_search_keywords_updates">GitHub release versione</string>
     <string name="settings_search_keywords_update_auto">automatico aggiornamento nuova versione</string>
+    <string name="settings_search_keywords_auto_start">avvio accensione risveglio standby sospensione apertura automatica</string>
     <string name="settings_language_default">Predefinita (inglese)</string>
     <string name="settings_language_device">Lingua del dispositivo</string>
     <string name="settings_language_arabic">Arabo</string>
@@ -461,7 +452,8 @@
     <string name="settings_language_vietnamese">Vietnamita</string>
     <string name="settings_hardware_decoding">Decodifica hardware</string>
     <string name="settings_hardware_decoding_description">Usa il decoder hardware della TV. Disattiva l\'opzione se alcuni flussi vanno a scatti o mostrano artefatti.</string>
-    <string name="settings_hardware_decoding_description_mobile">Usa il decoder hardware del dispositivo. Disattiva l\'opzione se alcuni flussi vanno a scatti o mostrano artefatti.</string>
+    <string name="settings_software_decode_above_1080p">Decodifica software oltre 1080p</string>
+    <string name="settings_software_decode_above_1080p_description">Riproduce via software i video 4K e gli altri oltre 1080p quando il decoder hardware della TV è disattivato o non funziona. Richiede un processore veloce: sulla maggior parte delle TV va a scatti.</string>
     <string name="settings_movies_series_player">Player per film e serie</string>
     <string name="settings_live_tv_player">Player per la TV in diretta</string>
     <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>, poi <xliff:g id="second">%2$s</xliff:g></string>
@@ -471,37 +463,21 @@
     <string name="settings_external_player">Player esterno</string>
     <string name="settings_default_zoom">Zoom predefinito</string>
     <string name="settings_default_zoom_description">Rapporto d\'aspetto/zoom applicato all\'avvio della riproduzione.</string>
-    <!-- Translators: Setting label for the volume level playback starts at. -->
     <string name="settings_default_volume">Volume predefinito</string>
-    <!-- Translators: Description of the default volume setting. -->
     <string name="settings_default_volume_description">Volume applicato all\'avvio della riproduzione. Oltre il 100%% i flussi poco sonori vengono amplificati.</string>
-    <!-- Translators: Settings-row title for forgetting the zoom saved for individual items. -->
     <string name="settings_reset_saved_zoom">Reimposta lo zoom salvato</string>
-    <!-- Translators: Description of the reset-saved-zoom setting row. -->
     <string name="settings_reset_saved_zoom_description">Modificando lo zoom nel player, il valore viene salvato per quel canale, film o episodio. Reimpostando, tutto torna a seguire lo zoom predefinito.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm">Reimpostare lo zoom salvato?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm_description">Ogni canale, film ed episodio torna allo zoom predefinito. I volumi salvati vengono mantenuti. Puoi sempre impostare di nuovo un singolo titolo dal player.</string>
-    <!-- Translators: Settings-row title for forgetting the volume saved for individual items. -->
     <string name="settings_reset_saved_volume">Reimposta il volume salvato</string>
-    <!-- Translators: Description of the reset-saved-volume setting row. -->
     <string name="settings_reset_saved_volume_description">Modificando il volume nel player, il valore viene salvato per quel canale, film o episodio. Reimpostando, tutto torna a seguire il volume predefinito.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm">Reimpostare il volume salvato?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm_description">Ogni canale, film ed episodio torna al volume predefinito. Le impostazioni di zoom salvate vengono mantenute. Puoi sempre impostare di nuovo un singolo titolo dal player.</string>
-    <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">Reimposta la sincronizzazione A/V salvata</string>
-    <!-- Translators: Description of the reset-saved-audio-sync row. -->
     <string name="settings_reset_saved_audio_delay_description">Scegliendo \'Ricorda questo ritardo\' nel player, la sincronizzazione audio viene salvata per quel canale, film o episodio. Reimposta fa tornare tutto all\'impostazione qui sopra.</string>
-    <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">Reimpostare la sincronizzazione A/V salvata?</string>
-    <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">Ogni canale, film ed episodio torna alla sincronizzazione audio qui sopra. Lo zoom e il volume salvati vengono mantenuti. Puoi sempre reimpostarne uno singolo dal player.</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">Passo di avanzamento</string>
-    <!-- Translators: Description of the seek step setting. -->
     <string name="settings_seek_step_description">Di quanto saltano avanti e indietro i comandi in un film o in un episodio.</string>
     <string name="settings_vod_buffer">Buffer dei film</string>
     <string name="settings_vod_buffer_description">Quanto in anticipo vengono caricati film, episodi e catch-up. Auto usa ciò che è adatto a questo dispositivo. Un buffer più lungo regge meglio una connessione scarsa; il limite resta la memoria del dispositivo, quindi un film ad alto bitrate può contenerne meno del previsto.</string>
@@ -510,9 +486,7 @@
     <string name="settings_vod_reconnects">Tentativi di riconnessione</string>
     <string name="settings_vod_reconnects_description">Quante volte un film o un episodio che perde la connessione viene riaperto dal punto in cui si era fermato prima di mostrare un errore. Un minuto di riproduzione regolare restituisce i tentativi.</string>
     <string name="settings_vod_network_auto">Auto</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps inside a live channel's archive. -->
     <string name="settings_live_rewind_step">Passo di riavvolgimento live</string>
-    <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">Di quanto si spostano riavvolgimento e avanzamento su un canale in diretta: nel suo archivio catch-up o nella copia salvata da Metti in pausa e riavvolgi la diretta.</string>
     <string name="settings_resume_playback">Riprendi la riproduzione</string>
     <string name="settings_resume_playback_description">Cosa fare quando per un film o un episodio è stata salvata una posizione.</string>
@@ -543,12 +517,15 @@
     <string name="settings_preferred_audio_language">Lingua audio preferita</string>
     <string name="settings_audio_sync">Sincronizzazione audio</string>
     <string name="settings_audio_sync_description">Anticipa o ritarda l\'audio per sincronizzarlo con il video. Funziona con entrambi i player (mpv ed ExoPlayer).</string>
+    <string name="settings_output_audio_delay">Ritardo per questa uscita</string>
+    <string name="settings_output_audio_delay_description">Si somma a «Sincronizzazione audio» ed è memorizzato per ogni uscita: HDMI, soundbar su HDMI ARC, Bluetooth, altoparlanti integrati, cuffie. Impostalo mentre ascolti dall’uscita a cui è destinato.</string>
+    <string name="settings_audio_output_speaker">Altoparlanti integrati</string>
+    <string name="settings_audio_output_other">Cuffie o USB</string>
     <string name="settings_live_tv">TV in diretta</string>
     <string name="settings_live_latency_description">Quanto avvicinare la riproduzione alla trasmissione in diretta. Un valore più basso avvicina maggiormente alla diretta, ma riduce il buffer; i flussi deboli potrebbero quindi presentare più interruzioni o riconnettersi più spesso. Si applica al prossimo canale che apri.</string>
     <string name="settings_live_latency_bitrate_note">Su un canale ad altissimo bitrate — soprattutto in 4K — il buffer può contenere meno tempo di quello richiesto, perché la quantità di video che si può tenere in memoria è limitata.</string>
     <string name="settings_channel_numbers">Numeri dei canali</string>
     <string name="settings_channel_numbers_description">Mostra il numero assegnato dal fornitore accanto al nome nell\'elenco della TV in diretta, nella sovrimpressione dell\'elenco dei canali e nel player; durante la riproduzione a schermo intero puoi inoltre digitare un numero sul telecomando per passare direttamente al canale corrispondente (OK lo sintonizza subito, Indietro annulla). Se disattivata, l\'opzione nasconde tutti i numeri e ignora i tasti numerici; non viene perso nulla e, riattivandola, i numeri vengono ripristinati.</string>
-    <string name="settings_channel_numbers_description_mobile">Mostra il numero assegnato dal fornitore accanto al nome nell\'elenco della TV in diretta e nel player. Se disattivata, l\'opzione nasconde tutti i numeri; non viene perso nulla e, riattivandola, i numeri vengono ripristinati.</string>
     <string name="settings_live_left_right_rewinds">Sinistra e destra riavvolgono la diretta</string>
     <string name="settings_live_left_right_rewinds_description">Con i controlli nascosti, sinistra e destra riavvolgono e mandano avanti sui canali che si possono riavvolgere (catch-up, o salvati da Metti in pausa e riavvolgi la diretta), invece di aprire l’elenco dei canali e la cronologia.</string>
     <string name="settings_timeshift">Metti in pausa e riavvolgi la diretta</string>
@@ -560,7 +537,6 @@
     <string name="settings_diagnostics">Diagnostica</string>
     <string name="settings_measured_stats">Statistiche misurate del flusso</string>
     <string name="settings_measured_stats_description">Mostra fps in tempo reale, bitrate e fotogrammi persi nella sovrimpressione delle informazioni sul flusso (misurati mentre la sovrimpressione è aperta per i flussi che non dichiarano questi valori). Disattiva questa opzione solo se un televisore poco potente presenta interruzioni: non influisce mai sul video effettivo, ma solo sui valori diagnostici.</string>
-    <string name="settings_measured_stats_description_mobile">Mostra fps in tempo reale, bitrate e fotogrammi persi nella sovrimpressione delle informazioni sul flusso (misurati mentre la sovrimpressione è aperta per i flussi che non dichiarano questi valori). Disattiva questa opzione solo se un dispositivo poco potente presenta interruzioni: non influisce mai sul video effettivo, ma solo sui valori diagnostici.</string>
     <string name="settings_none_auto">Nessuno / Auto</string>
     <string name="settings_view_grid">Griglia</string>
     <string name="settings_view_list">Elenco</string>
@@ -583,7 +559,6 @@
     <string name="settings_movies_player_description">mpv (consigliato) ha il supporto più ampio ai formati — audio DTS/TrueHD, file insoliti. Su alcuni televisori ExoPlayer riproduce flussi che mpv non riesce ad aprire, ma non decodifica l’audio DTS/TrueHD. Le opzioni combinate provano automaticamente l’altro player quando il primo non riesce; quelle con un solo player non lo fanno mai, il che risparmia qualche secondo di schermo nero se il secondo player sul tuo televisore non funziona comunque.</string>
     <string name="settings_movies_player_description_mobile">mpv (consigliato) ha il supporto più ampio ai formati — audio DTS/TrueHD, file insoliti. Su alcuni dispositivi ExoPlayer riproduce flussi che mpv non riesce ad aprire, ma non decodifica l’audio DTS/TrueHD. Le opzioni combinate provano automaticamente l’altro player quando il primo non riesce; quelle con un solo player non lo fanno mai, il che risparmia qualche secondo di schermo nero se il secondo player sul tuo dispositivo non funziona comunque.</string>
     <string name="settings_live_player_description">ExoPlayer (consigliato) apre i canali molto più in fretta ed è l’unico con i sottotitoli in diretta. mpv riproduce canali che ExoPlayer non riesce ad aprire, compresi alcuni con audio insolito. Le opzioni combinate provano automaticamente l’altro player quando il primo non riesce; quelle con un solo player non lo fanno mai, il che risparmia qualche secondo di schermo nero se il secondo player sul tuo televisore non funziona comunque. Su un canale che cambi a mano nel player la tua scelta viene mantenuta in entrambi i casi.</string>
-    <string name="settings_live_player_description_mobile">ExoPlayer (consigliato) apre i canali molto più in fretta ed è l’unico con i sottotitoli in diretta. mpv riproduce canali che ExoPlayer non riesce ad aprire, compresi alcuni con audio insolito. Le opzioni combinate provano automaticamente l’altro player quando il primo non riesce; quelle con un solo player non lo fanno mai, il che risparmia qualche secondo di schermo nero se il secondo player sul tuo dispositivo non funziona comunque. Su un canale che cambi a mano nel player la tua scelta viene mantenuta in entrambi i casi.</string>
     <string name="settings_reset_player_choices_description">Se nel player passi un singolo film o episodio da mpv a ExoPlayer, quella scelta viene salvata per la volta successiva. Reimpostando, tutto torna a seguire l’impostazione qui sopra. Le scelte salvate per i canali live vengono mantenute.</string>
     <string name="settings_reset_player_choices_none">Nessuna salvata</string>
     <plurals name="settings_reset_player_choices_count">
@@ -597,10 +572,6 @@
     <string name="settings_reset_live_player_choices_description">Se nel player passi un canale da ExoPlayer a mpv o viceversa, quella scelta viene salvata per il canale. Reimpostando, tutti i canali tornano a seguire l’impostazione “Player per la TV in diretta”. Le scelte salvate per film ed episodi vengono mantenute.</string>
     <string name="settings_reset_live_player_choices_confirm">Reimpostare le scelte salvate del player per la TV in diretta?</string>
     <string name="settings_reset_live_player_choices_confirm_description">Ogni canale torna a seguire l’impostazione “Player per la TV in diretta”. Puoi sempre cambiare di nuovo un singolo canale dal player.</string>
-    <string name="settings_forget_stream_fixes">Dimentica le correzioni dei flussi apprese</string>
-    <string name="settings_forget_stream_fixes_description">Il player impara di cosa hanno bisogno i flussi di ogni provider: mpv invece di ExoPlayer, un altro formato, la decodifica software per la TV on demand. Dimenticale se un provider ha sistemato i suoi flussi. Ciò che è stato appreso sulla TV on demand viene comunque dimenticato dopo 14 giorni.</string>
-    <string name="settings_forget_stream_fixes_confirm">Dimenticare le correzioni dei flussi apprese?</string>
-    <string name="settings_forget_stream_fixes_confirm_description">I canali si aprono di nuovo nel modo standard e il player reimpara ciò di cui un provider ha ancora bisogno. La prima riproduzione di un canale interessato può richiedere qualche secondo in più.</string>
     <string name="settings_external_player_row_description">Apri i flussi in un\'app esterna (VLC, MX Player) anziché nel player integrato, con una scelta specifica per ogni sezione. È utile per i flussi che questa app non riesce a decodificare o se preferisci un altro player. Durante la riproduzione esterna, la posizione di ripresa e i comandi precedente/successivo non sono disponibili; i flussi che richiedono uno User-Agent personalizzato o un referer potrebbero non essere riprodotti.</string>
     <string name="settings_resume_always">Riprendi sempre</string>
     <string name="settings_resume_ask">Chiedi se riprendere</string>
@@ -617,7 +588,7 @@
     <string name="settings_delete_all_series">Elimina tutti quelli delle serie</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
     <string name="settings_sync_guide_question">Sincronizzare ora la guida ai programmi?</string>
-    <string name="settings_sync_guide_description">Scarica la guida ai programmi (EPG) per “<xliff:g id="source">%1$s</xliff:g>”. Puoi farlo anche in seguito da Impostazioni → EPG.</string>
+    <string name="settings_sync_guide_description">Scarica la guida ai programmi (EPG) per “<xliff:g id="source">%1$s</xliff:g>”. Puoi farlo anche in seguito da Impostazioni → Sorgenti e guida → Fonti EPG.</string>
     <string name="settings_not_now">Non ora</string>
     <string name="settings_sync_now">Sincronizza ora</string>
     <string name="settings_syncing_guide">Sincronizzazione della guida ai programmi…</string>
@@ -632,20 +603,13 @@
     <string name="settings_download_remote_title">Scarica su un altro dispositivo</string>
     <string name="settings_download_remote_description">Su qualsiasi dispositivo con browser sulla stessa Wi-Fi — telefono, computer o un’altra TV — scansiona il QR (o apri l’URL), inserisci questo PIN e scarica il file di backup per conservarlo al sicuro.</string>
     <string name="settings_preparing_backup">Preparazione del backup…</string>
-    <string name="settings_background_on">Immagine di sfondo: attiva</string>
-    <string name="settings_background_off">Immagine di sfondo: disattivata</string>
     <string name="settings_ui_zoom_range">Ridimensiona l\'intera interfaccia (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Avviso per zoom ridotto</string>
     <string name="settings_low_zoom_warning">Con uno zoom al <xliff:g id="zoom">%1$d</xliff:g>%% vengono mostrati molti più elementi contemporaneamente sullo schermo. Sui dispositivi con memoria limitata, ad esempio le chiavette TV con 2 GB, ciò può rendere instabile l\'app o causarne l\'arresto anomalo, soprattutto con playlist di grandi dimensioni e molti dati EPG.\n\nPremi OK per continuare oppure Indietro per mantenere lo zoom al <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_warning_mobile">Con uno zoom al <xliff:g id="zoom">%1$d</xliff:g>%% vengono mostrati molti più elementi contemporaneamente sullo schermo. Sui dispositivi con memoria limitata ciò può rendere instabile l\'app o causarne l\'arresto anomalo, soprattutto con playlist di grandi dimensioni e molti dati EPG.\n\nScegli Annulla per mantenere lo zoom al <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">Ho capito e accetto il rischio</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">Superfici: tutte</string>
-    <plurals name="settings_surface_count">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> di <xliff:g id="total">%2$d</xliff:g> superficie</item>
-        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> di <xliff:g id="total">%2$d</xliff:g> superfici</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> di <xliff:g id="total">%2$d</xliff:g> superfici</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">Automatico</string>
     <string name="settings_catchup_timezone_device">Dispositivo</string>
     <string name="settings_catchup_player_ask">Chiedi sempre</string>
     <string name="settings_catchup_player_internal">Player di OwnTV</string>
@@ -663,35 +627,35 @@
     <string name="settings_history_movies">Film</string>
     <string name="settings_history_series">Serie</string>
     <string name="settings_history_all">tutto</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">Effetto vetro</string>
-    <string name="settings_glass_effect_description">Pannelli traslucidi satinati sopra una foto di sfondo o sopra lo sfondo dell\'app.</string>
-    <string name="settings_transparency_title">Trasparenza</string>
-    <string name="settings_blur_title">Sfocatura / Satinatura</string>
-    <string name="settings_blur_description_enabled">Quanto rendere satinato lo sfondo (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Si applica solo sopra un\'immagine di sfondo.</string>
-    <string name="settings_blur_description_disabled">Quanto rendere satinato lo sfondo (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Si applica solo sopra un\'immagine di sfondo. Imposta un\'immagine di sfondo per abilitare l\'opzione.</string>
-    <string name="settings_glass_surface_panels">Pannelli dei contenuti</string>
-    <string name="settings_glass_surface_sidebar">Barra laterale</string>
-    <string name="settings_glass_surface_preview">Riquadri di anteprima</string>
-    <string name="settings_glass_surface_dialogs">Finestre di dialogo e messaggi popup</string>
-    <string name="settings_glass_surface_topbar">Barra superiore</string>
-    <string name="settings_glass_surface_cards">Schede</string>
-    <string name="settings_glass_surface_miniplayer">Mini player</string>
-    <string name="settings_glass_surface_player_controls">Controlli del lettore</string>
-    <string name="settings_glass_surface_toasts">Messaggi a schermo</string>
     <string name="settings_browsing_last_category">Ricorda l\'ultima categoria</string>
     <string name="settings_browsing_last_category_description">Riapri la sezione sulla categoria dalla quale sei uscito, anziché su Tutto.</string>
+    <string name="settings_guide_follows_live">La Guida TV segue la TV in diretta</string>
+    <string name="settings_guide_follows_live_description">Apri la Guida TV sulla categoria della TV in diretta.</string>
+    <string name="settings_help_guide_follows_live">Attivo: la Guida TV si apre sulla categoria ricordata dalla TV in diretta, e una categoria scelta nella Guida TV diventa anche quella della TV in diretta. Disattivo: la Guida TV mantiene una sua categoria.</string>
     <string name="settings_browsing_last_item">Ricorda l\'ultimo elemento</string>
     <string name="settings_browsing_last_item_description">Ogni categoria conserva la propria posizione di scorrimento anziché ripartire dall\'inizio. La TV in diretta ripristina anche l\'ultimo canale evidenziato.</string>
+    <string name="settings_browsing_live_categories">Categorie della TV in diretta</string>
+    <string name="settings_browsing_live_categories_description">Mostrate nella TV in diretta, nella guida TV, nel lettore e in Multivista. Con Tutti i canali disattivato, la TV in diretta si apre sulla tua prima categoria, o su Preferiti se non ne hai.</string>
     <string name="settings_catchup_player">Riproduci la visione in differita con</string>
     <string name="settings_customize_title">Personalizza categorie ed elementi</string>
     <string name="settings_customize_pin_locked">Questa schermata è bloccata con PIN.</string>
     <string name="settings_customize_wrong_pin">PIN errato — riprova</string>
     <string name="settings_customize_enter_pin">Inserisci il PIN</string>
-    <string name="settings_customize_set_pin">🔒 Imposta PIN</string>
-    <string name="settings_customize_change_pin">🔒 Cambia PIN</string>
+    <string name="settings_customize_set_pin">🔒 Imposta PIN di blocco categorie</string>
+    <string name="settings_customize_change_pin">🔒 Cambia PIN di blocco categorie</string>
+    <string name="settings_customize_remove_pin">Rimuovi PIN di blocco categorie</string>
     <string name="settings_customize_remove_lock">Rimuovi blocco</string>
+    <string name="settings_lock">Blocco impostazioni</string>
+    <string name="settings_lock_description">Impostazioni, Backup e ripristino e Sincronizzazione locale chiedono un PIN tutto loro. Ogni profilo imposta il proprio.</string>
+    <string name="settings_line_settings_lock">Un PIN tutto suo per le Impostazioni</string>
+    <string name="settings_help_settings_lock">Un PIN per questo profilo che Impostazioni, Backup e ripristino e Sincronizzazione locale chiedono prima di aprirsi. Non è né il PIN del profilo né il PIN di blocco categorie: ogni blocco ha il suo PIN e nessuno ne apre un altro. Cambia PIN e Disattiva chiedono il PIN attuale delle impostazioni.</string>
+    <string name="settings_lock_menus">Blocca anche le modifiche dal menu a pressione lunga</string>
+    <string name="settings_lock_menus_description">Nascondi, Sposta, Rinomina, il blocco di una categoria e Rimuovi dalla cronologia chiedono anche il PIN delle impostazioni. Preferiti e Riproduci mai.</string>
+    <string name="settings_line_settings_lock_menus">Le modifiche a pressione lunga chiedono il PIN delle impostazioni</string>
+    <string name="settings_help_settings_lock_menus">Con questa opzione attiva, le modifiche a pressione lunga (Nascondi, Sposta, Rinomina, Blocca categoria e Rimuovi dalla cronologia) chiedono prima il PIN delle impostazioni. Un PIN corretto le sblocca finché non esci dall’app o cambi profilo. L’aggiunta ai preferiti e la riproduzione non lo chiedono mai.</string>
+    <string name="settings_lock_change_pin">Cambia PIN</string>
+    <string name="settings_lock_turn_off">Disattiva</string>
+    <string name="settings_search_keywords_settings_lock">blocco pin password parentale impostazioni</string>
     <string name="settings_customize_description">Nascondi e mostra canali, film e serie e rinomina o riordina le categorie di questo profilo. Le modifiche vengono mantenute dopo le risincronizzazioni.</string>
     <string name="settings_customize_new_category_behavior">Comportamento delle nuove categorie</string>
     <string name="settings_customize_hide">Nascondi</string>
@@ -732,9 +696,12 @@
     <string name="settings_customize_filter_visible">Visibili</string>
     <string name="settings_customize_filter_hidden">Nascosti</string>
     <string name="settings_customize_new_categories_button">Nuove categorie: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">Ripristina predefiniti delle playlist</string>
+    <string name="settings_customize_restore_defaults_title">Ripristinare <xliff:g id="section">%1$s</xliff:g> in <xliff:g id="playlist">%2$s</xliff:g>\?</string>
+    <string name="settings_customize_restore_defaults_description">Le categorie e gli elementi nascosti vengono mostrati di nuovo, le rinominazioni e l’ordine personalizzato vengono cancellati e gli elementi spostati tornano al loro posto. Categorie combinate, preferiti e abbinamenti della guida restano invariati.</string>
     <string name="settings_customize_rename_hint">Solo per questo profilo. Lascia vuoto per ripristinare “<xliff:g id="name">%1$s</xliff:g>”.</string>
-    <string name="settings_customize_remove_pin_title">Rimuovere il blocco con PIN?</string>
-    <string name="settings_customize_remove_pin_message">La schermata Personalizza si aprirà senza chiedere nuovamente un PIN.</string>
+    <string name="settings_customize_remove_pin_title">Rimuovere il PIN di blocco categorie?</string>
+    <string name="settings_customize_remove_pin_locks">Anche tutte le categorie bloccate con questo PIN vengono sbloccate.</string>
     <string name="settings_customize_remove">Rimuovi</string>
     <string name="settings_customize_confirm_pin">Conferma il nuovo PIN</string>
     <string name="settings_customize_pin_mismatch">I PIN non corrispondono — inseriscili di nuovo</string>
@@ -754,7 +721,6 @@
     <string name="settings_span_ch_help">CH+ / CH− saltano una pagina. Tieni premuto CH+ / CH− per andare all’ultimo o al primo elemento.</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">Fonti</string>
-    <string name="settings_sources_description">Le fonti sono condivise tra tutti i profili.</string>
     <string name="settings_sources_empty">Non ci sono ancora fonti. Aggiungi una fonte M3U o Xtream.</string>
     <string name="settings_sources_add">Aggiungi fonte</string>
     <string name="settings_sources_import_failed">Importazione non riuscita</string>
@@ -779,7 +745,16 @@
     <string name="settings_sources_test_trial">Account di prova</string>
     <string name="settings_sources_test_expiry_none">Nessuna data di scadenza indicata</string>
     <string name="settings_sources_info">Informazioni</string>
+    <string name="settings_sources_clean_names">Nomi</string>
+    <string name="settings_sources_clean_names_title">Nomi dei canali in «<xliff:g id="name">%1$s</xliff:g>»</string>
+    <string name="settings_sources_clean_names_description">Nomi dei canali più brevi in tutte le schermate. La guida continua ad abbinare i nomi inviati dal tuo provider e i canali rinominati in Personalizza mantengono il tuo nome. Il salvataggio aggiorna la playlist.</string>
+    <string name="settings_sources_clean_names_toggle">Pulisci i nomi dei canali</string>
+    <string name="settings_sources_clean_names_example">Rimuove un prefisso di paese e un’indicazione di qualità alla fine: «UK| News One HD» diventa «News One»</string>
+    <string name="settings_sources_clean_names_custom">Rimuovi anche</string>
+    <string name="settings_sources_clean_names_custom_hint">Parole separate da ; es. VIP; Backup</string>
     <string name="settings_sources_retest">Riprova test</string>
+    <string name="settings_sources_ignore_limit">Ignora il limite di connessioni</string>
+    <string name="settings_sources_ignore_limit_on">Limite di connessioni ignorato: Multivista e le registrazioni possono aprire più stream di quanti ne indichi questa playlist. Uno stream rifiutato dal provider lo segnala comunque.</string>
     <string name="settings_sources_probe_title">Testare questa playlist?</string>
     <string name="settings_sources_probe_warning">Molti provider non dicono mai quanti canali puoi guardare contemporaneamente, così OwnTV lo scopre aprendone alcuni e vedendo quali resistono. Tutto ciò che è in riproduzione si fermerà e l’operazione può richiedere fino a due minuti.</string>
     <string name="settings_sources_probe_running">Verifica di quanti canali consente questo provider… (<xliff:g id="current">%1$d</xliff:g> di <xliff:g id="total">%2$d</xliff:g>)</string>
@@ -836,7 +811,6 @@
     <string name="settings_epg_sources_name_hint">es. Guida Regno Unito</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">Lascia vuoto per usare il valore predefinito</string>
-    <string name="settings_epg_sources_description">Feed di guida XMLTV che alimentano la guida ai programmi. Vengono sincronizzati automaticamente quando sono aggiunti e si uniscono ai canali delle tue playlist.</string>
     <string name="settings_epg_sources_delete_title">Eliminare “<xliff:g id="name">%1$s</xliff:g>”?</string>
     <string name="settings_epg_sources_delete_message">Rimuove questa fonte EPG e i relativi dati della guida. I tuoi canali rimangono disponibili.</string>
     <string name="settings_epg_sources_syncing_percent">Sincronizzazione: <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -849,6 +823,7 @@
     <string name="settings_epg_sources_auto_refresh_title">Aggiornamento automatico</string>
     <string name="settings_epg_sources_auto_refresh_description">Disattivato, all\'avvio o quando i dati non sono aggiornati</string>
     <string name="settings_epg_sources_not_synced">Non ancora sincronizzata</string>
+    <string name="settings_epg_sources_priority">Priorità guida <xliff:g id="position">%1$d</xliff:g> di <xliff:g id="total">%2$d</xliff:g>. Quando due fonti elencano lo stesso canale, viene usata quella più in alto in questo elenco.</string>
     <string name="settings_epg_refresh_1h">1 ora</string>
     <string name="settings_epg_refresh_3h">3 ore</string>
     <string name="settings_epg_refresh_6h">6 ore</string>
@@ -895,12 +870,9 @@
     <string name="settings_backup_kids_profile">Profilo per bambini</string>
     <string name="settings_backup_profile_current">“<xliff:g id="name">%1$s</xliff:g>” (attuale)</string>
     <string name="settings_backup_profile_locked">“<xliff:g id="name">%1$s</xliff:g>” è bloccato</string>
-    <string name="settings_backup_profile_pin">PIN del profilo</string>
     <string name="settings_backup_pin_incorrect">PIN errato.</string>
     <string name="settings_backup_pin_locked">Bloccato con PIN</string>
     <string name="settings_backup_unlock">Sblocca</string>
-    <string name="settings_backup_export_button">Esporta backup</string>
-    <string name="settings_backup_restore_button">Ripristina backup</string>
     <string name="settings_backup_continue">Continua</string>
     <string name="settings_backup_encrypt_export">Crittografa ed esporta</string>
     <string name="settings_backup_export_unencrypted">Esporta senza crittografia</string>
@@ -910,6 +882,7 @@
     <string name="settings_backup_skip_passwords">Salta (senza password)</string>
     <string name="settings_backup_section_sources">Fonti</string>
     <string name="settings_backup_section_sources_desc">Playlist, feed EPG e credenziali</string>
+    <string name="settings_backup_no_sources_warning">Senza Fonti, questo dispositivo non riceve playlist e non avrà nulla da guardare.</string>
     <string name="settings_backup_section_customize">Personalizzazioni</string>
     <string name="settings_backup_section_customize_desc">Categorie nascoste/rinominate/riordinate, canali, corrispondenze EPG e nomi TMDB personalizzati</string>
     <string name="settings_backup_section_favorites">Preferiti</string>
@@ -939,12 +912,22 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> fonti sono state ignorate perché i relativi tipi di playlist non sono supportati.</item>
     </plurals>
     <string name="settings_backup_export_error">Esportazione non riuscita.</string>
+    <string name="settings_backup_no_file_app">Nessuna app su questo telefono può salvare il file. Usa Condividi.</string>
     <string name="settings_backup_read_error">Impossibile leggere il file di backup.</string>
     <string name="settings_backup_import_error">Importazione non riuscita.</string>
     <string name="settings_backup_invalid_locale">Questo backup conteneva una lingua dell\'app non supportata. Il ripristino è riuscito, ma è stata mantenuta la lingua attuale.</string>
     <string name="settings_backup_which_profiles">Profili da includere nel backup</string>
     <string name="settings_backup_selected_profiles">Il backup conterrà solo i profili selezionati e i relativi dati. Per i profili bloccati è necessario il rispettivo PIN.</string>
     <string name="settings_backup_profile_pin_description">Questo non è il tuo profilo attuale. Inserisci il relativo PIN per includerlo nel backup; senza il PIN, i suoi dati non verranno salvati nel backup.</string>
+    <string name="settings_backup_profile_clash_title">«<xliff:g id="name">%1$s</xliff:g>» esiste già su questo dispositivo</string>
+    <string name="settings_backup_profile_clash_body">Il backup contiene un profilo con lo stesso nome. Cosa vuoi farne?</string>
+    <string name="settings_backup_profile_merge">Uniscilo</string>
+    <string name="settings_backup_profile_merge_description">Mantiene ciò che ha qui e aggiunge ciò che porta il backup.</string>
+    <string name="settings_backup_profile_replace">Sostituiscilo</string>
+    <string name="settings_backup_profile_replace_description">Preferiti, cronologia, punti di ripresa, personalizzazioni e ordine manuale qui vengono prima cancellati, per le parti ripristinate.</string>
+    <string name="settings_backup_profile_keep_both">Mantieni entrambi</string>
+    <string name="settings_backup_profile_keep_both_description">Il profilo del backup arriva come nuovo profilo: «<xliff:g id="name">%1$s</xliff:g>».</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (ripristinato)</string>
     <string name="settings_metadata_optional">facoltativo</string>
     <string name="settings_metadata_test_title">Oppenheimer</string>
     <string name="settings_bulk_rename_title">Rinomina in blocco</string>
@@ -1037,7 +1020,6 @@
     <string name="settings_move_category_keep">Mantieni anche in “<xliff:g id="name">%1$s</xliff:g>”</string>
     <string name="settings_move_category_action">Sposta</string>
     <string name="settings_dns_description">Usa un server DNS personalizzato per le ricerche dei domini</string>
-    <string name="settings_dns_custom">DNS personalizzato</string>
     <string name="settings_dns_toggle_description">Risolvi tutte le ricerche dei domini di OwnTV tramite un server DNS personalizzato.</string>
     <string name="settings_dns_use_custom">Usa DNS personalizzato</string>
     <string name="settings_dns_server_missing">Il DNS personalizzato è attivo, ma non è configurato alcun server. Inserisci l\'indirizzo di un server e seleziona Salva oppure disattiva questa opzione.</string>
@@ -1087,13 +1069,9 @@
     <string name="settings_live_tune_timeout_description">Se entro questo tempo un canale in diretta non ha mostrato immagini, OwnTV smette di provare e te lo dice, invece di lasciare uno schermo nero mentre passa in rassegna tutti i suoi lettori. «Mai» continua a provare, cosa che su un canale rimosso dal tuo provider può richiedere ben oltre un minuto. Le attese richieste dal provider non vengono conteggiate.</string>
     <string name="settings_live_preroll_per_playlist">Pre-buffer per playlist</string>
     <string name="settings_live_preroll_per_playlist_description">Sostituisce l\'impostazione qui sopra per una playlist, mantenendo rapide le altre playlist.</string>
-    <!-- Translators: Title of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist">Player per la TV in diretta per playlist</string>
-    <!-- Translators: Description of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist_description">Sostituisce l\'impostazione qui sopra per una playlist, per un provider i cui canali funzionano bene solo con uno dei due player.</string>
-    <!-- Translators: Title of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist">Latenza della diretta per playlist</string>
-    <!-- Translators: Description of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist_description">Sostituisce l\'impostazione qui sopra per una playlist, per un provider che richiede un buffer più profondo o più ridotto degli altri.</string>
     <string name="settings_catchup_timezone_per_playlist">Fuso orario catch-up per playlist</string>
     <string name="settings_catchup_timezone_per_playlist_description">Sostituisce il fuso orario sopra per una playlist, per un provider il cui archivio segue un altro orologio.</string>
@@ -1133,7 +1111,6 @@
     <string name="settings_playback_kind_error">Errore</string>
     <string name="settings_playback_kind_event">Evento</string>
     <string name="settings_playback_kind_report">Report</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">Esporta</string>
     <string name="settings_detailed_playback_logging_description">Mantiene una traccia completa di ciò che fa il motore live — ogni sintonizzazione, fallback e riconnessione — in Logcat e nel report esportato. Lascia l\'opzione disattivata a meno che tu non stia cercando la causa di un problema: non modifica mai la riproduzione, solo quanto viene registrato.</string>
     <string name="settings_live_preroll_playlist_picker">Quale playlist?</string>
@@ -1190,52 +1167,12 @@
     <string name="settings_font_system_sans">Sans di sistema</string>
     <string name="settings_font_monospace">Monospaziato</string>
     <string name="settings_subtitle_font">Carattere dei sottotitoli</string>
-    <string name="settings_glass_preset_title">Preimpostazione aspetto</string>
-    <string name="settings_glass_preset_clear">Nitido</string>
-    <string name="settings_glass_preset_balanced">Bilanciato</string>
-    <string name="settings_glass_preset_tinted">Colorato</string>
-    <string name="settings_glass_preset_custom">Personalizzato</string>
-    <string name="settings_glass_preset_clear_description">Più colore dello sfondo con sfocatura moderata.</string>
-    <string name="settings_glass_preset_balanced_description">Chiarezza, profondità e leggibilità consigliate.</string>
-    <string name="settings_glass_preset_tinted_description">Colore della superficie più intenso per sfondi vivaci o luminosi.</string>
-    <string name="settings_glass_preset_custom_description">Usa i valori salvati di trasparenza e sfocatura.</string>
     <string name="settings_ambient_glow">Bagliore ambientale</string>
     <string name="settings_ambient_glow_description">Aggiunge all’interfaccia solida il bagliore della configurazione</string>
     <string name="settings_ambient_glow_dialog_description">Aggiunge un tenue alone del colore principale all’interfaccia senza vetro. La pulsazione lenta respira delicatamente quando le animazioni sono attive.</string>
     <string name="settings_ambient_glow_effect">Bagliore</string>
     <string name="settings_ambient_glow_pulse">Pulsazione lenta</string>
-    <string name="settings_glass_preset_ultra_clear">Ultranitido</string>
-    <string name="settings_glass_preset_opaque">Opaco</string>
-    <string name="settings_glass_preset_ultra_clear_description">Massimo dettaglio dello sfondo con sfocatura leggera.</string>
-    <string name="settings_glass_preset_opaque_description">Massima densità del pannello con la sfocatura più intensa.</string>
-    <string name="settings_glass_preset_aurora">Aurora</string>
-    <string name="settings_glass_preset_aurora_description">Vetro sottile con la brina più intensa: pensato per il telefono.</string>
-    <string name="settings_glass_highlight_title">Intensità del riflesso</string>
-    <string name="settings_glass_highlight_description">Regola la luce e il bordo del vetro selezionato.</string>
     <string name="settings_glass_live_preview">Anteprima dal vivo</string>
-    <string name="settings_glass_screen_description">Pannelli traslucidi satinati, immagine di sfondo e trasparenza</string>
-    <string name="settings_glass_master_description">Pannelli traslucidi satinati sopra una foto di sfondo o sopra lo sfondo dell\'app.</string>
-    <string name="settings_glass_background_image">Scegli un\'immagine di sfondo</string>
-    <string name="settings_glass_background_blur_title">Sfocatura / Satinatura</string>
-    <string name="settings_glass_section_appearance">Aspetto</string>
-    <string name="settings_glass_section_fine_tuning">Opzioni avanzate</string>
-    <string name="settings_glass_section_behavior">Comportamento</string>
-    <string name="settings_glass_surface_all">Tutti</string>
-    <string name="settings_glass_background_action_description">Scegli un\'immagine di sfondo</string>
-    <string name="settings_glass_transparency_short_description">20–100 · 5</string>
-    <string name="settings_glass_blur_short_description">0–100 · 10</string>
-    <string name="settings_glass_highlight_short_description">Regola la luce e il bordo del vetro selezionato.</string>
-    <string name="settings_glass_full_transparency_short">Consenti trasparenza completa</string>
-    <string name="settings_glass_full_transparency_short_description">Disattiva il limite automatico di leggibilità per un vetro più trasparente possibile.</string>
-    <string name="settings_glass_depth_effects_short">Profondità e ombre</string>
-    <string name="settings_glass_depth_effects_short_description">Attiva la luce che segue il focus, la parallasse delicata e il movimento di profondità.</string>
-    <string name="settings_glass_shine_short">Riflesso scorrevole</string>
-    <string name="settings_glass_shine_short_description">Una banda di luce attraversa il pannello quando compare.</string>
-    <string name="settings_glass_reset_balanced">Reimposta: Bilanciato</string>
-    <string name="settings_glass_full_transparency_title">Consenti trasparenza completa</string>
-    <string name="settings_glass_full_transparency_description">Disattiva il limite automatico di leggibilità per un vetro più trasparente possibile.</string>
-    <string name="settings_glass_depth_title">Profondità e ombre</string>
-    <string name="settings_glass_depth_description">Attiva la luce che segue il focus, la parallasse delicata e il movimento di profondità.</string>
     <string name="settings_row_menu_pin">Aggiungi a Rapide</string>
     <string name="settings_row_menu_unpin">Rimuovi da Rapide</string>
     <string name="settings_row_menu_move_up">Sposta su</string>
@@ -1243,8 +1180,6 @@
     <string name="settings_quick_empty_title">Non hai ancora aggiunto nulla</string>
     <string name="settings_quick_empty_hint">Tieni premuto OK su un’impostazione e scegli “Aggiungi a Rapide”.</string>
     <string name="settings_quick_empty_hint_touch">Tieni premuta un’impostazione e scegli “Aggiungi a Rapide”.</string>
-    <string name="settings_results_title">Risultati</string>
-    <string name="settings_results_summary">Ogni corrispondenza, ovunque si trovi — con il suo percorso</string>
     <plurals name="settings_setting_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> impostazione</item>
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> di impostazioni</item>
@@ -1261,45 +1196,29 @@
     <string name="settings_guide_width_summary">Elenco canali %1$d%% · Sequenza temporale EPG %2$d%%</string>
     <string name="settings_guide_width_help">• L’elenco canali e la sequenza temporale EPG condividono una riga, quindi il totale deve essere 100%%.\n• Allargando l’elenco canali si vede meno della sequenza temporale; durata dei programmi e scala temporale non cambiano.\n• Entrambe le colonne restano almeno al 10%%.\n• Ripristina imposta l’elenco canali al 10%% e la sequenza temporale EPG al 90%%.\n• Disattivando la personalizzazione viene ripristinato il layout standard senza perdere i valori.</string>
     <string name="settings_guide_width_channels">Elenco canali</string>
-    <string name="settings_guide_width_epg">Sequenza temporale EPG</string>
     <string name="settings_selection_highlight">Evidenziazione della selezione</string>
     <string name="settings_selection_highlight_description">Colore e spessore del bordo attorno all’elemento selezionato</string>
-    <string name="settings_nav_bar_customization">Personalizzazione della barra di navigazione</string>
-    <string name="settings_playback_mobile">Mobile</string>
-    <string name="settings_playback_tv_only_note">L’anteprima live e le scorciatoie del telecomando sono funzioni della televisione: non sono disponibili su un telefono.</string>
     <string name="settings_background_playback">Riproduzione in background</string>
     <string name="settings_background_playback_description">Continua l’audio quando esci dall’app</string>
     <string name="settings_pip">Picture-in-picture</string>
-    <string name="settings_pip_description">Riduci il video in una finestra mobile quando esci dall’app</string>
     <string name="settings_data_saver">Risparmio dati</string>
     <string name="settings_data_saver_description">Non riprodurre in streaming con la rete mobile</string>
     <string name="settings_gesture_sensitivity">Sensibilità dei gesti</string>
-    <string name="settings_gesture_sensitivity_description">Quanto devi scorrere per cambiare volume, luminosità o posizione</string>
     <string name="settings_downloads_wifi_only">Scarica solo con Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Attendi il Wi-Fi invece di usare la rete mobile</string>
-    <string name="settings_search_keywords_background_playback">background audio suono esci app continua servizio</string>
-    <string name="settings_search_keywords_pip">picture in picture finestra mobile sovrapposta piccola</string>
-    <string name="settings_search_keywords_data_saver">risparmio dati rete mobile cellulare consumo roaming</string>
-    <string name="settings_search_keywords_gestures">gesto scorrere sensibilita tocco trascina</string>
-    <string name="settings_mini_player_style">Stile del mini-player</string>
     <string name="settings_mini_player_style_description">Come la riproduzione ti segue mentre esplori</string>
     <string name="settings_mini_player_style_floating">Finestra mobile</string>
     <string name="settings_mini_player_style_docked">Barra fissa</string>
     <string name="settings_pip_size">Dimensione della finestra</string>
-    <string name="settings_pip_size_description">Con quale dimensione si apre la finestra mobile. Pizzica per cambiarla.</string>
     <string name="settings_pip_size_small">Piccola</string>
     <string name="settings_pip_size_medium">Media</string>
     <string name="settings_pip_size_large">Grande</string>
     <string name="settings_pip_snap">Aggancia ai bordi</string>
-    <string name="settings_pip_snap_description">Lascia la finestra e si sistema contro il bordo più vicino</string>
     <string name="settings_audio_on_screen_off">Solo audio quando lo schermo si spegne</string>
-    <string name="settings_audio_on_screen_off_description">Smetti di decodificare un video che nessuno vede e risparmia batteria</string>
     <string name="settings_audio_on_mobile_data">Solo audio con dati mobili</string>
     <string name="settings_audio_on_mobile_data_description">Avvia senza immagine quando non c’è il Wi-Fi</string>
     <string name="settings_audio_per_channel">Ricorda solo audio per canale</string>
-    <string name="settings_audio_per_channel_description">Un canale guardato senza immagine si aprirà così la prossima volta</string>
     <string name="local_sync_title">Sincronizzazione locale</string>
-    <string name="local_sync_description">Condividi i tuoi dati con l\'altro dispositivo tramite Wi-Fi</string>
     <string name="local_sync_host_hint">Sull\'altro dispositivo attiva anche la Modalità sincronizzazione, tocca Connetti e scegli questo.</string>
     <string name="local_sync_qr_description">Codice QR con l\'indirizzo di questo dispositivo</string>
     <string name="local_sync_pin_is">PIN: <xliff:g id="pin">%1$s</xliff:g></string>
@@ -1349,18 +1268,42 @@
     <string name="local_sync_received_items">Elementi ricevuti: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">I tuoi dati sono stati inviati</string>
     <string name="local_sync_failed">Sincronizzazione non riuscita</string>
-    <string name="local_sync_error_unreachable">Impossibile raggiungere questo dispositivo. Su di esso apri OwnTV → Impostazioni → Dati → Sincronizzazione locale e attiva la Modalità sincronizzazione. Entrambi devono essere sulla stessa rete Wi-Fi.</string>
+    <string name="local_sync_error_unreachable">Impossibile raggiungere questo dispositivo. Su di esso apri OwnTV → Altro → Sincronizzazione locale e attiva la Modalità sincronizzazione. Entrambi devono essere sulla stessa rete Wi-Fi.</string>
     <string name="local_sync_error_unauthorized">L\'altro dispositivo ha rifiutato. Il PIN potrebbe essere errato, oppure ha dimenticato questo dispositivo.</string>
     <string name="local_sync_error_bad_payload">Non è stato possibile leggere ciò che è arrivato. Se hai usato una password, verifica che sia la stessa su entrambi i dispositivi.</string>
     <string name="local_sync_error_unknown">Qualcosa è andato storto. Riprova.</string>
     <string name="local_sync_mode">Modalità sincronizzazione</string>
-    <string name="local_sync_mode_description">Consente agli altri dispositivi di trovare questo. Resta attivo finché questa schermata è aperta.</string>
-    <string name="local_sync_mode_pill">Modalità sincronizzazione attiva</string>
     <string name="local_sync_connect">Connetti</string>
     <string name="local_sync_connect_description">Trova un altro dispositivo con la Modalità sincronizzazione attiva</string>
     <string name="local_sync_last_synced">Ultima sincronizzazione: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">Già associato</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">Si sincronizza solo il profilo in uso: <xliff:g id="profile">%1$s</xliff:g> qui, con il profilo in uso sull’altro dispositivo.</string>
+    <string name="local_auto_sync_title">Sincronizzazione automatica</string>
+    <string name="local_auto_sync_for_device">Cosa sincronizza da solo questo dispositivo con <xliff:g id="device">%1$s</xliff:g>, e ogni quanto.</string>
+    <string name="local_auto_sync_enable">Sincronizzazione automatica con questo dispositivo</string>
+    <string name="local_auto_sync_enable_hint">Apri Sincronizzazione locale anche sull’altro dispositivo: gli verrà chiesto di consentirla.</string>
+    <string name="local_auto_sync_waiting">In attesa che <xliff:g id="device">%1$s</xliff:g> la consenta…</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> non ha consentito la sincronizzazione automatica.</string>
+    <string name="local_auto_sync_accept_title">Consentire la sincronizzazione automatica?</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g> vuole sincronizzarsi da solo con questo dispositivo ogni volta che OwnTV è aperto su entrambi. Entra solo ciò che consenti su questo dispositivo, e ciascuno dei due può disattivarla.</string>
+    <string name="local_auto_sync_accept">Consenti</string>
+    <string name="local_auto_sync_decline">Non consentire</string>
+    <string name="local_auto_sync_what_to_sync">Cosa sincronizza questo dispositivo</string>
+    <string name="local_auto_sync_when">Ogni quanto</string>
+    <string name="local_auto_sync_timing_immediately">A ogni apertura o chiusura di una delle app</string>
+    <string name="local_auto_sync_timing_daily">Ogni giorno</string>
+    <string name="local_auto_sync_timing_weekly">Ogni settimana</string>
+    <string name="local_auto_sync_note">La sincronizzazione automatica unisce nei due sensi, e ciò che è stato eliminato resta eliminato. Ogni dispositivo decide cosa far passare: le playlist con i loro accessi e le Impostazioni viaggiano solo dove sono selezionate.</string>
+    <string name="local_auto_sync_last_run">Ultima sincronizzazione automatica: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> sincronizza: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">Profili: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">Abbina questo profilo, <xliff:g id="profile">%1$s</xliff:g>, al profilo in uso su <xliff:g id="device">%2$s</xliff:g>.</string>
+    <string name="local_auto_sync_turned_off">Sincronizzazione automatica disattivata su <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_auto_sync_unreachable">Impossibile raggiungere <xliff:g id="device">%1$s</xliff:g>, nuovo tentativo più tardi</string>
+    <string name="local_auto_sync_listen">Mantieni la sincronizzazione automatica in ascolto</string>
+    <string name="local_auto_sync_listen_description">Attivo: i dispositivi abbinati possono sincronizzarsi con questo ogni volta che OwnTV è aperto qui. Disattivo: solo mentre la modalità sincronizzazione è attiva.</string>
+    <string name="local_auto_sync_listening">In ascolto</string>
     <string name="more_pane_last_backup">Ultimo backup</string>
     <string name="more_pane_encrypted">Crittografato</string>
     <string name="more_group_your_things">Le tue cose</string>
@@ -1369,13 +1312,18 @@
     <string name="more_fav_movies_series">Film e serie</string>
     <string name="more_fav_empty_title">Ancora nessun preferito</string>
     <string name="more_fav_empty_body">Tieni premuto OK su un canale, un film o una serie e scegli “Aggiungi ai preferiti”.</string>
+    <string name="more_fav_empty_body_mobile">Tieni premuto su un canale, un film o una serie e scegli “Aggiungi ai preferiti”.</string>
     <string name="more_history_empty">Ancora niente di visto</string>
     <string name="more_backup_never_title">Mai eseguito un backup</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> e ogni personalizzazione si trovano solo su questa TV.</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> e ogni personalizzazione si trovano solo su questo telefono.</string>
     <string name="more_backup_now">Esegui backup ora</string>
     <string name="more_backup_now_body">Salva un file su questa TV, o invialo da remoto a un altro dispositivo</string>
+    <string name="more_backup_now_body_mobile">Salva un file su questo telefono, o invialo a un altro dispositivo</string>
     <string name="more_backup_file_tv">File su questa TV</string>
+    <string name="more_backup_file_tv_mobile">File su questo telefono</string>
     <string name="more_restore_body">Da un file su questa TV o da remoto da un altro dispositivo</string>
+    <string name="more_restore_body_mobile">Da un file su questo telefono o da remoto da un altro dispositivo</string>
     <string name="more_backup_included">Cosa include</string>
     <string name="more_about_up_to_date">Aggiornato</string>
     <string name="more_about_checked">Controllato <xliff:g id="value">%1$s</xliff:g></string>
@@ -1397,7 +1345,9 @@
     <string name="more_sync_unpair">Dissocia</string>
     <string name="more_about_license">GPLv3 · gratuito e open source</string>
     <string name="more_about_description">Il tuo lettore IPTV per Android TV. Non fornisce canali né contenuti; aggiungi le tue fonti legalmente accessibili.</string>
+    <string name="more_about_description_mobile">Il tuo lettore IPTV per Android. Non fornisce canali né contenuti; aggiungi le tue fonti legalmente accessibili.</string>
     <string name="more_about_scan">Inquadra con il telefono.</string>
+    <string name="more_about_scan_mobile">Inquadra o tocca per aprire</string>
     <plurals name="more_playlist_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> playlist</item>
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> playlist</item>
@@ -1418,6 +1368,16 @@
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> lingue</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> lingue</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> fissato</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> fissati</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> fissati</item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> in corso</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> in corso</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> in corso</item>
+    </plurals>
     <string name="settings_backup_location">Posizione</string>
     <string name="settings_multiview">Multivista</string>
     <string name="settings_multiview_description">Guarda più canali in diretta contemporaneamente. Ogni volta decidi tu quanti, fino a questo limite: ogni riquadro usa una delle connessioni del tuo provider.</string>
@@ -1429,6 +1389,7 @@
     <string name="settings_multiview_use_anyway">Usa comunque</string>
     <string name="settings_app_icon">Icona dell\'app</string>
     <string name="settings_app_icon_summary">Colore dell\'icona e del logo di OwnTV</string>
+    <string name="settings_app_icon_sheet_mobile">Come appare OwnTV nella tua schermata Home. L’app si riavvia una volta.</string>
     <string name="settings_brand_accent">Logo nel colore d’accento</string>
     <string name="app_icon_petrol">Petrolio</string>
     <string name="app_icon_sunflower">Girasole</string>
@@ -1452,8 +1413,21 @@
     <string name="settings_nav_hide_after_desc">Solo flottante: quanto aspetta la barra dopo che lo stato attivo la lascia</string>
     <string name="settings_nav_widen">Allarga al focus</string>
     <string name="settings_nav_widen_desc">Fissato e compatto: mostra i nomi sopra i contenuti mentre il menu ha il focus</string>
+    <string name="settings_nav_menu_labels">Etichette del menu</string>
+    <string name="settings_nav_menu_labels_desc">I nomi delle sezioni accanto alle icone: mai, mentre la barra ha il focus o sempre</string>
+    <string name="settings_nav_menu_labels_focused">Al focus</string>
+    <string name="settings_nav_menu_labels_always">Sempre</string>
+    <string name="settings_nav_menu_labels_summary">Etichette: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">etichette, nomi, testo, solo icone, barra, barra laterale, menu, allarga, larga</string>
     <string name="settings_nav_menu_items">Voci del menu</string>
     <string name="settings_nav_menu_items_desc">Dinamico: segue il contenuto della playlist · Statico: scegli tu</string>
+    <string name="settings_nav_bar">Barra</string>
+    <string name="settings_nav_labels">Etichette</string>
+    <string name="settings_nav_icons_only">Solo icone</string>
+    <string name="settings_nav_hide_scrolling">Nascondi durante lo scorrimento</string>
+    <string name="settings_nav_hide_scrolling_desc">La barra scompare scorrendo verso il basso e torna scorrendo verso l\'alto</string>
+    <string name="settings_sheet_counts">Mostra conteggi</string>
+    <string name="settings_sheet_counts_desc">Numero di canali e titoli nei pannelli</string>
     <string name="settings_search_keywords_navigation">barra, barra laterale, menu, navigazione, nascondi, flottante, ancorata, dimensione, compatta, larga, lunghezza, altezza piena</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">Compatta: icone · Normale: nomi · Larga: nomi e conteggi · Extra larga: con dettagli</string>
@@ -1503,7 +1477,6 @@
     <string name="settings_part_guide_catchup">Guida e catch-up</string>
     <string name="settings_vp_cat_controls_resume">Controlli e ripresa</string>
     <string name="settings_pinned_from">Fissato da <xliff:g id="group">%1$s</xliff:g></string>
-    <string name="settings_forget">Dimentica</string>
     <string name="settings_check_now">Controlla ora</string>
     <string name="settings_line_epg_offset">Sposta tutta la guida quando gli orari di una fonte sono sbagliati</string>
     <string name="settings_line_reminders">Cosa succede quando scatta un promemoria</string>
@@ -1523,7 +1496,7 @@
     <string name="settings_line_guide_width">Elenco canali e linea temporale</string>
     <string name="settings_line_browsing">Ricorda l’ultima categoria e l’ultimo elemento</string>
     <string name="settings_line_home">Scegli, riordina e filtra le righe</string>
-    <string name="settings_line_content_menus">Riordina le azioni di ogni menu</string>
+    <string name="settings_line_content_menus">Riordina o nascondi le azioni di ogni menu</string>
     <string name="settings_line_remote_shortcuts">Assegna i tasti liberi del telecomando</string>
     <string name="settings_line_customize">Nascondi e mostra, rinomina e riordina</string>
     <string name="settings_line_metadata">Locandine, trame, cast e valutazioni per film e serie</string>
@@ -1536,14 +1509,14 @@
     <string name="settings_line_dns">Un server DNS personalizzato</string>
     <string name="settings_line_quick_live_preview">Riproduci il canale selezionato in TV in diretta</string>
     <string name="settings_line_preview_sound">Audio nell’anteprima live</string>
+    <string name="settings_line_preview_on_ok">Prima l’anteprima, poi lo schermo intero</string>
     <string name="settings_line_quick_channel_numbers">Digita un numero sul telecomando per sintonizzare</string>
-    <string name="settings_line_hdr">Gamma dinamica estesa su mpv</string>
+    <string name="settings_line_prefer_sdr">SDR quando il flusso offre entrambi</string>
     <string name="settings_line_quick_autoplay">Avvia da solo l’episodio successivo</string>
     <string name="settings_line_live_engine">Quale motore apre i canali e quello di riserva</string>
     <string name="settings_line_saved_live_choices">Canali cambiati a mano</string>
     <string name="settings_line_vod_engine">Quale motore apre film ed episodi</string>
     <string name="settings_line_saved_choices">Film ed episodi cambiati a mano</string>
-    <string name="settings_line_learned_fixes">Ciò che il lettore ha imparato su ogni fornitore</string>
     <string name="settings_line_external">VLC, MX Player… per sezione</string>
     <string name="settings_line_vod_buffer">Quanto vengono caricati in anticipo i film</string>
     <string name="settings_line_vod_timeout">Attesa di un server che non risponde</string>
@@ -1561,6 +1534,7 @@
     <string name="settings_line_night_mode">Scene forti più basse, dialoghi più alti</string>
     <string name="settings_line_leveling">Ogni canale allo stesso volume</string>
     <string name="settings_line_audio_sync">Anticipa o ritarda l’audio</string>
+    <string name="settings_line_output_audio_delay">Ritardo extra per l’uscita attuale</string>
     <string name="settings_line_saved_audio_sync">Ritardi memorizzati nel lettore</string>
     <string name="settings_line_audio_lang">Riproduce questa traccia quando il flusso la contiene</string>
     <string name="settings_line_sub_lang">Attiva i sottotitoli in questa lingua</string>
@@ -1568,7 +1542,6 @@
     <string name="settings_title_fonts">Caratteri e dimensione del testo</string>
     <string name="settings_title_saved_live_choices">Scelte del lettore TV in diretta salvate</string>
     <string name="settings_title_saved_choices">Scelte del lettore salvate</string>
-    <string name="settings_title_learned_fixes">Correzioni dei flussi apprese</string>
     <string name="settings_title_tunneled">Riproduzione in tunneling</string>
     <string name="settings_title_saved_zoom">Zoom salvato</string>
     <string name="settings_title_saved_volume">Volume salvato</string>
@@ -1587,6 +1560,7 @@
     <string name="settings_line_autoplay">E anche nella stagione successiva</string>
     <string name="settings_line_tiles">Ogni riquadro è un altro flusso</string>
     <string name="settings_line_mini">Dimensione e posizione</string>
+    <string name="settings_line_pip">Continua a guardare in una piccola finestra</string>
     <string name="settings_line_rec_reserve">Mai registrare su tutte le connessioni</string>
     <string name="settings_line_rec_watching">Non un secondo flusso</string>
     <string name="settings_line_rec_pre_roll">Prima che inizi il programma</string>
@@ -1597,7 +1571,7 @@
     <string name="settings_help_playlists">Aggiungi una playlist da un link, un accesso Xtream, un portale Stalker o un file, risincronizzala o rimuovila.</string>
     <string name="settings_help_epg_sources">Aggiungi una fonte guida XMLTV dal suo link, aggiornala o rimuovila. Le fonti riempiono la Guida TV e le righe dei programmi in TV in diretta.</string>
     <string name="settings_help_guide_days">Quanti giorni di programmi la guida conserva in anticipo. Meno giorni rendono gli aggiornamenti più veloci e il database più piccolo.</string>
-    <string name="settings_help_catchup">Il catch-up riproduce i programmi dall’archivio del fornitore. La maggior parte segue l’orologio del TV; scegli uno scostamento UTC fisso se il catch-up parte all’ora sbagliata. Qui scegli anche quale lettore usa il catch-up.</string>
+    <string name="settings_help_catchup_timezone">Il catch-up riproduce i programmi dall’archivio del fornitore. Automatico usa il fuso orario indicato dal fornitore oppure, se non ne indica uno, l’orologio del TV; scegli uno scostamento UTC fisso se il catch-up parte ancora all’ora sbagliata. Qui scegli anche quale lettore usa il catch-up.</string>
     <string name="settings_help_theme">OwnTV è pensato per il tema scuro. Sistema segue l’impostazione del TV, se c’è; Chiaro è adatto a una stanza luminosa.</string>
     <string name="settings_help_accent">Colora pulsanti, alone della selezione, barre di avanzamento ed evidenziazioni ovunque. Scegli un colore predefinito o premi OK per la tavolozza e qualsiasi codice esadecimale.</string>
     <string name="settings_help_focus">L’anello attorno all’elemento selezionato. Scegli colore e spessore perché si veda bene dal divano.</string>
@@ -1616,6 +1590,8 @@
     <string name="settings_help_startup">Cosa mostra OwnTV all’avvio: la Home, l’ultimo canale guardato, i preferiti o un canale a tua scelta.</string>
     <string name="settings_help_check_updates">Cerca subito su GitHub una versione più recente di OwnTV e propone di installarla. Playlist, preferiti e impostazioni restano come sono.</string>
     <string name="settings_help_update_startup">Cerca una nuova versione a ogni avvio di OwnTV e ti avvisa se c’è. Nulla viene installato senza chiederlo.</string>
+    <string name="settings_help_auto_start_boot">Apre OwnTV da solo quando la TV ha finito di avviarsi, sulla schermata scelta in Avvio dell’app. Android permette a un’app di aprirsi da sola solo se può essere mostrata sopra altre app, quindi attivando questa opzione si apre la schermata di quel permesso. Alcune TV non lo offrono e lì l’avvio automatico non può funzionare.</string>
+    <string name="settings_help_auto_start_wake">Apre OwnTV ogni volta che la TV esce dallo standby, anche se l’hai risvegliata per un’altra app. Se Avvio dell’app apre un canale, ogni risveglio avvia quel flusso. Finché è attivo, OwnTV tiene un piccolo servizio in background con una notifica silenziosa. Come l’avvio automatico all’accensione, richiede il permesso di essere mostrato sopra altre app.</string>
     <string name="settings_help_dns">Risolve gli indirizzi del fornitore con un server DNS a tua scelta invece di quello della rete: utile quando la rete li blocca o li reindirizza.</string>
     <string name="settings_help_live_engine">ExoPlayer apre i canali molto più velocemente ed è l’unico con i sottotitoli in diretta. mpv riproduce i canali che ExoPlayer non riesce, compreso qualche audio insolito. Le opzioni combinate provano l’altro lettore se il primo non riesce.</string>
     <string name="settings_help_hw">Usa il decoder hardware del TV: 4K fluido e meno calore. Disattivalo solo se alcuni flussi scattano o mostrano blocchi; a quel punto lavora il decoder software.</string>
@@ -1626,9 +1602,11 @@
     <string name="settings_help_sub_lang">I sottotitoli in questa lingua si attivano da soli quando il flusso li contiene. Altrimenti restano spenti finché non scegli una traccia nel lettore.</string>
     <string name="settings_help_live_preview">Il canale selezionato va nell’anteprima accanto all’elenco TV in diretta, così vedi cosa trasmette prima di aprirlo. Serve un layout con spazio per l’anteprima.</string>
     <string name="settings_help_preview_audio">Riproduce l’audio dell’anteprima oltre all’immagine. Disattivato, la navigazione resta silenziosa.</string>
+    <string name="settings_help_preview_on_ok">Scegli dove OK su un canale lo riproduce prima nell’anteprima e un altro OK sullo stesso canale lo apre a schermo intero. In TV in diretta l’anteprima resta poi su quel canale mentre scorri l’elenco. Dove è disattivato, OK apre subito il canale a schermo intero e l’anteprima segue la selezione.</string>
     <string name="settings_help_timeshift_window">Fin dove può tornare indietro Metti in pausa e riavvolgi la TV in diretta su un canale senza catch-up. Più lungo conserva più del canale nella memoria del dispositivo.</string>
     <string name="settings_help_resume">Chiedi propone Riprendi o Ricomincia quando un film o episodio ha una posizione salvata. Riprendi sempre continua da dove eri rimasto; Non riprendere mai riparte dall’inizio.</string>
     <string name="settings_help_mini">Il lettore piccolo che tiene un canale in un angolo mentre navighi. Scegli la sua dimensione e l’angolo.</string>
+    <string name="settings_help_pip">Premi Home o apri un’altra app mentre un video è a schermo intero o nel mini player e continuerà in una piccola finestra sopra il resto della TV. Riapri OwnTV per tornare a schermo intero; chiudi la finestra per interrompere la riproduzione. Multivista resta in OwnTV.</string>
     <string name="settings_key_palette">Tavolozza</string>
     <string name="settings_live_preview_note">Le modifiche si vedono qui mentre ti sposti, prima di lasciare la riga.</string>
     <string name="settings_synced_at">Sincronizzata <xliff:g id="when">%1$s</xliff:g></string>
@@ -1717,6 +1695,8 @@
     <string name="settings_remote_scan">Scansiona o apri in un browser</string>
     <string name="settings_remote_or_open">oppure apri</string>
     <string name="settings_remote_details_note">I dettagli compaiono qui; avvii l’importazione con il telecomando.</string>
+    <string name="settings_remote_edit_note">Le modifiche compilano la schermata di modifica; premi Salva con il telecomando.</string>
+    <string name="settings_help_edit_from_phone">Apre questa playlist in un browser su un telefono, tablet o computer nella stessa rete Wi-Fi. Password, indirizzi MAC e indirizzi delle playlist M3U non vengono mai mostrati: lasciali vuoti per mantenerli. Ciò che invii compila questa schermata, e nulla cambia finché non premi Salva.</string>
     <string name="settings_key_stop_back">Ferma e torna indietro</string>
     <string name="settings_source_type">Tipo</string>
     <string name="settings_line_source_type">Xtream, M3U o portale Stalker</string>
@@ -1738,6 +1718,8 @@
     <string name="settings_bg_picture">Immagine</string>
     <string name="settings_bg_plain">Semplice</string>
     <string name="settings_line_bg_picture_none">Scegli un’immagine da questa TV o tramite Remote</string>
+    <string name="settings_line_bg_picture_none_mobile">Scegli un’immagine da questo telefono</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · da questo telefono</string>
     <string name="settings_bg_change">Cambia</string>
     <string name="settings_bg_none">Nessuna</string>
     <string name="settings_bg_look">Resa dell’immagine</string>
@@ -1758,9 +1740,115 @@
     <string name="settings_line_bg_accent_light">Il tuo colore d’accento brilla nell’angolo</string>
     <string name="settings_glass_section">Vetro</string>
     <string name="settings_line_glass_switch">Barra, pannelli, menu e popup sono smerigliati</string>
+    <string name="settings_line_glass_switch_mobile">Barre, pannelli, menu e popup sono smerigliati</string>
     <string name="settings_help_glass_chrome">Smeriglia le parti sospese: la barra, i pannelli delle categorie, i menu, i popup e i pulsanti in alto. Elenchi e locandine restano piatti.</string>
     <string name="settings_glass_opacity">Opacità del vetro</string>
     <string name="settings_line_glass_opacity">Più basso mostra più sfondo</string>
     <string name="settings_line_glass_reset">Colori Stage, vetro attivo, <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">Live TV con questo sfondo. Le modifiche si vedono mentre ti muovi.</string>
+    <string name="settings_root_hint_mobile">Tieni premuta una riga per aggiungerla a Rapide</string>
+    <string name="settings_card_layout_mobile">Navigazione, Home, elenchi, menu</string>
+    <string name="settings_card_watching_mobile">Salti, ripresa, mini player, registrazione</string>
+    <string name="settings_line_live_preview_mobile">Riproduci il canale scelto in alto in TV in diretta</string>
+    <string name="settings_line_hw_mobile">Usa il decoder del telefono</string>
+    <string name="settings_line_surround_mobile">5.1 e 7.1 così come li riceve il telefono</string>
+    <string name="settings_line_passthrough_mobile">Senza decodifica a un ricevitore collegato</string>
+    <string name="settings_line_navigation_mobile">La barra in basso: etichette, nascondi durante lo scorrimento, voci</string>
+    <string name="settings_vod_view_mobile">Vista di Film e Serie</string>
+    <string name="settings_line_vod_view_mobile">Come si apre una categoria</string>
+    <string name="settings_guide_size_mobile">Dimensione della Guida TV</string>
+    <string name="settings_line_guide_size_mobile">Quanto tempo mostra la griglia alla volta</string>
+    <string name="settings_line_download_folder_mobile">Dove vanno film, episodi e registrazioni</string>
+    <string name="settings_browsing_value_both">Entrambi</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> riga</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> righe</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> righe</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> nascosta</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> nascoste</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> nascoste</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">Fuso orario</string>
+    <string name="settings_help_add_from_phone_mobile">Apri l’indirizzo o scansiona il codice nel browser di qualsiasi dispositivo sulla stessa Wi-Fi — computer, tablet o TV —, compila lì la tua playlist e inviala qui. Molto più veloce che digitare un URL sul telefono.</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U o Stalker</string>
+    <string name="setup_local_file_hint_mobile">.m3u o .m3u8 su questo telefono</string>
+    <plurals name="settings_sources_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> fonte</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> fonti</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> fonti</item>
+    </plurals>
+    <string name="settings_sources_status_default">Predefinita</string>
+    <string name="settings_epg_sources_addresses_note">Gli indirizzi sono mostrati senza nome utente e password.</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> categoria</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> categorie</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> categorie</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">Tieni premuta una riga: Rinomina · Sposta · Nascondi · oppure avvia un intervallo per modificarne molte insieme.</string>
+    <string name="settings_line_quick_channel_numbers_mobile">Digita un numero per cambiare canale</string>
+    <string name="settings_line_playlists_mobile">Aggiungi, risincronizza o rimuovi M3U / Xtream / Stalker</string>
+    <string name="settings_line_accent_mobile">Colora pulsanti, evidenziazioni e barre ovunque</string>
+    <string name="settings_line_glass_bg_mobile">Barre e pannelli smerigliati, immagine di sfondo</string>
+    <string name="settings_line_popup_size_mobile">Ridimensiona pannelli e menu senza cambiarne il testo</string>
+    <string name="settings_line_animations_mobile">Disattivato è più fluido sui telefoni meno recenti</string>
+    <string name="settings_line_vod_buffer_mobile">Quanto vengono precaricati film e catch-up</string>
+    <string name="settings_line_vod_timeout_mobile">Quanto attendere un server che non risponde</string>
+    <string name="settings_line_vod_reconnects_mobile">Quante volte uno stream perso viene riaperto</string>
+    <string name="settings_line_sw_decode_mobile">Oltre 1080p via software se il decoder hardware fallisce</string>
+    <string name="settings_line_rec_mobile_data_mobile">Disattivato: una registrazione su dati mobili viene saltata</string>
+    <string name="settings_line_pip_mobile">Riduci il video in una finestra quando esci dall’app</string>
+    <string name="settings_line_pip_size_mobile">Quanto è grande la finestra mobile all’avvio</string>
+    <string name="settings_line_pip_snap_mobile">La finestra si aggancia al bordo più vicino</string>
+    <string name="settings_line_audio_screen_off_mobile">Smetti di decodificare video che nessuno vede</string>
+    <string name="settings_line_audio_per_channel_mobile">Si apre così la prossima volta</string>
+    <string name="settings_line_seek_step_mobile">Quanto salta un tocco di indietro o avanti</string>
+    <string name="settings_line_rewind_step_mobile">Quanto salta un tocco su un canale in diretta</string>
+    <string name="settings_line_gesture_mobile">Quanto uno scorrimento cambia volume, luminosità o posizione</string>
+    <string name="settings_line_rec_watching_mobile">Un pulsante di registrazione nel player</string>
+    <string name="settings_line_rec_pre_roll_mobile">Inizia prima dell’orario indicato</string>
+    <string name="settings_line_rec_post_roll_mobile">Continua oltre la fine indicata</string>
+    <string name="settings_line_sub_lang_mobile">Seleziona automaticamente questa traccia di sottotitoli</string>
+    <string name="settings_line_sub_style_mobile">Dimensione, carattere, colore, posizione, sfondo</string>
+    <string name="settings_customize_short_mobile">Personalizza</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> programma</item>
+        <item quantity="many"><xliff:g id="count">%1$s</xliff:g> programmi</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> programmi</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="one">catch-up su <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="many">catch-up su <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="other">catch-up su <xliff:g id="count">%1$s</xliff:g></item>
+    </plurals>
+    <string name="settings_skip_group">Salta intro e titoli</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Riassunto</string>
+    <string name="settings_skip_credits">Titoli di coda</string>
+    <string name="settings_skip_preview">Anteprima</string>
+    <string name="settings_line_skip_part">Disattivato, un pulsante o salto automatico</string>
+    <string name="settings_skip_part_description">Cosa succede quando viene riprodotta questa parte. I tempi arrivano da TheIntroDB, condivisi dagli spettatori, per film ed episodi associati ai dettagli di film e serie.</string>
+    <string name="settings_skip_mode_button">Mostra un pulsante</string>
+    <string name="settings_skip_mode_auto">Salta automaticamente</string>
+    <string name="settings_skip_button_show">Pulsante Salta</string>
+    <string name="settings_line_skip_button_show">Per quanto tempo resta visibile il pulsante</string>
+    <string name="settings_skip_button_start">Primi 10 secondi</string>
+    <string name="settings_skip_button_whole">Tutta la parte</string>
+    <string name="settings_theintrodb_account">Account TheIntroDB</string>
+    <string name="settings_line_theintrodb">Chiave facoltativa per più ricerche</string>
+    <string name="settings_theintrodb_api_key">Chiave API TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">Non serve: i tempi funzionano senza chiave. Per usarne una tua, accedi a theintrodb.org, apri “Docs” e copia “Your API Key”.</string>
+    <string name="settings_theintrodb_check">Verifica chiave</string>
+    <string name="settings_theintrodb_connected">Connesso · contributi: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Nessuna chiave · la quota gratuita di questa rete</string>
+    <string name="settings_theintrodb_invalid">Chiave non accettata</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB non è raggiungibile</string>
+    <string name="settings_theintrodb_key_received">Chiave TheIntroDB ricevuta</string>
+    <string name="settings_theintrodb_attribution">I tempi da saltare sono forniti da TheIntroDB e dalla sua community. Questo prodotto non è approvato da TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadati</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Salta intro, riassunto e titoli</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB non ha tutti i film e le serie: i tempi li aggiungono gli spettatori. Se ne manca uno, puoi aggiungerlo tu: accedi a theintrodb.org e invia i tempi, così tutti avranno il pulsante Salta.</string>
 </resources>

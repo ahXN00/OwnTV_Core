@@ -18,9 +18,7 @@
     <string name="settings_movies_keep_watching_description">Показывать в главном ряду карточки фильмов, просмотр которых можно продолжить.</string>
     <string name="settings_series_keep_watching">Сериалы в ряду «Продолжить просмотр»</string>
     <string name="settings_series_keep_watching_description">Показывать в главном ряду карточки серий, просмотр которых можно продолжить.</string>
-    <!-- Translators: Toggle label for playing the highlighted Home item's video in the hero row. -->
     <string name="settings_hero_preview">Воспроизводить видео в главном ряду</string>
-    <!-- Translators: Description of the hero-row video preview toggle. -->
     <string name="settings_hero_preview_description">Видео выделенного элемента запускается через мгновение. Отключите, чтобы экономить энергию и память при просмотре главного экрана.</string>
     <string name="settings_android_tv_home">Главный экран Android TV</string>
     <string name="settings_android_tv_home_description">Показывать на главном экране телевизора ряды «Продолжить просмотр» и недавних каналов прямого эфира.</string>
@@ -30,11 +28,8 @@
     <string name="settings_done_check">Готово ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">Скрыто</string>
-    <string name="settings_nav_dynamic_description">Динамическое — значки подстраиваются под содержимое активного плейлиста. Значки главного экрана и настроек отображаются всегда.</string>
-    <string name="settings_nav_static_description">Статическое — вручную выберите значки, которые будут отображаться ниже.</string>
     <string name="settings_static">Статическое</string>
     <string name="settings_dynamic">Динамическое</string>
-    <string name="settings_http_proxy">HTTP-прокси</string>
     <string name="settings_use_proxy">Использовать прокси</string>
     <string name="settings_proxy_description">Направлять весь трафик OwnTV и воспроизведение через HTTP-прокси.</string>
     <string name="settings_host">Хост</string>
@@ -75,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">Долгое нажатие</string>
     <string name="settings_remote_shortcuts_unknown_button">Кнопка пульта %1$d</string>
     <string name="settings_remote_shortcuts_help">• По умолчанию CH+/CH− и назад/вперёд листают списки; удержание переходит к первому или последнему элементу.\n• Короткое и долгое нажатия назначаются отдельно.\n• Переход к концу отключён в очень больших списках «Все».\n• Долгое нажатие Назад всегда переводит фокус на «Сейчас воспроизводится» и не изменяется.\n• Обычно можно назначить красную/зелёную/жёлтую/синюю, цифры, CH+/CH− и перемотку.\n• Назад, крестовина, OK, громкость, Главная и питание остаются защищёнными.\n• Цифровые сочетания работают при просмотре; в полноэкранном режиме ввод канала имеет приоритет.</string>
+    <string name="settings_player_buttons">Кнопки плеера</string>
+    <string name="settings_player_hold_ok">Удержание OK в плеере</string>
+    <string name="settings_player_hold_ok_description">Что открывает удержание OK, пока элементы управления скрыты</string>
+    <string name="settings_help_player_hold_ok">Удерживайте OK в полноэкранном плеере прямого эфира со скрытыми элементами управления, чтобы открыть список каналов, телегид или сведения о передаче. «Выкл.» оставляет OK как раньше. Пока параметр включён, короткое нажатие OK срабатывает при отпускании. Для фильмов и серий OK работает как обычно.</string>
+    <string name="settings_player_short_ok">OK при скрытых элементах управления</string>
+    <string name="settings_player_short_ok_description">Что делает короткое нажатие OK в полноэкранном плеере</string>
+    <string name="settings_help_player_short_ok">Короткое нажатие OK в полноэкранном плеере показывает элементы управления. Выберите «Список каналов» или «Телегид», чтобы на каналах прямого эфира открывалось это; любая другая кнопка, которую плеер не использует, по-прежнему показывает элементы управления. Фильмы и серии всегда показывают элементы управления.</string>
+    <string name="settings_player_swap_channel_keys">Поменять канал вверх/вниз</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ и Вверх переключают на предыдущий канал</string>
+    <string name="settings_help_player_swap_channel_keys">Обычно CH+ и Вверх переключают на следующий канал, а CH− и Вниз — на предыдущий. Включите, чтобы поменять их местами при просмотре, на весь экран и в мини-плеере. Списки при просмотре каталога не меняются.</string>
+    <string name="settings_player_number_keys_tune">Цифры переключают каналы</string>
+    <string name="settings_player_number_keys_tune_description">Ввод номера канала в плеере прямого эфира</string>
+    <string name="settings_help_player_number_keys_tune">Введите номер канала на пульте в полноэкранном плеере прямого эфира, чтобы перейти на этот канал. Выключите, чтобы оставить цифровые кнопки для команд пульта. Для ввода номера также нужно включить «Номера каналов» в настройках прямого эфира.</string>
+    <string name="settings_player_dpad_up_down">Вверх/вниз на D-pad</string>
+    <string name="settings_player_dpad_up_down_description">Что делают «Вверх» и «Вниз» в плеере эфира</string>
+    <string name="settings_help_player_dpad_up_down">В полноэкранном плеере эфира кнопки «Вверх» и «Вниз» переключают канал. Выберите «Управление и недавно просмотренные», чтобы «Вниз» показывала управление, а «Вверх» открывала недавно просмотренные каналы, или «Выкл.», чтобы обе кнопки ничего не делали. CH+ и CH− всегда переключают канал.</string>
+    <string name="settings_player_dpad_zap">Переключить канал</string>
+    <string name="settings_player_dpad_controls_history">Управление и недавно просмотренные</string>
+    <string name="settings_player_ok_channel_list">Список каналов</string>
+    <string name="settings_player_ok_guide">Телегид</string>
+    <string name="settings_player_ok_programme_info">Сведения о передаче</string>
+    <string name="settings_player_ok_show_controls">Показать управление</string>
     <string name="settings_remote_button_channel_up">Канал +</string>
     <string name="settings_remote_button_channel_down">Канал −</string>
     <string name="settings_remote_button_rewind">Перемотка назад</string>
@@ -96,14 +113,14 @@
     <string name="settings_remote_action_page_last">Листать к концу</string>
     <string name="settings_remote_action_jump_first">К первому элементу</string>
     <string name="settings_remote_action_jump_last">К последнему элементу</string>
+    <string name="settings_remote_action_toggle_favorite">Добавить в избранное или удалить</string>
+    <string name="settings_remote_action_record_or_download">Записать или скачать</string>
     <string name="settings_large_skips_warning">При больших значениях короткие списки могут проскакивать слишком быстро, а на маломощных телевизорах навигация может казаться дёрганой.</string>
     <string name="settings_weather">Погода</string>
     <string name="settings_show_weather">Показывать погоду</string>
     <string name="settings_show_weather_description">Отображать текущую погоду на верхней панели.</string>
     <string name="settings_custom_location">Другое местоположение</string>
     <string name="settings_custom_location_description">Заменить город, используемый для погоды. Оставьте поле пустым для автоматического определения или введите город (например, Москва) либо координаты «широта,долгота» (например, 55.75,37.62). Это полезно при использовании VPN, когда автоматически определяется город сервера.</string>
-    <string name="settings_use_device_location">Использовать местоположение устройства</string>
-    <string name="settings_use_device_location_description">Погода следует за телефоном. Отключите, чтобы указать город вручную.</string>
     <string name="settings_temperature_unit">Единица температуры</string>
     <string name="settings_temperature_description">Показывать температуру в градусах Цельсия или Фаренгейта.</string>
     <string name="settings_auto">Авто</string>
@@ -123,6 +140,7 @@
     <string name="settings_allowance_minute">Минута</string>
     <string name="settings_allowance_hour">Час</string>
     <string name="settings_allowance_day">Сутки</string>
+    <string name="settings_allowance_unlimited">Без суточного лимита</string>
     <plurals name="settings_allowance_value">
         <item quantity="one">осталось <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
         <item quantity="few">осталось <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
@@ -167,10 +185,9 @@
     <string name="settings_quick_live_preview">Предпросмотр эфира</string>
     <string name="settings_quick_preview_sound">Звук предпросмотра</string>
     <string name="settings_quick_channel_numbers">Номера каналов</string>
-    <string name="settings_quick_hdr">HDR (только mpv)</string>
+    <string name="settings_quick_prefer_sdr">Предпочитать SDR</string>
     <string name="settings_quick_autoplay">Автовоспроизведение</string>
     <string name="settings_quick_check_update">Проверить обновление</string>
-    <string name="settings_search_hint">Поиск настроек…</string>
     <string name="settings_language">Язык</string>
     <string name="settings_language_description">Язык интерфейса приложения</string>
     <string name="settings_language_system_default">Как в системе</string>
@@ -185,15 +202,12 @@
     <string name="settings_epg_sources_nav_description">Добавление лент программы передач XMLTV для телегида</string>
     <string name="settings_customize">Настройка категорий и элементов</string>
     <string name="settings_customize_nav_description">Скрытие и отображение элементов, переименование и изменение порядка категорий</string>
-    <string name="settings_sidebar_description_root">Автоматическая адаптация боковых значков к плейлисту или скрытие отдельных значков</string>
     <string name="settings_ch_paging">Команды пульта</string>
     <string name="settings_ch_paging_description">Назначьте свободным кнопкам навигацию, воспроизведение и просмотр списков. Основные кнопки навигации останутся защищёнными.</string>
-    <!-- Translators: Settings navigation label for the long-press content menus. -->
     <string name="settings_content_menus_title">Меню долгого нажатия</string>
-    <!-- Translators: Description of the long-press content menus settings. -->
-    <string name="settings_content_menus_description">Измените порядок действий в меню каналов, фильмов, сериалов и серий</string>
-    <!-- Translators: Hint shown above the list when arranging a long-press menu. -->
-    <string name="settings_content_menus_hint">Удерживайте OK на действии, чтобы взять его, затем перемещайте вверх и вниз. Повторное OK опускает его.</string>
+    <string name="settings_content_menus_description">Измените порядок действий в меню каналов, фильмов, сериалов и серий или скройте их</string>
+    <string name="settings_content_menus_hint">Нажмите OK на действии, чтобы показать или скрыть его. Удерживайте OK, чтобы взять его, перемещайте вверх и вниз, а повторное OK опускает его.</string>
+    <string name="settings_content_menus_note">Некоторые действия появляются только там, где они применимы.</string>
     <string name="settings_browsing_lists">Просмотр и списки</string>
     <string name="settings_browsing_description">Запоминание последней категории и последнего элемента в прямом эфире, фильмах и сериалах</string>
     <string name="settings_home_root">Главный экран</string>
@@ -201,7 +215,6 @@
     <string name="settings_metadata_root_description">Постеры, описания, актёрский состав и рейтинги фильмов и сериалов</string>
     <string name="settings_download_folder">Папка загрузок</string>
     <string name="settings_backup_restore">Резервная копия и восстановление</string>
-    <string name="settings_backup_restore_description">Экспорт или восстановление профилей и источников</string>
     <string name="settings_clear_history">Очистить историю просмотров</string>
     <string name="settings_appearance_group">Внешний вид</string>
     <string name="settings_theme">Тема</string>
@@ -217,25 +230,26 @@
     <string name="settings_focus_width_thick">Толстая</string>
     <string name="settings_focus_width_extra">Очень толстая</string>
     <string name="settings_focus_highlight_sample">В фокусе</string>
-    <string name="settings_glass_effect">Эффект стекла</string>
-    <string name="settings_glass_description">Полупрозрачные матовые панели, фоновое изображение и прозрачность</string>
     <string name="settings_ui_zoom">Масштаб интерфейса</string>
     <string name="settings_ui_zoom_description">Масштабирование всего интерфейса</string>
     <string name="settings_animations">Анимации</string>
     <string name="settings_animations_description">Включение или отключение анимации интерфейса — без неё интерфейс быстрее реагирует на маломощных ТВ-приставках</string>
-    <string name="settings_animations_description_mobile">Включение или отключение анимации интерфейса — без неё интерфейс быстрее реагирует на старых телефонах и планшетах</string>
     <string name="settings_weather_description_root">Чип погоды на верхней панели: отображение, другое местоположение и градусы Цельсия или Фаренгейта.</string>
     <string name="settings_playback_group">Воспроизведение</string>
     <string name="settings_live_preview_description">Автоматически воспроизводить канал при переводе на него фокуса</string>
     <string name="settings_preview_audio">Звук предпросмотра</string>
     <string name="settings_preview_audio_description">Воспроизводить звук при предпросмотре эфира</string>
+    <string name="settings_preview_on_ok">OK сначала включает превью</string>
+    <string name="settings_preview_on_ok_description">OK включает канал в превью, повторное OK открывает его на весь экран</string>
     <string name="settings_mini_player_root">Мини-плеер</string>
     <string name="settings_mini_player_root_description">Размер и положение закреплённого мини-плеера</string>
-    <string name="settings_hdr_description">Использовать вывод HDR, если видео и телевизор его поддерживают. Только mpv: движок ExoPlayer не поддерживает эту настройку и всегда передаёт HDR потока без изменений.</string>
-    <string name="settings_hdr_description_mobile">Использовать вывод HDR, если видео и экран его поддерживают. Только mpv: движок ExoPlayer не поддерживает эту настройку и всегда передаёт HDR потока без изменений.</string>
-    <string name="settings_auto_frame_rate">Автоматическая частота кадров</string>
-    <string name="settings_auto_frame_rate_description">Согласовывать частоту обновления телевизора с видео (24/25/50/60 кадров/с) в полноэкранном режиме для прямого эфира и VOD и восстанавливать её при выходе. Отключите, если телевизор или ресивер при каждой смене канала заново устанавливает соединение HDMI с заметными помехами.</string>
-    <string name="settings_auto_frame_rate_description_mobile">Согласовывать частоту обновления экрана с видео (24/25/50/60 кадров/с) в полноэкранном режиме для прямого эфира и VOD и восстанавливать её при выходе. Отключите, если экран мерцает или гаснет при запуске видео.</string>
+    <string name="settings_pip_on_leave">Картинка в картинке при выходе из приложения</string>
+    <string name="settings_pip_on_leave_description">Видео продолжает играть в маленьком окне, когда вы нажимаете «Главная»</string>
+    <string name="settings_prefer_sdr_description">Если поток предлагает и SDR, и HDR изображение, воспроизводится SDR: для телевизора, на котором HDR выглядит блёклым или слишком тёмным. Поток только с HDR остаётся в HDR. Только ExoPlayer.</string>
+    <string name="settings_auto_frame_rate_films">Автоматическая частота кадров для фильмов и сериалов</string>
+    <string name="settings_auto_frame_rate_films_description">Согласовывать частоту обновления телевизора с фильмом или серией (24/25/50/60 кадров/с) в полноэкранном режиме и восстанавливать её при выходе.</string>
+    <string name="settings_auto_frame_rate_live">Автоматическая частота кадров для прямого эфира</string>
+    <string name="settings_auto_frame_rate_live_description">Согласовывать частоту обновления телевизора с каналом (25/50/60 кадров/с) в полноэкранном режиме и восстанавливать её при выходе. Отключите, если телевизор или ресивер при каждой смене канала заново устанавливает соединение HDMI с заметными помехами.</string>
     <string name="settings_afr_pause">Пауза при переключении экрана</string>
     <string name="settings_afr_pause_description">Только фильмы. Когда телевизору нужно заново синхронизироваться с новым режимом экрана, фильм ждёт столько, чтобы начало не потерялось в чёрном экране. При плавном переключении пауза не делается.</string>
     <string name="settings_afr_resolution">Подбирать разрешение</string>
@@ -244,7 +258,10 @@
     <string name="settings_surround_description_mobile">Декодировать Dolby/DTS в объёмный звук (5.1/7.1) для настоящего ресивера 5.1/7.1, подключённого к этому устройству. Оставьте ВЫКЛ. для встроенного динамика, наушников или стереофонического саундбара — многоканальный звук может отставать от видео. Если синхронизация сбивается, скорректируйте её в меню плеера «Звук → Синхронизация аудио и видео».</string>
     <string name="settings_audio_passthrough">Прямая передача Dolby и DTS</string>
     <string name="settings_audio_passthrough_description">Вкл.: Dolby и DTS передаются без декодирования на телевизор, саундбар или ресивер, если он сообщает, что может их воспроизвести (ExoPlayer). Выкл.: приложение декодирует их само, по-прежнему в объёмном звуке, где это позволяет «Объёмный звук». mpv всегда декодирует. Не используется, пока работает «Ночной режим» или «Выравнивание громкости».</string>
-    <string name="settings_audio_passthrough_description_mobile">Вкл.: Dolby и DTS передаются без декодирования на подключённый телевизор или ресивер, если он сообщает, что может их воспроизвести (ExoPlayer). Выкл.: приложение декодирует их само, по-прежнему в объёмном звуке, где это позволяет «Объёмный звук». mpv всегда декодирует. Не используется, пока работает «Ночной режим» или «Выравнивание громкости».</string>
+    <string name="settings_ffmpeg_audio">Звук через FFmpeg в ExoPlayer</string>
+    <string name="settings_ffmpeg_audio_description">Вкл.: ExoPlayer может декодировать и звук, для которого на устройстве нет декодера, например DTS, TrueHD или MP2. Собственные декодеры устройства по-прежнему имеют приоритет. Выкл.: ExoPlayer использует только декодеры устройства. mpv всегда декодирует через FFmpeg. При изменении OwnTV перезапустится.</string>
+    <string name="settings_line_ffmpeg_audio">Для звука, который устройство не может декодировать</string>
+    <string name="settings_ffmpeg_audio_restart_message">Аудиодекодер сменится после перезапуска OwnTV.</string>
     <string name="settings_night_mode">Ночной режим</string>
     <string name="settings_night_mode_description">Приглушает громкие сцены и усиливает тихие диалоги — для просмотра на малой громкости.</string>
     <string name="settings_volume_leveling">Выравнивание громкости</string>
@@ -255,7 +272,6 @@
     <string name="settings_mobile_data_quality_description">При лимитном подключении воспроизводится не выше этого качества. Выкл.: как по Wi-Fi.</string>
     <string name="settings_tunneled_playback">Туннельное воспроизведение (экспериментально)</string>
     <string name="settings_tunneled_playback_description">Прямой эфир в ExoPlayer: аппаратура телевизора сама держит изображение и звук вместе, меньше нагружая процессор. Работает только на некоторых телевизорах и отключается само, если канал с ним даёт сбой. Пока оно включено, синхронизацию звука подстроить нельзя.</string>
-    <string name="settings_tunneled_playback_description_mobile">Прямой эфир в ExoPlayer: аппаратура устройства сама держит изображение и звук вместе, меньше нагружая процессор. Работает только на некоторых устройствах и отключается само, если канал с ним даёт сбой. Пока оно включено, синхронизацию звука подстроить нельзя.</string>
     <string name="settings_tunneled_playback_failed">Отключено после сбоя канала с ним на этом устройстве.</string>
     <string name="settings_autoplay_next">Автовоспроизведение следующей серии</string>
     <string name="settings_autoplay_next_description">Когда серия заканчивается, автоматически начинать следующую, а после завершения сезона переходить к следующему сезону. Архив тоже продолжается со следующей передачи.</string>
@@ -268,13 +284,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">В этом плейлисте нет каналов с архивом</string>
     <string name="settings_device">Устройство</string>
-    <string name="settings_video_player">Настройки видеоплеера</string>
-    <string name="settings_video_player_description">Декодер, субтитры, синхронизация</string>
     <string name="settings_playback_error_log">Журнал ошибок</string>
     <string name="settings_playback_speed">Скорость воспроизведения</string>
     <string name="settings_player_zoom">Масштаб плеера</string>
-    <string name="settings_playback_error_description">Сбои приложения и ошибки воспроизведения — сведения для просмотра или отправки</string>
-    <string name="settings_network_group">Сеть</string>
     <string name="settings_app_group">Приложение</string>
     <string name="settings_app_startup">Запуск приложения</string>
     <string name="settings_app_startup_description">Какой экран OwnTV открывает при запуске</string>
@@ -282,13 +294,20 @@
     <string name="settings_check_updates_description">Получить последнюю версию из GitHub Releases</string>
     <string name="settings_update_startup">Проверять обновления при запуске</string>
     <string name="settings_update_startup_description">Искать новую версию при открытии приложения</string>
+    <string name="settings_auto_start_boot">Автозапуск при включении</string>
+    <string name="settings_auto_start_boot_description">Открывать OwnTV при включении телевизора</string>
+    <string name="settings_auto_start_wake">Автозапуск при пробуждении</string>
+    <string name="settings_auto_start_wake_description">Открывать OwnTV, когда телевизор выходит из спящего режима</string>
+    <string name="settings_auto_start_needs_overlay">Нужно разрешение «Поверх других приложений»</string>
     <string name="settings_about">О приложении</string>
-    <string name="settings_about_description">Версия, лицензия и сведения о проекте</string>
     <string name="settings_live_latency">Задержка прямого эфира</string>
     <string name="settings_no_settings_match">Нет настроек, соответствующих запросу «<xliff:g id="query">%1$s</xliff:g>»</string>
+    <string name="settings_search_empty_hint">Введите название настройки</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">Главный экран</string>
     <string name="settings_startup_last_channel">Последний канал</string>
+    <string name="settings_startup_last_channel_guide">Последний канал · Программа передач</string>
+    <string name="settings_startup_last_channel_live">Последний канал · Прямой эфир</string>
     <string name="settings_startup_favorites">Прямой эфир · Избранное</string>
     <string name="settings_startup_specific_channel">Выбранный канал</string>
     <string name="settings_startup_channel_unavailable">Стартовый канал недоступен. Открыт главный экран.</string>
@@ -305,11 +324,8 @@
     <string name="settings_color_picker">Выбор цвета</string>
     <string name="settings_use_color">Использовать этот цвет</string>
     <string name="settings_about_version">Версия <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="settings_about_description_full_mobile">Ваш собственный IPTV-плеер для Android — бесплатное приложение с открытым исходным кодом, выполняющее только функции плеера. Оно не предоставляет каналы или контент: вы добавляете собственные источники, к которым имеете законный доступ.</string>
-    <string name="settings_about_license">© 2026 OwnTV · Лицензия GPLv3</string>
     <string name="settings_join_telegram">Присоединиться к нам в Telegram</string>
     <string name="settings_telegram_qr">QR-код группы Telegram</string>
-    <string name="settings_telegram_scan">Отсканируйте QR-код, чтобы присоединиться с телефона, или откройте ссылку выше.</string>
     <string name="settings_contributions">Мы приветствуем вклад в проект, сообщения об ошибках и звёзды на GitHub.</string>
     <string name="settings_playback_error_description_full">Последний сбой приложения и последние ошибки воспроизведения (сначала самые новые). Приложите эти сведения при сообщении о проблеме.</string>
     <string name="settings_loading">Загрузка…</string>
@@ -317,15 +333,8 @@
     <string name="settings_live">Прямой эфир</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">Очистить журнал</string>
-    <string name="settings_browsing_title">Просмотр и списки</string>
     <string name="settings_browsing_description_full">К чему возвращаются разделы прямого эфира, фильмов и сериалов, когда вы открываете их снова.</string>
-    <string name="settings_glass_surfaces">Стеклянные поверхности</string>
-    <string name="settings_glass_surfaces_description">Выберите части приложения, которые будут отображаться как стекло. Отключение всех поверхностей отключает эффект стекла.</string>
-    <string name="settings_all_surfaces_on">Все поверхности: вкл.</string>
-    <string name="settings_all_surfaces_off">Все поверхности: выкл.</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>: <xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">Насколько содержимое просвечивает сквозь панели (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Чем выше значение, тем менее прозрачны панели.</string>
-    <string name="settings_catchup_description">Как отправляются временные метки архива. Используйте часовой пояс устройства или задайте смещение, ожидаемое сервером поставщика.</string>
+    <string name="settings_catchup_timezone_description">Как отправляются временные метки архива. В автоматическом режиме используется часовой пояс, который сообщает сервер поставщика, а если он его не сообщает, часовой пояс устройства. Можно также выбрать Устройство или задать смещение вручную.</string>
     <string name="settings_manual">Вручную</string>
     <string name="settings_theme_dark">Тёмная</string>
     <string name="settings_theme_light">Светлая</string>
@@ -348,34 +357,16 @@
     <string name="settings_group_summary_appearance">Тема, акцент, стекло, анимация и размер текста</string>
     <string name="settings_group_summary_layout">Боковая панель, панели, списки и главный экран</string>
     <string name="settings_group_summary_content_metadata">Названия, обложки и сервисы субтитров</string>
-    <string name="settings_group_summary_playback">Видеоплеер и его журнал ошибок</string>
-    <!-- Translators: Video player settings: name of the section holding volume, audio language and surround settings. -->
     <string name="settings_vp_section_sound">Звук</string>
-    <!-- Translators: Video player settings: one-line summary under the "Subtitles" section name. -->
-    <string name="settings_vp_section_subtitles_summary">Размер, цвет, положение</string>
-    <!-- Translators: Video player settings: one-line summary under the "Diagnostics" section name. -->
-    <string name="settings_vp_section_diagnostics_summary">Подробные журналы плеера</string>
     <string name="settings_vp_cat_player">Плеер</string>
-    <string name="settings_vp_cat_player_summary">Какой плеер, по плейлистам, внешние приложения</string>
     <string name="settings_vp_cat_picture">Изображение</string>
-    <string name="settings_vp_cat_picture_summary">Декодер, HDR, качество, масштаб</string>
     <string name="settings_vp_cat_frame_rate">Частота кадров</string>
     <string name="settings_vp_cat_frame_rate_summary">Подстроить экран под видео</string>
     <string name="settings_vp_cat_streaming">Потоковая передача</string>
-    <string name="settings_vp_cat_streaming_summary">Буфер, тайм-аут, переподключения</string>
-    <string name="settings_vp_cat_live_summary">Номера каналов, пауза и перемотка назад</string>
     <string name="settings_vp_cat_live_tuning">Настройка эфира</string>
-    <string name="settings_vp_cat_live_tuning_summary">Задержка, предзагрузка, время запуска</string>
-    <string name="settings_vp_cat_controls">Управление</string>
-    <string name="settings_vp_cat_controls_summary">Шаги пропуска и перемотки</string>
     <string name="settings_vp_cat_multiview">Мультиэкран и мини-плеер</string>
     <string name="settings_vp_cat_multiview_summary_mobile">Несколько каналов в эфире одновременно</string>
-    <string name="settings_vp_cat_sound_summary">Громкость, объёмный звук, ночной режим, синхронизация</string>
     <string name="settings_vp_cat_languages">Языки и субтитры</string>
-    <string name="settings_vp_cat_languages_summary">Язык звука и субтитров, стиль субтитров</string>
-    <string name="settings_vp_cat_resume">Продолжение и автовоспроизведение</string>
-    <string name="settings_vp_cat_resume_summary">Откуда начать, следующая серия</string>
-    <string name="settings_group_summary_network">Прокси и DNS для подключения к потокам</string>
     <string name="settings_group_summary_app">Язык, запуск, обновления и сведения о приложении</string>
     <string name="settings_group_quick">Быстрые</string>
     <string name="settings_group_summary_quick">Переключатели, которые нужны чаще всего</string>
@@ -387,7 +378,6 @@
     <string name="settings_search_keywords_epg">XMLTV программа передач лента телепередача</string>
     <string name="settings_search_keywords_logos">канал логотип значок XMLTV программа передач picon плейлист</string>
     <string name="settings_search_keywords_customize">скрыть показать переименовать порядок категории</string>
-    <string name="settings_search_keywords_sidebar">боковая панель значки динамический статический скрыть показать адаптация плейлист</string>
     <string name="settings_search_keywords_ch">канал вверх вниз пропуск страница список категория канал</string>
     <string name="settings_search_keywords_browsing">запомнить позиция прокрутка категория последний элемент прямой эфир фильмы сериалы сброс начало</string>
     <string name="settings_search_keywords_home">ряды главный порядок фильтр</string>
@@ -404,7 +394,7 @@
     <string name="settings_search_keywords_audio">громкость громко тихо синхронизация губ задержка звуковая дорожка язык</string>
     <string name="settings_search_keywords_channel_numbers">канал номер прямой переход ввод цифры клавиатура числовой переключение lcn</string>
     <string name="settings_search_keywords_mini">закреплённый PiP мини-плеер размер положение масштаб проценты угол перемещение</string>
-    <string name="settings_search_keywords_hdr">высокий динамический диапазон вывод</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr стандартный динамический диапазон блёклое тёмное изображение</string>
     <string name="settings_search_keywords_afr">AFR частота обновления Гц рывки 24кадр/с 25кадр/с 50Гц 60Гц режим экрана согласование</string>
     <string name="settings_search_keywords_surround">dolby DTS 5.1 7.1 ресивер звук</string>
     <string name="settings_search_keywords_autoplay">автовоспроизведение сериал сезон</string>
@@ -418,6 +408,7 @@
     <string name="settings_search_keywords_startup">запуск открыть начальный экран</string>
     <string name="settings_search_keywords_updates">GitHub выпуск версия</string>
     <string name="settings_search_keywords_update_auto">автоматически обновление новая версия</string>
+    <string name="settings_search_keywords_auto_start">загрузка включение пробуждение сон ожидание автозапуск открыть</string>
     <string name="settings_language_default">По умолчанию (английский)</string>
     <string name="settings_language_device">Язык устройства</string>
     <string name="settings_language_arabic">Арабский</string>
@@ -463,7 +454,8 @@
     <string name="settings_language_vietnamese">Вьетнамский</string>
     <string name="settings_hardware_decoding">Аппаратное декодирование</string>
     <string name="settings_hardware_decoding_description">Использовать аппаратный декодер телевизора. Отключите, если некоторые потоки воспроизводятся с рывками или артефактами.</string>
-    <string name="settings_hardware_decoding_description_mobile">Использовать аппаратный декодер устройства. Отключите, если некоторые потоки воспроизводятся с рывками или артефактами.</string>
+    <string name="settings_software_decode_above_1080p">Программное декодирование выше 1080p</string>
+    <string name="settings_software_decode_above_1080p_description">Воспроизводит 4K и другое видео выше 1080p программно, когда аппаратный декодер телевизора отключён или не справляется. Нужен быстрый процессор: на большинстве телевизоров видео идёт рывками.</string>
     <string name="settings_movies_series_player">Плеер фильмов и сериалов</string>
     <string name="settings_live_tv_player">Плеер прямого эфира</string>
     <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>, затем <xliff:g id="second">%2$s</xliff:g></string>
@@ -473,37 +465,21 @@
     <string name="settings_external_player">Внешний плеер</string>
     <string name="settings_default_zoom">Масштаб по умолчанию</string>
     <string name="settings_default_zoom_description">Соотношение сторон и масштаб, применяемые при запуске воспроизведения.</string>
-    <!-- Translators: Setting label for the volume level playback starts at. -->
     <string name="settings_default_volume">Громкость по умолчанию</string>
-    <!-- Translators: Description of the default volume setting. -->
     <string name="settings_default_volume_description">Громкость, применяемая при запуске воспроизведения. Выше 100 %% тихие потоки усиливаются.</string>
-    <!-- Translators: Settings-row title for forgetting the zoom saved for individual items. -->
     <string name="settings_reset_saved_zoom">Сбросить сохранённый масштаб</string>
-    <!-- Translators: Description of the reset-saved-zoom setting row. -->
     <string name="settings_reset_saved_zoom_description">Изменение масштаба в плеере сохраняется для этого канала, фильма или серии. Сброс возвращает всё к масштабу по умолчанию.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm">Сбросить сохранённый масштаб?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm_description">Все каналы, фильмы и серии вернутся к масштабу по умолчанию. Сохранённые уровни громкости останутся. Отдельный элемент всегда можно настроить заново прямо в плеере.</string>
-    <!-- Translators: Settings-row title for forgetting the volume saved for individual items. -->
     <string name="settings_reset_saved_volume">Сбросить сохранённую громкость</string>
-    <!-- Translators: Description of the reset-saved-volume setting row. -->
     <string name="settings_reset_saved_volume_description">Изменение громкости в плеере сохраняется для этого канала, фильма или серии. Сброс возвращает всё к громкости по умолчанию.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm">Сбросить сохранённую громкость?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm_description">Все каналы, фильмы и серии вернутся к громкости по умолчанию. Сохранённые настройки масштаба останутся. Отдельный элемент всегда можно настроить заново прямо в плеере.</string>
-    <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">Сбросить сохранённую синхронизацию звука</string>
-    <!-- Translators: Description of the reset-saved-audio-sync row. -->
     <string name="settings_reset_saved_audio_delay_description">Выбор «Запомнить эту задержку» в плеере сохраняет синхронизацию звука для этого канала, фильма или серии. Сброс возвращает всё к настройке выше.</string>
-    <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">Сбросить сохранённую синхронизацию звука?</string>
-    <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">Каждый канал, фильм и серия вернутся к синхронизации звука выше. Сохранённые масштаб и громкость останутся. Отдельное значение всегда можно задать заново из плеера.</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">Шаг перемотки</string>
-    <!-- Translators: Description of the seek step setting. -->
     <string name="settings_seek_step_description">На сколько перематывают назад и вперёд в фильме или серии.</string>
     <string name="settings_vod_buffer">Буфер фильмов</string>
     <string name="settings_vod_buffer_description">Насколько заранее загружаются фильмы, эпизоды и архив. «Авто» выбирает подходящее для этого устройства. Длинный буфер лучше переживает плохое соединение; предел по-прежнему задаёт память устройства, поэтому фильм с высоким битрейтом может уместить меньше выбранного.</string>
@@ -512,9 +488,7 @@
     <string name="settings_vod_reconnects">Попытки переподключения</string>
     <string name="settings_vod_reconnects_description">Сколько раз фильм или эпизод, потерявший соединение, открывается заново с места остановки, прежде чем появится ошибка. Минута стабильного воспроизведения возвращает попытки.</string>
     <string name="settings_vod_network_auto">Авто</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps inside a live channel's archive. -->
     <string name="settings_live_rewind_step">Шаг перемотки эфира</string>
-    <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">На сколько перематывают назад и вперёд на канале в эфире: в его архиве или в копии, сохранённой функцией «Пауза и перемотка эфира».</string>
     <string name="settings_resume_playback">Продолжить воспроизведение</string>
     <string name="settings_resume_playback_description">Что делать, если для фильма или серии сохранена позиция.</string>
@@ -545,12 +519,15 @@
     <string name="settings_preferred_audio_language">Предпочитаемый язык звука</string>
     <string name="settings_audio_sync">Синхронизация звука</string>
     <string name="settings_audio_sync_description">Сдвигайте звук вперёд или назад, чтобы синхронизировать его с видео. Работает в обоих плеерах (mpv и ExoPlayer).</string>
+    <string name="settings_output_audio_delay">Задержка для этого выхода</string>
+    <string name="settings_output_audio_delay_description">Добавляется к настройке «Синхронизация звука» и хранится отдельно для каждого выхода: HDMI, саундбар через HDMI ARC, Bluetooth, встроенные динамики, наушники. Настраивайте её, слушая через нужный выход.</string>
+    <string name="settings_audio_output_speaker">Встроенные динамики</string>
+    <string name="settings_audio_output_other">Наушники или USB</string>
     <string name="settings_live_tv">Прямой эфир</string>
     <string name="settings_live_latency_description">Насколько близко к текущей позиции эфира вести воспроизведение. Чем ниже задержка, тем ближе воспроизведение к прямому эфиру, но тем меньше буфер, поэтому слабые потоки могут чаще прерываться или переподключаться. Применяется к следующему открытому каналу.</string>
     <string name="settings_live_latency_bitrate_note">На канале с очень высоким битрейтом — особенно в 4K — буфер может вместить меньше времени, чем вы задали, поскольку объём видео, который можно держать в памяти одновременно, ограничен.</string>
     <string name="settings_channel_numbers">Номера каналов</string>
     <string name="settings_channel_numbers_description">Показывать назначенный поставщиком номер канала рядом с его названием в списке прямого эфира, оверлее списка каналов и плеере, а также позволить вводить номер с пульта ДУ во время полноэкранного воспроизведения для мгновенного перехода к каналу (OK сразу включает канал, «Назад» отменяет ввод). Если настройка отключена, все номера скрываются, а цифровые кнопки игнорируются; данные не теряются, и после повторного включения номера снова появятся.</string>
-    <string name="settings_channel_numbers_description_mobile">Показывать назначенный поставщиком номер канала рядом с его названием в списке прямого эфира и плеере. Если настройка отключена, все номера скрываются; данные не теряются, и после повторного включения номера снова появятся.</string>
     <string name="settings_live_left_right_rewinds">Влево и вправо перематывают эфир</string>
     <string name="settings_live_left_right_rewinds_description">Когда элементы управления скрыты, влево и вправо перематывают назад и вперёд на каналах, которые можно перематывать (архив или копия функции «Пауза и перемотка эфира»), вместо того чтобы открывать список каналов и историю.</string>
     <string name="settings_timeshift">Пауза и перемотка эфира</string>
@@ -562,7 +539,6 @@
     <string name="settings_diagnostics">Диагностика</string>
     <string name="settings_measured_stats">Измеренная статистика потока</string>
     <string name="settings_measured_stats_description">Показывать текущую частоту кадров, битрейт и количество пропущенных кадров в оверлее информации о потоке (значения измеряются, пока открыт оверлей, для потоков, в которых эти данные не указаны). Отключайте только в том случае, если маломощный телевизор начинает воспроизводить видео рывками: настройка никогда не влияет на само видео, а только на диагностические показатели.</string>
-    <string name="settings_measured_stats_description_mobile">Показывать текущую частоту кадров, битрейт и количество пропущенных кадров в оверлее информации о потоке (значения измеряются, пока открыт оверлей, для потоков, в которых эти данные не указаны). Отключайте только в том случае, если маломощное устройство начинает воспроизводить видео рывками: настройка никогда не влияет на само видео, а только на диагностические показатели.</string>
     <string name="settings_none_auto">Нет / Авто</string>
     <string name="settings_view_grid">Сетка</string>
     <string name="settings_view_list">Список</string>
@@ -585,7 +561,6 @@
     <string name="settings_movies_player_description">mpv (рекомендуется) поддерживает больше всего форматов — звук DTS/TrueHD, необычные файлы. На некоторых телевизорах ExoPlayer воспроизводит потоки, которые не даются mpv, но он не декодирует звук DTS/TrueHD. Комбинированные варианты автоматически пробуют второй плеер, когда первый не справился; варианты с одним плеером не делают этого никогда, что экономит несколько секунд чёрного экрана, если второй плеер на вашем телевизоре всё равно не работает.</string>
     <string name="settings_movies_player_description_mobile">mpv (рекомендуется) поддерживает больше всего форматов — звук DTS/TrueHD, необычные файлы. На некоторых устройствах ExoPlayer воспроизводит потоки, которые не даются mpv, но он не декодирует звук DTS/TrueHD. Комбинированные варианты автоматически пробуют второй плеер, когда первый не справился; варианты с одним плеером не делают этого никогда, что экономит несколько секунд чёрного экрана, если второй плеер на вашем устройстве всё равно не работает.</string>
     <string name="settings_live_player_description">ExoPlayer (рекомендуется) открывает каналы намного быстрее и единственный поддерживает субтитры в прямом эфире. mpv воспроизводит каналы, которые не даются ExoPlayer, в том числе некоторые с необычным звуком. Комбинированные варианты автоматически пробуют второй плеер, когда первый не справился; варианты с одним плеером не делают этого никогда, что экономит несколько секунд чёрного экрана, если второй плеер на вашем телевизоре всё равно не работает. На канале, переключённом вручную в плеере, ваш выбор сохраняется в любом случае.</string>
-    <string name="settings_live_player_description_mobile">ExoPlayer (рекомендуется) открывает каналы намного быстрее и единственный поддерживает субтитры в прямом эфире. mpv воспроизводит каналы, которые не даются ExoPlayer, в том числе некоторые с необычным звуком. Комбинированные варианты автоматически пробуют второй плеер, когда первый не справился; варианты с одним плеером не делают этого никогда, что экономит несколько секунд чёрного экрана, если второй плеер на вашем устройстве всё равно не работает. На канале, переключённом вручную в плеере, ваш выбор сохраняется в любом случае.</string>
     <string name="settings_reset_player_choices_description">Если переключить отдельный фильм или серию между mpv и ExoPlayer прямо в плеере, этот выбор сохраняется на следующий раз. Сброс возвращает всё к настройке выше. Сохранённый выбор для каналов прямого эфира остаётся.</string>
     <string name="settings_reset_player_choices_none">Ничего не сохранено</string>
     <plurals name="settings_reset_player_choices_count">
@@ -600,10 +575,6 @@
     <string name="settings_reset_live_player_choices_description">Если переключить канал между ExoPlayer и mpv прямо в плеере, этот выбор сохраняется для канала. Сброс возвращает все каналы к настройке «Плеер прямого эфира». Сохранённый выбор для фильмов и серий остаётся.</string>
     <string name="settings_reset_live_player_choices_confirm">Сбросить сохранённый выбор плеера прямого эфира?</string>
     <string name="settings_reset_live_player_choices_confirm_description">Все каналы снова следуют настройке «Плеер прямого эфира». Отдельный канал всегда можно переключить заново прямо в плеере.</string>
-    <string name="settings_forget_stream_fixes">Забыть изученные исправления потоков</string>
-    <string name="settings_forget_stream_fixes_description">Плеер узнаёт, что нужно потокам каждого провайдера: mpv вместо ExoPlayer, другой формат, программное декодирование для архива. Забудьте это, если провайдер исправил свои потоки. Изученное об архиве и так забывается само через 14 дней.</string>
-    <string name="settings_forget_stream_fixes_confirm">Забыть изученные исправления потоков?</string>
-    <string name="settings_forget_stream_fixes_confirm_description">Каналы снова открываются обычным способом, а плеер заново узнаёт то, что провайдеру ещё нужно. Первый запуск затронутого канала может занять на несколько секунд дольше.</string>
     <string name="settings_external_player_row_description">Открывать потоки во внешнем приложении (VLC, MX Player), а не во встроенном плеере; выбор задаётся отдельно для каждого раздела. Полезно для потоков, которые это приложение не может декодировать, или если вы предпочитаете другой плеер. При воспроизведении во внешнем плеере продолжение с места остановки и переход к предыдущему или следующему недоступны; потоки, для которых требуется особый User-Agent или источник перехода, могут не воспроизводиться.</string>
     <string name="settings_resume_always">Всегда продолжать</string>
     <string name="settings_resume_ask">Спрашивать о продолжении</string>
@@ -620,7 +591,7 @@
     <string name="settings_delete_all_series">Удалить все субтитры к сериалам</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
     <string name="settings_sync_guide_question">Синхронизировать программу передач сейчас?</string>
-    <string name="settings_sync_guide_description">Загрузить программу передач (EPG) для «<xliff:g id="source">%1$s</xliff:g>». Это также можно сделать позже в разделе «Настройки» → EPG.</string>
+    <string name="settings_sync_guide_description">Загрузить программу передач (EPG) для «<xliff:g id="source">%1$s</xliff:g>». Это также можно сделать позже в разделе «Настройки» → «Источники и телепрограмма» → «Источники EPG».</string>
     <string name="settings_not_now">Не сейчас</string>
     <string name="settings_sync_now">Синхронизировать сейчас</string>
     <string name="settings_syncing_guide">Синхронизация программы передач…</string>
@@ -635,21 +606,13 @@
     <string name="settings_download_remote_title">Загрузка на другое устройство</string>
     <string name="settings_download_remote_description">На любом устройстве с браузером в той же сети Wi-Fi — телефоне, компьютере или другом телевизоре — отсканируйте QR-код (или откройте адрес), введите этот PIN и скачайте файл резервной копии, чтобы сохранить его.</string>
     <string name="settings_preparing_backup">Подготовка резервной копии…</string>
-    <string name="settings_background_on">Фоновое изображение: вкл.</string>
-    <string name="settings_background_off">Фоновое изображение: выкл.</string>
     <string name="settings_ui_zoom_range">Масштаб всего интерфейса (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Предупреждение о малом масштабе</string>
     <string name="settings_low_zoom_warning">При масштабе <xliff:g id="zoom">%1$d</xliff:g>%% на экране одновременно отображается гораздо больше элементов. На устройствах с небольшим объёмом памяти (например, ТВ-приставках с 2 ГБ памяти) это может привести к нестабильной работе или сбою приложения, особенно при больших плейлистах и объёмах данных EPG.\n\nНажмите OK, чтобы продолжить, или «Назад», чтобы оставить масштаб <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_warning_mobile">При масштабе <xliff:g id="zoom">%1$d</xliff:g>%% на экране одновременно отображается гораздо больше элементов. На устройствах с небольшим объёмом памяти это может привести к нестабильной работе или сбою приложения, особенно при больших плейлистах и объёмах данных EPG.\n\nВыберите «Отмена», чтобы оставить масштаб <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">Я понимаю и принимаю риск</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">Поверхности: все</string>
-    <plurals name="settings_surface_count">
-        <item quantity="one">Включена <xliff:g id="count">%1$d</xliff:g> поверхность из <xliff:g id="total">%2$d</xliff:g>.</item>
-        <item quantity="few">Включены <xliff:g id="count">%1$d</xliff:g> поверхности из <xliff:g id="total">%2$d</xliff:g>.</item>
-        <item quantity="many">Включено <xliff:g id="count">%1$d</xliff:g> поверхностей из <xliff:g id="total">%2$d</xliff:g>.</item>
-        <item quantity="other">Включено <xliff:g id="count">%1$d</xliff:g> поверхностей из <xliff:g id="total">%2$d</xliff:g>.</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">Автоматически</string>
     <string name="settings_catchup_timezone_device">Устройство</string>
     <string name="settings_catchup_player_ask">Всегда спрашивать</string>
     <string name="settings_catchup_player_internal">Плеер OwnTV</string>
@@ -667,35 +630,35 @@
     <string name="settings_history_movies">Фильмы</string>
     <string name="settings_history_series">Сериалы</string>
     <string name="settings_history_all">всё</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">Эффект стекла</string>
-    <string name="settings_glass_effect_description">Полупрозрачные матовые панели поверх фоновой фотографии или собственного фона приложения.</string>
-    <string name="settings_transparency_title">Прозрачность</string>
-    <string name="settings_blur_title">Размытие / матовость</string>
-    <string name="settings_blur_description_enabled">Степень размытия фонового изображения (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Применяется только поверх фонового изображения.</string>
-    <string name="settings_blur_description_disabled">Степень размытия фонового изображения (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Применяется только поверх фонового изображения. Установите фоновое изображение, чтобы включить настройку.</string>
-    <string name="settings_glass_surface_panels">Панели контента</string>
-    <string name="settings_glass_surface_sidebar">Боковая панель</string>
-    <string name="settings_glass_surface_preview">Панели предпросмотра</string>
-    <string name="settings_glass_surface_dialogs">Диалоговые окна и всплывающие элементы</string>
-    <string name="settings_glass_surface_topbar">Верхняя панель</string>
-    <string name="settings_glass_surface_cards">Карточки</string>
-    <string name="settings_glass_surface_miniplayer">Мини-плеер</string>
-    <string name="settings_glass_surface_player_controls">Элементы управления плеером</string>
-    <string name="settings_glass_surface_toasts">Сообщения на экране</string>
     <string name="settings_browsing_last_category">Запоминать последнюю категорию</string>
     <string name="settings_browsing_last_category_description">Снова открывать раздел с той категорией, которую вы покинули, а не со «Все».</string>
+    <string name="settings_guide_follows_live">Программа передач следует за прямым эфиром</string>
+    <string name="settings_guide_follows_live_description">Открывать программу передач в категории прямого эфира.</string>
+    <string name="settings_help_guide_follows_live">Вкл.: программа передач открывается в категории, которую запомнил прямой эфир, а категория, выбранная в программе передач, становится и категорией прямого эфира. Выкл.: у программы передач своя категория.</string>
     <string name="settings_browsing_last_item">Запоминать последний элемент</string>
     <string name="settings_browsing_last_item_description">В каждой категории сохраняется собственная позиция прокрутки, поэтому она не открывается с самого начала. В прямом эфире также восстанавливается последний канал в фокусе.</string>
+    <string name="settings_browsing_live_categories">Категории прямого эфира</string>
+    <string name="settings_browsing_live_categories_description">Показываются в прямом эфире, программе передач, плеере и мультиэкране. Если «Все каналы» выключены, прямой эфир открывается на первой категории, а если категорий нет — на «Избранном».</string>
     <string name="settings_catchup_player">Воспроизводить архив через</string>
     <string name="settings_customize_title">Настройка категорий и элементов</string>
     <string name="settings_customize_pin_locked">Этот экран заблокирован с помощью PIN.</string>
     <string name="settings_customize_wrong_pin">Неверный PIN — попробуйте снова</string>
     <string name="settings_customize_enter_pin">Введите PIN</string>
-    <string name="settings_customize_set_pin">🔒 Установить PIN</string>
-    <string name="settings_customize_change_pin">🔒 Изменить PIN</string>
+    <string name="settings_customize_set_pin">🔒 Задать PIN-код блокировки категорий</string>
+    <string name="settings_customize_change_pin">🔒 Изменить PIN-код блокировки категорий</string>
+    <string name="settings_customize_remove_pin">Удалить PIN-код блокировки категорий</string>
     <string name="settings_customize_remove_lock">Снять блокировку</string>
+    <string name="settings_lock">Блокировка настроек</string>
+    <string name="settings_lock_description">Настройки, Резервная копия и восстановление и Локальная синхронизация запрашивают собственный PIN-код. Каждый профиль задаёт свой.</string>
+    <string name="settings_line_settings_lock">Отдельный PIN-код для настроек</string>
+    <string name="settings_help_settings_lock">PIN-код этого профиля, который Настройки, Резервная копия и восстановление и Локальная синхронизация запрашивают перед открытием. Это не PIN-код профиля и не PIN-код блокировки категорий: у каждой блокировки свой PIN-код, и ни один не открывает другую. Изменить PIN и Выключить запрашивают текущий PIN-код настроек.</string>
+    <string name="settings_lock_menus">Блокировать и изменения через долгое нажатие</string>
+    <string name="settings_lock_menus_description">Скрыть, Переместить, Переименовать, блокировка категории и Удалить из истории тоже запрашивают PIN-код настроек. Избранное и Воспроизведение — никогда.</string>
+    <string name="settings_line_settings_lock_menus">Изменения долгим нажатием запрашивают PIN-код настроек</string>
+    <string name="settings_help_settings_lock_menus">Когда это включено, изменения долгим нажатием (Скрыть, Переместить, Переименовать, Заблокировать категорию и Удалить из истории) сначала запрашивают PIN-код настроек. Один верный PIN-код открывает их, пока вы не выйдете из приложения или не смените профиль. Добавление в избранное и воспроизведение его никогда не запрашивают.</string>
+    <string name="settings_lock_change_pin">Изменить PIN</string>
+    <string name="settings_lock_turn_off">Выключить</string>
+    <string name="settings_search_keywords_settings_lock">блокировка pin пароль родительский настройки</string>
     <string name="settings_customize_description">Скрывайте и показывайте каналы, фильмы и сериалы, а также переименовывайте или меняйте порядок категорий для этого профиля. Изменения сохраняются после повторной синхронизации.</string>
     <string name="settings_customize_new_category_behavior">Поведение новых категорий</string>
     <string name="settings_customize_hide">Скрыть</string>
@@ -737,9 +700,12 @@
     <string name="settings_customize_filter_visible">Видимые</string>
     <string name="settings_customize_filter_hidden">Скрытые</string>
     <string name="settings_customize_new_categories_button">Новые категории: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">Вернуть настройки плейлистов</string>
+    <string name="settings_customize_restore_defaults_title">Вернуть настройки: <xliff:g id="section">%1$s</xliff:g> (<xliff:g id="playlist">%2$s</xliff:g>)?</string>
+    <string name="settings_customize_restore_defaults_description">Скрытые категории и элементы снова появятся, переименования и свой порядок будут сброшены, а перемещённые элементы вернутся. Объединённые категории, избранное и привязки программы передач сохранятся.</string>
     <string name="settings_customize_rename_hint">Только для этого профиля. Оставьте поле пустым, чтобы восстановить «<xliff:g id="name">%1$s</xliff:g>».</string>
-    <string name="settings_customize_remove_pin_title">Снять блокировку с помощью PIN?</string>
-    <string name="settings_customize_remove_pin_message">Экран настройки категорий и элементов будет открываться без запроса PIN.</string>
+    <string name="settings_customize_remove_pin_title">Удалить PIN-код блокировки категорий?</string>
+    <string name="settings_customize_remove_pin_locks">Все категории, заблокированные этим PIN-кодом, тоже будут разблокированы.</string>
     <string name="settings_customize_remove">Удалить</string>
     <string name="settings_customize_confirm_pin">Подтвердите новый PIN</string>
     <string name="settings_customize_pin_mismatch">PIN не совпадают — введите снова</string>
@@ -760,7 +726,6 @@
     <string name="settings_span_ch_help">CH+ / CH− перелистывают страницу. Удерживайте CH+ / CH−, чтобы перейти к последнему или первому элементу.</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">Источники</string>
-    <string name="settings_sources_description">Источники общие для всех профилей.</string>
     <string name="settings_sources_empty">Источников пока нет. Добавьте источник M3U или Xtream.</string>
     <string name="settings_sources_add">Добавить источник</string>
     <string name="settings_sources_import_failed">Не удалось выполнить импорт</string>
@@ -785,7 +750,16 @@
     <string name="settings_sources_test_trial">Пробная учётная запись</string>
     <string name="settings_sources_test_expiry_none">Дата окончания не указана</string>
     <string name="settings_sources_info">Сведения</string>
+    <string name="settings_sources_clean_names">Названия</string>
+    <string name="settings_sources_clean_names_title">Названия каналов в «<xliff:g id="name">%1$s</xliff:g>»</string>
+    <string name="settings_sources_clean_names_description">Более короткие названия каналов на всех экранах. Телегид по-прежнему сопоставляет названия, которые присылает провайдер, а каналы, переименованные в «Настройке», сохраняют ваше название. Сохранение обновляет плейлист.</string>
+    <string name="settings_sources_clean_names_toggle">Очищать названия каналов</string>
+    <string name="settings_sources_clean_names_example">Убирает префикс страны и отметку качества в конце: «UK| News One HD» показывается как «News One»</string>
+    <string name="settings_sources_clean_names_custom">Также удалять</string>
+    <string name="settings_sources_clean_names_custom_hint">Слова через ; например VIP; Backup</string>
     <string name="settings_sources_retest">Проверить снова</string>
+    <string name="settings_sources_ignore_limit">Не учитывать лимит подключений</string>
+    <string name="settings_sources_ignore_limit_on">Лимит подключений не учитывается: мультиэкран и записи могут открыть больше потоков, чем указано для этого плейлиста. Если провайдер отклонит поток, об этом по-прежнему будет сообщено.</string>
     <string name="settings_sources_probe_title">Проверить этот плейлист?</string>
     <string name="settings_sources_probe_warning">Многие провайдеры не сообщают, сколько каналов можно смотреть одновременно, поэтому OwnTV выясняет это, открывая несколько каналов и наблюдая, какие из них продолжают работать. Всё, что сейчас воспроизводится, остановится, и это может занять до двух минут.</string>
     <string name="settings_sources_probe_running">Проверяем, сколько каналов разрешает этот провайдер… (<xliff:g id="current">%1$d</xliff:g> из <xliff:g id="total">%2$d</xliff:g>)</string>
@@ -844,7 +818,6 @@
     <string name="settings_epg_sources_name_hint">например, программа передач Великобритании</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">Оставьте пустым для значения по умолчанию</string>
-    <string name="settings_epg_sources_description">Источники программы передач XMLTV, заполняющие программу передач. Они автоматически синхронизируются после добавления и объединяются с каналами ваших плейлистов.</string>
     <string name="settings_epg_sources_delete_title">Удалить «<xliff:g id="name">%1$s</xliff:g>»?</string>
     <string name="settings_epg_sources_delete_message">Этот источник EPG и данные его программы передач будут удалены. Ваши каналы останутся.</string>
     <string name="settings_epg_sources_syncing_percent">Синхронизация: <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -858,6 +831,7 @@
     <string name="settings_epg_sources_auto_refresh_title">Автоматическое обновление</string>
     <string name="settings_epg_sources_auto_refresh_description">Отключено, при запуске или при устаревании данных</string>
     <string name="settings_epg_sources_not_synced">Ещё не синхронизировано</string>
+    <string name="settings_epg_sources_priority">Приоритет телепрограммы: <xliff:g id="position">%1$d</xliff:g> из <xliff:g id="total">%2$d</xliff:g>. Если два источника содержат один и тот же канал, используется тот, что выше в этом списке.</string>
     <string name="settings_epg_refresh_1h">1 час</string>
     <string name="settings_epg_refresh_3h">3 часа</string>
     <string name="settings_epg_refresh_6h">6 часов</string>
@@ -906,12 +880,9 @@
     <string name="settings_backup_kids_profile">Детский профиль</string>
     <string name="settings_backup_profile_current">«<xliff:g id="name">%1$s</xliff:g>» (текущий)</string>
     <string name="settings_backup_profile_locked">«<xliff:g id="name">%1$s</xliff:g>» заблокирован</string>
-    <string name="settings_backup_profile_pin">PIN профиля</string>
     <string name="settings_backup_pin_incorrect">Неверный PIN.</string>
     <string name="settings_backup_pin_locked">Заблокировано с помощью PIN</string>
     <string name="settings_backup_unlock">Разблокировать</string>
-    <string name="settings_backup_export_button">Экспортировать резервную копию</string>
-    <string name="settings_backup_restore_button">Восстановить резервную копию</string>
     <string name="settings_backup_continue">Продолжить</string>
     <string name="settings_backup_encrypt_export">Зашифровать и экспортировать</string>
     <string name="settings_backup_export_unencrypted">Экспортировать без шифрования</string>
@@ -921,6 +892,7 @@
     <string name="settings_backup_skip_passwords">Пропустить (без паролей)</string>
     <string name="settings_backup_section_sources">Источники</string>
     <string name="settings_backup_section_sources_desc">Плейлисты, источники EPG и учётные данные</string>
+    <string name="settings_backup_no_sources_warning">Без раздела «Источники» это устройство не получит плейлистов, и смотреть будет нечего.</string>
     <string name="settings_backup_section_customize">Настройки персонализации</string>
     <string name="settings_backup_section_customize_desc">Скрытые, переименованные и переупорядоченные категории и каналы, сопоставления EPG и пользовательские названия TMDB</string>
     <string name="settings_backup_section_favorites">Избранное</string>
@@ -952,12 +924,22 @@
         <item quantity="other">Пропущено <xliff:g id="count">%1$d</xliff:g> источников, поскольку типы их плейлистов не поддерживаются.</item>
     </plurals>
     <string name="settings_backup_export_error">Не удалось выполнить экспорт.</string>
+    <string name="settings_backup_no_file_app">На этом телефоне нет приложения, которое может сохранить файл. Используйте «Поделиться».</string>
     <string name="settings_backup_read_error">Не удалось прочитать файл резервной копии.</string>
     <string name="settings_backup_import_error">Не удалось выполнить импорт.</string>
     <string name="settings_backup_invalid_locale">Эта резервная копия содержала неподдерживаемый язык приложения. Восстановление выполнено, но текущий язык не изменён.</string>
     <string name="settings_backup_which_profiles">Какие профили включить в резервную копию</string>
     <string name="settings_backup_selected_profiles">Резервная копия будет содержать только выбранные профили и их данные. Для заблокированных профилей требуется PIN.</string>
     <string name="settings_backup_profile_pin_description">Это не ваш текущий профиль. Введите его PIN, чтобы включить профиль в резервную копию — без PIN его данные не будут сохранены.</string>
+    <string name="settings_backup_profile_clash_title">«<xliff:g id="name">%1$s</xliff:g>» уже есть на этом устройстве</string>
+    <string name="settings_backup_profile_clash_body">В резервной копии есть профиль с тем же именем. Что с ним сделать?</string>
+    <string name="settings_backup_profile_merge">Объединить с ним</string>
+    <string name="settings_backup_profile_merge_description">Сохраняет то, что есть здесь, и добавляет то, что есть в копии.</string>
+    <string name="settings_backup_profile_replace">Заменить</string>
+    <string name="settings_backup_profile_replace_description">Его избранное, история, позиции продолжения, настройки вида и ручной порядок здесь сначала очищаются — для восстанавливаемых частей.</string>
+    <string name="settings_backup_profile_keep_both">Оставить оба</string>
+    <string name="settings_backup_profile_keep_both_description">Профиль из копии добавится как новый: «<xliff:g id="name">%1$s</xliff:g>».</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (восстановлен)</string>
     <string name="settings_metadata_optional">необязательно</string>
     <string name="settings_metadata_test_title">Оппенгеймер</string>
     <string name="settings_bulk_rename_title">Массовое переименование</string>
@@ -1056,7 +1038,6 @@
     <string name="settings_move_category_keep">Также оставить в категории «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">Переместить</string>
     <string name="settings_dns_description">Использовать пользовательский DNS-сервер для разрешения доменных имён</string>
-    <string name="settings_dns_custom">Пользовательский DNS</string>
     <string name="settings_dns_toggle_description">Обрабатывать все запросы OwnTV на разрешение доменных имён через пользовательский DNS-сервер.</string>
     <string name="settings_dns_use_custom">Использовать пользовательский DNS</string>
     <string name="settings_dns_server_missing">Пользовательский DNS включён, но сервер не настроен. Введите адрес сервера и выберите «Сохранить» либо отключите эту функцию.</string>
@@ -1106,13 +1087,9 @@
     <string name="settings_live_tune_timeout_description">Если за это время на прямом канале не появилось изображение, OwnTV прекращает попытки и сообщает вам об этом, вместо того чтобы держать чёрный экран, перебирая все свои плееры. «Никогда» продолжает попытки, а на канале, удалённом провайдером, это может занять заметно больше минуты. Ожидание, о котором просит сам провайдер, не учитывается.</string>
     <string name="settings_live_preroll_per_playlist">Предварительная буферизация для плейлиста</string>
     <string name="settings_live_preroll_per_playlist_description">Переопределяет указанную выше настройку для одного плейлиста, сохраняя быстрый запуск остальных плейлистов.</string>
-    <!-- Translators: Title of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist">Плеер прямого эфира для плейлиста</string>
-    <!-- Translators: Description of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist_description">Переопределяет указанную выше настройку для одного плейлиста — для провайдера, каналы которого хорошо воспроизводит только один из плееров.</string>
-    <!-- Translators: Title of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist">Задержка прямого эфира для плейлиста</string>
-    <!-- Translators: Description of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist_description">Переопределяет указанную выше настройку для одного плейлиста — для провайдера, которому нужен больший или меньший буфер, чем остальным.</string>
     <string name="settings_catchup_timezone_per_playlist">Часовой пояс архива для плейлиста</string>
     <string name="settings_catchup_timezone_per_playlist_description">Заменяет часовой пояс выше для одного плейлиста — для провайдера, чей архив идёт по другим часам.</string>
@@ -1153,7 +1130,6 @@
     <string name="settings_playback_kind_error">Ошибка</string>
     <string name="settings_playback_kind_event">Событие</string>
     <string name="settings_playback_kind_report">Отчёт</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">Экспорт</string>
     <string name="settings_detailed_playback_logging_description">Ведёт полную трассировку действий движка прямого эфира — каждое переключение, откат и переподключение — в Logcat и в экспортируемом отчёте. Оставляйте выключенным, если вы не ищете причину проблемы: эта опция не влияет на воспроизведение, а только увеличивает объём записываемых данных.</string>
     <string name="settings_live_preroll_playlist_picker">Какой плейлист?</string>
@@ -1210,52 +1186,12 @@
     <string name="settings_font_system_sans">Системный шрифт без засечек</string>
     <string name="settings_font_monospace">Моноширинный</string>
     <string name="settings_subtitle_font">Шрифт субтитров</string>
-    <string name="settings_glass_preset_title">Предустановка оформления</string>
-    <string name="settings_glass_preset_clear">Прозрачное</string>
-    <string name="settings_glass_preset_balanced">Сбалансированное</string>
-    <string name="settings_glass_preset_tinted">Тонированное</string>
-    <string name="settings_glass_preset_custom">Своё</string>
-    <string name="settings_glass_preset_clear_description">Больше цветов обоев при умеренном размытии.</string>
-    <string name="settings_glass_preset_balanced_description">Рекомендуемый баланс чёткости, глубины и читаемости.</string>
-    <string name="settings_glass_preset_tinted_description">Более насыщенный цвет поверхности для яркого или сложного фона.</string>
-    <string name="settings_glass_preset_custom_description">Использовать сохранённые значения прозрачности и размытия.</string>
     <string name="settings_ambient_glow">Фоновое свечение</string>
     <string name="settings_ambient_glow_description">Добавляет сплошному интерфейсу свечение в стиле мастера настройки</string>
     <string name="settings_ambient_glow_dialog_description">Добавляет мягкое акцентное свечение в интерфейс без стекла. Медленная пульсация плавно меняется, когда анимация включена.</string>
     <string name="settings_ambient_glow_effect">Свечение</string>
     <string name="settings_ambient_glow_pulse">Медленная пульсация</string>
-    <string name="settings_glass_preset_ultra_clear">Ультрапрозрачный</string>
-    <string name="settings_glass_preset_opaque">Непрозрачный</string>
-    <string name="settings_glass_preset_ultra_clear_description">Максимум деталей фона с лёгким размытием.</string>
-    <string name="settings_glass_preset_opaque_description">Максимальная плотность панелей с самым сильным размытием.</string>
-    <string name="settings_glass_preset_aurora">Аврора</string>
-    <string name="settings_glass_preset_aurora_description">Тонкое стекло с самым плотным матированием — сделано для телефона.</string>
-    <string name="settings_glass_highlight_title">Яркость блика</string>
-    <string name="settings_glass_highlight_description">Настройте свет и контур стекла в фокусе.</string>
     <string name="settings_glass_live_preview">Предпросмотр</string>
-    <string name="settings_glass_screen_description">Полупрозрачные матовые панели, фоновое изображение и прозрачность</string>
-    <string name="settings_glass_master_description">Полупрозрачные матовые панели поверх фоновой фотографии или собственного фона приложения.</string>
-    <string name="settings_glass_background_image">Выберите фоновое изображение</string>
-    <string name="settings_glass_background_blur_title">Размытие / матовость</string>
-    <string name="settings_glass_section_appearance">Внешний вид</string>
-    <string name="settings_glass_section_fine_tuning">Дополнительные параметры</string>
-    <string name="settings_glass_section_behavior">Поведение</string>
-    <string name="settings_glass_surface_all">Все</string>
-    <string name="settings_glass_background_action_description">Выберите фоновое изображение</string>
-    <string name="settings_glass_transparency_short_description">20–100 · 5</string>
-    <string name="settings_glass_blur_short_description">0–100 · 10</string>
-    <string name="settings_glass_highlight_short_description">Настройте свет и контур стекла в фокусе.</string>
-    <string name="settings_glass_full_transparency_short">Разрешить полную прозрачность</string>
-    <string name="settings_glass_full_transparency_short_description">Отключает автоматический порог читаемости для максимально прозрачного стекла.</string>
-    <string name="settings_glass_depth_effects_short">Глубина и тени</string>
-    <string name="settings_glass_depth_effects_short_description">Включает свет при перемещении фокуса, лёгкий параллакс и движение глубины.</string>
-    <string name="settings_glass_shine_short">Скользящий блик</string>
-    <string name="settings_glass_shine_short_description">Полоса света проходит по панели при её появлении.</string>
-    <string name="settings_glass_reset_balanced">Сбросить: Сбалансированное</string>
-    <string name="settings_glass_full_transparency_title">Разрешить полную прозрачность</string>
-    <string name="settings_glass_full_transparency_description">Отключает автоматический порог читаемости для максимально прозрачного стекла.</string>
-    <string name="settings_glass_depth_title">Глубина и тени</string>
-    <string name="settings_glass_depth_description">Включает свет при перемещении фокуса, лёгкий параллакс и движение глубины.</string>
     <string name="settings_row_menu_pin">Закрепить в «Быстрые»</string>
     <string name="settings_row_menu_unpin">Убрать из «Быстрые»</string>
     <string name="settings_row_menu_move_up">Переместить вверх</string>
@@ -1263,8 +1199,6 @@
     <string name="settings_quick_empty_title">Пока ничего не закреплено</string>
     <string name="settings_quick_empty_hint">Удерживайте OK на любой настройке и выберите «Закрепить в Быстрые».</string>
     <string name="settings_quick_empty_hint_touch">Удерживайте любую настройку и выберите «Закрепить в Быстрые».</string>
-    <string name="settings_results_title">Результаты</string>
-    <string name="settings_results_summary">Все совпадения, где бы они ни были, — вместе с путём</string>
     <plurals name="settings_setting_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> настройка</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> настройки</item>
@@ -1283,45 +1217,29 @@
     <string name="settings_guide_width_summary">Список каналов %1$d%% · Шкала EPG %2$d%%</string>
     <string name="settings_guide_width_help">• Список каналов и шкала EPG занимают одну строку, поэтому их сумма должна быть 100%%.\n• При расширении списка каналов видно меньше шкалы; длительность передач и масштаб времени не меняются.\n• Оба столбца остаются не уже 10%%.\n• Сброс устанавливает 10%% для списка каналов и 90%% для шкалы EPG.\n• Отключение настройки возвращает стандартный вид без потери сохранённых значений.</string>
     <string name="settings_guide_width_channels">Список каналов</string>
-    <string name="settings_guide_width_epg">Шкала EPG</string>
     <string name="settings_selection_highlight">Подсветка выбора</string>
     <string name="settings_selection_highlight_description">Цвет и толщина рамки вокруг выбранного элемента</string>
-    <string name="settings_nav_bar_customization">Настройка панели навигации</string>
-    <string name="settings_playback_mobile">Телефон</string>
-    <string name="settings_playback_tv_only_note">Предпросмотр в реальном времени и горячие клавиши пульта — это функции телевизора, на телефоне их нет.</string>
     <string name="settings_background_playback">Воспроизведение в фоне</string>
     <string name="settings_background_playback_description">Не выключать звук после выхода из приложения</string>
     <string name="settings_pip">Картинка в картинке</string>
-    <string name="settings_pip_description">Уменьшать видео в плавающее окно при выходе из приложения</string>
     <string name="settings_data_saver">Экономия трафика</string>
     <string name="settings_data_saver_description">Не воспроизводить через мобильный интернет</string>
     <string name="settings_gesture_sensitivity">Чувствительность жестов</string>
-    <string name="settings_gesture_sensitivity_description">Насколько далеко нужно провести пальцем, чтобы изменить громкость, яркость или позицию</string>
     <string name="settings_downloads_wifi_only">Загружать только по Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Дождаться Wi-Fi вместо мобильного интернета</string>
-    <string name="settings_search_keywords_background_playback">фон звук аудио выход приложение продолжить служба</string>
-    <string name="settings_search_keywords_pip">картинка в картинке плавающее окно поверх маленькое</string>
-    <string name="settings_search_keywords_data_saver">экономия трафика мобильный интернет роуминг лимит</string>
-    <string name="settings_search_keywords_gestures">жест свайп чувствительность касание перетаскивание</string>
-    <string name="settings_mini_player_style">Стиль мини-плеера</string>
     <string name="settings_mini_player_style_description">Как воспроизведение следует за вами при просмотре списков</string>
     <string name="settings_mini_player_style_floating">Плавающее окно</string>
     <string name="settings_mini_player_style_docked">Закреплённая панель</string>
     <string name="settings_pip_size">Размер окна</string>
-    <string name="settings_pip_size_description">С каким размером открывается плавающее окно. Меняйте его щипком.</string>
     <string name="settings_pip_size_small">Маленькое</string>
     <string name="settings_pip_size_medium">Среднее</string>
     <string name="settings_pip_size_large">Большое</string>
     <string name="settings_pip_snap">Прилипать к краям</string>
-    <string name="settings_pip_snap_description">Отпустите окно, и оно встанет у ближайшего края</string>
     <string name="settings_audio_on_screen_off">Только звук при выключении экрана</string>
-    <string name="settings_audio_on_screen_off_description">Перестаёт декодировать видео, которого никто не видит, и экономит батарею</string>
     <string name="settings_audio_on_mobile_data">Только звук на мобильном интернете</string>
     <string name="settings_audio_on_mobile_data_description">Начинать без изображения, когда нет Wi-Fi</string>
     <string name="settings_audio_per_channel">Запоминать только звук для канала</string>
-    <string name="settings_audio_per_channel_description">Канал, который вы смотрели без изображения, в следующий раз откроется так же</string>
     <string name="local_sync_title">Локальная синхронизация</string>
-    <string name="local_sync_description">Обменивайтесь данными с другим устройством по Wi-Fi</string>
     <string name="local_sync_host_hint">На другом устройстве тоже включите режим синхронизации, нажмите «Подключиться» и выберите это устройство.</string>
     <string name="local_sync_qr_description">QR-код с адресом этого устройства</string>
     <string name="local_sync_pin_is">PIN-код: <xliff:g id="pin">%1$s</xliff:g></string>
@@ -1371,18 +1289,42 @@
     <string name="local_sync_received_items">Полученные элементы: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">Ваши данные отправлены</string>
     <string name="local_sync_failed">Синхронизация не удалась</string>
-    <string name="local_sync_error_unreachable">Не удалось связаться с этим устройством. Откройте на нём OwnTV → Настройки → Данные → Локальная синхронизация и включите режим синхронизации. Оба устройства должны быть в одной сети Wi-Fi.</string>
+    <string name="local_sync_error_unreachable">Не удалось связаться с этим устройством. Откройте на нём OwnTV → Ещё → Локальная синхронизация и включите режим синхронизации. Оба устройства должны быть в одной сети Wi-Fi.</string>
     <string name="local_sync_error_unauthorized">Другое устройство отказало. Возможно, PIN-код неверен или это устройство было забыто.</string>
     <string name="local_sync_error_bad_payload">Не удалось прочитать полученные данные. Если вы использовали пароль, проверьте, что он одинаков на обоих устройствах.</string>
     <string name="local_sync_error_unknown">Что-то пошло не так. Попробуйте ещё раз.</string>
     <string name="local_sync_mode">Режим синхронизации</string>
-    <string name="local_sync_mode_description">Позволяет другим вашим устройствам найти это. Работает, пока открыт этот экран.</string>
-    <string name="local_sync_mode_pill">Режим синхронизации включён</string>
     <string name="local_sync_connect">Подключиться</string>
     <string name="local_sync_connect_description">Найдите другое устройство с включённым режимом синхронизации</string>
     <string name="local_sync_last_synced">Последняя синхронизация: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">Уже сопряжено</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">Синхронизируется только используемый профиль: <xliff:g id="profile">%1$s</xliff:g> здесь — с профилем, используемым на другом устройстве.</string>
+    <string name="local_auto_sync_title">Автосинхронизация</string>
+    <string name="local_auto_sync_for_device">Что это устройство само синхронизирует с <xliff:g id="device">%1$s</xliff:g> и как часто.</string>
+    <string name="local_auto_sync_enable">Автосинхронизация с этим устройством</string>
+    <string name="local_auto_sync_enable_hint">Откройте «Локальную синхронизацию» и на другом устройстве: у него спросят разрешение.</string>
+    <string name="local_auto_sync_waiting">Ожидание разрешения от <xliff:g id="device">%1$s</xliff:g>…</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> не разрешило автосинхронизацию.</string>
+    <string name="local_auto_sync_accept_title">Разрешить автосинхронизацию?</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g> хочет само синхронизироваться с этим устройством, когда OwnTV открыт на обоих. Поступает только то, что вы разрешите на этом устройстве, и любое из них может её выключить.</string>
+    <string name="local_auto_sync_accept">Разрешить</string>
+    <string name="local_auto_sync_decline">Не разрешать</string>
+    <string name="local_auto_sync_what_to_sync">Что синхронизирует это устройство</string>
+    <string name="local_auto_sync_when">Как часто</string>
+    <string name="local_auto_sync_timing_immediately">При каждом открытии или закрытии одного из приложений</string>
+    <string name="local_auto_sync_timing_daily">Ежедневно</string>
+    <string name="local_auto_sync_timing_weekly">Еженедельно</string>
+    <string name="local_auto_sync_note">Автосинхронизация объединяет в обе стороны, а удалённое остаётся удалённым. Каждое устройство само решает, что пропускать: плейлисты с их данными входа и настройки передаются только туда, где они отмечены.</string>
+    <string name="local_auto_sync_last_run">Последняя автосинхронизация: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> синхронизирует: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">Профили: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">Связывает этот профиль, <xliff:g id="profile">%1$s</xliff:g>, с профилем, используемым на <xliff:g id="device">%2$s</xliff:g>.</string>
+    <string name="local_auto_sync_turned_off">Автосинхронизация выключена на <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_auto_sync_unreachable">Не удалось связаться с <xliff:g id="device">%1$s</xliff:g>, повтор позже</string>
+    <string name="local_auto_sync_listen">Ждать автосинхронизацию</string>
+    <string name="local_auto_sync_listen_description">Вкл.: сопряжённые устройства могут синхронизироваться с этим, пока здесь открыт OwnTV. Выкл.: только когда включён режим синхронизации.</string>
+    <string name="local_auto_sync_listening">Ожидает</string>
     <string name="more_pane_last_backup">Последняя копия</string>
     <string name="more_pane_encrypted">Зашифрована</string>
     <string name="more_group_your_things">Ваше</string>
@@ -1391,13 +1333,18 @@
     <string name="more_fav_movies_series">Фильмы и сериалы</string>
     <string name="more_fav_empty_title">Избранного пока нет</string>
     <string name="more_fav_empty_body">Удерживайте OK на канале, фильме или сериале и выберите «Добавить в избранное».</string>
+    <string name="more_fav_empty_body_mobile">Нажмите и удерживайте канал, фильм или сериал и выберите «Добавить в избранное».</string>
     <string name="more_history_empty">Вы ещё ничего не смотрели</string>
     <string name="more_backup_never_title">Резервной копии ещё нет</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> и все настройки хранятся только на этом телевизоре.</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> и все настройки хранятся только на этом телефоне.</string>
     <string name="more_backup_now">Создать копию</string>
     <string name="more_backup_now_body">Сохранить файл на этом телевизоре или отправить его удалённо на другое устройство</string>
+    <string name="more_backup_now_body_mobile">Сохранить файл на этом телефоне или отправить его на другое устройство</string>
     <string name="more_backup_file_tv">Файл на этом ТВ</string>
+    <string name="more_backup_file_tv_mobile">Файл на этом телефоне</string>
     <string name="more_restore_body">Из файла на этом телевизоре или удалённо с другого устройства</string>
+    <string name="more_restore_body_mobile">Из файла на этом телефоне или удалённо с другого устройства</string>
     <string name="more_backup_included">Что входит</string>
     <string name="more_about_up_to_date">Актуальная версия</string>
     <string name="more_about_checked">Проверено <xliff:g id="value">%1$s</xliff:g></string>
@@ -1419,7 +1366,9 @@
     <string name="more_sync_unpair">Отвязать</string>
     <string name="more_about_license">GPLv3 · бесплатно и с открытым кодом</string>
     <string name="more_about_description">Ваш собственный IPTV-плеер для Android TV. Он не предоставляет каналов или контента; вы добавляете собственные легальные источники.</string>
+    <string name="more_about_description_mobile">Ваш собственный IPTV-плеер для Android. Он не предоставляет каналов или контента; вы добавляете собственные легальные источники.</string>
     <string name="more_about_scan">Отсканируйте телефоном.</string>
+    <string name="more_about_scan_mobile">Отсканируйте или нажмите, чтобы открыть</string>
     <plurals name="more_playlist_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> плейлист</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> плейлиста</item>
@@ -1444,6 +1393,18 @@
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> языков</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> языков</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="one">Закреплено: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="few">Закреплено: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="many">Закреплено: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="other">Закреплено: <xliff:g id="count">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="one">Загружается: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="few">Загружается: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="many">Загружается: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="other">Загружается: <xliff:g id="count">%1$d</xliff:g></item>
+    </plurals>
     <string name="settings_backup_location">Расположение</string>
     <string name="settings_multiview">Мультиэкран</string>
     <string name="settings_multiview_description">Смотрите несколько прямых эфиров одновременно. Сколько именно — вы решаете каждый раз, но не больше этого числа: каждое окно занимает одно подключение провайдера.</string>
@@ -1455,6 +1416,7 @@
     <string name="settings_multiview_use_anyway">Всё равно использовать</string>
     <string name="settings_app_icon">Значок приложения</string>
     <string name="settings_app_icon_summary">Цвет значка и логотипа OwnTV</string>
+    <string name="settings_app_icon_sheet_mobile">Как OwnTV выглядит на главном экране. Приложение перезапустится один раз.</string>
     <string name="settings_brand_accent">Логотип в цвете акцента</string>
     <string name="app_icon_petrol">Петроль</string>
     <string name="app_icon_sunflower">Подсолнух</string>
@@ -1478,8 +1440,21 @@
     <string name="settings_nav_hide_after_desc">Только плавающая: сколько панель ждёт после ухода фокуса</string>
     <string name="settings_nav_widen">Расширять при фокусе</string>
     <string name="settings_nav_widen_desc">Закреплённая и компактная: показывает названия поверх контента, пока панель в фокусе</string>
+    <string name="settings_nav_menu_labels">Подписи меню</string>
+    <string name="settings_nav_menu_labels_desc">Названия разделов рядом со значками: никогда, когда панель в фокусе, или всегда</string>
+    <string name="settings_nav_menu_labels_focused">При фокусе</string>
+    <string name="settings_nav_menu_labels_always">Всегда</string>
+    <string name="settings_nav_menu_labels_summary">Подписи: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">подписи, названия, текст, только значки, панель, боковая панель, меню, расширять, широкая</string>
     <string name="settings_nav_menu_items">Пункты меню</string>
     <string name="settings_nav_menu_items_desc">Динамически: по содержимому плейлиста · Вручную: выбираете вы</string>
+    <string name="settings_nav_bar">Панель</string>
+    <string name="settings_nav_labels">Подписи</string>
+    <string name="settings_nav_icons_only">Только значки</string>
+    <string name="settings_nav_hide_scrolling">Скрывать при прокрутке</string>
+    <string name="settings_nav_hide_scrolling_desc">Панель уезжает при прокрутке вниз и возвращается при прокрутке вверх</string>
+    <string name="settings_sheet_counts">Показывать количество</string>
+    <string name="settings_sheet_counts_desc">Количество каналов и названий в панелях</string>
     <string name="settings_search_keywords_navigation">панель, боковая панель, меню, навигация, скрыть, плавающая, закреплённая, размер, компактная, широкая, длина, вся высота</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">Компактная: значки · Обычная: названия · Широкая: названия и числа · Очень широкая: с подробностями</string>
@@ -1530,7 +1505,6 @@
     <string name="settings_part_guide_catchup">Телегид и архив</string>
     <string name="settings_vp_cat_controls_resume">Управление и продолжение</string>
     <string name="settings_pinned_from">Закреплено из раздела «<xliff:g id="group">%1$s</xliff:g>»</string>
-    <string name="settings_forget">Забыть</string>
     <string name="settings_check_now">Проверить</string>
     <string name="settings_line_epg_offset">Сдвинуть весь телегид, если время в источнике неверное</string>
     <string name="settings_line_reminders">Что происходит, когда наступает напоминание</string>
@@ -1550,7 +1524,7 @@
     <string name="settings_line_guide_width">Список каналов и шкала времени</string>
     <string name="settings_line_browsing">Запоминать последнюю категорию и элемент</string>
     <string name="settings_line_home">Выбор, порядок и фильтр строк</string>
-    <string name="settings_line_content_menus">Порядок действий в каждом меню</string>
+    <string name="settings_line_content_menus">Порядок и видимость действий в каждом меню</string>
     <string name="settings_line_remote_shortcuts">Назначить свободные кнопки пульта</string>
     <string name="settings_line_customize">Скрыть и показать, переименовать и упорядочить</string>
     <string name="settings_line_metadata">Постеры, сюжеты, актёры и рейтинги фильмов и сериалов</string>
@@ -1563,14 +1537,14 @@
     <string name="settings_line_dns">Свой DNS-сервер</string>
     <string name="settings_line_quick_live_preview">Воспроизводить выбранный канал в прямом эфире</string>
     <string name="settings_line_preview_sound">Звук в живом превью</string>
+    <string name="settings_line_preview_on_ok">Сначала превью, потом весь экран</string>
     <string name="settings_line_quick_channel_numbers">Наберите номер на пульте, чтобы переключить</string>
-    <string name="settings_line_hdr">Расширенный динамический диапазон в mpv</string>
+    <string name="settings_line_prefer_sdr">SDR, если в потоке есть оба</string>
     <string name="settings_line_quick_autoplay">Следующая серия запускается сама</string>
     <string name="settings_line_live_engine">Какой плеер открывает каналы и запасной</string>
     <string name="settings_line_saved_live_choices">Каналы, переключённые вручную</string>
     <string name="settings_line_vod_engine">Какой плеер открывает фильмы и серии</string>
     <string name="settings_line_saved_choices">Фильмы и серии, переключённые вручную</string>
-    <string name="settings_line_learned_fixes">Что плеер узнал о каждом провайдере</string>
     <string name="settings_line_external">VLC, MX Player… для каждого раздела</string>
     <string name="settings_line_vod_buffer">Насколько вперёд загружаются фильмы</string>
     <string name="settings_line_vod_timeout">Ожидание молчащего сервера</string>
@@ -1588,6 +1562,7 @@
     <string name="settings_line_night_mode">Громкие сцены тише, диалоги громче</string>
     <string name="settings_line_leveling">Все каналы одинаково громко</string>
     <string name="settings_line_audio_sync">Сдвинуть звук раньше или позже</string>
+    <string name="settings_line_output_audio_delay">Доп. задержка для текущего выхода</string>
     <string name="settings_line_saved_audio_sync">Задержки, запомненные в плеере</string>
     <string name="settings_line_audio_lang">Включает эту дорожку, если она есть</string>
     <string name="settings_line_sub_lang">Включать субтитры на этом языке</string>
@@ -1595,7 +1570,6 @@
     <string name="settings_title_fonts">Шрифты и размер текста</string>
     <string name="settings_title_saved_live_choices">Сохранённый выбор плеера для эфира</string>
     <string name="settings_title_saved_choices">Сохранённый выбор плеера</string>
-    <string name="settings_title_learned_fixes">Изученные исправления потоков</string>
     <string name="settings_title_tunneled">Туннельное воспроизведение</string>
     <string name="settings_title_saved_zoom">Сохранённый масштаб</string>
     <string name="settings_title_saved_volume">Сохранённая громкость</string>
@@ -1614,6 +1588,7 @@
     <string name="settings_line_autoplay">И дальше в следующий сезон</string>
     <string name="settings_line_tiles">Каждая плитка — отдельный поток</string>
     <string name="settings_line_mini">Размер и положение</string>
+    <string name="settings_line_pip">Смотреть дальше в маленьком окне</string>
     <string name="settings_line_rec_reserve">Не записывать на всех подключениях</string>
     <string name="settings_line_rec_watching">Без второго потока</string>
     <string name="settings_line_rec_pre_roll">До начала передачи</string>
@@ -1624,7 +1599,7 @@
     <string name="settings_help_playlists">Добавьте плейлист по ссылке, входу Xtream, порталу Stalker или из файла, синхронизируйте заново или удалите.</string>
     <string name="settings_help_epg_sources">Добавьте источник телегида XMLTV по ссылке, обновите или удалите его. Источники заполняют телегид и строки передач в прямом эфире.</string>
     <string name="settings_help_guide_days">Сколько дней передач телегид хранит вперёд. Чем меньше дней, тем быстрее обновление и меньше база данных.</string>
-    <string name="settings_help_catchup">Архив воспроизводит передачи из хранилища провайдера. Большинство провайдеров используют часы телевизора; выберите фиксированное смещение UTC, если архив начинается не вовремя. Здесь же выбирается плеер для архива.</string>
+    <string name="settings_help_catchup_timezone">Архив воспроизводит передачи из хранилища провайдера. В автоматическом режиме используется часовой пояс, который сообщает провайдер, а если он его не сообщает, часы телевизора; выберите фиксированное смещение UTC, если архив всё равно начинается не вовремя. Здесь же выбирается плеер для архива.</string>
     <string name="settings_help_theme">OwnTV создан для тёмной темы. Системная следует настройке телевизора, если она есть; светлая подходит для яркой комнаты.</string>
     <string name="settings_help_accent">Окрашивает кнопки, свечение выделения, полосы прогресса и акценты везде. Выберите готовый цвет или нажмите OK, чтобы открыть палитру и ввести любой HEX-код.</string>
     <string name="settings_help_focus">Рамка вокруг выделенного элемента. Выберите её цвет и толщину, чтобы она была хорошо видна с дивана.</string>
@@ -1643,6 +1618,8 @@
     <string name="settings_help_startup">Что OwnTV показывает при запуске: главную, последний просмотренный канал, избранное или выбранный вами канал.</string>
     <string name="settings_help_check_updates">Сейчас же ищет на GitHub новую версию OwnTV и предлагает установить её. Плейлисты, избранное и настройки останутся прежними.</string>
     <string name="settings_help_update_startup">Ищет новую версию при каждом запуске OwnTV и сообщает, если она есть. Ничего не устанавливается без вашего согласия.</string>
+    <string name="settings_help_auto_start_boot">Открывает OwnTV сам по себе после загрузки телевизора — на экране, выбранном в настройке Запуск приложения. Android разрешает приложению открываться самому, только если ему можно показываться поверх других приложений, поэтому при включении открывается экран этого разрешения. На некоторых телевизорах его нет, и там автозапуск работать не может.</string>
+    <string name="settings_help_auto_start_wake">Открывает OwnTV каждый раз, когда телевизор выходит из спящего режима, даже если его разбудили ради другого приложения. Если Запуск приложения открывает канал, каждое пробуждение запускает этот поток. Пока параметр включён, OwnTV держит небольшую фоновую службу с беззвучным уведомлением. Как и автозапуску при включении, ему нужно разрешение на показ поверх других приложений.</string>
     <string name="settings_help_dns">Ищет адреса провайдера через выбранный вами DNS-сервер вместо сервера вашей сети — полезно, если сеть их блокирует или перенаправляет.</string>
     <string name="settings_help_live_engine">ExoPlayer открывает каналы намного быстрее и единственный поддерживает субтитры в эфире. mpv воспроизводит каналы, с которыми ExoPlayer не справляется, в том числе с необычным звуком. Комбинированные варианты пробуют второй плеер, если первый не смог.</string>
     <string name="settings_help_hw">Использует аппаратный декодер телевизора: плавное 4K и меньше нагрева. Выключайте, только если некоторые потоки дёргаются или рассыпаются на блоки; тогда работу берёт программный декодер.</string>
@@ -1653,9 +1630,11 @@
     <string name="settings_help_sub_lang">Субтитры на этом языке включаются сами, если они есть в потоке. Иначе они остаются выключенными, пока вы не выберете дорожку в плеере.</string>
     <string name="settings_help_live_preview">Выбранный канал играет в превью рядом со списком эфира, чтобы вы видели, что идёт, до открытия. Нужен макет с местом для превью.</string>
     <string name="settings_help_preview_audio">Воспроизводит звук превью вместе с изображением. Если выключить, просмотр списка будет тихим.</string>
+    <string name="settings_help_preview_on_ok">Выберите, где OK на канале сначала включает его в превью, а повторное OK на том же канале открывает его на весь экран. В прямом эфире превью тогда остаётся на этом канале, пока вы листаете. Там, где это выключено, OK сразу открывает канал на весь экран, а превью следует за выделением.</string>
     <string name="settings_help_timeshift_window">Насколько далеко назад можно отмотать паузой и перемоткой эфира на канале без архива. Чем больше, тем больше канала хранится на этом устройстве.</string>
     <string name="settings_help_resume">«Спрашивать» предлагает «Продолжить» или «Сначала», если у фильма или серии есть сохранённая позиция. «Всегда продолжать» продолжает с места остановки; «Никогда не продолжать» начинает сначала.</string>
     <string name="settings_help_mini">Маленький плеер, который продолжает показывать канал в углу, пока вы листаете. Выберите размер и угол.</string>
+    <string name="settings_help_pip">Нажмите «Главная» или откройте другое приложение, пока видео идёт на весь экран или в мини-плеере, и оно продолжит играть в маленьком окне поверх остального экрана телевизора. Откройте OwnTV снова, чтобы вернуть его на весь экран; закройте окно, чтобы остановить воспроизведение. Мультиэкран остаётся в OwnTV.</string>
     <string name="settings_key_palette">Палитра</string>
     <string name="settings_live_preview_note">Изменения видны здесь сразу, ещё до того, как вы уйдёте со строки.</string>
     <string name="settings_synced_at">Синхронизировано: <xliff:g id="when">%1$s</xliff:g></string>
@@ -1750,6 +1729,8 @@
     <string name="settings_remote_scan">Отсканируйте или откройте в браузере</string>
     <string name="settings_remote_or_open">или откройте</string>
     <string name="settings_remote_details_note">Данные появятся здесь; импорт вы запускаете пультом.</string>
+    <string name="settings_remote_edit_note">Изменения заполнят экран редактирования; «Сохранить» вы нажимаете на пульте.</string>
+    <string name="settings_help_edit_from_phone">Открывает этот плейлист в браузере на телефоне, планшете или компьютере в той же сети Wi-Fi. Пароли, MAC-адреса и адреса плейлистов M3U там никогда не показываются: оставьте их пустыми, чтобы сохранить. То, что вы отправите, заполнит этот экран, и ничего не изменится, пока вы не нажмёте «Сохранить».</string>
     <string name="settings_key_stop_back">Остановить и назад</string>
     <string name="settings_source_type">Тип</string>
     <string name="settings_line_source_type">Xtream, M3U или портал Stalker</string>
@@ -1771,6 +1752,8 @@
     <string name="settings_bg_picture">Картинка</string>
     <string name="settings_bg_plain">Простой</string>
     <string name="settings_line_bg_picture_none">Выберите картинку с этого телевизора или через Remote</string>
+    <string name="settings_line_bg_picture_none_mobile">Выберите картинку с этого телефона</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · с этого телефона</string>
     <string name="settings_bg_change">Изменить</string>
     <string name="settings_bg_none">Нет</string>
     <string name="settings_bg_look">Вид картинки</string>
@@ -1791,9 +1774,121 @@
     <string name="settings_line_bg_accent_light">Ваш акцентный цвет светится в углу</string>
     <string name="settings_glass_section">Стекло</string>
     <string name="settings_line_glass_switch">Панель меню, шторки, меню и окна матовые</string>
+    <string name="settings_line_glass_switch_mobile">Панели, шторки, меню и окна матовые</string>
     <string name="settings_help_glass_chrome">Делает матовыми плавающие части: панель меню, шторки категорий, меню, окна и кнопки вверху. Списки и постеры остаются плоскими.</string>
     <string name="settings_glass_opacity">Плотность стекла</string>
     <string name="settings_line_glass_opacity">Чем меньше, тем больше видно фон</string>
     <string name="settings_line_glass_reset">Цвета Stage, стекло включено, <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">Прямой эфир с этим фоном. Изменения видны по ходу перемещения.</string>
+    <string name="settings_root_hint_mobile">Удерживайте строку, чтобы закрепить её в «Быстрые»</string>
+    <string name="settings_card_layout_mobile">Навигация, Главная, списки, меню</string>
+    <string name="settings_card_watching_mobile">Перемотка, продолжение, мини-плеер, запись</string>
+    <string name="settings_line_live_preview_mobile">Воспроизводить выбранный канал вверху Прямого эфира</string>
+    <string name="settings_line_hw_mobile">Использовать декодер телефона</string>
+    <string name="settings_line_surround_mobile">5.1 и 7.1 в том виде, как их получает телефон</string>
+    <string name="settings_line_passthrough_mobile">Без декодирования на подключённый ресивер</string>
+    <string name="settings_line_navigation_mobile">Панель внизу: подписи, скрытие при прокрутке, пункты</string>
+    <string name="settings_vod_view_mobile">Вид Фильмов и Сериалов</string>
+    <string name="settings_line_vod_view_mobile">Как открывается категория</string>
+    <string name="settings_guide_size_mobile">Размер Программы передач</string>
+    <string name="settings_line_guide_size_mobile">Сколько времени сетка показывает за раз</string>
+    <string name="settings_line_download_folder_mobile">Куда сохраняются фильмы, серии и записи</string>
+    <string name="settings_browsing_value_both">Оба</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ряд</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> ряда</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> рядов</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> рядов</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> скрыт</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> скрыто</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> скрыто</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> скрыто</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">Часовой пояс</string>
+    <string name="settings_help_add_from_phone_mobile">Откройте адрес или отсканируйте код в браузере любого устройства в той же сети Wi-Fi — компьютера, планшета или телевизора, — заполните там плейлист и отправьте его сюда. Гораздо быстрее, чем вводить URL на телефоне.</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U или Stalker</string>
+    <string name="setup_local_file_hint_mobile">.m3u или .m3u8 на этом телефоне</string>
+    <plurals name="settings_sources_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> источник</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> источника</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> источников</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> источников</item>
+    </plurals>
+    <string name="settings_sources_status_default">По умолчанию</string>
+    <string name="settings_epg_sources_addresses_note">Адреса показываются без имени пользователя и пароля.</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> категория</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> категории</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> категорий</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> категорий</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">Удерживайте строку: Переименовать · Переместить · Скрыть · или начните диапазон, чтобы изменить сразу несколько.</string>
+    <string name="settings_line_quick_channel_numbers_mobile">Введите номер, чтобы переключить канал</string>
+    <string name="settings_line_playlists_mobile">Добавить, синхронизировать заново или удалить M3U / Xtream / Stalker</string>
+    <string name="settings_line_accent_mobile">Окрашивает кнопки, выделения и панели повсюду</string>
+    <string name="settings_line_glass_bg_mobile">Матовые панели и листы, фоновое изображение</string>
+    <string name="settings_line_popup_size_mobile">Масштабировать листы и меню, не меняя текст</string>
+    <string name="settings_line_animations_mobile">Выключено — быстрее на старых телефонах</string>
+    <string name="settings_line_vod_buffer_mobile">Насколько вперёд загружаются фильмы и архив</string>
+    <string name="settings_line_vod_timeout_mobile">Сколько ждать молчащий сервер</string>
+    <string name="settings_line_vod_reconnects_mobile">Сколько раз переоткрывается потерянный поток</string>
+    <string name="settings_line_sw_decode_mobile">Выше 1080p программно, если аппаратный декодер не справился</string>
+    <string name="settings_line_rec_mobile_data_mobile">Выкл.: запись на мобильных данных пропускается</string>
+    <string name="settings_line_pip_mobile">Уменьшать видео в окно при выходе из приложения</string>
+    <string name="settings_line_pip_size_mobile">Насколько большим открывается плавающее окно</string>
+    <string name="settings_line_pip_snap_mobile">Окно прилипает к ближайшему краю</string>
+    <string name="settings_line_audio_screen_off_mobile">Не декодировать видео, которое никто не видит</string>
+    <string name="settings_line_audio_per_channel_mobile">В следующий раз откроется так же</string>
+    <string name="settings_line_seek_step_mobile">Насколько перематывает одно касание назад или вперёд</string>
+    <string name="settings_line_rewind_step_mobile">Насколько перематывает одно касание на live-канале</string>
+    <string name="settings_line_gesture_mobile">Насколько свайп меняет громкость, яркость или позицию</string>
+    <string name="settings_line_rec_watching_mobile">Кнопка записи в плеере</string>
+    <string name="settings_line_rec_pre_roll_mobile">Начинать раньше указанного начала</string>
+    <string name="settings_line_rec_post_roll_mobile">Продолжать после указанного конца</string>
+    <string name="settings_line_sub_lang_mobile">Автоматически выбирать эту дорожку субтитров</string>
+    <string name="settings_line_sub_style_mobile">Размер, шрифт, цвет, положение, фон</string>
+    <string name="settings_customize_short_mobile">Настроить</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> передача</item>
+        <item quantity="few"><xliff:g id="count">%1$s</xliff:g> передачи</item>
+        <item quantity="many"><xliff:g id="count">%1$s</xliff:g> передач</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> передач</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="one">архив на <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="few">архив на <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="many">архив на <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="other">архив на <xliff:g id="count">%1$s</xliff:g></item>
+    </plurals>
+    <string name="settings_skip_group">Пропуск заставки и титров</string>
+    <string name="settings_skip_intro">Заставка</string>
+    <string name="settings_skip_recap">Пересказ</string>
+    <string name="settings_skip_credits">Финальные титры</string>
+    <string name="settings_skip_preview">Анонс</string>
+    <string name="settings_line_skip_part">Выкл., кнопка или автоматический пропуск</string>
+    <string name="settings_skip_part_description">Что происходит, когда идёт эта часть. Время берётся из TheIntroDB, им делятся зрители, для фильмов и серий, сопоставленных с данными о фильмах и сериалах.</string>
+    <string name="settings_skip_mode_button">Показывать кнопку</string>
+    <string name="settings_skip_mode_auto">Пропускать автоматически</string>
+    <string name="settings_skip_button_show">Кнопка пропуска</string>
+    <string name="settings_line_skip_button_show">Сколько кнопка остаётся на экране</string>
+    <string name="settings_skip_button_start">Первые 10 секунд</string>
+    <string name="settings_skip_button_whole">Всю часть</string>
+    <string name="settings_theintrodb_account">Аккаунт TheIntroDB</string>
+    <string name="settings_line_theintrodb">Необязательный ключ для большего числа запросов</string>
+    <string name="settings_theintrodb_api_key">API-ключ TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">Не обязателен: время работает и без ключа. Чтобы использовать свой, войдите на theintrodb.org, откройте «Docs» и скопируйте «Your API Key».</string>
+    <string name="settings_theintrodb_check">Проверить ключ</string>
+    <string name="settings_theintrodb_connected">Подключено · отправлено: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Без ключа · бесплатный лимит этой сети</string>
+    <string name="settings_theintrodb_invalid">Ключ не принят</string>
+    <string name="settings_theintrodb_unreachable">Не удалось связаться с TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">Ключ TheIntroDB получен</string>
+    <string name="settings_theintrodb_attribution">Время для пропуска предоставляют TheIntroDB и его сообщество. Этот продукт не одобрен TheIntroDB.</string>
+    <string name="settings_heading_metadata">Метаданные</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Пропуск заставки, пересказа и титров</string>
+    <string name="settings_theintrodb_contribute">В TheIntroDB есть не все фильмы и сериалы: время добавляют зрители. Если чего-то не хватает, вы можете добавить сами — войдите на theintrodb.org и отправьте время, и кнопка пропуска появится у всех.</string>
 </resources>

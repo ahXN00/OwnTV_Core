@@ -18,9 +18,7 @@
     <string name="settings_movies_keep_watching_description">হিরো সারিতে সিনেমা চালিয়ে যাওয়ার কার্ড দেখান।</string>
     <string name="settings_series_keep_watching">দেখা চালিয়ে যান সারিতে সিরিজ</string>
     <string name="settings_series_keep_watching_description">হিরো সারিতে পর্ব চালিয়ে যাওয়ার কার্ড দেখান।</string>
-    <!-- Translators: Toggle label for playing the highlighted Home item's video in the hero row. -->
     <string name="settings_hero_preview">হিরো সারিতে ভিডিও চালান</string>
-    <!-- Translators: Description of the hero-row video preview toggle. -->
     <string name="settings_hero_preview_description">কিছুক্ষণ পরে নির্বাচিত আইটেমের ভিডিও প্রিভিউ চলে। হোম স্ক্রিন ব্রাউজ করার সময় বিদ্যুৎ ও মেমরি বাঁচাতে বন্ধ করুন।</string>
     <string name="settings_android_tv_home">Android TV হোম</string>
     <string name="settings_android_tv_home_description">TV হোম স্ক্রিনে দেখা চালিয়ে যান এবং সাম্প্রতিক লাইভ চ্যানেলগুলো দেখান।</string>
@@ -30,11 +28,8 @@
     <string name="settings_done_check">সম্পন্ন ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">লুকানো</string>
-    <string name="settings_nav_dynamic_description">গতিশীল — সক্রিয় প্লেলিস্টে যা আছে, আইকনগুলো তার সঙ্গে মানিয়ে নেয়। হোম ও সেটিংস সব সময় দেখা যায়।</string>
-    <string name="settings_nav_static_description">স্থির — নিচে কোন আইকনগুলো দেখা যাবে তা নিজে বেছে নিন।</string>
     <string name="settings_static">স্থির</string>
     <string name="settings_dynamic">গতিশীল</string>
-    <string name="settings_http_proxy">HTTP প্রক্সি</string>
     <string name="settings_use_proxy">প্রক্সি ব্যবহার করুন</string>
     <string name="settings_proxy_description">OwnTV-এর সব ট্রাফিক ও প্লেব্যাক একটি HTTP প্রক্সির মাধ্যমে পাঠান।</string>
     <string name="settings_host">হোস্ট</string>
@@ -75,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">দীর্ঘ চাপ</string>
     <string name="settings_remote_shortcuts_unknown_button">রিমোট বোতাম %1$d</string>
     <string name="settings_remote_shortcuts_help">• ডিফল্টভাবে CH+/CH− ও রিওয়াইন্ড/ফাস্ট-ফরোয়ার্ড তালিকায় পেজ করে; ধরে রাখলে প্রথম বা শেষ আইটেমে যায়।\n• ছোট ও দীর্ঘ চাপ আলাদাভাবে নির্ধারণ করা যায়।\n• খুব বড় ‘সব’ তালিকায় শেষে যাওয়া বন্ধ থাকে।\n• ব্যাক দীর্ঘ চাপ সবসময় Now Playing-এ ফোকাস করে এবং বদলানো যায় না।\n• সাধারণত লাল/সবুজ/হলুদ/নীল, নম্বর, CH+/CH− ও রিওয়াইন্ড/ফাস্ট-ফরোয়ার্ড নির্ধারণ করা যায়।\n• ব্যাক, ডি-প্যাড, OK, ভলিউম, হোম ও পাওয়ার সুরক্ষিত থাকে।\n• ব্রাউজ করার সময় নম্বর শর্টকাট কাজ করে; ফুলস্ক্রিনে চ্যানেল নম্বর দেওয়া অগ্রাধিকার পায়।</string>
+    <string name="settings_player_buttons">প্লেয়ার বোতাম</string>
+    <string name="settings_player_hold_ok">প্লেয়ারে OK চেপে ধরুন</string>
+    <string name="settings_player_hold_ok_description">নিয়ন্ত্রণ লুকানো থাকলে OK চেপে ধরলে কী খোলে</string>
+    <string name="settings_help_player_hold_ok">ফুল-স্ক্রিন লাইভ প্লেয়ারে, নিয়ন্ত্রণ লুকানো থাকলে, চ্যানেল তালিকা, গাইড বা অনুষ্ঠানের তথ্য খুলতে OK চেপে ধরুন। বন্ধ থাকলে OK আগের মতোই থাকে। এটি চালু থাকলে ছোট OK ছেড়ে দেওয়ার সময় কাজ করে। সিনেমা ও পর্বে OK স্বাভাবিক থাকে।</string>
+    <string name="settings_player_short_ok">নিয়ন্ত্রণ লুকানো থাকলে OK</string>
+    <string name="settings_player_short_ok_description">ফুল-স্ক্রিন প্লেয়ারে OK ছোট করে চাপলে কী হয়</string>
+    <string name="settings_help_player_short_ok">ফুল-স্ক্রিন প্লেয়ারে OK ছোট করে চাপলে নিয়ন্ত্রণ দেখায়। লাইভ চ্যানেলে এর বদলে সেটি খুলতে চ্যানেল তালিকা বা গাইড বেছে নিন; প্লেয়ার যে বোতাম ব্যবহার করে না, সেটি এখনও নিয়ন্ত্রণ দেখায়। সিনেমা ও পর্বে সবসময় নিয়ন্ত্রণ দেখায়।</string>
+    <string name="settings_player_swap_channel_keys">চ্যানেল উপর/নিচ অদলবদল</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ ও উপর আগের চ্যানেলে যায়</string>
+    <string name="settings_help_player_swap_channel_keys">সাধারণত CH+ ও D-pad উপর পরের চ্যানেলে, আর CH− ও নিচ আগের চ্যানেলে যায়। দেখার সময়, ফুল স্ক্রিনে ও মিনি প্লেয়ারে এগুলো অদলবদল করতে এটি চালু করুন। ব্রাউজ তালিকায় প্রভাব পড়ে না।</string>
+    <string name="settings_player_number_keys_tune">নম্বর বোতাম চ্যানেল বদলায়</string>
+    <string name="settings_player_number_keys_tune_description">লাইভ প্লেয়ারে চ্যানেল নম্বর টাইপ করুন</string>
+    <string name="settings_help_player_number_keys_tune">সেই চ্যানেলে যেতে ফুল-স্ক্রিন লাইভ প্লেয়ারে রিমোট দিয়ে চ্যানেল নম্বর টাইপ করুন। নম্বর বোতাম আপনার রিমোট শর্টকাটের জন্য ফাঁকা রাখতে এটি বন্ধ করুন। নম্বর টাইপ করতে লাইভ টিভি সেটিংসে চ্যানেল নম্বরও চালু থাকতে হবে।</string>
+    <string name="settings_player_dpad_up_down">ডি-প্যাড উপর/নিচ</string>
+    <string name="settings_player_dpad_up_down_description">লাইভ প্লেয়ারে উপর ও নিচ কী করে</string>
+    <string name="settings_help_player_dpad_up_down">ফুল-স্ক্রিন লাইভ প্লেয়ারে উপর ও নিচ চ্যানেল বদলায়। নিচ দিয়ে কন্ট্রোল দেখাতে আর উপর দিয়ে সম্প্রতি দেখা চ্যানেল খুলতে কন্ট্রোল ও সম্প্রতি দেখা বেছে নিন, অথবা দুটি বোতামই নিষ্ক্রিয় রাখতে বন্ধ বেছে নিন। CH+ ও CH− সবসময় চ্যানেল বদলায়।</string>
+    <string name="settings_player_dpad_zap">চ্যানেল বদলান</string>
+    <string name="settings_player_dpad_controls_history">কন্ট্রোল ও সম্প্রতি দেখা</string>
+    <string name="settings_player_ok_channel_list">চ্যানেল তালিকা</string>
+    <string name="settings_player_ok_guide">গাইড</string>
+    <string name="settings_player_ok_programme_info">অনুষ্ঠানের তথ্য</string>
+    <string name="settings_player_ok_show_controls">নিয়ন্ত্রণ দেখান</string>
     <string name="settings_remote_button_channel_up">চ্যানেল +</string>
     <string name="settings_remote_button_channel_down">চ্যানেল −</string>
     <string name="settings_remote_button_rewind">রিওয়াইন্ড</string>
@@ -96,14 +113,14 @@
     <string name="settings_remote_action_page_last">শেষ আইটেমগুলোর দিকে পেজ</string>
     <string name="settings_remote_action_jump_first">প্রথম আইটেমে যান</string>
     <string name="settings_remote_action_jump_last">শেষ আইটেমে যান</string>
+    <string name="settings_remote_action_toggle_favorite">পছন্দেরগুলোতে যোগ করুন বা সরান</string>
+    <string name="settings_remote_action_record_or_download">রেকর্ড বা ডাউনলোড</string>
     <string name="settings_large_skips_warning">বেশি সংখ্যক আইটেম এড়িয়ে গেলে ছোট তালিকার শেষ পেরিয়ে যেতে পারে এবং কম ক্ষমতার TV-তে নেভিগেশন ঝাঁকুনিপূর্ণ মনে হতে পারে।</string>
     <string name="settings_weather">আবহাওয়া</string>
     <string name="settings_show_weather">আবহাওয়া দেখান</string>
     <string name="settings_show_weather_description">শীর্ষ বারে বর্তমান আবহাওয়া দেখান।</string>
     <string name="settings_custom_location">নিজস্ব অবস্থান</string>
     <string name="settings_custom_location_description">আবহাওয়ার জন্য ব্যবহৃত শহর বদলে দিন। স্বয়ংক্রিয়ভাবে শনাক্ত করতে ফাঁকা রাখুন, অথবা একটি শহর (যেমন London) বা \"lat,lon\" (যেমন 51.5,-0.12) লিখুন। VPN ব্যবহার করলে এটি উপযোগী, কারণ তখন স্বয়ংক্রিয় শনাক্তকরণ সার্ভারের শহর দেখায়।</string>
-    <string name="settings_use_device_location">এই ডিভাইসের অবস্থান ব্যবহার করুন</string>
-    <string name="settings_use_device_location_description">আবহাওয়া ফোনের অবস্থান অনুসরণ করে। নিজে শহর লিখতে বন্ধ করুন।</string>
     <string name="settings_temperature_unit">তাপমাত্রার একক</string>
     <string name="settings_temperature_description">তাপমাত্রা সেলসিয়াস বা ফারেনহাইটে দেখান।</string>
     <string name="settings_auto">স্বয়ংক্রিয়</string>
@@ -123,6 +140,7 @@
     <string name="settings_allowance_minute">মিনিট</string>
     <string name="settings_allowance_hour">ঘণ্টা</string>
     <string name="settings_allowance_day">দিন</string>
+    <string name="settings_allowance_unlimited">দৈনিক কোনো সীমা নেই</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> বাকি</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> বাকি</item>
@@ -165,10 +183,9 @@
     <string name="settings_quick_live_preview">লাইভ প্রিভিউ</string>
     <string name="settings_quick_preview_sound">প্রিভিউয়ের শব্দ</string>
     <string name="settings_quick_channel_numbers">চ্যানেল নম্বর</string>
-    <string name="settings_quick_hdr">HDR (শুধু mpv)</string>
+    <string name="settings_quick_prefer_sdr">SDR পছন্দ করুন</string>
     <string name="settings_quick_autoplay">স্বয়ংক্রিয়ভাবে চালান</string>
     <string name="settings_quick_check_update">আপডেট পরীক্ষা করুন</string>
-    <string name="settings_search_hint">সেটিংস অনুসন্ধান করুন…</string>
     <string name="settings_language">ভাষা</string>
     <string name="settings_language_description">অ্যাপ প্রদর্শনের ভাষা</string>
     <string name="settings_language_system_default">সিস্টেমের ডিফল্ট</string>
@@ -183,15 +200,12 @@
     <string name="settings_epg_sources_nav_description">TV অনুষ্ঠান নির্দেশিকার জন্য XMLTV গাইড ফিড যোগ করুন</string>
     <string name="settings_customize">বিভাগ ও আইটেম নিজের মতো সাজান</string>
     <string name="settings_customize_nav_description">আইটেম লুকান ও আবার দেখান, বিভাগের নাম বদলান ও পুনর্বিন্যাস করুন</string>
-    <string name="settings_sidebar_description_root">প্লেলিস্ট অনুযায়ী পাশের আইকনগুলো স্বয়ংক্রিয়ভাবে মানিয়ে নিন অথবা নির্দিষ্টগুলো লুকান</string>
     <string name="settings_ch_paging">রিমোট শর্টকাট</string>
     <string name="settings_ch_paging_description">নেভিগেশন, প্লেব্যাক ও ব্রাউজিং কাজের জন্য রিমোটের অতিরিক্ত বোতাম নির্ধারণ করুন। জরুরি নেভিগেশন বোতাম সুরক্ষিত থাকবে।</string>
-    <!-- Translators: Settings navigation label for the long-press content menus. -->
     <string name="settings_content_menus_title">লং-প্রেস মেনু</string>
-    <!-- Translators: Description of the long-press content menus settings. -->
-    <string name="settings_content_menus_description">চ্যানেল, সিনেমা, সিরিজ ও পর্বের মেনুর অ্যাকশনগুলি সাজিয়ে নিন</string>
-    <!-- Translators: Hint shown above the list when arranging a long-press menu. -->
-    <string name="settings_content_menus_hint">কোনও অ্যাকশনে OK চেপে ধরে সেটি তুলে নিন, তারপর উপর-নিচ দিয়ে সরান। নামাতে আবার OK চাপুন।</string>
+    <string name="settings_content_menus_description">চ্যানেল, সিনেমা, সিরিজ ও পর্বের মেনুর অ্যাকশনগুলি সাজিয়ে নিন বা লুকিয়ে রাখুন</string>
+    <string name="settings_content_menus_hint">কোনও অ্যাকশন দেখাতে বা লুকাতে তাতে OK চাপুন। তুলে নিতে OK চেপে ধরুন, উপর-নিচ দিয়ে সরান, আর নামাতে আবার OK চাপুন।</string>
+    <string name="settings_content_menus_note">কিছু অ্যাকশন শুধু প্রযোজ্য জায়গাতেই দেখা যায়।</string>
     <string name="settings_browsing_lists">ব্রাউজিং ও তালিকা</string>
     <string name="settings_browsing_description">লাইভ টিভি, সিনেমা ও সিরিজে সর্বশেষ বিভাগ ও সর্বশেষ আইটেম মনে রাখুন</string>
     <string name="settings_home_root">হোম স্ক্রিন</string>
@@ -199,7 +213,6 @@
     <string name="settings_metadata_root_description">সিনেমা ও সিরিজের পোস্টার, কাহিনি, অভিনয়শিল্পী ও রেটিং</string>
     <string name="settings_download_folder">ডাউনলোড ফোল্ডার</string>
     <string name="settings_backup_restore">ব্যাকআপ ও পুনরুদ্ধার</string>
-    <string name="settings_backup_restore_description">প্রোফাইল ও উৎসগুলো এক্সপোর্ট বা পুনরুদ্ধার করুন</string>
     <string name="settings_clear_history">দেখার ইতিহাস মুছুন</string>
     <string name="settings_appearance_group">চেহারা</string>
     <string name="settings_theme">থিম</string>
@@ -215,25 +228,26 @@
     <string name="settings_focus_width_thick">পুরু</string>
     <string name="settings_focus_width_extra">অতিরিক্ত পুরু</string>
     <string name="settings_focus_highlight_sample">নির্বাচিত</string>
-    <string name="settings_glass_effect">গ্লাস ইফেক্ট</string>
-    <string name="settings_glass_description">অর্ধস্বচ্ছ ফ্রস্টেড প্যানেল, পটভূমির ছবি ও স্বচ্ছতা</string>
     <string name="settings_ui_zoom">UI জুম</string>
     <string name="settings_ui_zoom_description">পুরো ইন্টারফেসের আকার পরিবর্তন করুন</string>
     <string name="settings_animations">অ্যানিমেশন</string>
     <string name="settings_animations_description">ইন্টারফেসের নড়াচড়া চালু বা বন্ধ করুন — বন্ধ রাখলে কম ক্ষমতার TV বক্সে দ্রুততর মনে হয়</string>
-    <string name="settings_animations_description_mobile">ইন্টারফেসের নড়াচড়া চালু বা বন্ধ করুন — বন্ধ রাখলে পুরোনো ফোন ও ট্যাবলেটে দ্রুততর মনে হয়</string>
     <string name="settings_weather_description_root">শীর্ষ বারের আবহাওয়া চিপ: দেখান বা লুকান, নিজস্ব অবস্থান এবং সেলসিয়াস / ফারেনহাইট।</string>
     <string name="settings_playback_group">প্লেব্যাক</string>
     <string name="settings_live_preview_description">কোনো চ্যানেলে ফোকাস করলে সেটি স্বয়ংক্রিয়ভাবে চালান</string>
     <string name="settings_preview_audio">প্রিভিউয়ের অডিও</string>
     <string name="settings_preview_audio_description">লাইভ প্রিভিউতে শব্দ চালান</string>
+    <string name="settings_preview_on_ok">OK আগে প্রিভিউ দেখায়</string>
+    <string name="settings_preview_on_ok_description">OK চ্যানেলটি প্রিভিউতে চালায়, আবার OK চাপলে ফুল স্ক্রিনে খোলে</string>
     <string name="settings_mini_player_root">মিনি-প্লেয়ার</string>
     <string name="settings_mini_player_root_description">ডক করা মিনি-প্লেয়ারের আকার ও অবস্থান</string>
-    <string name="settings_hdr_description">ভিডিও ও TV সমর্থন করলে HDR আউটপুট ব্যবহার করুন। শুধু mpv-এর জন্য: ExoPlayer ইঞ্জিন এই সেটিং সমর্থন করে না এবং সবসময় স্ট্রিমের HDR যেমন আছে তেমনই পাঠায়।</string>
-    <string name="settings_hdr_description_mobile">ভিডিও ও স্ক্রিন সমর্থন করলে HDR আউটপুট ব্যবহার করুন। শুধু mpv-এর জন্য: ExoPlayer ইঞ্জিন এই সেটিং সমর্থন করে না এবং সবসময় স্ট্রিমের HDR যেমন আছে তেমনই পাঠায়।</string>
-    <string name="settings_auto_frame_rate">স্বয়ংক্রিয় ফ্রেম রেট</string>
-    <string name="settings_auto_frame_rate_description">পূর্ণ পর্দায় লাইভ টিভি ও VOD-এর জন্য ভিডিওর সঙ্গে TV-এর রিফ্রেশ রেট (24/25/50/60 fps) মিলিয়ে নিন এবং বের হলে আগের অবস্থায় ফিরিয়ে দিন। প্রতিবার চ্যানেল বদলালে আপনার TV বা রিসিভার HDMI-তে শব্দসহ আবার হ্যান্ডশেক করলে এটি বন্ধ করুন।</string>
-    <string name="settings_auto_frame_rate_description_mobile">পূর্ণ পর্দায় লাইভ টিভি ও VOD-এর জন্য ভিডিওর সঙ্গে স্ক্রিনের রিফ্রেশ রেট (24/25/50/60 fps) মিলিয়ে নিন এবং বের হলে আগের অবস্থায় ফিরিয়ে দিন। ভিডিও শুরু হলে স্ক্রিন ঝিলমিল করলে বা অন্ধকার হয়ে গেলে এটি বন্ধ করুন।</string>
+    <string name="settings_pip_on_leave">অ্যাপ ছাড়লে পিকচার-ইন-পিকচার</string>
+    <string name="settings_pip_on_leave_description">হোম চাপলে ভিডিওটি একটি ছোট উইন্ডোতে চলতে থাকে</string>
+    <string name="settings_prefer_sdr_description">কোনো স্ট্রিমে SDR ও HDR দুই ধরনের ছবি থাকলে SDR ছবিটি চালানো হয়: যে টিভিতে HDR ফ্যাকাশে বা খুব অন্ধকার দেখায় তার জন্য। শুধু HDR থাকা স্ট্রিম HDR-ই থাকে। শুধু ExoPlayer-এ।</string>
+    <string name="settings_auto_frame_rate_films">সিনেমা ও সিরিজের জন্য স্বয়ংক্রিয় ফ্রেম রেট</string>
+    <string name="settings_auto_frame_rate_films_description">পূর্ণ পর্দায় সিনেমা বা পর্বের সঙ্গে TV-এর রিফ্রেশ রেট (24/25/50/60 fps) মিলিয়ে নিন এবং বের হলে আগের অবস্থায় ফিরিয়ে দিন।</string>
+    <string name="settings_auto_frame_rate_live">লাইভ টিভির জন্য স্বয়ংক্রিয় ফ্রেম রেট</string>
+    <string name="settings_auto_frame_rate_live_description">পূর্ণ পর্দায় চ্যানেলের সঙ্গে TV-এর রিফ্রেশ রেট (25/50/60 fps) মিলিয়ে নিন এবং বের হলে আগের অবস্থায় ফিরিয়ে দিন। প্রতিবার চ্যানেল বদলালে আপনার TV বা রিসিভার HDMI-তে শব্দসহ আবার হ্যান্ডশেক করলে এটি বন্ধ করুন।</string>
     <string name="settings_afr_pause">ডিসপ্লে বদলের সময় বিরতি</string>
     <string name="settings_afr_pause_description">শুধু সিনেমা। টিভিকে নতুন ডিসপ্লে মোডে আবার সিঙ্ক করতে হলে, সিনেমা এতক্ষণ অপেক্ষা করে যাতে শুরুটা কালো পর্দায় হারিয়ে না যায়। মসৃণ বদলে কখনও বিরতি হয় না।</string>
     <string name="settings_afr_resolution">রেজোলিউশন মেলান</string>
@@ -242,7 +256,10 @@
     <string name="settings_surround_description_mobile">এই ডিভাইসে সংযুক্ত প্রকৃত 5.1/7.1 রিসিভারের জন্য Dolby/DTS অডিও সারাউন্ডে (5.1/7.1) ডিকোড করুন। বিল্ট-ইন স্পিকার, হেডফোন বা স্টেরিও সাউন্ডবারের জন্য বন্ধ রাখুন — মাল্টিচ্যানেল অডিও ভিডিওর চেয়ে পিছিয়ে যেতে পারে। তাল হারালে প্লেয়ারের অডিও মেনু → A/V সিঙ্ক সামান্য সমন্বয় করুন।</string>
     <string name="settings_audio_passthrough">Dolby ও DTS পাসথ্রু</string>
     <string name="settings_audio_passthrough_description">চালু: টিভি, সাউন্ডবার বা রিসিভার চালাতে পারে বলে জানালে Dolby ও DTS ডিকোড না করে পাঠানো হয় (ExoPlayer)। বন্ধ: অ্যাপ এগুলো ডিকোড করে, আর যেখানে সারাউন্ড সাউন্ড অনুমতি দেয় সেখানে সারাউন্ডই থাকে। mpv সবসময় ডিকোড করে। নাইট মোড বা ভলিউম সমতাকরণ চালু থাকলে ব্যবহার হয় না।</string>
-    <string name="settings_audio_passthrough_description_mobile">চালু: সংযুক্ত টিভি বা রিসিভার চালাতে পারে বলে জানালে Dolby ও DTS ডিকোড না করে পাঠানো হয় (ExoPlayer)। বন্ধ: অ্যাপ এগুলো ডিকোড করে, আর যেখানে সারাউন্ড সাউন্ড অনুমতি দেয় সেখানে সারাউন্ডই থাকে। mpv সবসময় ডিকোড করে। নাইট মোড বা ভলিউম সমতাকরণ চালু থাকলে ব্যবহার হয় না।</string>
+    <string name="settings_ffmpeg_audio">ExoPlayer-এর জন্য FFmpeg অডিও</string>
+    <string name="settings_ffmpeg_audio_description">চালু: যে শব্দের জন্য ডিভাইসে কোনো ডিকোডার নেই, যেমন DTS, TrueHD বা MP2, ExoPlayer তাও ডিকোড করতে পারে। ডিভাইসের নিজস্ব ডিকোডারই আগে ব্যবহার হয়। বন্ধ: ExoPlayer শুধু ডিভাইসের ডিকোডার ব্যবহার করে। mpv সবসময় FFmpeg দিয়ে ডিকোড করে। এটি বদলালে OwnTV রিস্টার্ট হয়।</string>
+    <string name="settings_line_ffmpeg_audio">যে শব্দ ডিভাইস ডিকোড করতে পারে না তার জন্য</string>
+    <string name="settings_ffmpeg_audio_restart_message">OwnTV রিস্টার্ট হওয়ার পর অডিও ডিকোডার বদলাবে।</string>
     <string name="settings_night_mode">নাইট মোড</string>
     <string name="settings_night_mode_description">জোরালো দৃশ্যের আওয়াজ কমায় ও মৃদু সংলাপ বাড়ায়, কম ভলিউমে দেখার জন্য।</string>
     <string name="settings_volume_leveling">ভলিউম সমতাকরণ</string>
@@ -253,7 +270,6 @@
     <string name="settings_mobile_data_quality_description">মিটারড সংযোগে সর্বোচ্চ এই মান চলে। বন্ধ: Wi-Fi-এর মতোই।</string>
     <string name="settings_tunneled_playback">টানেলড প্লেব্যাক (পরীক্ষামূলক)</string>
     <string name="settings_tunneled_playback_description">ExoPlayer-এ লাইভ টিভি: টিভির নিজস্ব হার্ডওয়্যার ছবি ও শব্দ একসাথে রাখে, প্রসেসরের কাজ কমে। শুধু কিছু টিভিতে কাজ করে, আর কোনো চ্যানেল এতে ব্যর্থ হলে নিজে থেকেই বন্ধ হয়ে যায়। চালু থাকার সময় অডিও সিঙ্ক সমন্বয় করা যায় না।</string>
-    <string name="settings_tunneled_playback_description_mobile">ExoPlayer-এ লাইভ টিভি: ডিভাইসের নিজস্ব হার্ডওয়্যার ছবি ও শব্দ একসাথে রাখে, প্রসেসরের কাজ কমে। শুধু কিছু ডিভাইসে কাজ করে, আর কোনো চ্যানেল এতে ব্যর্থ হলে নিজে থেকেই বন্ধ হয়ে যায়। চালু থাকার সময় অডিও সিঙ্ক সমন্বয় করা যায় না।</string>
     <string name="settings_tunneled_playback_failed">এই ডিভাইসে একটি চ্যানেল এতে ব্যর্থ হওয়ার পরে বন্ধ করা হয়েছে।</string>
     <string name="settings_autoplay_next">পরের পর্ব স্বয়ংক্রিয়ভাবে চালান</string>
     <string name="settings_autoplay_next_description">একটি পর্ব শেষ হলে পরেরটি স্বয়ংক্রিয়ভাবে চালান — এবং পরের সিজনেও চলে যান। ক্যাচ-আপও পরের অনুষ্ঠানে চলতে থাকে।</string>
@@ -264,13 +280,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">এই প্লেলিস্টে কোনো ক্যাচ-আপ চ্যানেল নেই</string>
     <string name="settings_device">ডিভাইস</string>
-    <string name="settings_video_player">ভিডিও প্লেয়ারের সেটিংস</string>
-    <string name="settings_video_player_description">ডিকোডার, সাবটাইটেল, সিঙ্ক</string>
     <string name="settings_playback_error_log">ত্রুটির লগ</string>
     <string name="settings_playback_speed">প্লেব্যাকের গতি</string>
     <string name="settings_player_zoom">প্লেয়ার জুম</string>
-    <string name="settings_playback_error_description">ক্র্যাশ ও প্লেব্যাক ব্যর্থতা — পড়া বা জানানোর জন্য বিস্তারিত</string>
-    <string name="settings_network_group">নেটওয়ার্ক</string>
     <string name="settings_app_group">অ্যাপ</string>
     <string name="settings_app_startup">অ্যাপ চালুর সময়</string>
     <string name="settings_app_startup_description">OwnTV চালু হলে কী খুলবে</string>
@@ -278,13 +290,20 @@
     <string name="settings_check_updates_description">GitHub Releases থেকে সর্বশেষ সংস্করণ পান</string>
     <string name="settings_update_startup">চালুর সময় আপডেট পরীক্ষা করুন</string>
     <string name="settings_update_startup_description">অ্যাপ খুললে নতুন সংস্করণ খুঁজুন</string>
+    <string name="settings_auto_start_boot">চালু হলে নিজে থেকে খুলুন</string>
+    <string name="settings_auto_start_boot_description">টিভি চালু হলে OwnTV খুলুন</string>
+    <string name="settings_auto_start_wake">জেগে উঠলে নিজে থেকে খুলুন</string>
+    <string name="settings_auto_start_wake_description">টিভি স্লিপ থেকে জেগে উঠলে OwnTV খুলুন</string>
+    <string name="settings_auto_start_needs_overlay">“অন্য অ্যাপের উপরে দেখানো” প্রয়োজন</string>
     <string name="settings_about">সম্পর্কে</string>
-    <string name="settings_about_description">সংস্করণ, লাইসেন্স ও প্রকল্পের তথ্য</string>
     <string name="settings_live_latency">লাইভ বিলম্ব</string>
     <string name="settings_no_settings_match">“<xliff:g id="query">%1$s</xliff:g>”-এর সঙ্গে কোনো সেটিংস মেলেনি</string>
+    <string name="settings_search_empty_hint">একটি সেটিংয়ের নাম লিখুন</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">হোম</string>
     <string name="settings_startup_last_channel">সর্বশেষ চ্যানেল</string>
+    <string name="settings_startup_last_channel_guide">সর্বশেষ চ্যানেল · অনুষ্ঠান নির্দেশিকা</string>
+    <string name="settings_startup_last_channel_live">সর্বশেষ চ্যানেল · লাইভ টিভি</string>
     <string name="settings_startup_favorites">লাইভ · পছন্দেরগুলো</string>
     <string name="settings_startup_specific_channel">নির্দিষ্ট চ্যানেল</string>
     <string name="settings_startup_channel_unavailable">স্টার্টআপ চ্যানেলটি পাওয়া যাচ্ছে না। হোম খোলা হয়েছে।</string>
@@ -301,11 +320,8 @@
     <string name="settings_color_picker">রং নির্বাচনকারী</string>
     <string name="settings_use_color">এই রং ব্যবহার করুন</string>
     <string name="settings_about_version">সংস্করণ <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="settings_about_description_full_mobile">Android-এর জন্য আপনার নিজস্ব IPTV প্লেয়ার — একটি বিনামূল্যের, ওপেন-সোর্স, শুধু প্লেয়ার হিসেবে ব্যবহারের অ্যাপ। এটি কোনো চ্যানেল বা কনটেন্ট দেয় না; আপনাকে নিজের আইনসম্মতভাবে ব্যবহারযোগ্য উৎস যোগ করতে হবে।</string>
-    <string name="settings_about_license">© 2026 OwnTV · GPLv3 লাইসেন্স</string>
     <string name="settings_join_telegram">Telegram-এ আমাদের সঙ্গে যোগ দিন</string>
     <string name="settings_telegram_qr">Telegram গ্রুপের QR কোড</string>
-    <string name="settings_telegram_scan">ফোন থেকে যোগ দিতে QR কোড স্ক্যান করুন অথবা ওপরের লিংকটি খুলুন।</string>
     <string name="settings_contributions">GitHub-এ অবদান, বাগ প্রতিবেদন ও স্টারকে স্বাগত জানাই।</string>
     <string name="settings_playback_error_description_full">সর্বশেষ ক্র্যাশ এবং সাম্প্রতিক প্লেব্যাক ব্যর্থতাগুলো (সবচেয়ে নতুনটি প্রথমে)। কোনো সমস্যা জানানোর সময় এই বিস্তারিত তথ্য দিন।</string>
     <string name="settings_loading">লোড হচ্ছে…</string>
@@ -313,15 +329,8 @@
     <string name="settings_live">লাইভ</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">লগ মুছুন</string>
-    <string name="settings_browsing_title">ব্রাউজিং ও তালিকা</string>
     <string name="settings_browsing_description_full">ফিরে এলে লাইভ টিভি, সিনেমা ও সিরিজ কোথায় ফিরে যাবে।</string>
-    <string name="settings_glass_surfaces">গ্লাস পৃষ্ঠতল</string>
-    <string name="settings_glass_surfaces_description">অ্যাপের কোন অংশগুলো গ্লাসের মতো দেখাবে তা বেছে নিন। সব পৃষ্ঠতল বন্ধ করলে গ্লাসও বন্ধ হয়ে যাবে।</string>
-    <string name="settings_all_surfaces_on">সব পৃষ্ঠতল: চালু</string>
-    <string name="settings_all_surfaces_off">সব পৃষ্ঠতল: বন্ধ</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>: <xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">প্যানেলের ভেতর দিয়ে কতটা দেখা যাবে (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%)। বেশি হলে আরও অস্বচ্ছ হবে।</string>
-    <string name="settings_catchup_description">ক্যাচ-আপের টাইমস্ট্যাম্প যেভাবে পাঠানো হবে। ডিভাইসের সময় অঞ্চল ব্যবহার করুন অথবা প্রদানকারীর সার্ভার যে অফসেট প্রত্যাশা করে তা নির্ধারণ করুন।</string>
+    <string name="settings_catchup_timezone_description">ক্যাচ-আপের টাইমস্ট্যাম্প যেভাবে পাঠানো হবে। স্বয়ংক্রিয় বিকল্পটি প্রদানকারীর সার্ভারের জানানো সময় অঞ্চল ব্যবহার করে, কিছু না জানালে আপনার ডিভাইসেরটি। আপনি ডিভাইসও বেছে নিতে পারেন, অথবা নিজে অফসেট নির্ধারণ করতে পারেন।</string>
     <string name="settings_manual">ম্যানুয়াল</string>
     <string name="settings_theme_dark">গাঢ়</string>
     <string name="settings_theme_light">হালকা</string>
@@ -344,34 +353,16 @@
     <string name="settings_group_summary_appearance">থিম, অ্যাকসেন্ট, গ্লাস, অ্যানিমেশন ও লেখার আকার</string>
     <string name="settings_group_summary_layout">সাইডবার, প্যানেল, তালিকা এবং হোম স্ক্রিন</string>
     <string name="settings_group_summary_content_metadata">নামকরণ, ছবি এবং সাবটাইটেল পরিষেবা</string>
-    <string name="settings_group_summary_playback">ভিডিও প্লেয়ার ও তার ত্রুটির লগ</string>
-    <!-- Translators: Video player settings: name of the section holding volume, audio language and surround settings. -->
     <string name="settings_vp_section_sound">শব্দ</string>
-    <!-- Translators: Video player settings: one-line summary under the "Subtitles" section name. -->
-    <string name="settings_vp_section_subtitles_summary">আকার, রঙ, অবস্থান</string>
-    <!-- Translators: Video player settings: one-line summary under the "Diagnostics" section name. -->
-    <string name="settings_vp_section_diagnostics_summary">বিস্তারিত প্লেয়ার লগ</string>
     <string name="settings_vp_cat_player">প্লেয়ার</string>
-    <string name="settings_vp_cat_player_summary">কোন প্লেয়ার, প্রতি প্লেলিস্ট, বাইরের অ্যাপ</string>
     <string name="settings_vp_cat_picture">ছবি</string>
-    <string name="settings_vp_cat_picture_summary">ডিকোডার, HDR, মান, জুম</string>
     <string name="settings_vp_cat_frame_rate">ফ্রেম রেট</string>
     <string name="settings_vp_cat_frame_rate_summary">ভিডিওর সাথে স্ক্রিন মেলানো</string>
     <string name="settings_vp_cat_streaming">স্ট্রিমিং</string>
-    <string name="settings_vp_cat_streaming_summary">বাফার, টাইমআউট, পুনঃসংযোগ</string>
-    <string name="settings_vp_cat_live_summary">চ্যানেল নম্বর, পজ ও রিওয়াইন্ড</string>
     <string name="settings_vp_cat_live_tuning">লাইভ টিউনিং</string>
-    <string name="settings_vp_cat_live_tuning_summary">লেটেন্সি, প্রি-বাফার, শুরুর সময়</string>
-    <string name="settings_vp_cat_controls">নিয়ন্ত্রণ</string>
-    <string name="settings_vp_cat_controls_summary">স্কিপ ও রিওয়াইন্ডের ধাপ</string>
     <string name="settings_vp_cat_multiview">মাল্টিভিউ ও মিনি-প্লেয়ার</string>
     <string name="settings_vp_cat_multiview_summary_mobile">একসাথে একাধিক লাইভ চ্যানেল</string>
-    <string name="settings_vp_cat_sound_summary">ভলিউম, সারাউন্ড, নাইট মোড, সিঙ্ক</string>
     <string name="settings_vp_cat_languages">ভাষা ও সাবটাইটেল</string>
-    <string name="settings_vp_cat_languages_summary">অডিও ও সাবটাইটেলের ভাষা, সাবটাইটেলের ধরন</string>
-    <string name="settings_vp_cat_resume">পুনরায় শুরু ও অটো-প্লে</string>
-    <string name="settings_vp_cat_resume_summary">কোথা থেকে শুরু, পরের পর্ব</string>
-    <string name="settings_group_summary_network">স্ট্রিম সংযোগের জন্য প্রক্সি ও DNS</string>
     <string name="settings_group_summary_app">ভাষা, চালু হওয়া, আপডেট ও অ্যাপের তথ্য</string>
     <string name="settings_group_quick">দ্রুত</string>
     <string name="settings_group_summary_quick">যে সুইচগুলো আপনি সবচেয়ে বেশি ব্যবহার করেন</string>
@@ -383,7 +374,6 @@
     <string name="settings_search_keywords_epg">xmltv নির্দেশিকা ফিড অনুষ্ঠান</string>
     <string name="settings_search_keywords_logos">চ্যানেল লোগো আইকন xmltv নির্দেশিকা picon প্লেলিস্ট</string>
     <string name="settings_search_keywords_customize">লুকান দেখান নাম-বদল পুনর্বিন্যাস বিভাগ</string>
-    <string name="settings_search_keywords_sidebar">পাশের রেল আইকন গতিশীল স্থির লুকান দেখান মানিয়ে-নিন প্লেলিস্ট</string>
     <string name="settings_search_keywords_ch">চ্যানেল ওপরে নিচে এড়িয়ে-যান পৃষ্ঠা তালিকা বিভাগ চ্যানেল</string>
     <string name="settings_search_keywords_browsing">মনে-রাখুন অবস্থান স্ক্রল বিভাগ সর্বশেষ আইটেম লাইভ সিনেমা সিরিজ রিসেট শীর্ষ</string>
     <string name="settings_search_keywords_home">সারি হিরো পুনর্বিন্যাস ফিল্টার</string>
@@ -400,7 +390,7 @@
     <string name="settings_search_keywords_audio">ভলিউম জোরে আস্তে লিপ সিঙ্ক বিলম্ব অডিও ট্র্যাক ভাষা</string>
     <string name="settings_search_keywords_channel_numbers">চ্যানেল নম্বর সরাসরি টিউন টাইপ অঙ্ক কীপ্যাড সংখ্যাসূচক জ্যাপ lcn</string>
     <string name="settings_search_keywords_mini">ডক-করা pip মিনি-প্লেয়ার আকার অবস্থান স্কেল শতাংশ কোণ সরান</string>
-    <string name="settings_search_keywords_hdr">উচ্চ ডায়নামিক রেঞ্জ আউটপুট</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr স্ট্যান্ডার্ড ডাইনামিক রেঞ্জ ফ্যাকাশে অন্ধকার ছবি</string>
     <string name="settings_search_keywords_afr">afr রিফ্রেশ রেট hz জাডার 24fps 25fps 50hz 60hz ডিসপ্লে মোড মিল</string>
     <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 রিসিভার অডিও</string>
     <string name="settings_search_keywords_autoplay">স্বয়ংক্রিয়-চালনা সিরিজ সিজন</string>
@@ -414,6 +404,7 @@
     <string name="settings_search_keywords_startup">চালু খোলা শুরুপৃষ্ঠা</string>
     <string name="settings_search_keywords_updates">github রিলিজ সংস্করণ</string>
     <string name="settings_search_keywords_update_auto">স্বয়ংক্রিয় আপডেট নতুন সংস্করণ</string>
+    <string name="settings_search_keywords_auto_start">বুট চালু জাগা স্লিপ স্ট্যান্ডবাই স্বয়ংক্রিয় খোলা</string>
     <string name="settings_language_default">ডিফল্ট (ইংরেজি)</string>
     <string name="settings_language_device">ডিভাইসের ভাষা</string>
     <string name="settings_language_arabic">আরবি</string>
@@ -459,7 +450,8 @@
     <string name="settings_language_vietnamese">ভিয়েতনামি</string>
     <string name="settings_hardware_decoding">হার্ডওয়্যার ডিকোডিং</string>
     <string name="settings_hardware_decoding_description">TV-এর হার্ডওয়্যার ডিকোডার ব্যবহার করুন। কিছু স্ট্রিম আটকে গেলে বা বিকৃত ছবি দেখালে এটি বন্ধ করুন।</string>
-    <string name="settings_hardware_decoding_description_mobile">ডিভাইসের হার্ডওয়্যার ডিকোডার ব্যবহার করুন। কিছু স্ট্রিম আটকে গেলে বা বিকৃত ছবি দেখালে এটি বন্ধ করুন।</string>
+    <string name="settings_software_decode_above_1080p">1080p-এর বেশি সফটওয়্যার ডিকোডিং</string>
+    <string name="settings_software_decode_above_1080p_description">TV-এর হার্ডওয়্যার ডিকোডার বন্ধ থাকলে বা ব্যর্থ হলে 4K এবং 1080p-এর বেশি অন্যান্য ভিডিও সফটওয়্যারে চালায়। দ্রুত প্রসেসর দরকার: বেশিরভাগ TV-তে এটি আটকে যায়।</string>
     <string name="settings_movies_series_player">সিনেমা ও সিরিজের প্লেয়ার</string>
     <string name="settings_live_tv_player">লাইভ টিভির প্লেয়ার</string>
     <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>, তারপর <xliff:g id="second">%2$s</xliff:g></string>
@@ -469,37 +461,21 @@
     <string name="settings_external_player">বাহ্যিক প্লেয়ার</string>
     <string name="settings_default_zoom">ডিফল্ট জুম</string>
     <string name="settings_default_zoom_description">প্লেব্যাক শুরু হলে প্রয়োগ করা অ্যাসপেক্ট/জুম।</string>
-    <!-- Translators: Setting label for the volume level playback starts at. -->
     <string name="settings_default_volume">ডিফল্ট ভলিউম</string>
-    <!-- Translators: Description of the default volume setting. -->
     <string name="settings_default_volume_description">প্লেব্যাক শুরু হলে প্রয়োগ করা ভলিউম। ১০০%%-এর উপরে কম শব্দের স্ট্রিম বাড়িয়ে দেওয়া হয়।</string>
-    <!-- Translators: Settings-row title for forgetting the zoom saved for individual items. -->
     <string name="settings_reset_saved_zoom">সংরক্ষিত জুম রিসেট করুন</string>
-    <!-- Translators: Description of the reset-saved-zoom setting row. -->
     <string name="settings_reset_saved_zoom_description">প্লেয়ারে জুম বদলালে তা সেই চ্যানেল, সিনেমা বা পর্বের জন্য সংরক্ষিত হয়। রিসেট করলে সবকিছু আবার ডিফল্ট জুম অনুসরণ করবে।</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm">সংরক্ষিত জুম রিসেট করবেন?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm_description">প্রতিটি চ্যানেল, সিনেমা ও পর্ব আবার ডিফল্ট জুমে ফিরে যাবে। সংরক্ষিত ভলিউমগুলি অপরিবর্তিত থাকবে। প্লেয়ার থেকে যেকোনো সময় আলাদা একটি আইটেম আবার সেট করতে পারবেন।</string>
-    <!-- Translators: Settings-row title for forgetting the volume saved for individual items. -->
     <string name="settings_reset_saved_volume">সংরক্ষিত ভলিউম রিসেট করুন</string>
-    <!-- Translators: Description of the reset-saved-volume setting row. -->
     <string name="settings_reset_saved_volume_description">প্লেয়ারে ভলিউম বদলালে তা সেই চ্যানেল, সিনেমা বা পর্বের জন্য সংরক্ষিত হয়। রিসেট করলে সবকিছু আবার ডিফল্ট ভলিউম অনুসরণ করবে।</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm">সংরক্ষিত ভলিউম রিসেট করবেন?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm_description">প্রতিটি চ্যানেল, সিনেমা ও পর্ব আবার ডিফল্ট ভলিউমে ফিরে যাবে। সংরক্ষিত জুম সেটিংগুলি অপরিবর্তিত থাকবে। প্লেয়ার থেকে যেকোনো সময় আলাদা একটি আইটেম আবার সেট করতে পারবেন।</string>
-    <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">সংরক্ষিত A/V সিঙ্ক রিসেট করুন</string>
-    <!-- Translators: Description of the reset-saved-audio-sync row. -->
     <string name="settings_reset_saved_audio_delay_description">প্লেয়ারে ‘এই বিলম্ব মনে রাখুন’ বেছে নিলে সেই চ্যানেল, সিনেমা বা পর্বের জন্য অডিও সিঙ্ক সংরক্ষিত হয়। রিসেট করলে সবকিছু আবার উপরের সেটিং অনুসরণ করবে।</string>
-    <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">সংরক্ষিত A/V সিঙ্ক রিসেট করবেন?</string>
-    <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">প্রতিটি চ্যানেল, সিনেমা ও পর্ব উপরের অডিও সিঙ্কে ফিরে যাবে। সংরক্ষিত জুম ও ভলিউম সেটিং থাকবে। প্লেয়ার থেকে আবার আলাদা করে সেট করা যাবে।</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">সিক ধাপ</string>
-    <!-- Translators: Description of the seek step setting. -->
     <string name="settings_seek_step_description">সিনেমা বা পর্বে রিওয়াইন্ড ও ফরওয়ার্ড কতটা লাফ দেবে।</string>
     <string name="settings_vod_buffer">সিনেমার বাফার</string>
     <string name="settings_vod_buffer_description">সিনেমা, পর্ব আর ক্যাচ-আপ কতটা আগে থেকে লোড হবে। অটো এই ডিভাইসের উপযোগী মান ব্যবহার করে। বড় বাফার খারাপ সংযোগ ভালোভাবে সামলায়; তবে সীমা ঠিক করে ডিভাইসের মেমোরি, তাই উচ্চ বিটরেটের সিনেমা বেছে নেওয়ার চেয়ে কম ধরতে পারে।</string>
@@ -508,9 +484,7 @@
     <string name="settings_vod_reconnects">পুনরায় সংযোগের চেষ্টা</string>
     <string name="settings_vod_reconnects_description">সংযোগ হারানো সিনেমা বা পর্ব ত্রুটি দেখানোর আগে যেখানে থেমেছিল সেখান থেকে কতবার আবার খোলা হবে। এক মিনিটের স্থির প্লেব্যাক চেষ্টাগুলো ফিরিয়ে দেয়।</string>
     <string name="settings_vod_network_auto">অটো</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps inside a live channel's archive. -->
     <string name="settings_live_rewind_step">লাইভ রিওয়াইন্ড ধাপ</string>
-    <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">লাইভ চ্যানেলে পিছোনো ও এগোনো কতটা সরে: তার ক্যাচ-আপ আর্কাইভে, অথবা লাইভ টিভি থামান ও পিছোন দিয়ে সংরক্ষিত কপিতে।</string>
     <string name="settings_resume_playback">প্লেব্যাক চালিয়ে যান</string>
     <string name="settings_resume_playback_description">কোনো সিনেমা বা পর্বের সংরক্ষিত অবস্থান থাকলে কী করা হবে।</string>
@@ -541,12 +515,15 @@
     <string name="settings_preferred_audio_language">পছন্দের অডিও ভাষা</string>
     <string name="settings_audio_sync">অডিও সিঙ্ক</string>
     <string name="settings_audio_sync_description">ভিডিওর সঙ্গে মেলাতে অডিও আগে বা পরে সরান। দুটি প্লেয়ারেই কাজ করে (mpv ও ExoPlayer)।</string>
+    <string name="settings_output_audio_delay">এই আউটপুটের জন্য বিলম্ব</string>
+    <string name="settings_output_audio_delay_description">এটি “অডিও সিঙ্ক”-এর সঙ্গে যোগ হয় এবং প্রতিটি আউটপুটের জন্য আলাদাভাবে সংরক্ষিত থাকে: HDMI, HDMI ARC-এ সাউন্ডবার, Bluetooth, বিল্ট-ইন স্পিকার, হেডফোন। যে আউটপুটের জন্য, সেটিতে শুনতে শুনতে এটি সেট করুন।</string>
+    <string name="settings_audio_output_speaker">বিল্ট-ইন স্পিকার</string>
+    <string name="settings_audio_output_other">হেডফোন বা USB</string>
     <string name="settings_live_tv">লাইভ টিভি</string>
     <string name="settings_live_latency_description">লাইভ সম্প্রচারের কত কাছাকাছি চালানো হবে। মান কম হলে লাইভের কাছাকাছি থাকবে, তবে বাফার ছোট হবে—তাই দুর্বল স্ট্রিমে বেশি আটকে যেতে বা পুনরায় সংযোগ হতে পারে। পরবর্তী যে চ্যানেলটি খুলবেন, সেটিতে এটি প্রযোজ্য হবে।</string>
     <string name="settings_live_latency_bitrate_note">খুব বেশি বিটরেটের চ্যানেলে — বিশেষ করে 4K-তে — বাফার আপনার চাওয়া সময়ের চেয়ে কম ধরে রাখতে পারে, কারণ একসঙ্গে মেমরিতে কতটা ভিডিও রাখা যাবে তার একটি সীমা আছে।</string>
     <string name="settings_channel_numbers">চ্যানেল নম্বর</string>
     <string name="settings_channel_numbers_description">লাইভ টিভির তালিকা, চ্যানেল তালিকার ওভারলে এবং প্লেয়ারে নামের পাশে আপনার প্রদানকারীর চ্যানেল নম্বর দেখান—এবং পূর্ণ পর্দায় প্লেব্যাকের সময় রিমোটে নম্বর লিখে সরাসরি সেই চ্যানেলে যান (OK চাপলে সঙ্গে সঙ্গে চ্যানেল চালু হবে, Back চাপলে বাতিল হবে)। বন্ধ করলে সব নম্বর লুকানো থাকবে এবং নম্বরের বোতাম উপেক্ষা করা হবে; কিছুই হারাবে না, আবার চালু করলে নম্বরগুলো ফিরে আসবে।</string>
-    <string name="settings_channel_numbers_description_mobile">লাইভ টিভির তালিকা এবং প্লেয়ারে নামের পাশে আপনার প্রদানকারীর চ্যানেল নম্বর দেখান। বন্ধ করলে সব নম্বর লুকানো থাকবে; কিছুই হারাবে না, আবার চালু করলে নম্বরগুলো ফিরে আসবে।</string>
     <string name="settings_live_left_right_rewinds">বাম ও ডান দিয়ে লাইভ টিভি পিছোনো</string>
     <string name="settings_live_left_right_rewinds_description">নিয়ন্ত্রণ লুকানো থাকলে, যে চ্যানেল পিছোনো যায় (ক্যাচ-আপ, অথবা লাইভ টিভি থামান ও পিছোন দিয়ে সংরক্ষিত) সেখানে বাম ও ডান চ্যানেল তালিকা ও ইতিহাস খোলার বদলে পিছিয়ে ও এগিয়ে দেয়।</string>
     <string name="settings_timeshift">লাইভ টিভি থামান ও পিছোন</string>
@@ -558,7 +535,6 @@
     <string name="settings_diagnostics">সমস্যা নির্ণয়</string>
     <string name="settings_measured_stats">পরিমাপ করা স্ট্রিমের পরিসংখ্যান</string>
     <string name="settings_measured_stats_description">স্ট্রিম-তথ্যের ওভারলেতে লাইভ fps, বিটরেট এবং বাদ পড়া ফ্রেম দেখান (যেসব স্ট্রিমে এই মানগুলো উল্লেখ করা থাকে না, সেগুলোর ক্ষেত্রে ওভারলে খোলা থাকা অবস্থায় পরিমাপ করা হয়)। কেবল নিম্নক্ষমতার টিভিতে আটকে গেলে এটি বন্ধ করুন—এটি মূল ভিডিওতে কখনো প্রভাব ফেলে না, শুধু সমস্যা নির্ণয়ের সংখ্যাগুলোতে প্রভাব ফেলে।</string>
-    <string name="settings_measured_stats_description_mobile">স্ট্রিম-তথ্যের ওভারলেতে লাইভ fps, বিটরেট এবং বাদ পড়া ফ্রেম দেখান (যেসব স্ট্রিমে এই মানগুলো উল্লেখ করা থাকে না, সেগুলোর ক্ষেত্রে ওভারলে খোলা থাকা অবস্থায় পরিমাপ করা হয়)। কেবল নিম্নক্ষমতার ডিভাইসে আটকে গেলে এটি বন্ধ করুন—এটি মূল ভিডিওতে কখনো প্রভাব ফেলে না, শুধু সমস্যা নির্ণয়ের সংখ্যাগুলোতে প্রভাব ফেলে।</string>
     <string name="settings_none_auto">কোনোটিই নয় / স্বয়ংক্রিয়</string>
     <string name="settings_view_grid">গ্রিড</string>
     <string name="settings_view_list">তালিকা</string>
@@ -581,7 +557,6 @@
     <string name="settings_movies_player_description">mpv (প্রস্তাবিত) সবচেয়ে বেশি ফরম্যাট সমর্থন করে — DTS/TrueHD অডিও, অস্বাভাবিক ফাইল। কিছু টিভিতে ExoPlayer এমন স্ট্রিম চালায় যা mpv পারে না, তবে এটি DTS/TrueHD অডিও ডিকোড করতে পারে না। যুগ্ম বিকল্পগুলিতে প্রথমটি ব্যর্থ হলে অন্য প্লেয়ার নিজে থেকেই চেষ্টা করা হয়; এক-প্লেয়ার বিকল্পে কখনও হয় না, ফলে দ্বিতীয় প্লেয়ার আপনার টিভিতে কাজ না করলে কয়েক সেকেন্ডের কালো পর্দা বাঁচে।</string>
     <string name="settings_movies_player_description_mobile">mpv (প্রস্তাবিত) সবচেয়ে বেশি ফরম্যাট সমর্থন করে — DTS/TrueHD অডিও, অস্বাভাবিক ফাইল। কিছু ডিভাইসে ExoPlayer এমন স্ট্রিম চালায় যা mpv পারে না, তবে এটি DTS/TrueHD অডিও ডিকোড করতে পারে না। যুগ্ম বিকল্পগুলিতে প্রথমটি ব্যর্থ হলে অন্য প্লেয়ার নিজে থেকেই চেষ্টা করা হয়; এক-প্লেয়ার বিকল্পে কখনও হয় না, ফলে দ্বিতীয় প্লেয়ার আপনার ডিভাইসে কাজ না করলে কয়েক সেকেন্ডের কালো পর্দা বাঁচে।</string>
     <string name="settings_live_player_description">ExoPlayer (প্রস্তাবিত) চ্যানেল অনেক দ্রুত খোলে এবং লাইভ সাবটাইটেল কেবল এটিতেই আছে। mpv এমন চ্যানেলও চালায় যা ExoPlayer পারে না, অস্বাভাবিক অডিও থাকা কিছু চ্যানেল সহ। যুগ্ম বিকল্পগুলিতে প্রথমটি ব্যর্থ হলে অন্য প্লেয়ার নিজে থেকেই চেষ্টা করা হয়; এক-প্লেয়ার বিকল্পে কখনও হয় না, ফলে দ্বিতীয় প্লেয়ার আপনার টিভিতে কাজ না করলে কয়েক সেকেন্ডের কালো পর্দা বাঁচে। প্লেয়ারে হাতে বদলানো চ্যানেলে আপনার পছন্দ দুই ক্ষেত্রেই থাকে।</string>
-    <string name="settings_live_player_description_mobile">ExoPlayer (প্রস্তাবিত) চ্যানেল অনেক দ্রুত খোলে এবং লাইভ সাবটাইটেল কেবল এটিতেই আছে। mpv এমন চ্যানেলও চালায় যা ExoPlayer পারে না, অস্বাভাবিক অডিও থাকা কিছু চ্যানেল সহ। যুগ্ম বিকল্পগুলিতে প্রথমটি ব্যর্থ হলে অন্য প্লেয়ার নিজে থেকেই চেষ্টা করা হয়; এক-প্লেয়ার বিকল্পে কখনও হয় না, ফলে দ্বিতীয় প্লেয়ার আপনার ডিভাইসে কাজ না করলে কয়েক সেকেন্ডের কালো পর্দা বাঁচে। প্লেয়ারে হাতে বদলানো চ্যানেলে আপনার পছন্দ দুই ক্ষেত্রেই থাকে।</string>
     <string name="settings_reset_player_choices_description">প্লেয়ারে কোনো একটি সিনেমা বা পর্বকে mpv ও ExoPlayer-এর মধ্যে বদলালে সেই পছন্দ পরের বারের জন্য সংরক্ষিত হয়। রিসেট করলে সবকিছু আবার উপরের সেটিং অনুসরণ করবে। লাইভ চ্যানেলের সংরক্ষিত পছন্দগুলি অপরিবর্তিত থাকে।</string>
     <string name="settings_reset_player_choices_none">কিছুই সংরক্ষিত নেই</string>
     <plurals name="settings_reset_player_choices_count">
@@ -594,10 +569,6 @@
     <string name="settings_reset_live_player_choices_description">প্লেয়ারে কোনো চ্যানেলকে ExoPlayer ও mpv-এর মধ্যে বদলালে সেই পছন্দ চ্যানেলটির জন্য সংরক্ষিত হয়। রিসেট করলে প্রতিটি চ্যানেল আবার “লাইভ টিভির প্লেয়ার” সেটিং অনুসরণ করবে। সিনেমা ও পর্বের সংরক্ষিত পছন্দগুলি অপরিবর্তিত থাকে।</string>
     <string name="settings_reset_live_player_choices_confirm">লাইভ টিভির প্লেয়ারের সংরক্ষিত পছন্দ রিসেট করবেন?</string>
     <string name="settings_reset_live_player_choices_confirm_description">প্রতিটি চ্যানেল আবার “লাইভ টিভির প্লেয়ার” সেটিং অনুসরণ করবে। প্লেয়ার থেকে যেকোনো সময় আলাদা একটি চ্যানেল আবার বদলাতে পারবেন।</string>
-    <string name="settings_forget_stream_fixes">শেখা স্ট্রিম সমাধান ভুলে যান</string>
-    <string name="settings_forget_stream_fixes_description">প্লেয়ার শেখে প্রতিটি প্রোভাইডারের স্ট্রিমের কী দরকার — ExoPlayer-এর বদলে mpv, অন্য ফরম্যাট, ক্যাচ-আপের জন্য সফটওয়্যার ডিকোডিং। কোনো প্রোভাইডার তাদের স্ট্রিম ঠিক করে থাকলে এটি ভুলে যান। ক্যাচ-আপের শিক্ষাগুলি 14 দিন পরে নিজে থেকেই ভুলে যাওয়া হয়।</string>
-    <string name="settings_forget_stream_fixes_confirm">শেখা স্ট্রিম সমাধান ভুলে যাবেন?</string>
-    <string name="settings_forget_stream_fixes_confirm_description">চ্যানেলগুলি আবার সাধারণ উপায়ে খুলবে, আর প্রোভাইডারের এখনও যা দরকার প্লেয়ার তা আবার শিখে নেবে। প্রভাবিত চ্যানেলের প্রথম চালু হতে কয়েক সেকেন্ড বেশি লাগতে পারে।</string>
     <string name="settings_external_player_row_description">প্রতিটি বিভাগের জন্য আলাদাভাবে বেছে নিয়ে, বিল্ট-ইন প্লেয়ারের বদলে কোনো বাহ্যিক অ্যাপে (VLC, MX Player) স্ট্রিম খুলুন। এই অ্যাপ ডিকোড করতে পারে না এমন স্ট্রিমের ক্ষেত্রে অথবা আপনি অন্য কোনো প্লেয়ার পছন্দ করলে এটি উপযোগী। বাহ্যিকভাবে চালানোর সময় প্লেব্যাক চালিয়ে যাওয়ার অবস্থান ও আগের/পরের নিয়ন্ত্রণ পাওয়া যায় না; কাস্টম User-Agent বা referer প্রয়োজন এমন স্ট্রিম নাও চলতে পারে।</string>
     <string name="settings_resume_always">সব সময় চালিয়ে যান</string>
     <string name="settings_resume_ask">চালিয়ে যাওয়ার আগে জিজ্ঞাসা করুন</string>
@@ -614,7 +585,7 @@
     <string name="settings_delete_all_series">সব সিরিজের সাবটাইটেল মুছুন</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
     <string name="settings_sync_guide_question">এখনই টিভি নির্দেশিকা সিঙ্ক করবেন?</string>
-    <string name="settings_sync_guide_description">“<xliff:g id="source">%1$s</xliff:g>”-এর অনুষ্ঠান নির্দেশিকা (EPG) ডাউনলোড করুন। সেটিংস → EPG থেকেও পরে এটি করতে পারবেন।</string>
+    <string name="settings_sync_guide_description">“<xliff:g id="source">%1$s</xliff:g>”-এর অনুষ্ঠান নির্দেশিকা (EPG) ডাউনলোড করুন। সেটিংস → উৎস ও গাইড → EPG উৎসগুলো থেকেও পরে এটি করতে পারবেন।</string>
     <string name="settings_not_now">এখন নয়</string>
     <string name="settings_sync_now">এখনই সিঙ্ক করুন</string>
     <string name="settings_syncing_guide">টিভি নির্দেশিকা সিঙ্ক হচ্ছে…</string>
@@ -629,19 +600,13 @@
     <string name="settings_download_remote_title">অন্য ডিভাইসে ডাউনলোড করুন</string>
     <string name="settings_download_remote_description">একই ওয়াই-ফাইয়ের ব্রাউজারযুক্ত যেকোনো ডিভাইসে — ফোন, কম্পিউটার বা অন্য টিভি — QR স্ক্যান করুন (বা URL খুলুন), এই PIN দিন এবং ব্যাকআপ ফাইলটি নিরাপদে রাখতে ডাউনলোড করুন।</string>
     <string name="settings_preparing_backup">ব্যাকআপ প্রস্তুত করা হচ্ছে…</string>
-    <string name="settings_background_on">পটভূমির ছবি: চালু</string>
-    <string name="settings_background_off">পটভূমির ছবি: বন্ধ</string>
     <string name="settings_ui_zoom_range">পুরো ইন্টারফেসের আকার পরিবর্তন করুন (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%)।</string>
     <string name="settings_low_zoom_warning_title">⚠️ কম জুমের সতর্কতা</string>
     <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% জুমে পর্দায় একসঙ্গে আরও অনেক আইটেম দেখা যায়। সীমিত মেমরির ডিভাইসে (যেমন ২ GB টিভি স্টিক) এর ফলে অ্যাপ অস্থিতিশীল হতে বা বন্ধ হয়ে যেতে পারে, বিশেষ করে বড় প্লেলিস্ট ও EPG ডেটার ক্ষেত্রে।\n\nচালিয়ে যেতে OK চাপুন, অথবা <xliff:g id="safe_zoom">%2$d</xliff:g>%%-এ থাকতে Back চাপুন।</string>
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%% জুমে পর্দায় একসঙ্গে আরও অনেক আইটেম দেখা যায়। সীমিত মেমরির ডিভাইসে এর ফলে অ্যাপ অস্থিতিশীল হতে বা বন্ধ হয়ে যেতে পারে, বিশেষ করে বড় প্লেলিস্ট ও EPG ডেটার ক্ষেত্রে।\n\n<xliff:g id="safe_zoom">%2$d</xliff:g>%%-এ থাকতে বাতিল বেছে নিন।</string>
     <string name="settings_low_zoom_accept">আমি ঝুঁকিটি বুঝেছি এবং মেনে নিচ্ছি</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">পৃষ্ঠ: সব</string>
-    <plurals name="settings_surface_count">
-        <item quantity="one"><xliff:g id="total">%2$d</xliff:g>টি পৃষ্ঠের মধ্যে <xliff:g id="count">%1$d</xliff:g>টি</item>
-        <item quantity="other"><xliff:g id="total">%2$d</xliff:g>টি পৃষ্ঠের মধ্যে <xliff:g id="count">%1$d</xliff:g>টি</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">স্বয়ংক্রিয়</string>
     <string name="settings_catchup_timezone_device">ডিভাইস</string>
     <string name="settings_catchup_player_ask">সব সময় জিজ্ঞাসা করুন</string>
     <string name="settings_catchup_player_internal">OwnTV প্লেয়ার</string>
@@ -659,35 +624,35 @@
     <string name="settings_history_movies">সিনেমা</string>
     <string name="settings_history_series">সিরিজ</string>
     <string name="settings_history_all">সব</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">কাচের প্রভাব</string>
-    <string name="settings_glass_effect_description">পটভূমির ছবি বা অ্যাপের নিজস্ব পটভূমির ওপর স্বচ্ছ হিমায়িত প্যানেল।</string>
-    <string name="settings_transparency_title">স্বচ্ছতা</string>
-    <string name="settings_blur_title">ঝাপসা / হিমায়িত</string>
-    <string name="settings_blur_description_enabled">পটভূমির ছবি কতটা হিমায়িত দেখাবে (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%)। শুধু পটভূমির ছবির ওপর প্রযোজ্য।</string>
-    <string name="settings_blur_description_disabled">পটভূমির ছবি কতটা হিমায়িত দেখাবে (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%)। শুধু পটভূমির ছবির ওপর প্রযোজ্য। চালু করতে একটি পটভূমির ছবি সেট করুন।</string>
-    <string name="settings_glass_surface_panels">কনটেন্ট প্যানেল</string>
-    <string name="settings_glass_surface_sidebar">সাইডবার</string>
-    <string name="settings_glass_surface_preview">প্রিভিউ প্যান</string>
-    <string name="settings_glass_surface_dialogs">ডায়ালগ ও পপ-আপ</string>
-    <string name="settings_glass_surface_topbar">ওপরের বার</string>
-    <string name="settings_glass_surface_cards">কার্ড</string>
-    <string name="settings_glass_surface_miniplayer">মিনি-প্লেয়ার</string>
-    <string name="settings_glass_surface_player_controls">প্লেয়ার নিয়ন্ত্রণ</string>
-    <string name="settings_glass_surface_toasts">স্ক্রিনের বার্তা</string>
     <string name="settings_browsing_last_category">সর্বশেষ বিভাগ মনে রাখুন</string>
     <string name="settings_browsing_last_category_description">সব বিভাগে নয়, যে বিভাগে ছেড়েছিলেন সেখানেই আবার খুলুন।</string>
+    <string name="settings_guide_follows_live">অনুষ্ঠান নির্দেশিকা লাইভ টিভি অনুসরণ করবে</string>
+    <string name="settings_guide_follows_live_description">লাইভ টিভির বিভাগেই অনুষ্ঠান নির্দেশিকা খুলুন।</string>
+    <string name="settings_help_guide_follows_live">চালু: লাইভ টিভি যে বিভাগ মনে রাখে, অনুষ্ঠান নির্দেশিকা সেখানেই খোলে, আর অনুষ্ঠান নির্দেশিকায় যে বিভাগ বাছবেন তা লাইভ টিভিরও বিভাগ হয়ে যায়। বন্ধ: অনুষ্ঠান নির্দেশিকা নিজের আলাদা বিভাগ রাখে।</string>
     <string name="settings_browsing_last_item">সর্বশেষ আইটেম মনে রাখুন</string>
     <string name="settings_browsing_last_item_description">প্রতিটি বিভাগ ওপর থেকে শুরু না করে তার নিজস্ব স্ক্রল অবস্থান ধরে রাখে। লাইভ টিভিতে সর্বশেষ ফোকাসে থাকা চ্যানেলটিও ফিরিয়ে আনা হয়।</string>
+    <string name="settings_browsing_live_categories">লাইভ টিভির বিভাগ</string>
+    <string name="settings_browsing_live_categories_description">লাইভ টিভি, অনুষ্ঠান নির্দেশিকা, প্লেয়ার ও মাল্টিভিউতে দেখানো হয়। সব চ্যানেল বন্ধ থাকলে লাইভ টিভি আপনার প্রথম বিভাগে খোলে, কোনও বিভাগ না থাকলে পছন্দেরগুলোতে।</string>
     <string name="settings_catchup_player">ক্যাচ-আপ চালানোর প্লেয়ার</string>
     <string name="settings_customize_title">বিভাগ ও আইটেম নিজের মতো সাজান</string>
     <string name="settings_customize_pin_locked">এই স্ক্রিনটি PIN দিয়ে লক করা।</string>
     <string name="settings_customize_wrong_pin">ভুল PIN—আবার চেষ্টা করুন</string>
     <string name="settings_customize_enter_pin">PIN লিখুন</string>
-    <string name="settings_customize_set_pin">🔒 PIN সেট করুন</string>
-    <string name="settings_customize_change_pin">🔒 PIN পরিবর্তন করুন</string>
+    <string name="settings_customize_set_pin">🔒 ক্যাটাগরি লকের PIN সেট করুন</string>
+    <string name="settings_customize_change_pin">🔒 ক্যাটাগরি লকের PIN বদলান</string>
+    <string name="settings_customize_remove_pin">ক্যাটাগরি লকের PIN সরান</string>
     <string name="settings_customize_remove_lock">লক সরান</string>
+    <string name="settings_lock">সেটিংস লক</string>
+    <string name="settings_lock_description">সেটিংস, ব্যাকআপ ও পুনরুদ্ধার এবং লোকাল সিঙ্ক নিজেদের আলাদা PIN চায়। প্রতিটি প্রোফাইল নিজের PIN সেট করে।</string>
+    <string name="settings_line_settings_lock">সেটিংসের জন্য আলাদা PIN</string>
+    <string name="settings_help_settings_lock">এই প্রোফাইলের একটি PIN, যা সেটিংস, ব্যাকআপ ও পুনরুদ্ধার এবং লোকাল সিঙ্ক খোলার আগে চায়। এটি প্রোফাইলের PIN নয়, ক্যাটাগরি লকের PIN-ও নয়: প্রতিটি লকের নিজস্ব PIN আছে, এবং কোনোটি অন্যটি খোলে না। PIN বদলান ও বন্ধ করুন বর্তমান সেটিংস PIN চায়।</string>
+    <string name="settings_lock_menus">লং-প্রেস মেনুর পরিবর্তনগুলোও লক করুন</string>
+    <string name="settings_lock_menus_description">লুকান, সরান, নাম বদলান, কোনো ক্যাটাগরি লক করা এবং দেখার ইতিহাস থেকে সরানোও সেটিংস PIN চায়। ফেভারিট ও প্লে কখনো চায় না।</string>
+    <string name="settings_line_settings_lock_menus">লং-প্রেসের পরিবর্তন সেটিংস PIN চায়</string>
+    <string name="settings_help_settings_lock_menus">এটি চালু থাকলে লং-প্রেসের পরিবর্তনগুলো (লুকান, সরান, নাম বদলান, ক্যাটাগরি লক করুন এবং দেখার ইতিহাস থেকে সরান) আগে সেটিংস PIN চায়। একটি সঠিক PIN অ্যাপ ছেড়ে যাওয়া বা প্রোফাইল বদলানো পর্যন্ত সেগুলো খুলে রাখে। ফেভারিটে যোগ করা ও প্লে করা কখনো চায় না।</string>
+    <string name="settings_lock_change_pin">PIN বদলান</string>
+    <string name="settings_lock_turn_off">বন্ধ করুন</string>
+    <string name="settings_search_keywords_settings_lock">লক pin পাসওয়ার্ড প্যারেন্টাল সেটিংস</string>
     <string name="settings_customize_description">এই প্রোফাইলের জন্য চ্যানেল, সিনেমা ও সিরিজ লুকান বা আবার দেখান এবং বিভাগগুলোর নাম পরিবর্তন বা ক্রম বদলান। পুনরায় সিঙ্ক করলেও এগুলো বজায় থাকবে।</string>
     <string name="settings_customize_new_category_behavior">নতুন বিভাগের আচরণ</string>
     <string name="settings_customize_hide">লুকান</string>
@@ -727,9 +692,12 @@
     <string name="settings_customize_filter_visible">দৃশ্যমান</string>
     <string name="settings_customize_filter_hidden">লুকানো</string>
     <string name="settings_customize_new_categories_button">নতুন বিভাগ: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">প্লেলিস্টের ডিফল্ট ফিরিয়ে আনুন</string>
+    <string name="settings_customize_restore_defaults_title"><xliff:g id="playlist">%2$s</xliff:g>-এর <xliff:g id="section">%1$s</xliff:g> ডিফল্টে ফিরিয়ে আনবেন?</string>
+    <string name="settings_customize_restore_defaults_description">লুকানো বিভাগ ও আইটেম আবার দেখাবে, নাম পরিবর্তন ও কাস্টম ক্রম মুছে যাবে এবং সরিয়ে নেওয়া আইটেম ফিরে আসবে। সম্মিলিত বিভাগ, পছন্দেরগুলো ও অনুষ্ঠান নির্দেশিকার মিল অপরিবর্তিত থাকবে।</string>
     <string name="settings_customize_rename_hint">শুধু এই প্রোফাইলের জন্য। “<xliff:g id="name">%1$s</xliff:g>” ফিরিয়ে আনতে ফাঁকা রাখুন।</string>
-    <string name="settings_customize_remove_pin_title">PIN লক সরাবেন?</string>
-    <string name="settings_customize_remove_pin_message">নিজের মতো সাজানোর স্ক্রিনটি আবার PIN না চেয়েই খুলবে।</string>
+    <string name="settings_customize_remove_pin_title">ক্যাটাগরি লকের PIN সরাবেন?</string>
+    <string name="settings_customize_remove_pin_locks">এই PIN দিয়ে লক করা সব বিভাগও আনলক হয়ে যাবে।</string>
     <string name="settings_customize_remove">সরান</string>
     <string name="settings_customize_confirm_pin">নতুন PIN নিশ্চিত করুন</string>
     <string name="settings_customize_pin_mismatch">PIN দুটি মিলছে না—আবার লিখুন</string>
@@ -748,7 +716,6 @@
     <string name="settings_span_ch_help">CH+ / CH− দিয়ে এক পাতা এগোন বা পিছোন। CH+ / CH− চেপে ধরে রাখলে শেষ বা প্রথম আইটেমে যাবে।</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">উৎসগুলো</string>
-    <string name="settings_sources_description">উৎসগুলো সব প্রোফাইলে ভাগাভাগি করা হয়।</string>
     <string name="settings_sources_empty">এখনো কোনো উৎস নেই। একটি M3U বা Xtream উৎস যোগ করুন।</string>
     <string name="settings_sources_add">উৎস যোগ করুন</string>
     <string name="settings_sources_import_failed">ইমপোর্ট করা যায়নি</string>
@@ -773,7 +740,16 @@
     <string name="settings_sources_test_trial">ট্রায়াল অ্যাকাউন্ট</string>
     <string name="settings_sources_test_expiry_none">কোনো মেয়াদ শেষের তারিখ জানানো হয়নি</string>
     <string name="settings_sources_info">তথ্য</string>
+    <string name="settings_sources_clean_names">নাম</string>
+    <string name="settings_sources_clean_names_title">“<xliff:g id="name">%1$s</xliff:g>”-এ চ্যানেলের নাম</string>
+    <string name="settings_sources_clean_names_description">সব স্ক্রিনে ছোট চ্যানেলের নাম। গাইড এখনও আপনার প্রদানকারীর পাঠানো নামের সাথেই মেলায়, আর কাস্টমাইজে আপনি যে চ্যানেলের নাম বদলেছেন সেগুলো আপনার নামই রাখে। সংরক্ষণ করলে প্লেলিস্ট রিফ্রেশ হয়।</string>
+    <string name="settings_sources_clean_names_toggle">চ্যানেলের নাম পরিষ্কার করুন</string>
+    <string name="settings_sources_clean_names_example">দেশের উপসর্গ আর শেষের মানের ট্যাগ সরায়: “UK| News One HD” দেখাবে “News One”</string>
+    <string name="settings_sources_clean_names_custom">এগুলোও সরান</string>
+    <string name="settings_sources_clean_names_custom_hint">; দিয়ে আলাদা শব্দ, যেমন VIP; Backup</string>
     <string name="settings_sources_retest">আবার পরীক্ষা করুন</string>
+    <string name="settings_sources_ignore_limit">সংযোগের সীমা উপেক্ষা করুন</string>
+    <string name="settings_sources_ignore_limit_on">সংযোগের সীমা উপেক্ষা করা হচ্ছে: মাল্টিভিউ ও রেকর্ডিং এই প্লেলিস্টের জানানো সংখ্যার চেয়ে বেশি স্ট্রিম খুলতে পারে। প্রদানকারী কোনো স্ট্রিম ফিরিয়ে দিলে তা আগের মতোই জানানো হবে।</string>
     <string name="settings_sources_probe_title">এই প্লেলিস্ট পরীক্ষা করবেন?</string>
     <string name="settings_sources_probe_warning">অনেক সরবরাহকারী কখনোই জানায় না আপনি একসঙ্গে কতগুলি চ্যানেল দেখতে পারবেন, তাই OwnTV কয়েকটি চ্যানেল খুলে কোনগুলি টিকে থাকে তা দেখে এটি নির্ণয় করে। এখন যা চলছে সব বন্ধ হয়ে যাবে, এবং এতে দুই মিনিট পর্যন্ত লাগতে পারে।</string>
     <string name="settings_sources_probe_running">এই সরবরাহকারী কতগুলি চ্যানেল অনুমোদন করে তা পরীক্ষা করা হচ্ছে… (<xliff:g id="total">%2$d</xliff:g>-এর মধ্যে <xliff:g id="current">%1$d</xliff:g>)</string>
@@ -828,7 +804,6 @@
     <string name="settings_epg_sources_name_hint">যেমন: যুক্তরাজ্য নির্দেশিকা</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">ডিফল্টের জন্য ফাঁকা রাখুন</string>
-    <string name="settings_epg_sources_description">টিভি নির্দেশিকা পূরণকারী XMLTV নির্দেশিকা ফিড। যোগ করার পর এগুলো স্বয়ংক্রিয়ভাবে সিঙ্ক হয় এবং আপনার প্লেলিস্টের চ্যানেলের সঙ্গে একত্রিত হয়।</string>
     <string name="settings_epg_sources_delete_title">“<xliff:g id="name">%1$s</xliff:g>” মুছবেন?</string>
     <string name="settings_epg_sources_delete_message">এই EPG উৎস এবং এর নির্দেশিকার ডেটা সরিয়ে দেয়। আপনার চ্যানেলগুলো থেকে যাবে।</string>
     <string name="settings_epg_sources_syncing_percent">সিঙ্ক হচ্ছে <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -840,6 +815,7 @@
     <string name="settings_epg_sources_auto_refresh_title">স্বয়ংক্রিয় রিফ্রেশ</string>
     <string name="settings_epg_sources_auto_refresh_description">বন্ধ, অ্যাপ চালুর সময় অথবা ডেটা পুরোনো হলে</string>
     <string name="settings_epg_sources_not_synced">এখনো সিঙ্ক করা হয়নি</string>
+    <string name="settings_epg_sources_priority">গাইডের অগ্রাধিকার: <xliff:g id="total">%2$d</xliff:g>টির মধ্যে <xliff:g id="position">%1$d</xliff:g>। দুটি উৎসে একই চ্যানেল থাকলে এই তালিকায় যেটি উপরে আছে সেটি ব্যবহার করা হয়।</string>
     <string name="settings_epg_refresh_1h">১ ঘণ্টা</string>
     <string name="settings_epg_refresh_3h">৩ ঘণ্টা</string>
     <string name="settings_epg_refresh_6h">৬ ঘণ্টা</string>
@@ -884,12 +860,9 @@
     <string name="settings_backup_kids_profile">শিশুদের প্রোফাইল</string>
     <string name="settings_backup_profile_current">“<xliff:g id="name">%1$s</xliff:g>” (বর্তমান)</string>
     <string name="settings_backup_profile_locked">“<xliff:g id="name">%1$s</xliff:g>” লক করা</string>
-    <string name="settings_backup_profile_pin">প্রোফাইল PIN</string>
     <string name="settings_backup_pin_incorrect">PIN সঠিক নয়।</string>
     <string name="settings_backup_pin_locked">PIN দিয়ে লক করা</string>
     <string name="settings_backup_unlock">আনলক করুন</string>
-    <string name="settings_backup_export_button">ব্যাকআপ এক্সপোর্ট করুন</string>
-    <string name="settings_backup_restore_button">ব্যাকআপ পুনরুদ্ধার করুন</string>
     <string name="settings_backup_continue">চালিয়ে যান</string>
     <string name="settings_backup_encrypt_export">এনক্রিপ্ট করে এক্সপোর্ট করুন</string>
     <string name="settings_backup_export_unencrypted">এনক্রিপশন ছাড়া এক্সপোর্ট করুন</string>
@@ -899,6 +872,7 @@
     <string name="settings_backup_skip_passwords">এড়িয়ে যান (পাসওয়ার্ড ছাড়া)</string>
     <string name="settings_backup_section_sources">উৎসগুলো</string>
     <string name="settings_backup_section_sources_desc">প্লেলিস্ট, EPG ফিড ও পরিচয়পত্র</string>
+    <string name="settings_backup_no_sources_warning">উৎসগুলো ছাড়া এই ডিভাইস কোনো প্লেলিস্ট পাবে না এবং দেখার মতো কিছু থাকবে না।</string>
     <string name="settings_backup_section_customize">নিজের মতো সাজানো</string>
     <string name="settings_backup_section_customize_desc">লুকানো/নাম বদলানো/ক্রম বদলানো বিভাগ ও চ্যানেল, EPG মিল এবং নিজের মতো TMDB নাম</string>
     <string name="settings_backup_section_favorites">পছন্দেরগুলো</string>
@@ -926,12 +900,22 @@
         <item quantity="other">প্লেলিস্টের ধরন সমর্থিত নয় বলে <xliff:g id="count">%1$d</xliff:g>টি উৎস এড়িয়ে যাওয়া হয়েছে।</item>
     </plurals>
     <string name="settings_backup_export_error">এক্সপোর্ট করা যায়নি।</string>
+    <string name="settings_backup_no_file_app">এই ফোনে ফাইল সেভ করতে পারে এমন কোনো অ্যাপ নেই। এর বদলে শেয়ার করুন ব্যবহার করুন।</string>
     <string name="settings_backup_read_error">ব্যাকআপ ফাইল পড়া যায়নি।</string>
     <string name="settings_backup_import_error">ইমপোর্ট করা যায়নি।</string>
     <string name="settings_backup_invalid_locale">এই ব্যাকআপে অ্যাপের একটি অসমর্থিত ভাষা ছিল। পুনরুদ্ধার সফল হয়েছে, তবে আপনার বর্তমান ভাষাই রাখা হয়েছে।</string>
     <string name="settings_backup_which_profiles">কোন প্রোফাইলগুলো ব্যাকআপ করবেন</string>
     <string name="settings_backup_selected_profiles">ব্যাকআপে শুধু নির্বাচিত প্রোফাইল ও সেগুলোর ডেটা থাকবে। লক করা প্রোফাইলের PIN প্রয়োজন।</string>
     <string name="settings_backup_profile_pin_description">এটি আপনার বর্তমান প্রোফাইল নয়। ব্যাকআপে অন্তর্ভুক্ত করতে এর PIN লিখুন—PIN ছাড়া এর ডেটা ব্যাকআপ করা হবে না।</string>
+    <string name="settings_backup_profile_clash_title">“<xliff:g id="name">%1$s</xliff:g>” এই ডিভাইসে আগেই আছে</string>
+    <string name="settings_backup_profile_clash_body">ব্যাকআপে একই নামের একটি প্রোফাইল আছে। এটি নিয়ে কী করা হবে?</string>
+    <string name="settings_backup_profile_merge">এর সঙ্গে মেলান</string>
+    <string name="settings_backup_profile_merge_description">এখানে যা আছে তা রাখে এবং ব্যাকআপ যা আনে তা যোগ করে।</string>
+    <string name="settings_backup_profile_replace">এটি বদলে দিন</string>
+    <string name="settings_backup_profile_replace_description">যে অংশগুলো পুনরুদ্ধার হচ্ছে, তার জন্য এখানের ফেভারিট, দেখার ইতিহাস, চালিয়ে যাওয়ার অবস্থান, কাস্টমাইজেশন ও নিজের সাজানো ক্রম আগে মুছে ফেলা হয়।</string>
+    <string name="settings_backup_profile_keep_both">দুটোই রাখুন</string>
+    <string name="settings_backup_profile_keep_both_description">ব্যাকআপের প্রোফাইল নতুন প্রোফাইল হিসেবে আসবে: “<xliff:g id="name">%1$s</xliff:g>”।</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (পুনরুদ্ধার করা)</string>
     <string name="settings_metadata_optional">ঐচ্ছিক</string>
     <string name="settings_metadata_test_title">Oppenheimer</string>
     <string name="settings_bulk_rename_title">একসঙ্গে নাম পরিবর্তন</string>
@@ -1018,7 +1002,6 @@
     <string name="settings_move_category_keep">“<xliff:g id="name">%1$s</xliff:g>”-এও রাখুন</string>
     <string name="settings_move_category_action">সরান</string>
     <string name="settings_dns_description">ডোমেইন লুকআপের জন্য একটি কাস্টম DNS সার্ভার ব্যবহার করুন</string>
-    <string name="settings_dns_custom">কাস্টম DNS</string>
     <string name="settings_dns_toggle_description">OwnTV-এর সব ডোমেইন লুকআপ একটি কাস্টম DNS সার্ভারের মাধ্যমে রিজলভ করুন।</string>
     <string name="settings_dns_use_custom">কাস্টম DNS ব্যবহার করুন</string>
     <string name="settings_dns_server_missing">কাস্টম DNS চালু আছে, কিন্তু কোনো সার্ভার কনফিগার করা নেই। একটি সার্ভারের ঠিকানা লিখে সংরক্ষণ করুন নির্বাচন করুন, অথবা এটি বন্ধ করুন।</string>
@@ -1068,13 +1051,9 @@
     <string name="settings_live_tune_timeout_description">এই সময়ের মধ্যে কোনও লাইভ চ্যানেলে ছবি না এলে OwnTV চেষ্টা থামিয়ে আপনাকে জানাবে, তার সব প্লেয়ার একে একে চেষ্টা করতে করতে কালো পর্দা দেখিয়ে যাওয়ার বদলে। “কখনও নয়” বেছে নিলে চেষ্টা চলতেই থাকে, আর আপনার প্রদানকারী সরিয়ে ফেলা চ্যানেলে সেটি এক মিনিটেরও বেশি সময় নিতে পারে। প্রদানকারী নিজে যে অপেক্ষা চায়, তা এই সময়ে ধরা হয় না।</string>
     <string name="settings_live_preroll_per_playlist">প্রতি প্লেলিস্টে প্রি-বাফার</string>
     <string name="settings_live_preroll_per_playlist_description">একটি প্লেলিস্টের জন্য উপরের সেটিংটি ওভাররাইড করুন, আর অন্য প্লেলিস্টগুলো দ্রুতই থাকবে।</string>
-    <!-- Translators: Title of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist">প্রতি প্লেলিস্টে লাইভ টিভির প্লেয়ার</string>
-    <!-- Translators: Description of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist_description">একটি প্লেলিস্টের জন্য উপরের সেটিংটি ওভাররাইড করুন — যে সরবরাহকারীর চ্যানেল কেবল একটি প্লেয়ারেই ভালো চলে তার জন্য।</string>
-    <!-- Translators: Title of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist">প্রতি প্লেলিস্টে লাইভ বিলম্ব</string>
-    <!-- Translators: Description of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist_description">একটি প্লেলিস্টের জন্য উপরের সেটিংটি ওভাররাইড করুন — যে সরবরাহকারীর অন্যদের চেয়ে বড় বা ছোট বাফার দরকার তার জন্য।</string>
     <string name="settings_catchup_timezone_per_playlist">প্লেলিস্ট অনুযায়ী ক্যাচ-আপ সময় অঞ্চল</string>
     <string name="settings_catchup_timezone_per_playlist_description">একটি প্লেলিস্টের জন্য ওপরের সময় অঞ্চল বদলান, এমন প্রদানকারীর জন্য যার আর্কাইভ অন্য ঘড়িতে চলে।</string>
@@ -1113,7 +1092,6 @@
     <string name="settings_playback_kind_error">ত্রুটি</string>
     <string name="settings_playback_kind_event">ইভেন্ট</string>
     <string name="settings_playback_kind_report">রিপোর্ট</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">এক্সপোর্ট</string>
     <string name="settings_detailed_playback_logging_description">লাইভ ইঞ্জিন যা কিছু করে — প্রতিটি টিউন, ফলব্যাক ও পুনঃসংযোগ — তার সম্পূর্ণ ট্রেস Logcat এবং এক্সপোর্ট করা রিপোর্টে রাখে। কোনো সমস্যা খোঁজার চেষ্টা না করা পর্যন্ত এটি বন্ধ রাখুন; এটি প্লেব্যাক কখনো পরিবর্তন করে না, শুধু কতটুকু লেখা হয় তা-ই নির্ধারণ করে।</string>
     <string name="settings_live_preroll_playlist_picker">কোন প্লেলিস্ট?</string>
@@ -1170,52 +1148,12 @@
     <string name="settings_font_system_sans">সিস্টেম স্যান্স</string>
     <string name="settings_font_monospace">মনোস্পেস</string>
     <string name="settings_subtitle_font">সাবটাইটেল ফন্ট</string>
-    <string name="settings_glass_preset_title">রূপের প্রিসেট</string>
-    <string name="settings_glass_preset_clear">স্বচ্ছ</string>
-    <string name="settings_glass_preset_balanced">ভারসাম্যপূর্ণ</string>
-    <string name="settings_glass_preset_tinted">রঙিন</string>
-    <string name="settings_glass_preset_custom">কাস্টম</string>
-    <string name="settings_glass_preset_clear_description">মাঝারি ফ্রস্টসহ ওয়ালপেপারের আরও বেশি রং।</string>
-    <string name="settings_glass_preset_balanced_description">প্রস্তাবিত স্বচ্ছতা, গভীরতা ও পাঠযোগ্যতা।</string>
-    <string name="settings_glass_preset_tinted_description">ব্যস্ত বা উজ্জ্বল পটভূমির জন্য আরও গাঢ় সারফেস রং।</string>
-    <string name="settings_glass_preset_custom_description">আপনার সংরক্ষিত স্বচ্ছতা ও ব্লার / ফ্রস্ট মান ব্যবহার করুন।</string>
     <string name="settings_ambient_glow">পরিবেষ্টিত আভা</string>
     <string name="settings_ambient_glow_description">সলিড ইন্টারফেসে সেটআপ-ধাঁচের দীপ্তি যোগ করে</string>
     <string name="settings_ambient_glow_dialog_description">নন-গ্লাস ইন্টারফেসে একটি মৃদু অ্যাকসেন্ট আভা যোগ করে। অ্যানিমেশন চালু থাকলে ধীর স্পন্দনটি আলতোভাবে ওঠানামা করে।</string>
     <string name="settings_ambient_glow_effect">আভা</string>
     <string name="settings_ambient_glow_pulse">ধীর স্পন্দন</string>
-    <string name="settings_glass_preset_ultra_clear">অতি স্বচ্ছ</string>
-    <string name="settings_glass_preset_opaque">অস্বচ্ছ</string>
-    <string name="settings_glass_preset_ultra_clear_description">হালকা ফ্রস্টে ওয়ালপেপারের সর্বাধিক বিস্তারিত।</string>
-    <string name="settings_glass_preset_opaque_description">সবচেয়ে শক্তিশালী ফ্রস্টে সর্বাধিক প্যানেল ঘনত্ব।</string>
-    <string name="settings_glass_preset_aurora">অরোরা</string>
-    <string name="settings_glass_preset_aurora_description">সবচেয়ে ঘন তুষারাবরণসহ পাতলা কাচ — ফোনের জন্য তৈরি।</string>
-    <string name="settings_glass_highlight_title">হাইলাইটের শক্তি</string>
-    <string name="settings_glass_highlight_description">ফোকাস করা কাচের আলো ও প্রান্ত সামঞ্জস্য করুন।</string>
     <string name="settings_glass_live_preview">লাইভ প্রিভিউ</string>
-    <string name="settings_glass_screen_description">অর্ধস্বচ্ছ ফ্রস্টেড প্যানেল, পটভূমির ছবি ও স্বচ্ছতা</string>
-    <string name="settings_glass_master_description">পটভূমির ছবি বা অ্যাপের নিজস্ব পটভূমির ওপর স্বচ্ছ হিমায়িত প্যানেল।</string>
-    <string name="settings_glass_background_image">পটভূমির ছবি বেছে নিন</string>
-    <string name="settings_glass_background_blur_title">ঝাপসা / হিমায়িত</string>
-    <string name="settings_glass_section_appearance">চেহারা</string>
-    <string name="settings_glass_section_fine_tuning">উন্নত বিকল্প</string>
-    <string name="settings_glass_section_behavior">আচরণ</string>
-    <string name="settings_glass_surface_all">সব</string>
-    <string name="settings_glass_background_action_description">পটভূমির ছবি বেছে নিন</string>
-    <string name="settings_glass_transparency_short_description">20–100 · 5</string>
-    <string name="settings_glass_blur_short_description">0–100 · 10</string>
-    <string name="settings_glass_highlight_short_description">ফোকাস করা কাচের আলো ও প্রান্ত সামঞ্জস্য করুন।</string>
-    <string name="settings_glass_full_transparency_short">সম্পূর্ণ স্বচ্ছতার অনুমতি দিন</string>
-    <string name="settings_glass_full_transparency_short_description">সবচেয়ে স্বচ্ছ কাচের জন্য স্বয়ংক্রিয় পাঠযোগ্যতার সীমা বন্ধ করে।</string>
-    <string name="settings_glass_depth_effects_short">গভীরতা ও ছায়া</string>
-    <string name="settings_glass_depth_effects_short_description">ফোকাস-ভ্রমণ আলো, সূক্ষ্ম প্যারালাক্স ও গভীরতার গতি চালু করে।</string>
-    <string name="settings_glass_shine_short">আলোর ঝলক</string>
-    <string name="settings_glass_shine_short_description">প্যানেল দেখা দেওয়ার সময় তার উপর দিয়ে একটি আলোর রেখা চলে যায়।</string>
-    <string name="settings_glass_reset_balanced">রিসেট করুন: ভারসাম্যপূর্ণ</string>
-    <string name="settings_glass_full_transparency_title">সম্পূর্ণ স্বচ্ছতার অনুমতি দিন</string>
-    <string name="settings_glass_full_transparency_description">সবচেয়ে স্বচ্ছ কাচের জন্য স্বয়ংক্রিয় পাঠযোগ্যতার সীমা বন্ধ করে।</string>
-    <string name="settings_glass_depth_title">গভীরতা ও ছায়া</string>
-    <string name="settings_glass_depth_description">ফোকাস-ভ্রমণ আলো, সূক্ষ্ম প্যারালাক্স ও গভীরতার গতি চালু করে।</string>
     <string name="settings_row_menu_pin">দ্রুততে পিন করুন</string>
     <string name="settings_row_menu_unpin">দ্রুত থেকে সরান</string>
     <string name="settings_row_menu_move_up">উপরে সরান</string>
@@ -1223,8 +1161,6 @@
     <string name="settings_quick_empty_title">এখনও কিছু পিন করা হয়নি</string>
     <string name="settings_quick_empty_hint">যেকোনো সেটিংসের উপর OK চেপে ধরে “দ্রুততে পিন করুন” বেছে নিন।</string>
     <string name="settings_quick_empty_hint_touch">যেকোনো সেটিংস দীর্ঘক্ষণ চেপে ধরে “দ্রুততে পিন করুন” বেছে নিন।</string>
-    <string name="settings_results_title">ফলাফল</string>
-    <string name="settings_results_summary">যেখানেই থাকুক প্রতিটি মিল — পথসহ</string>
     <plurals name="settings_setting_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> সেটিং</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g>টি সেটিং</item>
@@ -1239,45 +1175,29 @@
     <string name="settings_guide_width_summary">চ্যানেল তালিকা %1$d%% · EPG টাইমলাইন %2$d%%</string>
     <string name="settings_guide_width_help">• চ্যানেল তালিকা ও EPG টাইমলাইন একই সারি ভাগ করে, তাই মোট অবশ্যই 100%% হতে হবে।\n• চ্যানেল তালিকা চওড়া করলে একবারে টাইমলাইনের কম অংশ দেখা যাবে; অনুষ্ঠানের দৈর্ঘ্য ও সময়ের স্কেল বদলাবে না।\n• উভয় কলাম কমপক্ষে 10%% থাকবে।\n• রিসেট করলে চ্যানেল তালিকা 10%% এবং EPG টাইমলাইন 90%% হবে।\n• কাস্টমাইজেশন বন্ধ করলে আপনার মান না হারিয়ে সাধারণ গাইড বিন্যাস ফিরে আসবে।</string>
     <string name="settings_guide_width_channels">চ্যানেল তালিকা</string>
-    <string name="settings_guide_width_epg">EPG টাইমলাইন</string>
     <string name="settings_selection_highlight">নির্বাচনের হাইলাইট</string>
     <string name="settings_selection_highlight_description">নির্বাচিত আইটেমের চারপাশের সীমানার রং ও পুরুত্ব</string>
-    <string name="settings_nav_bar_customization">নেভিগেশন বার নিজের মতো সাজান</string>
-    <string name="settings_playback_mobile">মোবাইল</string>
-    <string name="settings_playback_tv_only_note">লাইভ প্রিভিউ ও রিমোটের শর্টকাট টেলিভিশনের বৈশিষ্ট্য — ফোনে এগুলি পাওয়া যায় না।</string>
     <string name="settings_background_playback">ব্যাকগ্রাউন্ডে চালানো</string>
     <string name="settings_background_playback_description">অ্যাপ থেকে বেরিয়ে গেলেও শব্দ চলতে থাকবে</string>
     <string name="settings_pip">পিকচার-ইন-পিকচার</string>
-    <string name="settings_pip_description">অ্যাপ থেকে বেরোলে ভিডিওকে ছোট ভাসমান জানালায় নামিয়ে আনুন</string>
     <string name="settings_data_saver">ডেটা সাশ্রয়</string>
     <string name="settings_data_saver_description">মোবাইল ডেটায় স্ট্রিম করবেন না</string>
     <string name="settings_gesture_sensitivity">অঙ্গভঙ্গির সংবেদনশীলতা</string>
-    <string name="settings_gesture_sensitivity_description">শব্দ, উজ্জ্বলতা বা অবস্থান বদলাতে কতটা সোয়াইপ করতে হবে</string>
     <string name="settings_downloads_wifi_only">শুধু Wi-Fi-তে ডাউনলোড</string>
     <string name="settings_downloads_wifi_only_description">মোবাইল ডেটার বদলে Wi-Fi-র জন্য অপেক্ষা করুন</string>
-    <string name="settings_search_keywords_background_playback">ব্যাকগ্রাউন্ড শব্দ অডিও অ্যাপ চলতে সেবা</string>
-    <string name="settings_search_keywords_pip">পিকচার ইন পিকচার ভাসমান জানালা ছোট উইন্ডো</string>
-    <string name="settings_search_keywords_data_saver">ডেটা সাশ্রয় মোবাইল ডেটা রোমিং খরচ</string>
-    <string name="settings_search_keywords_gestures">অঙ্গভঙ্গি সোয়াইপ সংবেদনশীলতা স্পর্শ টানা</string>
-    <string name="settings_mini_player_style">মিনি-প্লেয়ারের ধরন</string>
     <string name="settings_mini_player_style_description">ব্রাউজ করার সময় প্লেব্যাক কীভাবে আপনার সঙ্গে থাকবে</string>
     <string name="settings_mini_player_style_floating">ভাসমান উইন্ডো</string>
     <string name="settings_mini_player_style_docked">আটকানো বার</string>
     <string name="settings_pip_size">উইন্ডোর আকার</string>
-    <string name="settings_pip_size_description">ভাসমান উইন্ডো কত বড় হয়ে শুরু হবে। আকার বদলাতে পিঞ্চ করুন।</string>
     <string name="settings_pip_size_small">ছোট</string>
     <string name="settings_pip_size_medium">মাঝারি</string>
     <string name="settings_pip_size_large">বড়</string>
     <string name="settings_pip_snap">প্রান্তে আটকে যাক</string>
-    <string name="settings_pip_snap_description">উইন্ডো ছেড়ে দিলে সেটি সবচেয়ে কাছের প্রান্তে বসে যাবে</string>
     <string name="settings_audio_on_screen_off">স্ক্রিন বন্ধ হলে শুধু শব্দ</string>
-    <string name="settings_audio_on_screen_off_description">কেউ দেখছে না এমন ভিডিও ডিকোড করা বন্ধ করে ব্যাটারি বাঁচায়</string>
     <string name="settings_audio_on_mobile_data">মোবাইল ডেটায় শুধু শব্দ</string>
     <string name="settings_audio_on_mobile_data_description">Wi-Fi না থাকলে ছবি ছাড়াই শুরু হবে</string>
     <string name="settings_audio_per_channel">চ্যানেল অনুযায়ী শুধু শব্দ মনে রাখুন</string>
-    <string name="settings_audio_per_channel_description">ছবি ছাড়া দেখা চ্যানেল পরের বারও সেভাবেই খুলবে</string>
     <string name="local_sync_title">লোকাল সিঙ্ক</string>
-    <string name="local_sync_description">ওয়াই-ফাইয়ের মাধ্যমে আপনার অন্য ডিভাইসের সঙ্গে ডেটা শেয়ার করুন</string>
     <string name="local_sync_host_hint">আপনার অন্য ডিভাইসেও সিঙ্ক মোড চালু করুন, তারপর সংযোগ করুন-এ ট্যাপ করে এটি বেছে নিন।</string>
     <string name="local_sync_qr_description">এই ডিভাইসের ঠিকানাসহ QR কোড</string>
     <string name="local_sync_pin_is">পিন: <xliff:g id="pin">%1$s</xliff:g></string>
@@ -1327,18 +1247,42 @@
     <string name="local_sync_received_items">পাওয়া আইটেম: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">আপনার ডেটা পাঠানো হয়েছে</string>
     <string name="local_sync_failed">সিঙ্ক ব্যর্থ</string>
-    <string name="local_sync_error_unreachable">এই ডিভাইসে পৌঁছানো যায়নি। সেটিতে OwnTV → সেটিংস → ডেটা → লোকাল সিঙ্ক খুলে সিঙ্ক মোড চালু করুন। দুটি ডিভাইসই একই ওয়াই-ফাইতে থাকতে হবে।</string>
+    <string name="local_sync_error_unreachable">এই ডিভাইসে পৌঁছানো যায়নি। সেটিতে OwnTV → আরও → লোকাল সিঙ্ক খুলে সিঙ্ক মোড চালু করুন। দুটি ডিভাইসই একই ওয়াই-ফাইতে থাকতে হবে।</string>
     <string name="local_sync_error_unauthorized">অন্য ডিভাইসটি প্রত্যাখ্যান করেছে। পিন ভুল হতে পারে, বা সেটি এই ডিভাইসটি ভুলে গেছে।</string>
     <string name="local_sync_error_bad_payload">যা এসেছে তা পড়া যায়নি। পাসওয়ার্ড ব্যবহার করে থাকলে দেখুন সেটি দুটি ডিভাইসেই এক কিনা।</string>
     <string name="local_sync_error_unknown">কিছু ভুল হয়েছে। আবার চেষ্টা করুন।</string>
     <string name="local_sync_mode">সিঙ্ক মোড</string>
-    <string name="local_sync_mode_description">আপনার অন্য ডিভাইসগুলো যেন এটি খুঁজে পায়। এই স্ক্রিন খোলা থাকা পর্যন্ত চালু থাকে।</string>
-    <string name="local_sync_mode_pill">সিঙ্ক মোড চালু</string>
     <string name="local_sync_connect">সংযোগ করুন</string>
     <string name="local_sync_connect_description">সিঙ্ক মোড চালু আছে এমন অন্য ডিভাইস খুঁজুন</string>
     <string name="local_sync_last_synced">শেষ সিঙ্ক: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">ইতিমধ্যে যুক্ত</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">শুধু ব্যবহৃত প্রোফাইলটি সিঙ্ক হয়: এখানে <xliff:g id="profile">%1$s</xliff:g>, অন্য ডিভাইসে ব্যবহৃত প্রোফাইলের সঙ্গে।</string>
+    <string name="local_auto_sync_title">অটো-সিঙ্ক</string>
+    <string name="local_auto_sync_for_device">এই ডিভাইস <xliff:g id="device">%1$s</xliff:g>-এর সঙ্গে নিজে থেকে কী সিঙ্ক করে, আর কত ঘন ঘন।</string>
+    <string name="local_auto_sync_enable">এই ডিভাইসের সঙ্গে অটো-সিঙ্ক</string>
+    <string name="local_auto_sync_enable_hint">অন্য ডিভাইসেও লোকাল সিঙ্ক খুলুন: সেখানে অনুমতি চাওয়া হবে।</string>
+    <string name="local_auto_sync_waiting"><xliff:g id="device">%1$s</xliff:g>-এর অনুমতির অপেক্ষায়…</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> অটো-সিঙ্কের অনুমতি দেয়নি।</string>
+    <string name="local_auto_sync_accept_title">অটো-সিঙ্কের অনুমতি দেবেন?</string>
+    <string name="local_auto_sync_accept_body">দুটোতেই OwnTV খোলা থাকলে <xliff:g id="device">%1$s</xliff:g> এই ডিভাইসের সঙ্গে নিজে থেকে সিঙ্ক করতে চায়। এই ডিভাইসে আপনি যা অনুমতি দেবেন শুধু সেটুকুই আসবে, আর যেকোনো ডিভাইস এটি বন্ধ করতে পারে।</string>
+    <string name="local_auto_sync_accept">অনুমতি দিন</string>
+    <string name="local_auto_sync_decline">অনুমতি দেবেন না</string>
+    <string name="local_auto_sync_what_to_sync">এই ডিভাইস কী সিঙ্ক করে</string>
+    <string name="local_auto_sync_when">কত ঘন ঘন</string>
+    <string name="local_auto_sync_timing_immediately">যেকোনো অ্যাপ খোলা বা বন্ধ হওয়ার সময়</string>
+    <string name="local_auto_sync_timing_daily">প্রতিদিন</string>
+    <string name="local_auto_sync_timing_weekly">প্রতি সপ্তাহে</string>
+    <string name="local_auto_sync_note">অটো-সিঙ্ক দুই দিকেই মেলায়, আর মুছে ফেলা জিনিস মোছাই থাকে। প্রতিটি ডিভাইস ঠিক করে কী ঢুকতে দেবে: লগইনসহ প্লেলিস্ট আর সেটিংস শুধু সেখানেই যায় যেখানে টিক দেওয়া আছে।</string>
+    <string name="local_auto_sync_last_run">শেষ অটো-সিঙ্ক: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> সিঙ্ক করে: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">প্রোফাইল: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">এই প্রোফাইল, <xliff:g id="profile">%1$s</xliff:g>, <xliff:g id="device">%2$s</xliff:g>-এ ব্যবহৃত প্রোফাইলের সঙ্গে জোড়া দেয়।</string>
+    <string name="local_auto_sync_turned_off"><xliff:g id="device">%1$s</xliff:g>-এ অটো-সিঙ্ক বন্ধ করা হয়েছে</string>
+    <string name="local_auto_sync_unreachable"><xliff:g id="device">%1$s</xliff:g>-এ পৌঁছানো যায়নি, আবার চেষ্টা করা হবে</string>
+    <string name="local_auto_sync_listen">অটো-সিঙ্কের জন্য শুনতে থাকুন</string>
+    <string name="local_auto_sync_listen_description">চালু: এখানে OwnTV খোলা থাকলেই পেয়ার করা ডিভাইস এর সঙ্গে সিঙ্ক করতে পারে। বন্ধ: শুধু সিঙ্ক মোড চালু থাকার সময়।</string>
+    <string name="local_auto_sync_listening">শুনছে</string>
     <string name="more_pane_last_backup">সর্বশেষ ব্যাকআপ</string>
     <string name="more_pane_encrypted">এনক্রিপ্ট করা</string>
     <string name="more_group_your_things">আপনার জিনিস</string>
@@ -1347,13 +1291,18 @@
     <string name="more_fav_movies_series">সিনেমা ও সিরিজ</string>
     <string name="more_fav_empty_title">এখনও কোনো প্রিয় নেই</string>
     <string name="more_fav_empty_body">কোনো চ্যানেল, সিনেমা বা শো-তে OK চেপে ধরে রাখুন এবং “পছন্দেরগুলোতে যোগ করুন” বেছে নিন।</string>
+    <string name="more_fav_empty_body_mobile">কোনো চ্যানেল, সিনেমা বা শো-তে স্পর্শ করে ধরে রাখুন এবং “পছন্দেরগুলোতে যোগ করুন” বেছে নিন।</string>
     <string name="more_history_empty">এখনও কিছু দেখা হয়নি</string>
     <string name="more_backup_never_title">কখনও ব্যাকআপ নেওয়া হয়নি</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> এবং প্রতিটি কাস্টমাইজেশন কেবল এই টিভিতেই আছে।</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> এবং প্রতিটি কাস্টমাইজেশন কেবল এই ফোনেই আছে।</string>
     <string name="more_backup_now">এখনই ব্যাকআপ নিন</string>
     <string name="more_backup_now_body">এই টিভিতে একটি ফাইল সংরক্ষণ করুন, বা দূর থেকে অন্য ডিভাইসে পাঠান</string>
+    <string name="more_backup_now_body_mobile">এই ফোনে একটি ফাইল সংরক্ষণ করুন, বা অন্য ডিভাইসে পাঠান</string>
     <string name="more_backup_file_tv">এই টিভিতে ফাইল</string>
+    <string name="more_backup_file_tv_mobile">এই ফোনে ফাইল</string>
     <string name="more_restore_body">এই টিভির একটি ফাইল থেকে, অথবা অন্য ডিভাইস থেকে রিমোটে</string>
+    <string name="more_restore_body_mobile">এই ফোনের একটি ফাইল থেকে, অথবা অন্য ডিভাইস থেকে রিমোটে</string>
     <string name="more_backup_included">যা অন্তর্ভুক্ত</string>
     <string name="more_about_up_to_date">আপ টু ডেট</string>
     <string name="more_about_checked">যাচাই করা হয়েছে <xliff:g id="value">%1$s</xliff:g></string>
@@ -1375,7 +1324,9 @@
     <string name="more_sync_unpair">আনপেয়ার</string>
     <string name="more_about_license">GPLv3 · ফ্রি ও ওপেন সোর্স</string>
     <string name="more_about_description">Android TV-এর জন্য আপনার নিজের IPTV প্লেয়ার। এতে কোনো চ্যানেল বা কনটেন্ট থাকে না; আপনি আপনার নিজের আইনসম্মত উৎস যোগ করেন।</string>
+    <string name="more_about_description_mobile">Android-এর জন্য আপনার নিজের IPTV প্লেয়ার। এতে কোনো চ্যানেল বা কনটেন্ট থাকে না; আপনি আপনার নিজের আইনসম্মত উৎস যোগ করেন।</string>
     <string name="more_about_scan">আপনার ফোন দিয়ে স্ক্যান করুন।</string>
+    <string name="more_about_scan_mobile">স্ক্যান করুন, বা খুলতে ট্যাপ করুন</string>
     <plurals name="more_playlist_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g>টি প্লেলিস্ট</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g>টি প্লেলিস্ট</item>
@@ -1392,6 +1343,14 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g>টি ভাষা</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g>টি ভাষা</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> পিন করা</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> পিন করা</item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> চলছে</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> চলছে</item>
+    </plurals>
     <string name="settings_backup_location">অবস্থান</string>
     <string name="settings_multiview">মাল্টিভিউ</string>
     <string name="settings_multiview_description">একসঙ্গে একাধিক লাইভ চ্যানেল দেখুন। প্রতিবার আপনি ঠিক করেন কতগুলি, এই সীমা পর্যন্ত — প্রতিটি টাইল আপনার সরবরাহকারীর একটি সংযোগ ব্যবহার করে।</string>
@@ -1403,6 +1362,7 @@
     <string name="settings_multiview_use_anyway">তবুও ব্যবহার করুন</string>
     <string name="settings_app_icon">অ্যাপ আইকন</string>
     <string name="settings_app_icon_summary">OwnTV আইকন ও লোগোর রং</string>
+    <string name="settings_app_icon_sheet_mobile">আপনার হোম স্ক্রিনে OwnTV কেমন দেখায়। অ্যাপটি একবার রিস্টার্ট হয়।</string>
     <string name="settings_brand_accent">অ্যাকসেন্ট রঙের লোগো</string>
     <string name="app_icon_petrol">পেট্রোল</string>
     <string name="app_icon_sunflower">সূর্যমুখী</string>
@@ -1426,8 +1386,21 @@
     <string name="settings_nav_hide_after_desc">শুধু ভাসমান: ফোকাস সরে গেলে রেল কতক্ষণ অপেক্ষা করবে</string>
     <string name="settings_nav_widen">ফোকাসে চওড়া</string>
     <string name="settings_nav_widen_desc">ডক করা ও কমপ্যাক্ট: রেলে ফোকাস থাকলে কনটেন্টের উপর নাম দেখায়</string>
+    <string name="settings_nav_menu_labels">মেনু লেবেল</string>
+    <string name="settings_nav_menu_labels_desc">আইকনের পাশে বিভাগের নাম: কখনও না, রেলে ফোকাস থাকাকালীন, বা সবসময়</string>
+    <string name="settings_nav_menu_labels_focused">ফোকাসে</string>
+    <string name="settings_nav_menu_labels_always">সবসময়</string>
+    <string name="settings_nav_menu_labels_summary">লেবেল: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">লেবেল, নাম, লেখা, শুধু আইকন, রেল, সাইডবার, মেনু, চওড়া করুন, চওড়া</string>
     <string name="settings_nav_menu_items">মেনু আইটেম</string>
     <string name="settings_nav_menu_items_desc">গতিশীল: প্লেলিস্টে যা আছে তা অনুসরণ করে · স্থির: আপনি নিজে বেছে নিন</string>
+    <string name="settings_nav_bar">বার</string>
+    <string name="settings_nav_labels">নাম</string>
+    <string name="settings_nav_icons_only">শুধু আইকন</string>
+    <string name="settings_nav_hide_scrolling">স্ক্রল করার সময় লুকান</string>
+    <string name="settings_nav_hide_scrolling_desc">নিচে স্ক্রল করলে বারটি সরে যায়, উপরে স্ক্রল করলে ফিরে আসে</string>
+    <string name="settings_sheet_counts">সংখ্যা দেখান</string>
+    <string name="settings_sheet_counts_desc">প্যানেলে চ্যানেল ও শিরোনামের সংখ্যা</string>
     <string name="settings_search_keywords_navigation">রেল, সাইডবার, মেনু, নেভিগেশন, লুকান, ভাসমান, ডক, আকার, কমপ্যাক্ট, চওড়া, দৈর্ঘ্য, পুরো উচ্চতা</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">কমপ্যাক্ট: আইকন · সাধারণ: নাম · চওড়া: নাম ও সংখ্যা · অতিরিক্ত চওড়া: বিস্তারিতসহ</string>
@@ -1476,7 +1449,6 @@
     <string name="settings_part_guide_catchup">গাইড ও ক্যাচ-আপ</string>
     <string name="settings_vp_cat_controls_resume">নিয়ন্ত্রণ ও আবার শুরু</string>
     <string name="settings_pinned_from"><xliff:g id="group">%1$s</xliff:g> থেকে পিন করা</string>
-    <string name="settings_forget">ভুলে যান</string>
     <string name="settings_check_now">এখনই দেখুন</string>
     <string name="settings_line_epg_offset">কোনো ফিডের সময় ভুল হলে পুরো গাইড সরান</string>
     <string name="settings_line_reminders">রিমাইন্ডারের সময় হলে কী হবে</string>
@@ -1496,7 +1468,7 @@
     <string name="settings_line_guide_width">চ্যানেল তালিকা ও টাইমলাইন</string>
     <string name="settings_line_browsing">শেষ বিভাগ ও আইটেম মনে রাখুন</string>
     <string name="settings_line_home">সারি বেছে নিন, সাজান ও ফিল্টার করুন</string>
-    <string name="settings_line_content_menus">প্রতিটি মেনুর কাজগুলো নতুন করে সাজান</string>
+    <string name="settings_line_content_menus">প্রতিটি মেনুর কাজগুলো সাজান বা লুকান</string>
     <string name="settings_line_remote_shortcuts">রিমোটের অব্যবহৃত বোতাম নির্ধারণ করুন</string>
     <string name="settings_line_customize">লুকান ও দেখান, নাম বদলান ও সাজান</string>
     <string name="settings_line_metadata">মুভি ও সিরিজের পোস্টার, কাহিনি, অভিনেতা ও রেটিং</string>
@@ -1509,14 +1481,14 @@
     <string name="settings_line_dns">একটি নিজস্ব DNS সার্ভার</string>
     <string name="settings_line_quick_live_preview">লাইভ টিভিতে ফোকাস করা চ্যানেল চালান</string>
     <string name="settings_line_preview_sound">লাইভ প্রিভিউতে শব্দ</string>
+    <string name="settings_line_preview_on_ok">আগে প্রিভিউ, তারপর ফুল স্ক্রিন</string>
     <string name="settings_line_quick_channel_numbers">চ্যানেলে যেতে রিমোটে নম্বর টিপুন</string>
-    <string name="settings_line_hdr">mpv-তে হাই ডাইনামিক রেঞ্জ</string>
+    <string name="settings_line_prefer_sdr">স্ট্রিমে দুটোই থাকলে SDR</string>
     <string name="settings_line_quick_autoplay">পরের পর্ব নিজে থেকে শুরু করুন</string>
     <string name="settings_line_live_engine">কোন ইঞ্জিন চ্যানেল খোলে, আর বিকল্প</string>
     <string name="settings_line_saved_live_choices">যে চ্যানেলগুলো আপনি নিজে বদলেছেন</string>
     <string name="settings_line_vod_engine">কোন ইঞ্জিন মুভি ও পর্ব খোলে</string>
     <string name="settings_line_saved_choices">যে মুভি ও পর্ব আপনি নিজে বদলেছেন</string>
-    <string name="settings_line_learned_fixes">প্রতিটি প্রোভাইডার সম্পর্কে প্লেয়ার যা শিখেছে</string>
     <string name="settings_line_external">VLC, MX Player… প্রতি বিভাগে</string>
     <string name="settings_line_vod_buffer">মুভি কতটা আগে লোড হবে</string>
     <string name="settings_line_vod_timeout">সাড়া না দেওয়া সার্ভারের জন্য অপেক্ষা</string>
@@ -1534,6 +1506,7 @@
     <string name="settings_line_night_mode">জোরালো দৃশ্য কমান, সংলাপ বাড়ান</string>
     <string name="settings_line_leveling">প্রতিটি চ্যানেল একই জোরে</string>
     <string name="settings_line_audio_sync">অডিও আগে বা পরে সরান</string>
+    <string name="settings_line_output_audio_delay">বর্তমান আউটপুটের জন্য অতিরিক্ত বিলম্ব</string>
     <string name="settings_line_saved_audio_sync">প্লেয়ারে মনে রাখা বিলম্বগুলো</string>
     <string name="settings_line_audio_lang">স্ট্রিমে থাকলে এই ট্র্যাকটি চালায়</string>
     <string name="settings_line_sub_lang">এই ভাষার সাবটাইটেল চালু করুন</string>
@@ -1541,7 +1514,6 @@
     <string name="settings_title_fonts">ফন্ট ও লেখার আকার</string>
     <string name="settings_title_saved_live_choices">সংরক্ষিত লাইভ টিভি প্লেয়ার পছন্দ</string>
     <string name="settings_title_saved_choices">সংরক্ষিত প্লেয়ার পছন্দ</string>
-    <string name="settings_title_learned_fixes">শেখা স্ট্রিম সমাধান</string>
     <string name="settings_title_tunneled">টানেলড প্লেব্যাক</string>
     <string name="settings_title_saved_zoom">সংরক্ষিত জুম</string>
     <string name="settings_title_saved_volume">সংরক্ষিত ভলিউম</string>
@@ -1560,6 +1532,7 @@
     <string name="settings_line_autoplay">এবং পরের সিজনেও</string>
     <string name="settings_line_tiles">প্রতিটি টাইল আরেকটি স্ট্রিম</string>
     <string name="settings_line_mini">আকার ও অবস্থান</string>
+    <string name="settings_line_pip">ছোট উইন্ডোতে দেখা চালিয়ে যান</string>
     <string name="settings_line_rec_reserve">সব সংযোগে কখনো রেকর্ড নয়</string>
     <string name="settings_line_rec_watching">দ্বিতীয় স্ট্রিম নয়</string>
     <string name="settings_line_rec_pre_roll">অনুষ্ঠান শুরুর আগে</string>
@@ -1570,7 +1543,7 @@
     <string name="settings_help_playlists">লিংক, Xtream লগইন, Stalker পোর্টাল বা ফাইল থেকে প্লেলিস্ট যোগ করুন, আবার সিঙ্ক করুন বা সরান।</string>
     <string name="settings_help_epg_sources">লিংক দিয়ে XMLTV গাইড ফিড যোগ করুন, রিফ্রেশ করুন বা সরান। ফিড দিয়ে টিভি গাইড ও লাইভ টিভির অনুষ্ঠান-সারি ভরে।</string>
     <string name="settings_help_guide_days">গাইড কত দিনের অনুষ্ঠান আগে থেকে রাখবে। কম দিন হলে গাইড দ্রুত রিফ্রেশ হয় আর ডেটাবেস ছোট থাকে।</string>
-    <string name="settings_help_catchup">ক্যাচ-আপ আপনার প্রোভাইডারের আর্কাইভ থেকে অনুষ্ঠান চালায়। বেশিরভাগ প্রোভাইডার টিভির নিজের ঘড়ি অনুযায়ী চালায়; ক্যাচ-আপ ভুল সময়ে শুরু হলে একটি নির্দিষ্ট UTC অফসেট বেছে নিন। ক্যাচ-আপ কোন প্লেয়ারে চলবে, তাও এখানে বাছবেন।</string>
+    <string name="settings_help_catchup_timezone">ক্যাচ-আপ আপনার প্রোভাইডারের আর্কাইভ থেকে অনুষ্ঠান চালায়। স্বয়ংক্রিয় বিকল্পটি প্রোভাইডারের জানানো সময় অঞ্চল ব্যবহার করে, কিছু না জানালে টিভির নিজের ঘড়ি; তবুও ক্যাচ-আপ ভুল সময়ে শুরু হলে একটি নির্দিষ্ট UTC অফসেট বেছে নিন। ক্যাচ-আপ কোন প্লেয়ারে চলবে, তাও এখানে বাছবেন।</string>
     <string name="settings_help_theme">OwnTV ডার্ক থিমের জন্য তৈরি। সিস্টেম টিভির নিজের সেটিং মেনে চলে, যদি থাকে; লাইট উজ্জ্বল ঘরের জন্য ভালো।</string>
     <string name="settings_help_accent">সব জায়গায় বোতাম, ফোকাসের আভা, প্রগ্রেস বার ও হাইলাইট রাঙায়। একটি প্রিসেট বাছুন, অথবা প্যালেট ও যেকোনো হেক্স কোডের জন্য OK চাপুন।</string>
     <string name="settings_help_focus">ফোকাস করা জিনিসের চারপাশের রিং। রং ও পুরুত্ব বেছে নিন, যাতে সোফা থেকে সহজে দেখা যায়।</string>
@@ -1589,6 +1562,8 @@
     <string name="settings_help_startup">OwnTV চালু হলে কী দেখাবে: হোম, শেষ দেখা চ্যানেল, আপনার প্রিয়, অথবা আপনার বাছাই করা চ্যানেল।</string>
     <string name="settings_help_check_updates">এখনই GitHub-এ নতুন OwnTV খোঁজে এবং ইনস্টল করার প্রস্তাব দেয়। আপনার প্লেলিস্ট, প্রিয় ও সেটিংস যেমন আছে তেমনই থাকে।</string>
     <string name="settings_help_update_startup">প্রতিবার OwnTV চালু হলে নতুন সংস্করণ খোঁজে এবং থাকলে জানায়। জিজ্ঞাসা না করে কিছু ইনস্টল হয় না।</string>
+    <string name="settings_help_auto_start_boot">টিভি চালু হওয়ার পর OwnTV নিজে থেকে খোলে, অ্যাপ চালুর সময় সেটিংয়ে বেছে নেওয়া স্ক্রিনে। Android কোনো অ্যাপকে নিজে থেকে খুলতে দেয় শুধু তখনই, যখন সেটি অন্য অ্যাপের উপরে দেখাতে পারে, তাই এটি চালু করলে সেই অনুমতির স্ক্রিন খোলে। কিছু টিভিতে এই অনুমতি নেই, সেখানে নিজে থেকে চালু হওয়া কাজ করতে পারে না।</string>
+    <string name="settings_help_auto_start_wake">প্রতিবার টিভি স্লিপ থেকে জেগে উঠলে OwnTV খোলে, এমনকি অন্য কোনো অ্যাপের জন্য জাগালেও। অ্যাপ চালুর সময় সেটিং যদি কোনো চ্যানেল খোলে, তাহলে প্রতিবার জাগলে সেই স্ট্রিম শুরু হয়। এটি চালু থাকলে OwnTV একটি নিঃশব্দ বিজ্ঞপ্তিসহ ছোট একটি ব্যাকগ্রাউন্ড পরিষেবা চালু রাখে। চালু হলে নিজে থেকে খোলার মতোই, এর জন্যও অন্য অ্যাপের উপরে দেখানোর অনুমতি লাগে।</string>
     <string name="settings_help_dns">আপনার নেটওয়ার্কের নিজস্ব DNS-এর বদলে আপনার বাছাই করা DNS সার্ভার দিয়ে প্রোভাইডারের ঠিকানা খোঁজে — নেটওয়ার্ক সেগুলো আটকালে বা ঘুরিয়ে দিলে কাজে লাগে।</string>
     <string name="settings_help_live_engine">ExoPlayer অনেক দ্রুত চ্যানেল খোলে এবং একমাত্র এটিতেই লাইভ সাবটাইটেল আছে। ExoPlayer যা পারে না এমন চ্যানেল mpv চালায়, কিছু অস্বাভাবিক অডিওসহ। মিলিত বিকল্পগুলো প্রথমটি ব্যর্থ হলে অন্যটি চেষ্টা করে।</string>
     <string name="settings_help_hw">টিভির হার্ডওয়্যার ডিকোডার ব্যবহার করে: মসৃণ 4K আর কম গরম। কিছু স্ট্রিম আটকে গেলে বা ব্লক দেখালে তবেই বন্ধ করুন; তখন সফটওয়্যার ডিকোডার কাজ করে।</string>
@@ -1599,9 +1574,11 @@
     <string name="settings_help_sub_lang">স্ট্রিমে থাকলে এই ভাষার সাবটাইটেল নিজে থেকে চালু হয়। না থাকলে প্লেয়ারে ট্র্যাক না বাছা পর্যন্ত সাবটাইটেল বন্ধ থাকে।</string>
     <string name="settings_help_live_preview">ফোকাস করা চ্যানেল লাইভ টিভি তালিকার পাশের প্রিভিউতে চলে, তাই খোলার আগেই দেখতে পান কী চলছে। প্রিভিউয়ের জায়গা আছে এমন লেআউট দরকার।</string>
     <string name="settings_help_preview_audio">প্রিভিউয়ের ছবির সঙ্গে শব্দও চালায়। বন্ধ থাকলে ব্রাউজ করা নিঃশব্দ থাকে।</string>
+    <string name="settings_help_preview_on_ok">বেছে নিন কোথায় কোনো চ্যানেলে OK চাপলে সেটি আগে প্রিভিউতে চলবে এবং একই চ্যানেলে আবার OK চাপলে ফুল স্ক্রিনে খুলবে। লাইভ টিভিতে তখন ব্রাউজ করার সময় প্রিভিউ সেই চ্যানেলেই থাকে। যেখানে এটি বন্ধ, সেখানে OK চ্যানেলটি সঙ্গে সঙ্গে ফুল স্ক্রিনে খোলে এবং প্রিভিউ নির্বাচনের সঙ্গে চলে।</string>
     <string name="settings_help_timeshift_window">ক্যাচ-আপ ছাড়া চ্যানেলে লাইভ টিভি থামানো ও পেছানো কতটা পেছনে যেতে পারে। বেশি হলে চ্যানেলের বেশি অংশ এই ডিভাইসের স্টোরেজে থাকে।</string>
     <string name="settings_help_resume">মুভি বা পর্বের সংরক্ষিত অবস্থান থাকলে \'জিজ্ঞাসা করুন\' আবার শুরু বা গোড়া থেকে বেছে নিতে দেয়। \'সবসময়\' থামা জায়গা থেকে চালায়; \'কখনো না\' শুরু থেকে চালায়।</string>
     <string name="settings_help_mini">ছোট প্লেয়ার, যা ব্রাউজ করার সময় কোণায় চ্যানেল চালু রাখে। এর আকার ও কোন কোণে থাকবে বেছে নিন।</string>
+    <string name="settings_help_pip">পূর্ণ স্ক্রিনে বা মিনি-প্লেয়ারে ভিডিও চলার সময় হোম চাপুন বা অন্য অ্যাপ খুলুন, ভিডিওটি টিভির বাকি অংশের উপরে একটি ছোট উইন্ডোতে চলতে থাকবে। পূর্ণ স্ক্রিনে ফেরাতে আবার OwnTV খুলুন; প্লেব্যাক থামাতে উইন্ডোটি বন্ধ করুন। মাল্টিভিউ OwnTV-এর ভিতরেই থাকে।</string>
     <string name="settings_key_palette">প্যালেট</string>
     <string name="settings_live_preview_note">আপনি সরাতেই পরিবর্তন এখানে দেখা যায়, সারি ছাড়ার আগেই।</string>
     <string name="settings_synced_at"><xliff:g id="when">%1$s</xliff:g> সিঙ্ক হয়েছে</string>
@@ -1684,6 +1661,8 @@
     <string name="settings_remote_scan">স্ক্যান করুন বা ব্রাউজারে খুলুন</string>
     <string name="settings_remote_or_open">অথবা খুলুন</string>
     <string name="settings_remote_details_note">বিবরণ এখানে দেখাবে; ইমপোর্ট আপনি রিমোট দিয়ে শুরু করবেন।</string>
+    <string name="settings_remote_edit_note">পরিবর্তনগুলো সম্পাদনা স্ক্রিন ভরে দেয়; সংরক্ষণ করুন আপনি রিমোট দিয়ে চাপবেন।</string>
+    <string name="settings_help_edit_from_phone">একই Wi-Fi-তে থাকা কোনো ফোন, ট্যাবলেট বা কম্পিউটারের ব্রাউজারে এই প্লেলিস্ট খোলে। পাসওয়ার্ড, MAC ঠিকানা ও M3U প্লেলিস্টের ঠিকানা সেখানে কখনো দেখানো হয় না: রাখতে চাইলে খালি রাখুন। আপনি যা পাঠান তা এই স্ক্রিন ভরে দেয়, আর সংরক্ষণ করুন চাপার আগে কিছুই বদলায় না।</string>
     <string name="settings_key_stop_back">থামান ও ফিরে যান</string>
     <string name="settings_source_type">ধরন</string>
     <string name="settings_line_source_type">Xtream, M3U বা Stalker পোর্টাল</string>
@@ -1705,6 +1684,8 @@
     <string name="settings_bg_picture">ছবি</string>
     <string name="settings_bg_plain">সাধারণ</string>
     <string name="settings_line_bg_picture_none">এই টিভি থেকে বা Remote দিয়ে একটি ছবি বেছে নিন</string>
+    <string name="settings_line_bg_picture_none_mobile">এই ফোন থেকে একটি ছবি বেছে নিন</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · এই ফোন থেকে</string>
     <string name="settings_bg_change">বদলান</string>
     <string name="settings_bg_none">কোনোটি নয়</string>
     <string name="settings_bg_look">ছবির রূপ</string>
@@ -1725,9 +1706,109 @@
     <string name="settings_line_bg_accent_light">আপনার অ্যাকসেন্ট রং কোণে জ্বলে</string>
     <string name="settings_glass_section">গ্লাস</string>
     <string name="settings_line_glass_switch">বার, প্যানেল, মেনু ও পপ-আপ ঘষা কাচের মতো</string>
+    <string name="settings_line_glass_switch_mobile">বার, প্যানেল, মেনু ও পপ-আপ ঘষা কাচের মতো</string>
     <string name="settings_help_glass_chrome">ভাসমান অংশগুলো ঘষা কাচের মতো করে: বার, বিভাগের প্যানেল, মেনু, পপ-আপ আর ওপরের বোতামগুলো। তালিকা আর পোস্টার সমতল থাকে।</string>
     <string name="settings_glass_opacity">গ্লাসের অস্বচ্ছতা</string>
     <string name="settings_line_glass_opacity">কম করলে ব্যাকগ্রাউন্ড বেশি দেখা যায়</string>
     <string name="settings_line_glass_reset">Stage রং, গ্লাস চালু, <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">এই ব্যাকগ্রাউন্ডসহ লাইভ টিভি। নড়াচড়ার সঙ্গে সঙ্গে বদল দেখা যায়।</string>
+    <string name="settings_root_hint_mobile">দ্রুততে পিন করতে একটি সারি চেপে ধরুন</string>
+    <string name="settings_card_layout_mobile">নেভিগেশন, হোম, তালিকা, মেনু</string>
+    <string name="settings_card_watching_mobile">স্কিপ, রিজিউম, মিনি-প্লেয়ার, রেকর্ডিং</string>
+    <string name="settings_line_live_preview_mobile">বেছে নেওয়া চ্যানেলটি লাইভ টিভির উপরে চালান</string>
+    <string name="settings_line_hw_mobile">ফোনের নিজস্ব ডিকোডার ব্যবহার করুন</string>
+    <string name="settings_line_surround_mobile">ফোন যেভাবে পায় সেভাবে 5.1 ও 7.1</string>
+    <string name="settings_line_passthrough_mobile">ডিকোড না করে সংযুক্ত রিসিভারে</string>
+    <string name="settings_line_navigation_mobile">নিচের বার: লেবেল, স্ক্রোল করার সময় লুকান, আইটেম</string>
+    <string name="settings_vod_view_mobile">সিনেমা ও সিরিজের ভিউ</string>
+    <string name="settings_line_vod_view_mobile">একটি বিভাগ কীভাবে খোলে</string>
+    <string name="settings_guide_size_mobile">অনুষ্ঠান নির্দেশিকার আকার</string>
+    <string name="settings_line_guide_size_mobile">গ্রিড একবারে কতটা সময় দেখায়</string>
+    <string name="settings_line_download_folder_mobile">সিনেমা, পর্ব ও রেকর্ডিং কোথায় যায়</string>
+    <string name="settings_browsing_value_both">দুটোই</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g>টি সারি</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g>টি সারি</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g>টি লুকানো</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g>টি লুকানো</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">সময় অঞ্চল</string>
+    <string name="settings_help_add_from_phone_mobile">একই ওয়াই-ফাইয়ের যেকোনো ডিভাইসের — কম্পিউটার, ট্যাবলেট বা টিভি — ব্রাউজারে ঠিকানা খুলুন বা কোড স্ক্যান করুন, সেখানে প্লেলিস্ট পূরণ করে এখানে পাঠান। ফোনে URL লেখার চেয়ে অনেক দ্রুত।</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U বা Stalker</string>
+    <string name="setup_local_file_hint_mobile">এই ফোনে .m3u বা .m3u8</string>
+    <plurals name="settings_sources_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g>টি উৎস</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g>টি উৎস</item>
+    </plurals>
+    <string name="settings_sources_status_default">ডিফল্ট</string>
+    <string name="settings_epg_sources_addresses_note">ঠিকানাগুলো ব্যবহারকারীর নাম ও পাসওয়ার্ড ছাড়া দেখানো হয়।</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g>টি বিভাগ</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g>টি বিভাগ</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">একটি সারি চেপে ধরুন: নাম পরিবর্তন · সরান · লুকান · অথবা একসঙ্গে অনেকগুলো বদলাতে একটি পরিসর শুরু করুন।</string>
+    <string name="settings_line_quick_channel_numbers_mobile">চ্যানেল বদলাতে একটি নম্বর লিখুন</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker যোগ, পুনরায় সিঙ্ক বা সরান</string>
+    <string name="settings_line_accent_mobile">সব জায়গায় বোতাম, হাইলাইট ও বার রাঙায়</string>
+    <string name="settings_line_glass_bg_mobile">ঝাপসা বার ও শিট, ব্যাকগ্রাউন্ড ছবি</string>
+    <string name="settings_line_popup_size_mobile">লেখা না বদলে শিট ও মেনুর আকার বদলান</string>
+    <string name="settings_line_animations_mobile">বন্ধ রাখলে পুরোনো ফোনে দ্রুত লাগে</string>
+    <string name="settings_line_vod_buffer_mobile">সিনেমা ও ক্যাচ-আপ কতটা আগে লোড হয়</string>
+    <string name="settings_line_vod_timeout_mobile">নীরব সার্ভারের জন্য কতক্ষণ অপেক্ষা</string>
+    <string name="settings_line_vod_reconnects_mobile">হারানো স্ট্রিম কতবার আবার খোলা হয়</string>
+    <string name="settings_line_sw_decode_mobile">হার্ডওয়্যার ডিকোডার ব্যর্থ হলে 1080p-এর ওপরে সফটওয়্যারে</string>
+    <string name="settings_line_rec_mobile_data_mobile">বন্ধ: মোবাইল ডেটায় পড়া রেকর্ডিং বাদ যায়</string>
+    <string name="settings_line_pip_mobile">অ্যাপ ছাড়লে ভিডিও একটি উইন্ডোতে ছোট করুন</string>
+    <string name="settings_line_pip_size_mobile">ভাসমান উইন্ডো কত বড় শুরু হয়</string>
+    <string name="settings_line_pip_snap_mobile">উইন্ডো নিকটতম প্রান্তে বসে যায়</string>
+    <string name="settings_line_audio_screen_off_mobile">কেউ দেখছে না এমন ভিডিও ডিকোড বন্ধ করুন</string>
+    <string name="settings_line_audio_per_channel_mobile">পরের বার এভাবেই খোলে</string>
+    <string name="settings_line_seek_step_mobile">পিছনে বা সামনে এক ট্যাপে কতটা লাফায়</string>
+    <string name="settings_line_rewind_step_mobile">লাইভ চ্যানেলে এক ট্যাপে কতটা লাফায়</string>
+    <string name="settings_line_gesture_mobile">সোয়াইপে ভলিউম, উজ্জ্বলতা বা অবস্থান কতটা বদলায়</string>
+    <string name="settings_line_rec_watching_mobile">প্লেয়ারে একটি রেকর্ড বোতাম</string>
+    <string name="settings_line_rec_pre_roll_mobile">ঘোষিত শুরুর আগে শুরু করুন</string>
+    <string name="settings_line_rec_post_roll_mobile">ঘোষিত শেষের পরেও চালিয়ে যান</string>
+    <string name="settings_line_sub_lang_mobile">এই সাবটাইটেল ট্র্যাক নিজে থেকে বেছে নিন</string>
+    <string name="settings_line_sub_style_mobile">আকার, ফন্ট, রং, অবস্থান, পটভূমি</string>
+    <string name="settings_customize_short_mobile">কাস্টমাইজ করুন</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g>টি অনুষ্ঠান</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g>টি অনুষ্ঠান</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g>টিতে ক্যাচ-আপ</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g>টিতে ক্যাচ-আপ</item>
+    </plurals>
+    <string name="settings_skip_group">ইন্ট্রো ও ক্রেডিট বাদ দিন</string>
+    <string name="settings_skip_intro">ইন্ট্রো</string>
+    <string name="settings_skip_recap">রিক্যাপ</string>
+    <string name="settings_skip_credits">শেষের ক্রেডিট</string>
+    <string name="settings_skip_preview">প্রিভিউ</string>
+    <string name="settings_line_skip_part">বন্ধ, একটি বোতাম, বা স্বয়ংক্রিয়ভাবে বাদ</string>
+    <string name="settings_skip_part_description">এই অংশ চললে কী হবে। সময়গুলো TheIntroDB থেকে আসে, দর্শকেরা শেয়ার করেন, সেই সিনেমা ও পর্বের জন্য যা সিনেমা ও সিরিজের বিবরণের সঙ্গে মেলানো হয়েছে।</string>
+    <string name="settings_skip_mode_button">একটি বোতাম দেখান</string>
+    <string name="settings_skip_mode_auto">স্বয়ংক্রিয়ভাবে বাদ দিন</string>
+    <string name="settings_skip_button_show">বাদ দেওয়ার বোতাম</string>
+    <string name="settings_line_skip_button_show">বোতাম কতক্ষণ স্ক্রিনে থাকবে</string>
+    <string name="settings_skip_button_start">প্রথম ১০ সেকেন্ড</string>
+    <string name="settings_skip_button_whole">পুরো অংশ</string>
+    <string name="settings_theintrodb_account">TheIntroDB অ্যাকাউন্ট</string>
+    <string name="settings_line_theintrodb">আরও অনুসন্ধানের জন্য ঐচ্ছিক কী</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API কী</string>
+    <string name="settings_theintrodb_key_steps">প্রয়োজন নেই: কী ছাড়াই সময় কাজ করে। নিজের কী ব্যবহার করতে theintrodb.org-এ সাইন ইন করুন, “Docs” খুলুন এবং “Your API Key” কপি করুন।</string>
+    <string name="settings_theintrodb_check">কী যাচাই করুন</string>
+    <string name="settings_theintrodb_connected">সংযুক্ত · জমা: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">কোনো কী নেই · এই নেটওয়ার্কের বিনামূল্যের কোটা</string>
+    <string name="settings_theintrodb_invalid">কী গৃহীত হয়নি</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB-এ পৌঁছানো যায়নি</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB কী পাওয়া গেছে</string>
+    <string name="settings_theintrodb_attribution">বাদ দেওয়ার সময় TheIntroDB এবং এর কমিউনিটি সরবরাহ করে। এই পণ্যটি TheIntroDB দ্বারা অনুমোদিত নয়।</string>
+    <string name="settings_heading_metadata">মেটাডেটা</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">ইন্ট্রো, রিক্যাপ ও ক্রেডিট বাদ দিন</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB-তে সব সিনেমা ও সিরিজ নেই: সময়গুলো দর্শকেরা যোগ করেন। কোনোটি না থাকলে আপনি নিজেই যোগ করতে পারেন — theintrodb.org-এ সাইন ইন করে সময় জমা দিন, তাহলে সবাই বাদ দেওয়ার বোতাম পাবে।</string>
 </resources>

@@ -18,8 +18,35 @@ data class LiveRequest(
     val directSource: String?,
 )
 
-/** What mpv did with a channel it was just given: a picture (or the spinner clearing), or an error. */
+/**
+ * Why a live engine let a channel go. [text] is for the log only; the ladder reads [httpStatus], so a
+ * reworded sentence cannot change what it learns.
+ */
+data class HandOver(val text: String, val httpStatus: Int? = null) {
+    /** The panel refused the *request* (busy, forbidden, rate-limited): nothing about the format. */
+    val refused: Boolean get() = httpStatus?.let { LiveStreamQuirks.isRequestRefusal(it) } == true
+
+    companion object {
+        /** A failure the engine reported; [detail] is the engine's own error text, which may name the
+         *  provider's HTTP status. Only [detail] is read for it, never the sentence around it. */
+        fun engineError(text: String, detail: String?): HandOver =
+            HandOver("$text: $detail", detail?.let { PlayerErrors.httpStatusIn(it) })
+    }
+}
+
+/** What mpv did with a channel it was just given: playback started, or an error. */
 data class MpvOutcome(val opened: Boolean, val error: String?)
+
+/**
+ * mpv's outcome from its two signals, or null while it is still opening. An error wins. Nothing else
+ * counts as "opened" — the spinner is not raised by a normal load, so "not buffering" was true from the
+ * first instant and every mpv tune read as opened before a byte had arrived.
+ */
+internal fun mpvOutcomeOf(playbackStarted: Boolean, error: PlaybackFailure?): MpvOutcome? = when {
+    error != null -> MpvOutcome(opened = false, error = error.toString())
+    playbackStarted -> MpvOutcome(opened = true, error = null)
+    else -> null
+}
 
 /**
  * The two live engines, as [LiveTuneController] drives them.
@@ -33,6 +60,10 @@ interface LiveEngines {
     val exoUrl: String?
     val exoIsHls: Boolean
     val exoFailed: Boolean
+    /** ExoPlayer is working through its own reconnects after having played (see [LivePreviewEngine.stillReconnecting]). */
+    val exoStillReconnecting: Boolean get() = false
+    /** ExoPlayer cannot play this stream's content (see [LivePreviewEngine.contentBroken]). */
+    val exoContentBroken: Boolean get() = false
     /** Whether mpv holds a stream (full-screen live, a film, a catch-up). */
     val mpvHasStream: Boolean
 
@@ -46,7 +77,7 @@ interface LiveEngines {
     suspend fun watchExo(
         channelName: String,
         stillOurs: () -> Boolean,
-        handOver: suspend (String) -> Unit,
+        handOver: suspend (HandOver) -> Unit,
         onOpened: () -> Unit,
         postponeDeadline: (Long) -> Unit,
         log: (String) -> Unit,
@@ -60,15 +91,22 @@ interface LiveEngines {
     /**
      * Wait up to [timeoutMs] for mpv to open or fail; null when it did neither.
      *
-     * **"Opened" is a decoded picture or the spinner clearing — never `isPlaying`.** mpv seeds that flag
-     * true at load time, so it says nothing about whether the stream ever arrived.
+     * **"Opened" is playback moving — [OwnTVPlayer.playbackStarted], never `isPlaying` or the spinner.**
+     * mpv seeds `isPlaying` true at load time and never raises the spinner on a normal load, so neither
+     * says anything about whether the stream ever arrived.
      */
     suspend fun awaitMpvOutcome(timeoutMs: Long): MpvOutcome?
+
+    /**
+     * After mpv has opened: wait until it fails for good, and say why. "No internet" does not count — mpv
+     * reconnects by itself when the network returns, and the other engine could not play without one either.
+     */
+    suspend fun awaitMpvFailure(): String
 
     /** The Stalker re-resolve hook, installed on both engines, or cleared with null. */
     fun setReconnectProvider(provider: ReconnectUrlProvider?)
 
-    /** How far into its current stream the live engine on screen is — for a saved copy's clock (N4). */
+    /** How far into its current stream the live engine on screen is — for a saved copy's clock. */
     fun positionMs(onExo: Boolean): Long = 0L
 }
 
@@ -91,6 +129,8 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
     override val exoUrl: String? get() = exo.currentUrl
     override val exoIsHls: Boolean get() = exo.isHlsStream
     override val exoFailed: Boolean get() = exo.state.value == LivePreviewEngine.State.ERROR
+    override val exoStillReconnecting: Boolean get() = exo.stillReconnecting
+    override val exoContentBroken: Boolean get() = exo.contentBroken
     override val mpvHasStream: Boolean get() = mpv.hasActiveStream
 
     override fun exoPlay(url: String, muted: Boolean, request: LiveRequest) = exo.play(url, muted, request)
@@ -103,7 +143,7 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
     override suspend fun watchExo(
         channelName: String,
         stillOurs: () -> Boolean,
-        handOver: suspend (String) -> Unit,
+        handOver: suspend (HandOver) -> Unit,
         onOpened: () -> Unit,
         postponeDeadline: (Long) -> Unit,
         log: (String) -> Unit,
@@ -132,14 +172,11 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
     override fun mpvAbandon(reason: String) = mpv.abandonLive(reason)
 
     override suspend fun awaitMpvOutcome(timeoutMs: Long): MpvOutcome? = withTimeoutOrNull(timeoutMs) {
-        combine(mpv.videoRes, mpv.buffering, mpv.error) { res, buffering, error ->
-            when {
-                error != null -> MpvOutcome(opened = false, error = error.toString())
-                res != null || !buffering -> MpvOutcome(opened = true, error = null)
-                else -> null
-            }
-        }.first { it != null }
+        combine(mpv.playbackStarted, mpv.error, ::mpvOutcomeOf).first { it != null }
     }
+
+    override suspend fun awaitMpvFailure(): String =
+        mpv.error.first { it != null && it != PlaybackFailure.NoInternet }.toString()
 
     override fun setReconnectProvider(provider: ReconnectUrlProvider?) {
         exo.reconnectUrlProvider = provider

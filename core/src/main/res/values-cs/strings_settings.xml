@@ -18,9 +18,7 @@
     <string name="settings_movies_keep_watching_description">Zobrazit v hlavním řádku karty pro pokračování ve sledování filmů.</string>
     <string name="settings_series_keep_watching">Seriály v řádku Pokračovat ve sledování</string>
     <string name="settings_series_keep_watching_description">Zobrazit v hlavním řádku karty pro pokračování ve sledování epizod.</string>
-    <!-- Translators: Toggle label for playing the highlighted Home item's video in the hero row. -->
     <string name="settings_hero_preview">Přehrávat video v hlavním řádku</string>
-    <!-- Translators: Description of the hero-row video preview toggle. -->
     <string name="settings_hero_preview_description">Po chvíli se přehraje ukázka videa vybrané položky. Vypněte pro úsporu energie a paměti při procházení domovské obrazovky.</string>
     <string name="settings_android_tv_home">Domovská obrazovka Android TV</string>
     <string name="settings_android_tv_home_description">Zobrazit položky Pokračovat ve sledování a nedávné živé kanály na domovské obrazovce televizoru.</string>
@@ -30,11 +28,8 @@
     <string name="settings_done_check">Hotovo ✓</string>
     <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_hidden">Skryté</string>
-    <string name="settings_nav_dynamic_description">Dynamické — ikony se přizpůsobují obsahu aktivního playlistu. Domovská obrazovka a Nastavení se zobrazují vždy.</string>
-    <string name="settings_nav_static_description">Statické — ručně zvolte, které ikony se zobrazí níže.</string>
     <string name="settings_static">Statické</string>
     <string name="settings_dynamic">Dynamické</string>
-    <string name="settings_http_proxy">HTTP proxy</string>
     <string name="settings_use_proxy">Používat proxy</string>
     <string name="settings_proxy_description">Odesílat veškerý provoz OwnTV i přehrávání přes HTTP proxy.</string>
     <string name="settings_host">Hostitel</string>
@@ -75,6 +70,28 @@
     <string name="settings_remote_shortcuts_long_press">Dlouhý stisk</string>
     <string name="settings_remote_shortcuts_unknown_button">Tlačítko ovladače %1$d</string>
     <string name="settings_remote_shortcuts_help">• Ve výchozím stavu CH+/CH− a zpět/vpřed stránkují seznamy; podržení skočí na první nebo poslední položku.\n• Krátký a dlouhý stisk lze přiřadit zvlášť.\n• Skok na konec zůstává vypnutý ve velmi velkých seznamech „Vše“.\n• Dlouhé podržení Zpět vždy zaměří Právě se přehrává a nelze je změnit.\n• Běžně lze přiřadit červené/zelené/žluté/modré, čísla, CH+/CH− a převíjení zpět/vpřed.\n• Zpět, D-pad, OK, hlasitost, Domů a napájení zůstávají chráněné.\n• Číselné zkratky fungují při procházení; na celé obrazovce má přednost zadání kanálu.</string>
+    <string name="settings_player_buttons">Tlačítka přehrávače</string>
+    <string name="settings_player_hold_ok">Podržení OK v přehrávači</string>
+    <string name="settings_player_hold_ok_description">Co otevře podržení OK, když jsou ovládací prvky skryté</string>
+    <string name="settings_help_player_hold_ok">Podržte OK v živém přehrávači na celé obrazovce se skrytými ovládacími prvky a otevře se seznam kanálů, průvodce nebo informace o pořadu. Vypnuto ponechá OK jako dosud. Dokud je to zapnuté, krátké OK zareaguje po uvolnění. Filmy a epizody si ponechají obvyklé OK.</string>
+    <string name="settings_player_short_ok">OK při skrytých ovládacích prvcích</string>
+    <string name="settings_player_short_ok_description">Co udělá krátké stisknutí OK v přehrávači na celé obrazovce</string>
+    <string name="settings_help_player_short_ok">Krátké stisknutí OK v přehrávači na celé obrazovce zobrazí ovládací prvky. Zvolte Seznam kanálů nebo Průvodce a u živých kanálů se otevře to místo nich; jakékoli jiné tlačítko, které přehrávač nepoužívá, ovládací prvky dál zobrazí. Filmy a epizody vždy zobrazí ovládací prvky.</string>
+    <string name="settings_player_swap_channel_keys">Prohodit kanál nahoru/dolů</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ a Nahoru přejdou na předchozí kanál</string>
+    <string name="settings_help_player_swap_channel_keys">Obvykle CH+ a Nahoru přejdou na další kanál a CH− a Dolů na předchozí. Zapněte, chcete-li je při sledování prohodit, na celé obrazovce i v mini přehrávači. Seznamy při procházení se nemění.</string>
+    <string name="settings_player_number_keys_tune">Číslice přepínají kanály</string>
+    <string name="settings_player_number_keys_tune_description">Zadat číslo kanálu v živém přehrávači</string>
+    <string name="settings_help_player_number_keys_tune">Zadejte číslo kanálu na ovladači v živém přehrávači na celé obrazovce a přejdete na tento kanál. Vypněte, chcete-li číselná tlačítka nechat pro zkratky ovladače. Zadání čísla také vyžaduje zapnutá Čísla kanálů v nastavení Živého vysílání.</string>
+    <string name="settings_player_dpad_up_down">Nahoru/Dolů na ovladači</string>
+    <string name="settings_player_dpad_up_down_description">Co dělají Nahoru a Dolů v živém přehrávači</string>
+    <string name="settings_help_player_dpad_up_down">V živém přehrávači na celé obrazovce přepínají Nahoru a Dolů kanál. Zvolte Ovládání a nedávno sledované, aby Dolů zobrazilo ovládání a Nahoru otevřelo nedávno sledované kanály, nebo Vypnuto, aby obě tlačítka nedělala nic. CH+ a CH− kanál přepínají vždy.</string>
+    <string name="settings_player_dpad_zap">Přepnout kanál</string>
+    <string name="settings_player_dpad_controls_history">Ovládání a nedávno sledované</string>
+    <string name="settings_player_ok_channel_list">Seznam kanálů</string>
+    <string name="settings_player_ok_guide">Průvodce</string>
+    <string name="settings_player_ok_programme_info">Informace o pořadu</string>
+    <string name="settings_player_ok_show_controls">Zobrazit ovládání</string>
     <string name="settings_remote_button_channel_up">Kanál +</string>
     <string name="settings_remote_button_channel_down">Kanál −</string>
     <string name="settings_remote_button_rewind">Zpět</string>
@@ -96,14 +113,14 @@
     <string name="settings_remote_action_page_last">Stránka k posledním položkám</string>
     <string name="settings_remote_action_jump_first">Přejít na první položku</string>
     <string name="settings_remote_action_jump_last">Přejít na poslední položku</string>
+    <string name="settings_remote_action_toggle_favorite">Přidat do oblíbených nebo odebrat</string>
+    <string name="settings_remote_action_record_or_download">Nahrát nebo stáhnout</string>
     <string name="settings_large_skips_warning">Velké přeskoky mohou přeskočit krátké seznamy a na méně výkonných televizorech působit trhaně.</string>
     <string name="settings_weather">Počasí</string>
     <string name="settings_show_weather">Zobrazovat počasí</string>
     <string name="settings_show_weather_description">Zobrazit aktuální počasí v horní liště.</string>
     <string name="settings_custom_location">Vlastní poloha</string>
     <string name="settings_custom_location_description">Nahradit město používané pro počasí. Chcete-li použít automatické zjištění, ponechte pole prázdné. Jinak zadejte město (např. Praha) nebo souřadnice „zeměpisná šířka,délka“ (např. 50.08,14.43). To se hodí při používání VPN, kdy automatické zjištění určí město serveru.</string>
-    <string name="settings_use_device_location">Použít polohu tohoto zařízení</string>
-    <string name="settings_use_device_location_description">Počasí se řídí polohou telefonu. Vypněte, chcete-li město zadat sami.</string>
     <string name="settings_temperature_unit">Jednotka teploty</string>
     <string name="settings_temperature_description">Zobrazovat teplotu ve stupních Celsia nebo Fahrenheita.</string>
     <string name="settings_auto">Automaticky</string>
@@ -123,6 +140,7 @@
     <string name="settings_allowance_minute">Minuta</string>
     <string name="settings_allowance_hour">Hodina</string>
     <string name="settings_allowance_day">Den</string>
+    <string name="settings_allowance_unlimited">Bez denního limitu</string>
     <plurals name="settings_allowance_value">
         <item quantity="one">zbývá <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
         <item quantity="few">zbývá <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
@@ -167,10 +185,9 @@
     <string name="settings_quick_live_preview">Živý náhled</string>
     <string name="settings_quick_preview_sound">Zvuk náhledu</string>
     <string name="settings_quick_channel_numbers">Čísla kanálů</string>
-    <string name="settings_quick_hdr">HDR (jen mpv)</string>
+    <string name="settings_quick_prefer_sdr">Upřednostnit SDR</string>
     <string name="settings_quick_autoplay">Automatické přehrávání</string>
     <string name="settings_quick_check_update">Zkontrolovat aktualizaci</string>
-    <string name="settings_search_hint">Vyhledávání v nastavení…</string>
     <string name="settings_language">Jazyk</string>
     <string name="settings_language_description">Jazyk rozhraní aplikace</string>
     <string name="settings_language_system_default">Podle systému</string>
@@ -185,15 +202,12 @@
     <string name="settings_epg_sources_nav_description">Přidávejte zdroje TV programu XMLTV</string>
     <string name="settings_customize">Přizpůsobit kategorie a položky</string>
     <string name="settings_customize_nav_description">Skrývejte a zobrazujte položky, přejmenovávejte kategorie a měňte jejich pořadí</string>
-    <string name="settings_sidebar_description_root">Automaticky přizpůsobovat postranní ikony playlistu nebo skrýt konkrétní ikony</string>
     <string name="settings_ch_paging">Zkratky ovladače</string>
     <string name="settings_ch_paging_description">Přiřaďte volná tlačítka ovladače k navigaci, přehrávání a procházení. Základní navigační tlačítka zůstanou chráněná.</string>
-    <!-- Translators: Settings navigation label for the long-press content menus. -->
     <string name="settings_content_menus_title">Nabídky po dlouhém stisknutí</string>
-    <!-- Translators: Description of the long-press content menus settings. -->
-    <string name="settings_content_menus_description">Změňte pořadí akcí v nabídkách kanálů, filmů, seriálů a dílů</string>
-    <!-- Translators: Hint shown above the list when arranging a long-press menu. -->
-    <string name="settings_content_menus_hint">Podržením OK akci uchopte, pak ji posouvejte nahoru a dolů. Dalším stiskem OK ji položíte.</string>
+    <string name="settings_content_menus_description">Změňte pořadí akcí v nabídkách kanálů, filmů, seriálů a dílů, nebo je skryjte</string>
+    <string name="settings_content_menus_hint">Stiskem OK akci zobrazíte nebo skryjete. Podržením OK ji uchopíte, pak ji posouvejte nahoru a dolů a dalším stiskem OK ji položíte.</string>
+    <string name="settings_content_menus_note">Některé akce se zobrazují jen tam, kde dávají smysl.</string>
     <string name="settings_browsing_lists">Procházení a seznamy</string>
     <string name="settings_browsing_description">Pamatovat si poslední kategorii a poslední položku v živém vysílání, filmech a seriálech</string>
     <string name="settings_home_root">Domovská obrazovka</string>
@@ -201,7 +215,6 @@
     <string name="settings_metadata_root_description">Plakáty, popisy děje, obsazení a hodnocení filmů a seriálů</string>
     <string name="settings_download_folder">Složka pro stahování</string>
     <string name="settings_backup_restore">Záloha a obnovení</string>
-    <string name="settings_backup_restore_description">Export nebo obnovení profilů a zdrojů</string>
     <string name="settings_clear_history">Vymazat historii sledování</string>
     <string name="settings_appearance_group">Vzhled</string>
     <string name="settings_theme">Motiv</string>
@@ -217,25 +230,26 @@
     <string name="settings_focus_width_thick">Silný</string>
     <string name="settings_focus_width_extra">Velmi silný</string>
     <string name="settings_focus_highlight_sample">Zaměřeno</string>
-    <string name="settings_glass_effect">Efekt skla</string>
-    <string name="settings_glass_description">Průsvitné matné panely, obrázek na pozadí a průhlednost</string>
     <string name="settings_ui_zoom">Přiblížení rozhraní</string>
     <string name="settings_ui_zoom_description">Změna velikosti celého rozhraní</string>
     <string name="settings_animations">Animace</string>
     <string name="settings_animations_description">Zapněte nebo vypněte pohyb v rozhraní — vypnutí působí svižněji na méně výkonných TV boxech</string>
-    <string name="settings_animations_description_mobile">Zapněte nebo vypněte pohyb v rozhraní — vypnutí působí svižněji na starších telefonech a tabletech</string>
     <string name="settings_weather_description_root">Štítek počasí v horní liště: zobrazení nebo skrytí, vlastní poloha a stupně Celsia či Fahrenheita.</string>
     <string name="settings_playback_group">Přehrávání</string>
     <string name="settings_live_preview_description">Automaticky přehrát kanál, když jej zaměříte</string>
     <string name="settings_preview_audio">Zvuk náhledu</string>
     <string name="settings_preview_audio_description">Přehrávat zvuk v živém náhledu</string>
+    <string name="settings_preview_on_ok">OK nejdřív ukáže náhled</string>
+    <string name="settings_preview_on_ok_description">OK přehraje kanál v náhledu, další OK ho otevře na celou obrazovku</string>
     <string name="settings_mini_player_root">Minipřehrávač</string>
     <string name="settings_mini_player_root_description">Velikost a umístění ukotveného minipřehrávače</string>
-    <string name="settings_hdr_description">Používat výstup HDR, pokud jej video a televizor podporují. Jen pro mpv: jádro ExoPlayer toto nastavení nepodporuje a HDR streamu vždy předává beze změny.</string>
-    <string name="settings_hdr_description_mobile">Používat výstup HDR, pokud jej video a obrazovka podporují. Jen pro mpv: jádro ExoPlayer toto nastavení nepodporuje a HDR streamu vždy předává beze změny.</string>
-    <string name="settings_auto_frame_rate">Automatická snímková frekvence</string>
-    <string name="settings_auto_frame_rate_description">Při zobrazení na celé obrazovce přizpůsobit obnovovací frekvenci televizoru videu (24/25/50/60 sn./s) pro živé vysílání i VOD a při ukončení ji obnovit. Vypněte, pokud televizor nebo přijímač při každé změně kanálu rušivě znovu navazuje spojení HDMI.</string>
-    <string name="settings_auto_frame_rate_description_mobile">Při zobrazení na celé obrazovce přizpůsobit obnovovací frekvenci obrazovky videu (24/25/50/60 sn./s) pro živé vysílání i VOD a při ukončení ji obnovit. Vypněte, pokud obrazovka při spuštění videa bliká nebo ztmavne.</string>
+    <string name="settings_pip_on_leave">Obraz v obraze při opuštění aplikace</string>
+    <string name="settings_pip_on_leave_description">Po stisknutí Domů hraje video dál v malém okně</string>
+    <string name="settings_prefer_sdr_description">Když stream nabízí obraz SDR i HDR, přehraje se SDR: pro televizor, na kterém HDR vypadá vybledle nebo příliš tmavě. Stream jen s HDR zůstane v HDR. Pouze ExoPlayer.</string>
+    <string name="settings_auto_frame_rate_films">Automatická snímková frekvence pro filmy a seriály</string>
+    <string name="settings_auto_frame_rate_films_description">Při zobrazení na celé obrazovce přizpůsobit obnovovací frekvenci televizoru filmu nebo epizodě (24/25/50/60 sn./s) a při ukončení ji obnovit.</string>
+    <string name="settings_auto_frame_rate_live">Automatická snímková frekvence pro živé vysílání</string>
+    <string name="settings_auto_frame_rate_live_description">Při zobrazení na celé obrazovce přizpůsobit obnovovací frekvenci televizoru kanálu (25/50/60 sn./s) a při ukončení ji obnovit. Vypněte, pokud televizor nebo přijímač při každé změně kanálu rušivě znovu navazuje spojení HDMI.</string>
     <string name="settings_afr_pause">Pozastavit při přepnutí obrazu</string>
     <string name="settings_afr_pause_description">Jen filmy. Když se televizor musí znovu synchronizovat na nový režim obrazu, film tak dlouho počká, aby se jeho začátek neztratil v černé obrazovce. Plynulé přepnutí nikdy nepozastaví.</string>
     <string name="settings_afr_resolution">Přizpůsobit rozlišení</string>
@@ -244,7 +258,10 @@
     <string name="settings_surround_description_mobile">Dekódovat Dolby/DTS do prostorového zvuku (5.1/7.1) pro skutečný přijímač 5.1/7.1 připojený k tomuto zařízení. U vestavěného reproduktoru, sluchátek nebo stereofonního soundbaru ponechte VYPNUTO — vícekanálový zvuk může zaostávat za obrazem. Pokud se rozchází, upravte v nabídce Zvuk přehrávače → Synchronizace A/V.</string>
     <string name="settings_audio_passthrough">Passthrough Dolby a DTS</string>
     <string name="settings_audio_passthrough_description">Zapnuto: Dolby a DTS jdou nedekódované do televizoru, soundbaru nebo receiveru, pokud hlásí, že je umí přehrát (ExoPlayer). Vypnuto: aplikace je dekóduje, stále jako prostorový zvuk tam, kde to Prostorový zvuk dovoluje. mpv dekóduje vždy. Nepoužívá se, dokud běží Noční režim nebo Vyrovnání hlasitosti.</string>
-    <string name="settings_audio_passthrough_description_mobile">Zapnuto: Dolby a DTS jdou nedekódované do připojeného televizoru nebo receiveru, pokud hlásí, že je umí přehrát (ExoPlayer). Vypnuto: aplikace je dekóduje, stále jako prostorový zvuk tam, kde to Prostorový zvuk dovoluje. mpv dekóduje vždy. Nepoužívá se, dokud běží Noční režim nebo Vyrovnání hlasitosti.</string>
+    <string name="settings_ffmpeg_audio">Zvuk FFmpeg pro ExoPlayer</string>
+    <string name="settings_ffmpeg_audio_description">Zapnuto: ExoPlayer umí dekódovat i zvuk, pro který zařízení nemá dekodér, například DTS, TrueHD nebo MP2. Vlastní dekodéry zařízení mají stále přednost. Vypnuto: ExoPlayer používá jen dekodéry zařízení. mpv vždy dekóduje pomocí FFmpeg. Změna restartuje OwnTV.</string>
+    <string name="settings_line_ffmpeg_audio">Pro zvuk, který zařízení neumí dekódovat</string>
+    <string name="settings_ffmpeg_audio_restart_message">Zvukový dekodér se změní po restartu OwnTV.</string>
     <string name="settings_night_mode">Noční režim</string>
     <string name="settings_night_mode_description">Ztlumí hlasité scény a zesílí tichý dialog, pro sledování při nízké hlasitosti.</string>
     <string name="settings_volume_leveling">Vyrovnání hlasitosti</string>
@@ -255,7 +272,6 @@
     <string name="settings_mobile_data_quality_description">Na měřeném připojení přehrává nejvýše tuto kvalitu. Vypnuto: stejně jako na Wi-Fi.</string>
     <string name="settings_tunneled_playback">Tunelované přehrávání (experimentální)</string>
     <string name="settings_tunneled_playback_description">Živá TV v ExoPlayeru: hardware televizoru sám drží obraz a zvuk pohromadě a méně zatěžuje procesor. Funguje jen na některých televizorech a vypne se, pokud s ním kanál selže. Synchronizaci zvuku mezitím nelze doladit.</string>
-    <string name="settings_tunneled_playback_description_mobile">Živá TV v ExoPlayeru: hardware zařízení sám drží obraz a zvuk pohromadě a méně zatěžuje procesor. Funguje jen na některých zařízeních a vypne se, pokud s ním kanál selže. Synchronizaci zvuku mezitím nelze doladit.</string>
     <string name="settings_tunneled_playback_failed">Vypnuto poté, co s ním na tomto zařízení selhal kanál.</string>
     <string name="settings_autoplay_next">Automaticky přehrát další epizodu</string>
     <string name="settings_autoplay_next_description">Po skončení epizody automaticky spustit další — a pokračovat i do následující řady. TV archiv rovněž pokračuje na další pořad.</string>
@@ -268,13 +284,9 @@
     </plurals>
     <string name="settings_catchup_unavailable">V tomto playlistu nejsou k dispozici žádné kanály s TV archivem</string>
     <string name="settings_device">Zařízení</string>
-    <string name="settings_video_player">Nastavení přehrávače videa</string>
-    <string name="settings_video_player_description">Dekodér, titulky, synchronizace</string>
     <string name="settings_playback_error_log">Protokol chyb</string>
     <string name="settings_playback_speed">Rychlost přehrávání</string>
     <string name="settings_player_zoom">Přiblížení obrazu přehrávače</string>
-    <string name="settings_playback_error_description">Pády aplikace a chyby přehrávání — podrobnosti, které si můžete přečíst nebo nahlásit</string>
-    <string name="settings_network_group">Síť</string>
     <string name="settings_app_group">Aplikace</string>
     <string name="settings_app_startup">Spuštění aplikace</string>
     <string name="settings_app_startup_description">Co OwnTV otevře při spuštění</string>
@@ -282,13 +294,20 @@
     <string name="settings_check_updates_description">Získat nejnovější verzi z GitHub Releases</string>
     <string name="settings_update_startup">Kontrolovat aktualizace při spuštění</string>
     <string name="settings_update_startup_description">Při otevření aplikace vyhledat novou verzi</string>
+    <string name="settings_auto_start_boot">Automaticky spustit po zapnutí</string>
+    <string name="settings_auto_start_boot_description">Otevřít OwnTV po zapnutí televize</string>
+    <string name="settings_auto_start_wake">Automaticky spustit po probuzení</string>
+    <string name="settings_auto_start_wake_description">Otevřít OwnTV, když se televize probudí z režimu spánku</string>
+    <string name="settings_auto_start_needs_overlay">Vyžaduje „Zobrazení přes ostatní aplikace“</string>
     <string name="settings_about">O aplikaci</string>
-    <string name="settings_about_description">Verze, licence a informace o projektu</string>
     <string name="settings_live_latency">Zpoždění živého vysílání</string>
     <string name="settings_no_settings_match">Výrazu „<xliff:g id="query">%1$s</xliff:g>“ neodpovídá žádné nastavení</string>
+    <string name="settings_search_empty_hint">Napište název nastavení</string>
     <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
     <string name="settings_startup_home">Domů</string>
     <string name="settings_startup_last_channel">Poslední kanál</string>
+    <string name="settings_startup_last_channel_guide">Poslední kanál · TV program</string>
+    <string name="settings_startup_last_channel_live">Poslední kanál · Živé vysílání</string>
     <string name="settings_startup_favorites">Živé vysílání · Oblíbené</string>
     <string name="settings_startup_specific_channel">Konkrétní kanál</string>
     <string name="settings_startup_channel_unavailable">Spouštěcí kanál není dostupný. Byla otevřena domovská obrazovka.</string>
@@ -305,11 +324,8 @@
     <string name="settings_color_picker">Výběr barvy</string>
     <string name="settings_use_color">Použít tuto barvu</string>
     <string name="settings_about_version">Verze <xliff:g id="version">%1$s</xliff:g></string>
-    <string name="settings_about_description_full_mobile">Váš vlastní přehrávač IPTV pro Android — bezplatná aplikace s otevřeným zdrojovým kódem sloužící pouze jako přehrávač. Neposkytuje žádné kanály ani obsah; vlastní legálně dostupné zdroje si přidáte sami.</string>
-    <string name="settings_about_license">© 2026 OwnTV · Licence GPLv3</string>
     <string name="settings_join_telegram">Přidejte se k nám na Telegramu</string>
     <string name="settings_telegram_qr">QR kód skupiny na Telegramu</string>
-    <string name="settings_telegram_scan">Naskenujte QR kód a připojte se z telefonu nebo otevřete odkaz výše.</string>
     <string name="settings_contributions">Příspěvky, hlášení chyb a hvězdičky jsou na GitHubu vítány.</string>
     <string name="settings_playback_error_description_full">Poslední pád aplikace a nejnovější chyby přehrávání (od nejnovějších). Při hlášení problému přiložte tyto podrobnosti.</string>
     <string name="settings_loading">Načítání…</string>
@@ -317,15 +333,8 @@
     <string name="settings_live">Živé vysílání</string>
     <string name="settings_vod">VOD</string>
     <string name="settings_clear_log">Vymazat protokol</string>
-    <string name="settings_browsing_title">Procházení a seznamy</string>
     <string name="settings_browsing_description_full">Kam se po návratu vrátí živé vysílání, filmy a seriály.</string>
-    <string name="settings_glass_surfaces">Skleněné plochy</string>
-    <string name="settings_glass_surfaces_description">Zvolte, které části aplikace se mají vykreslovat jako sklo. Vypnutím všech ploch vypnete efekt skla.</string>
-    <string name="settings_all_surfaces_on">Všechny plochy: Zapnuto</string>
-    <string name="settings_all_surfaces_off">Všechny plochy: Vypnuto</string>
-    <string name="settings_surface_toggle"><xliff:g id="surface">%1$s</xliff:g>: <xliff:g id="state">%2$s</xliff:g></string>
-    <string name="settings_transparency_description">Jak moc je obsah vidět skrz panely (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Vyšší hodnota znamená menší průhlednost.</string>
-    <string name="settings_catchup_description">Jak se odesílají časové údaje TV archivu. Použijte časové pásmo zařízení nebo nastavte posun očekávaný serverem poskytovatele.</string>
+    <string name="settings_catchup_timezone_description">Jak se odesílají časové údaje TV archivu. Automaticky použije časové pásmo, které hlásí server poskytovatele, a když žádné nehlásí, pásmo zařízení. Můžete také zvolit Zařízení nebo nastavit posun sami.</string>
     <string name="settings_manual">Ručně</string>
     <string name="settings_theme_dark">Tmavý</string>
     <string name="settings_theme_light">Světlý</string>
@@ -348,34 +357,16 @@
     <string name="settings_group_summary_appearance">Motiv, zvýraznění, sklo, pohyb a velikost písma</string>
     <string name="settings_group_summary_layout">Postranní panel, panely, seznamy a domovská obrazovka</string>
     <string name="settings_group_summary_content_metadata">Pojmenování, obrázky a titulkové služby</string>
-    <string name="settings_group_summary_playback">Přehrávač videa a jeho protokol chyb</string>
-    <!-- Translators: Video player settings: name of the section holding volume, audio language and surround settings. -->
     <string name="settings_vp_section_sound">Zvuk</string>
-    <!-- Translators: Video player settings: one-line summary under the "Subtitles" section name. -->
-    <string name="settings_vp_section_subtitles_summary">Velikost, barva, poloha</string>
-    <!-- Translators: Video player settings: one-line summary under the "Diagnostics" section name. -->
-    <string name="settings_vp_section_diagnostics_summary">Podrobné protokoly přehrávače</string>
     <string name="settings_vp_cat_player">Přehrávač</string>
-    <string name="settings_vp_cat_player_summary">Který přehrávač, podle playlistu, externí aplikace</string>
     <string name="settings_vp_cat_picture">Obraz</string>
-    <string name="settings_vp_cat_picture_summary">Dekodér, HDR, kvalita, přiblížení</string>
     <string name="settings_vp_cat_frame_rate">Snímková frekvence</string>
     <string name="settings_vp_cat_frame_rate_summary">Přizpůsobit obrazovku videu</string>
     <string name="settings_vp_cat_streaming">Streamování</string>
-    <string name="settings_vp_cat_streaming_summary">Vyrovnávací paměť, časový limit, opětovné připojení</string>
-    <string name="settings_vp_cat_live_summary">Čísla kanálů, pozastavení a přetáčení</string>
     <string name="settings_vp_cat_live_tuning">Ladění živého vysílání</string>
-    <string name="settings_vp_cat_live_tuning_summary">Zpoždění, předběžné načtení, doba spuštění</string>
-    <string name="settings_vp_cat_controls">Ovládání</string>
-    <string name="settings_vp_cat_controls_summary">Kroky přeskočení a přetočení</string>
     <string name="settings_vp_cat_multiview">Multiview a minipřehrávač</string>
     <string name="settings_vp_cat_multiview_summary_mobile">Několik živých kanálů najednou</string>
-    <string name="settings_vp_cat_sound_summary">Hlasitost, prostorový zvuk, noční režim, synchronizace</string>
     <string name="settings_vp_cat_languages">Jazyky a titulky</string>
-    <string name="settings_vp_cat_languages_summary">Jazyk zvuku a titulků, styl titulků</string>
-    <string name="settings_vp_cat_resume">Pokračování a automatické přehrávání</string>
-    <string name="settings_vp_cat_resume_summary">Kde začít, další díl</string>
-    <string name="settings_group_summary_network">Proxy a DNS pro připojení ke streamům</string>
     <string name="settings_group_summary_app">Jazyk, spuštění, aktualizace a informace o aplikaci</string>
     <string name="settings_group_quick">Rychlé</string>
     <string name="settings_group_summary_quick">Přepínače, které používáte nejčastěji</string>
@@ -387,7 +378,6 @@
     <string name="settings_search_keywords_epg">XMLTV TV program zdroj pořad</string>
     <string name="settings_search_keywords_logos">kanál logo ikona XMLTV TV program picon playlist</string>
     <string name="settings_search_keywords_customize">skrýt zobrazit přejmenovat změnit pořadí kategorie</string>
-    <string name="settings_search_keywords_sidebar">postranní lišta ikony dynamické statické skrýt zobrazit přizpůsobit playlist</string>
     <string name="settings_search_keywords_ch">kanál nahoru dolů přeskočit stránka seznam kategorie kanál</string>
     <string name="settings_search_keywords_browsing">pamatovat pozice posouvání kategorie poslední položka živé vysílání filmy seriály obnovit začátek</string>
     <string name="settings_search_keywords_home">řádky hlavní změnit pořadí filtr</string>
@@ -404,7 +394,7 @@
     <string name="settings_search_keywords_audio">hlasitost hlasitě potichu synchronizace rtů zpoždění zvuková stopa jazyk</string>
     <string name="settings_search_keywords_channel_numbers">kanál číslo přímé naladění zadat číslice klávesnice číselná přepnout lcn</string>
     <string name="settings_search_keywords_mini">ukotvený pip minipřehrávač velikost umístění měřítko procenta roh přesunout</string>
-    <string name="settings_search_keywords_hdr">vysoký dynamický rozsah výstup HDR</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr standardní dynamický rozsah vybledlý tmavý obraz</string>
     <string name="settings_search_keywords_afr">afr obnovovací frekvence hz trhání 24fps 25fps 50hz 60hz režim obrazovky přizpůsobit</string>
     <string name="settings_search_keywords_surround">Dolby DTS 5.1 7.1 přijímač zvuk</string>
     <string name="settings_search_keywords_autoplay">automatické přehrávání seriály řada</string>
@@ -418,6 +408,7 @@
     <string name="settings_search_keywords_startup">spuštění otevřít úvodní obrazovka</string>
     <string name="settings_search_keywords_updates">GitHub vydání verze</string>
     <string name="settings_search_keywords_update_auto">automatická aktualizace nová verze</string>
+    <string name="settings_search_keywords_auto_start">spuštění zapnutí probuzení spánek pohotovost automaticky otevřít</string>
     <string name="settings_language_default">Výchozí (angličtina)</string>
     <string name="settings_language_device">Jazyk zařízení</string>
     <string name="settings_language_arabic">Arabština</string>
@@ -463,7 +454,8 @@
     <string name="settings_language_vietnamese">Vietnamština</string>
     <string name="settings_hardware_decoding">Hardwarové dekódování</string>
     <string name="settings_hardware_decoding_description">Používat hardwarový dekodér televizoru. Vypněte, pokud se některé streamy sekají nebo zobrazují obrazové vady.</string>
-    <string name="settings_hardware_decoding_description_mobile">Používat hardwarový dekodér zařízení. Vypněte, pokud se některé streamy sekají nebo zobrazují obrazové vady.</string>
+    <string name="settings_software_decode_above_1080p">Softwarové dekódování nad 1080p</string>
+    <string name="settings_software_decode_above_1080p_description">Přehrává 4K a další video nad 1080p softwarově, když je hardwarový dekodér televizoru vypnutý nebo selže. Vyžaduje rychlý procesor: na většině televizorů se obraz seká.</string>
     <string name="settings_movies_series_player">Přehrávač filmů a seriálů</string>
     <string name="settings_live_tv_player">Přehrávač živého vysílání</string>
     <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>, poté <xliff:g id="second">%2$s</xliff:g></string>
@@ -473,37 +465,21 @@
     <string name="settings_external_player">Externí přehrávač</string>
     <string name="settings_default_zoom">Výchozí přiblížení</string>
     <string name="settings_default_zoom_description">Poměr stran a přiblížení použité při zahájení přehrávání.</string>
-    <!-- Translators: Setting label for the volume level playback starts at. -->
     <string name="settings_default_volume">Výchozí hlasitost</string>
-    <!-- Translators: Description of the default volume setting. -->
     <string name="settings_default_volume_description">Hlasitost použitá při zahájení přehrávání. Nad 100 %% se tiché streamy zesilují.</string>
-    <!-- Translators: Settings-row title for forgetting the zoom saved for individual items. -->
     <string name="settings_reset_saved_zoom">Resetovat uložené přiblížení</string>
-    <!-- Translators: Description of the reset-saved-zoom setting row. -->
     <string name="settings_reset_saved_zoom_description">Změna přiblížení v přehrávači se uloží pro daný kanál, film nebo epizodu. Reset vrátí vše zpět k výchozímu přiblížení.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm">Resetovat uložené přiblížení?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item zoom. -->
     <string name="settings_reset_saved_zoom_confirm_description">Každý kanál, film i epizoda se vrátí k výchozímu přiblížení. Uložené hlasitosti zůstanou zachovány. Jednotlivou položku můžete kdykoli znovu nastavit přímo v přehrávači.</string>
-    <!-- Translators: Settings-row title for forgetting the volume saved for individual items. -->
     <string name="settings_reset_saved_volume">Resetovat uloženou hlasitost</string>
-    <!-- Translators: Description of the reset-saved-volume setting row. -->
     <string name="settings_reset_saved_volume_description">Změna hlasitosti v přehrávači se uloží pro daný kanál, film nebo epizodu. Reset vrátí vše zpět k výchozí hlasitosti.</string>
-    <!-- Translators: Confirmation dialog title before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm">Resetovat uloženou hlasitost?</string>
-    <!-- Translators: Confirmation dialog body before forgetting the saved per-item volume. -->
     <string name="settings_reset_saved_volume_confirm_description">Každý kanál, film i epizoda se vrátí k výchozí hlasitosti. Uložená nastavení přiblížení zůstanou zachována. Jednotlivou položku můžete kdykoli znovu nastavit přímo v přehrávači.</string>
-    <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">Resetovat uloženou synchronizaci A/V</string>
-    <!-- Translators: Description of the reset-saved-audio-sync row. -->
     <string name="settings_reset_saved_audio_delay_description">Volba „Zapamatovat toto zpoždění“ v přehrávači uloží synchronizaci zvuku pro daný kanál, film nebo epizodu. Reset vrátí vše k nastavení výše.</string>
-    <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">Resetovat uloženou synchronizaci A/V?</string>
-    <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">Každý kanál, film i epizoda se vrátí k synchronizaci zvuku výše. Uložené přiblížení a hlasitost zůstanou zachovány. Jednotlivou hodnotu můžete kdykoli nastavit znovu z přehrávače.</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">Krok převíjení</string>
-    <!-- Translators: Description of the seek step setting. -->
     <string name="settings_seek_step_description">O kolik posune převíjení vzad a vpřed ve filmu nebo epizodě.</string>
     <string name="settings_vod_buffer">Vyrovnávací paměť filmů</string>
     <string name="settings_vod_buffer_description">Jak daleko dopředu se načítají filmy, díly a zpětné sledování. Auto použije to, co se hodí pro toto zařízení. Delší vyrovnávací paměť lépe překlene špatné připojení; limit ale dál určuje paměť zařízení, takže film s vysokým datovým tokem může pojmout méně, než je zvoleno.</string>
@@ -512,9 +488,7 @@
     <string name="settings_vod_reconnects">Pokusy o opětovné připojení</string>
     <string name="settings_vod_reconnects_description">Kolikrát se film nebo díl, který ztratí připojení, znovu otevře v místě zastavení, než se zobrazí chyba. Minuta plynulého přehrávání pokusy vrátí.</string>
     <string name="settings_vod_network_auto">Auto</string>
-    <!-- Translators: Setting label for how far rewind/forward jumps inside a live channel's archive. -->
     <string name="settings_live_rewind_step">Krok převíjení živého vysílání</string>
-    <!-- Translators: Description of the live rewind step setting. -->
     <string name="settings_live_rewind_step_description">Jak daleko se přetáčí zpět a vpřed na živém kanálu: v archivu zpětného sledování, nebo v kopii uložené funkcí Pozastavit a přetáčet živé vysílání.</string>
     <string name="settings_resume_playback">Pokračovat v přehrávání</string>
     <string name="settings_resume_playback_description">Co udělat, když má film nebo epizoda uloženou pozici.</string>
@@ -545,12 +519,15 @@
     <string name="settings_preferred_audio_language">Preferovaný jazyk zvuku</string>
     <string name="settings_audio_sync">Synchronizace zvuku</string>
     <string name="settings_audio_sync_description">Posuňte zvuk dopředu nebo dozadu, aby odpovídal obrazu. Funguje v obou přehrávačích (mpv i ExoPlayer).</string>
+    <string name="settings_output_audio_delay">Zpoždění pro tento výstup</string>
+    <string name="settings_output_audio_delay_description">Přičítá se k nastavení „Synchronizace zvuku“ a ukládá se zvlášť pro každý výstup: HDMI, soundbar přes HDMI ARC, Bluetooth, vestavěné reproduktory, sluchátka. Nastavte ho při poslechu z výstupu, kterého se týká.</string>
+    <string name="settings_audio_output_speaker">Vestavěné reproduktory</string>
+    <string name="settings_audio_output_other">Sluchátka nebo USB</string>
     <string name="settings_live_tv">Živé vysílání</string>
     <string name="settings_live_latency_description">Určuje, jak blízko aktuálnímu vysílání se má přehrávat. Nižší hodnota znamená menší zpoždění oproti živému vysílání, ale také menší vyrovnávací paměť, takže slabé streamy se mohou častěji zadrhávat nebo znovu připojovat. Použije se u dalšího kanálu, který otevřete.</string>
     <string name="settings_live_latency_bitrate_note">U kanálu s velmi vysokým datovým tokem — zvláště ve 4K — může vyrovnávací paměť pojmout kratší dobu, než jste zadali, protože množství videa uchovávaného v paměti je omezené.</string>
     <string name="settings_channel_numbers">Čísla kanálů</string>
     <string name="settings_channel_numbers_description">Zobrazovat číslo kanálu od poskytovatele vedle jeho názvu v seznamu živého vysílání, překryvu seznamu kanálů a přehrávači. Během přehrávání na celé obrazovce také můžete zadat číslo na dálkovém ovladači a přejít přímo na daný kanál (tlačítko OK přepne okamžitě, tlačítko Zpět zadání zruší). Vypnutím se skryjí všechna čísla a číselná tlačítka se budou ignorovat. Nic se neztratí a po opětovném zapnutí se čísla obnoví.</string>
-    <string name="settings_channel_numbers_description_mobile">Zobrazovat číslo kanálu od poskytovatele vedle jeho názvu v seznamu živého vysílání a v přehrávači. Vypnutím se skryjí všechna čísla. Nic se neztratí a po opětovném zapnutí se čísla obnoví.</string>
     <string name="settings_live_left_right_rewinds">Vlevo a vpravo přetáčí živé vysílání</string>
     <string name="settings_live_left_right_rewinds_description">Když jsou ovládací prvky skryté, šipky vlevo a vpravo přetáčejí zpět a vpřed na kanálech, které lze přetáčet (zpětné sledování, nebo uložené funkcí Pozastavit a přetáčet živé vysílání), místo aby otevřely seznam kanálů a historii.</string>
     <string name="settings_timeshift">Pozastavit a přetáčet živé vysílání</string>
@@ -562,7 +539,6 @@
     <string name="settings_diagnostics">Diagnostika</string>
     <string name="settings_measured_stats">Měřené statistiky streamu</string>
     <string name="settings_measured_stats_description">V překryvu s informacemi o streamu zobrazovat aktuální snímkovou frekvenci, datový tok a vynechané snímky (měří se, když je překryv otevřený, a to u streamů, které tyto hodnoty neuvádějí). Vypněte pouze v případě, že se obraz na méně výkonném televizoru zadrhává — skutečné video to nikdy neovlivňuje, pouze diagnostické hodnoty.</string>
-    <string name="settings_measured_stats_description_mobile">V překryvu s informacemi o streamu zobrazovat aktuální snímkovou frekvenci, datový tok a vynechané snímky (měří se, když je překryv otevřený, a to u streamů, které tyto hodnoty neuvádějí). Vypněte pouze v případě, že se obraz na méně výkonném zařízení zadrhává — skutečné video to nikdy neovlivňuje, pouze diagnostické hodnoty.</string>
     <string name="settings_none_auto">Žádné / Automaticky</string>
     <string name="settings_view_grid">Mřížka</string>
     <string name="settings_view_list">Seznam</string>
@@ -585,7 +561,6 @@
     <string name="settings_movies_player_description">mpv (doporučeno) má nejširší podporu formátů — zvuk DTS/TrueHD, neobvyklé soubory. ExoPlayer na některých televizích přehraje streamy, na které mpv nestačí, neumí však dekódovat zvuk DTS/TrueHD. Kombinované možnosti při selhání prvního přehrávače automaticky zkusí druhý; možnosti s jediným přehrávačem to nedělají nikdy, což ušetří několik vteřin černé obrazovky, pokud druhý přehrávač na vaší televizi stejně nefunguje.</string>
     <string name="settings_movies_player_description_mobile">mpv (doporučeno) má nejširší podporu formátů — zvuk DTS/TrueHD, neobvyklé soubory. ExoPlayer na některých zařízeních přehraje streamy, na které mpv nestačí, neumí však dekódovat zvuk DTS/TrueHD. Kombinované možnosti při selhání prvního přehrávače automaticky zkusí druhý; možnosti s jediným přehrávačem to nedělají nikdy, což ušetří několik vteřin černé obrazovky, pokud druhý přehrávač na vašem zařízení stejně nefunguje.</string>
     <string name="settings_live_player_description">ExoPlayer (doporučeno) otevírá kanály mnohem rychleji a jako jediný zvládá titulky v živém vysílání. mpv přehraje kanály, na které ExoPlayer nestačí, včetně některých s neobvyklým zvukem. Kombinované možnosti při selhání prvního přehrávače automaticky zkusí druhý; možnosti s jediným přehrávačem to nedělají nikdy, což ušetří několik vteřin černé obrazovky, pokud druhý přehrávač na vaší televizi stejně nefunguje. U kanálu přepnutého ručně v přehrávači zůstane vaše volba tak jako tak.</string>
-    <string name="settings_live_player_description_mobile">ExoPlayer (doporučeno) otevírá kanály mnohem rychleji a jako jediný zvládá titulky v živém vysílání. mpv přehraje kanály, na které ExoPlayer nestačí, včetně některých s neobvyklým zvukem. Kombinované možnosti při selhání prvního přehrávače automaticky zkusí druhý; možnosti s jediným přehrávačem to nedělají nikdy, což ušetří několik vteřin černé obrazovky, pokud druhý přehrávač na vašem zařízení stejně nefunguje. U kanálu přepnutého ručně v přehrávači zůstane vaše volba tak jako tak.</string>
     <string name="settings_reset_player_choices_description">Když v přehrávači přepnete jednotlivý film nebo epizodu mezi mpv a ExoPlayerem, tato volba se uloží pro příště. Reset vrátí vše zpět k nastavení výše. Uložené volby pro živé kanály zůstávají zachovány.</string>
     <string name="settings_reset_player_choices_none">Nic uloženo</string>
     <plurals name="settings_reset_player_choices_count">
@@ -600,10 +575,6 @@
     <string name="settings_reset_live_player_choices_description">Když v přehrávači přepnete kanál mezi ExoPlayerem a mpv, tato volba se pro kanál uloží. Reset vrátí všechny kanály k nastavení „Přehrávač živého vysílání“. Uložené volby pro filmy a epizody zůstávají zachovány.</string>
     <string name="settings_reset_live_player_choices_confirm">Resetovat uložené volby přehrávače živého vysílání?</string>
     <string name="settings_reset_live_player_choices_confirm_description">Každý kanál se vrátí k nastavení „Přehrávač živého vysílání“. Jednotlivý kanál můžete kdykoli znovu přepnout přímo v přehrávači.</string>
-    <string name="settings_forget_stream_fixes">Zapomenout naučené opravy streamů</string>
-    <string name="settings_forget_stream_fixes_description">Přehrávač se učí, co streamy jednotlivých poskytovatelů potřebují — mpv místo ExoPlayeru, jiný formát, softwarové dekódování pro zpětné přehrávání. Zapomeňte to, pokud poskytovatel své streamy opravil. Poznatky o zpětném přehrávání se navíc samy zapomenou po 14 dnech.</string>
-    <string name="settings_forget_stream_fixes_confirm">Zapomenout naučené opravy streamů?</string>
-    <string name="settings_forget_stream_fixes_confirm_description">Kanály se znovu otevírají standardním způsobem a přehrávač se znovu naučí, co poskytovatel stále potřebuje. První spuštění dotčeného kanálu může trvat o několik sekund déle.</string>
     <string name="settings_external_player_row_description">Otevírat streamy v externí aplikaci (VLC, MX Player) namísto vestavěného přehrávače, s volbou pro každou sekci. Užitečné pro streamy, které tato aplikace nedokáže dekódovat, nebo pokud dáváte přednost jinému přehrávači. Při externím přehrávání není k dispozici pokračování v přehrávání od poslední pozice ani předchozí/další; streamy vyžadující vlastní User-Agent nebo referer se nemusí přehrát.</string>
     <string name="settings_resume_always">Vždy pokračovat</string>
     <string name="settings_resume_ask">Zeptat se na pokračování</string>
@@ -620,7 +591,7 @@
     <string name="settings_delete_all_series">Odstranit všechny titulky k seriálům</string>
     <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
     <string name="settings_sync_guide_question">Synchronizovat TV program nyní?</string>
-    <string name="settings_sync_guide_description">Stáhnout TV program (EPG) pro „<xliff:g id="source">%1$s</xliff:g>“. Můžete to provést také později v části Nastavení → EPG.</string>
+    <string name="settings_sync_guide_description">Stáhnout TV program (EPG) pro „<xliff:g id="source">%1$s</xliff:g>“. Můžete to provést také později v části Nastavení → Zdroje a program → Zdroje EPG.</string>
     <string name="settings_not_now">Teď ne</string>
     <string name="settings_sync_now">Synchronizovat nyní</string>
     <string name="settings_syncing_guide">Synchronizace TV programu…</string>
@@ -635,21 +606,13 @@
     <string name="settings_download_remote_title">Stáhnout na jiném zařízení</string>
     <string name="settings_download_remote_description">Na libovolném zařízení s prohlížečem ve stejné Wi-Fi — telefonu, počítači nebo jiné televizi — naskenujte QR (nebo otevřete adresu), zadejte tento PIN a stáhněte si soubor zálohy, abyste ho měli v bezpečí.</string>
     <string name="settings_preparing_backup">Příprava zálohy…</string>
-    <string name="settings_background_on">Obrázek na pozadí: Zapnuto</string>
-    <string name="settings_background_off">Obrázek na pozadí: Vypnuto</string>
     <string name="settings_ui_zoom_range">Změnit měřítko celého rozhraní (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Upozornění na malé přiblížení</string>
     <string name="settings_low_zoom_warning">Při přiblížení <xliff:g id="zoom">%1$d</xliff:g>%% se na obrazovce zobrazí mnohem více položek najednou. Na zařízeních s omezenou pamětí (například TV stick s 2 GB) to může způsobit nestabilitu nebo pád aplikace, zejména u velkých playlistů a objemných dat EPG.\n\nStisknutím tlačítka OK pokračujte, nebo se tlačítkem Zpět vraťte k hodnotě <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_warning_mobile">Při přiblížení <xliff:g id="zoom">%1$d</xliff:g>%% se na obrazovce zobrazí mnohem více položek najednou. Na zařízeních s omezenou pamětí to může způsobit nestabilitu nebo pád aplikace, zejména u velkých playlistů a objemných dat EPG.\n\nVolbou Zrušit zůstanete na hodnotě <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">Rozumím a přijímám riziko</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="settings_surface_count_all">Plochy: Všechny</string>
-    <plurals name="settings_surface_count">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g> ploch</item>
-        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g> ploch</item>
-        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g> ploch</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g> ploch</item>
-    </plurals>
+    <string name="settings_catchup_timezone_automatic">Automaticky</string>
     <string name="settings_catchup_timezone_device">Zařízení</string>
     <string name="settings_catchup_player_ask">Vždy se zeptat</string>
     <string name="settings_catchup_player_internal">Přehrávač OwnTV</string>
@@ -667,35 +630,35 @@
     <string name="settings_history_movies">Filmy</string>
     <string name="settings_history_series">Seriály</string>
     <string name="settings_history_all">vše</string>
-    <string name="settings_decrease">–</string>
-    <string name="settings_increase">+</string>
-    <string name="settings_glass_effect_title">Efekt skla</string>
-    <string name="settings_glass_effect_description">Průsvitné matné panely přes fotografii na pozadí nebo přes vlastní pozadí aplikace.</string>
-    <string name="settings_transparency_title">Průhlednost</string>
-    <string name="settings_blur_title">Rozostření / Matnost</string>
-    <string name="settings_blur_description_enabled">Míra matnosti obrázku na pozadí (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Pouze přes obrázek na pozadí.</string>
-    <string name="settings_blur_description_disabled">Míra matnosti obrázku na pozadí (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%). Pouze přes obrázek na pozadí. Funkci aktivujete nastavením obrázku na pozadí.</string>
-    <string name="settings_glass_surface_panels">Panely obsahu</string>
-    <string name="settings_glass_surface_sidebar">Postranní panel</string>
-    <string name="settings_glass_surface_preview">Panely náhledu</string>
-    <string name="settings_glass_surface_dialogs">Dialogová okna a vyskakovací nabídky</string>
-    <string name="settings_glass_surface_topbar">Horní lišta</string>
-    <string name="settings_glass_surface_cards">Karty</string>
-    <string name="settings_glass_surface_miniplayer">Minipřehrávač</string>
-    <string name="settings_glass_surface_player_controls">Ovládání přehrávače</string>
-    <string name="settings_glass_surface_toasts">Zprávy na obrazovce</string>
     <string name="settings_browsing_last_category">Pamatovat si poslední kategorii</string>
     <string name="settings_browsing_last_category_description">Sekci znovu otevřít v kategorii, kterou jste opustili, nikoli v kategorii Vše.</string>
+    <string name="settings_guide_follows_live">TV program sleduje Živé vysílání</string>
+    <string name="settings_guide_follows_live_description">Otevřít TV program v kategorii Živého vysílání.</string>
+    <string name="settings_help_guide_follows_live">Zapnuto: TV program se otevře v kategorii, kterou si pamatuje Živé vysílání, a kategorie vybraná v TV programu se stane i jeho kategorií. Vypnuto: TV program si drží vlastní kategorii.</string>
     <string name="settings_browsing_last_item">Pamatovat si poslední položku</string>
     <string name="settings_browsing_last_item_description">Každá kategorie si zachová vlastní pozici posunu namísto návratu na začátek. Živé vysílání také obnoví poslední zaměřený kanál.</string>
+    <string name="settings_browsing_live_categories">Kategorie živého vysílání</string>
+    <string name="settings_browsing_live_categories_description">Zobrazují se v živém vysílání, v TV programu, v přehrávači i v režimu Multiview. Když vypnete Všechny kanály, živé vysílání se otevře ve vaší první kategorii, nebo v Oblíbených, pokud žádnou nemáte.</string>
     <string name="settings_catchup_player">Přehrávat TV archiv v</string>
     <string name="settings_customize_title">Přizpůsobení kategorií a položek</string>
     <string name="settings_customize_pin_locked">Tato obrazovka je chráněna zámkem PIN.</string>
     <string name="settings_customize_wrong_pin">Nesprávný PIN — zkuste to znovu</string>
     <string name="settings_customize_enter_pin">Zadejte PIN</string>
-    <string name="settings_customize_set_pin">🔒 Nastavit PIN</string>
-    <string name="settings_customize_change_pin">🔒 Změnit PIN</string>
+    <string name="settings_customize_set_pin">🔒 Nastavit PIN zámku kategorií</string>
+    <string name="settings_customize_change_pin">🔒 Změnit PIN zámku kategorií</string>
+    <string name="settings_customize_remove_pin">Odebrat PIN zámku kategorií</string>
     <string name="settings_customize_remove_lock">Odstranit zámek</string>
+    <string name="settings_lock">Zámek nastavení</string>
+    <string name="settings_lock_description">Nastavení, Záloha a obnovení a Místní synchronizace žádají vlastní PIN. Každý profil si nastaví svůj.</string>
+    <string name="settings_line_settings_lock">Vlastní PIN pro Nastavení</string>
+    <string name="settings_help_settings_lock">PIN tohoto profilu, o který Nastavení, Záloha a obnovení a Místní synchronizace žádají před otevřením. Není to PIN profilu ani PIN zámku kategorií: každý zámek má svůj PIN a žádný neotevře jiný. Změnit PIN a Vypnout žádají aktuální PIN nastavení.</string>
+    <string name="settings_lock_menus">Zamknout i změny v nabídce dlouhého stisku</string>
+    <string name="settings_lock_menus_description">Skrýt, Přesunout, Přejmenovat, zamknutí kategorie a Odebrat z historie také žádají PIN nastavení. Oblíbené a Přehrát nikdy.</string>
+    <string name="settings_line_settings_lock_menus">Změny dlouhým stiskem žádají PIN nastavení</string>
+    <string name="settings_help_settings_lock_menus">Když je zapnuto, změny dlouhým stiskem (Skrýt, Přesunout, Přejmenovat, Zamknout kategorii a Odebrat z historie) nejprve žádají PIN nastavení. Jeden správný PIN je odemkne, dokud neopustíte aplikaci nebo nepřepnete profil. Přidání do oblíbených a přehrávání ho nežádají nikdy.</string>
+    <string name="settings_lock_change_pin">Změnit PIN</string>
+    <string name="settings_lock_turn_off">Vypnout</string>
+    <string name="settings_search_keywords_settings_lock">zámek pin heslo rodičovská nastavení</string>
     <string name="settings_customize_description">Skrývejte a znovu zobrazujte kanály, filmy a seriály a přejmenovávejte nebo měňte pořadí kategorií pro tento profil. Změny se zachovají i po opětovné synchronizaci.</string>
     <string name="settings_customize_new_category_behavior">Chování nových kategorií</string>
     <string name="settings_customize_hide">Skrýt</string>
@@ -737,9 +700,12 @@
     <string name="settings_customize_filter_visible">Viditelné</string>
     <string name="settings_customize_filter_hidden">Skryté</string>
     <string name="settings_customize_new_categories_button">Nové kategorie: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">Obnovit výchozí stav playlistů</string>
+    <string name="settings_customize_restore_defaults_title">Obnovit <xliff:g id="section">%1$s</xliff:g> v <xliff:g id="playlist">%2$s</xliff:g>\?</string>
+    <string name="settings_customize_restore_defaults_description">Skryté kategorie a položky se znovu zobrazí, přejmenování a vlastní pořadí se vymažou a přesunuté položky se vrátí. Kombinované kategorie, oblíbené a přiřazení EPG zůstanou zachovány.</string>
     <string name="settings_customize_rename_hint">Platí pouze pro tento profil. Ponecháním prázdného pole obnovíte název „<xliff:g id="name">%1$s</xliff:g>“.</string>
-    <string name="settings_customize_remove_pin_title">Odstranit zámek PIN?</string>
-    <string name="settings_customize_remove_pin_message">Obrazovka přizpůsobení se příště otevře bez požadavku na PIN.</string>
+    <string name="settings_customize_remove_pin_title">Odebrat PIN zámku kategorií?</string>
+    <string name="settings_customize_remove_pin_locks">Odemknou se také všechny kategorie uzamčené tímto PINem.</string>
     <string name="settings_customize_remove">Odstranit</string>
     <string name="settings_customize_confirm_pin">Potvrďte nový PIN</string>
     <string name="settings_customize_pin_mismatch">PIN se neshoduje — zadejte jej znovu</string>
@@ -760,7 +726,6 @@
     <string name="settings_span_ch_help">CH+ / CH− přeskočí stránku. Podržením CH+ / CH− skočíte na poslední nebo první položku.</string>
     <string name="settings_customize_metadata_separator">"  ·  "</string>
     <string name="settings_sources_title">Zdroje</string>
-    <string name="settings_sources_description">Zdroje jsou sdílené mezi všemi profily.</string>
     <string name="settings_sources_empty">Zatím nejsou přidány žádné zdroje. Přidejte zdroj M3U nebo Xtream.</string>
     <string name="settings_sources_add">Přidat zdroj</string>
     <string name="settings_sources_import_failed">Import se nezdařil</string>
@@ -785,7 +750,16 @@
     <string name="settings_sources_test_trial">Zkušební účet</string>
     <string name="settings_sources_test_expiry_none">Datum vypršení nebylo uvedeno</string>
     <string name="settings_sources_info">Informace</string>
+    <string name="settings_sources_clean_names">Názvy</string>
+    <string name="settings_sources_clean_names_title">Názvy kanálů v „<xliff:g id="name">%1$s</xliff:g>“</string>
+    <string name="settings_sources_clean_names_description">Kratší názvy kanálů na všech obrazovkách. Průvodce dál páruje názvy, které posílá váš poskytovatel, a kanály přejmenované v Přizpůsobení si ponechají váš název. Uložení obnoví playlist.</string>
+    <string name="settings_sources_clean_names_toggle">Vyčistit názvy kanálů</string>
+    <string name="settings_sources_clean_names_example">Odstraní předponu země a značku kvality na konci: „UK| News One HD“ se zobrazí jako „News One“</string>
+    <string name="settings_sources_clean_names_custom">Odstranit také</string>
+    <string name="settings_sources_clean_names_custom_hint">Slova oddělená ; např. VIP; Backup</string>
     <string name="settings_sources_retest">Otestovat znovu</string>
+    <string name="settings_sources_ignore_limit">Ignorovat limit připojení</string>
+    <string name="settings_sources_ignore_limit_on">Limit připojení se ignoruje: Multiview a nahrávání mohou otevřít více streamů, než tento playlist uvádí. Stream, který poskytovatel odmítne, to stále oznámí.</string>
     <string name="settings_sources_probe_title">Otestovat tento seznam?</string>
     <string name="settings_sources_probe_warning">Mnozí poskytovatelé nikdy neuvedou, kolik kanálů můžete sledovat najednou, a tak to OwnTV zjistí tím, že jich několik otevře a sleduje, které vydrží. Vše, co právě běží, se zastaví a může to trvat až dvě minuty.</string>
     <string name="settings_sources_probe_running">Zjišťuje se, kolik kanálů tento poskytovatel dovolí… (<xliff:g id="current">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g>)</string>
@@ -844,7 +818,6 @@
     <string name="settings_epg_sources_name_hint">např. TV program pro Česko</string>
     <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
     <string name="settings_epg_sources_user_agent_hint">Pro výchozí hodnotu ponechte prázdné</string>
-    <string name="settings_epg_sources_description">Zdroje TV programu XMLTV, které naplňují TV program. Po přidání se automaticky synchronizují a slučují s kanály ve vašich playlistech.</string>
     <string name="settings_epg_sources_delete_title">Odstranit „<xliff:g id="name">%1$s</xliff:g>“?</string>
     <string name="settings_epg_sources_delete_message">Odstraní tento zdroj EPG a jeho data TV programu. Vaše kanály zůstanou zachovány.</string>
     <string name="settings_epg_sources_syncing_percent">Synchronizace <xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -858,6 +831,7 @@
     <string name="settings_epg_sources_auto_refresh_title">Automatická aktualizace</string>
     <string name="settings_epg_sources_auto_refresh_description">Vypnuto, při spuštění nebo při zastaralých datech</string>
     <string name="settings_epg_sources_not_synced">Zatím nesynchronizováno</string>
+    <string name="settings_epg_sources_priority">Priorita průvodce <xliff:g id="position">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g>. Když dva zdroje obsahují stejný kanál, použije se ten, který je v tomto seznamu výš.</string>
     <string name="settings_epg_refresh_1h">1 hodina</string>
     <string name="settings_epg_refresh_3h">3 hodiny</string>
     <string name="settings_epg_refresh_6h">6 hodin</string>
@@ -906,12 +880,9 @@
     <string name="settings_backup_kids_profile">Dětský profil</string>
     <string name="settings_backup_profile_current">„<xliff:g id="name">%1$s</xliff:g>“ (aktuální)</string>
     <string name="settings_backup_profile_locked">Profil „<xliff:g id="name">%1$s</xliff:g>“ je uzamčen</string>
-    <string name="settings_backup_profile_pin">PIN profilu</string>
     <string name="settings_backup_pin_incorrect">Nesprávný PIN.</string>
     <string name="settings_backup_pin_locked">Chráněno zámkem PIN</string>
     <string name="settings_backup_unlock">Odemknout</string>
-    <string name="settings_backup_export_button">Exportovat zálohu</string>
-    <string name="settings_backup_restore_button">Obnovit zálohu</string>
     <string name="settings_backup_continue">Pokračovat</string>
     <string name="settings_backup_encrypt_export">Zašifrovat a exportovat</string>
     <string name="settings_backup_export_unencrypted">Exportovat bez šifrování</string>
@@ -921,6 +892,7 @@
     <string name="settings_backup_skip_passwords">Přeskočit (bez hesel)</string>
     <string name="settings_backup_section_sources">Zdroje</string>
     <string name="settings_backup_section_sources_desc">Playlisty, zdroje EPG a přihlašovací údaje</string>
+    <string name="settings_backup_no_sources_warning">Bez Zdrojů toto zařízení nedostane žádné playlisty a nebude co sledovat.</string>
     <string name="settings_backup_section_customize">Přizpůsobení</string>
     <string name="settings_backup_section_customize_desc">Skryté, přejmenované a přeřazené kategorie a kanály, přiřazení EPG a vlastní názvy TMDB</string>
     <string name="settings_backup_section_favorites">Oblíbené</string>
@@ -952,12 +924,22 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> zdrojů bylo přeskočeno, protože jejich typy playlistů nejsou podporovány.</item>
     </plurals>
     <string name="settings_backup_export_error">Export se nezdařil.</string>
+    <string name="settings_backup_no_file_app">Žádná aplikace v tomto telefonu nemůže soubor uložit. Použijte místo toho Sdílet.</string>
     <string name="settings_backup_read_error">Soubor zálohy se nepodařilo přečíst.</string>
     <string name="settings_backup_import_error">Import se nezdařil.</string>
     <string name="settings_backup_invalid_locale">Tato záloha obsahovala nepodporovaný jazyk aplikace. Obnovení proběhlo úspěšně, ale aktuální jazyk zůstal zachován.</string>
     <string name="settings_backup_which_profiles">Které profily zálohovat</string>
     <string name="settings_backup_selected_profiles">Záloha bude obsahovat pouze vybrané profily a jejich data. Uzamčené profily vyžadují svůj PIN.</string>
     <string name="settings_backup_profile_pin_description">Toto není váš aktuální profil. Chcete-li jej zahrnout do zálohy, zadejte jeho PIN — bez PIN nebudou jeho data zálohována.</string>
+    <string name="settings_backup_profile_clash_title">„<xliff:g id="name">%1$s</xliff:g>“ už na tomto zařízení je</string>
+    <string name="settings_backup_profile_clash_body">Záloha obsahuje profil se stejným názvem. Co se s ním má stát?</string>
+    <string name="settings_backup_profile_merge">Sloučit s ním</string>
+    <string name="settings_backup_profile_merge_description">Ponechá, co tu má, a přidá, co přináší záloha.</string>
+    <string name="settings_backup_profile_replace">Nahradit ho</string>
+    <string name="settings_backup_profile_replace_description">Jeho oblíbené, historie, místa pokračování, úpravy a ruční pořadí zde se nejprve vymažou, pro obnovované části.</string>
+    <string name="settings_backup_profile_keep_both">Ponechat oba</string>
+    <string name="settings_backup_profile_keep_both_description">Profil ze zálohy přibude jako nový profil: „<xliff:g id="name">%1$s</xliff:g>“.</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (obnoveno)</string>
     <string name="settings_metadata_optional">volitelné</string>
     <string name="settings_metadata_test_title">Oppenheimer</string>
     <string name="settings_bulk_rename_title">Hromadné přejmenování</string>
@@ -1056,7 +1038,6 @@
     <string name="settings_move_category_keep">Ponechat i v kategorii „<xliff:g id="name">%1$s</xliff:g>“</string>
     <string name="settings_move_category_action">Přesunout</string>
     <string name="settings_dns_description">Používat k vyhledávání domén vlastní server DNS</string>
-    <string name="settings_dns_custom">Vlastní DNS</string>
     <string name="settings_dns_toggle_description">Všechna vyhledávání domén OwnTV provádět prostřednictvím vlastního serveru DNS.</string>
     <string name="settings_dns_use_custom">Používat vlastní DNS</string>
     <string name="settings_dns_server_missing">Používání vlastního DNS je zapnuté, ale není nastaven žádný server. Zadejte adresu serveru a vyberte Uložit nebo tuto funkci vypněte.</string>
@@ -1106,13 +1087,9 @@
     <string name="settings_live_tune_timeout_description">Pokud se u živého kanálu do této doby neobjeví obraz, OwnTV to vzdá a dá vám vědět, místo aby nechal černou obrazovku, zatímco zkouší všechny své přehrávače. Volba „Nikdy“ zkouší dál, což u kanálu, který váš poskytovatel zrušil, může trvat výrazně přes minutu. Čekání, o které si řekne poskytovatel, se nezapočítává.</string>
     <string name="settings_live_preroll_per_playlist">Přednačítání podle playlistu</string>
     <string name="settings_live_preroll_per_playlist_description">Přepíše výše uvedené nastavení pro jeden playlist, zatímco ostatní playlisty zůstanou rychlé.</string>
-    <!-- Translators: Title of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist">Přehrávač živého vysílání pro playlist</string>
-    <!-- Translators: Description of the per-playlist Live TV engine override row. -->
     <string name="settings_live_engine_per_playlist_description">Přepíše výše uvedené nastavení pro jeden playlist — pro poskytovatele, jehož kanály zvládá dobře jen jeden z přehrávačů.</string>
-    <!-- Translators: Title of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist">Zpoždění živého vysílání pro playlist</string>
-    <!-- Translators: Description of the per-playlist Live latency override row. -->
     <string name="settings_live_latency_per_playlist_description">Přepíše výše uvedené nastavení pro jeden playlist — pro poskytovatele, který potřebuje hlubší nebo mělčí vyrovnávací paměť než ostatní.</string>
     <string name="settings_catchup_timezone_per_playlist">Časové pásmo záznamů podle playlistu</string>
     <string name="settings_catchup_timezone_per_playlist_description">Přepíše časové pásmo výše pro jeden playlist – pro poskytovatele, jehož archiv běží podle jiných hodin.</string>
@@ -1153,7 +1130,6 @@
     <string name="settings_playback_kind_error">Chyba</string>
     <string name="settings_playback_kind_event">Událost</string>
     <string name="settings_playback_kind_report">Hlášení</string>
-    <string name="settings_playback_entry_with_kind"><xliff:g id="date">%1$s</xliff:g> · <xliff:g id="kind">%2$s</xliff:g> · <xliff:g id="engine">%3$s</xliff:g> · <xliff:g id="stream_type">%4$s</xliff:g></string>
     <string name="settings_export">Exportovat</string>
     <string name="settings_detailed_playback_logging_description">Ukládá úplný záznam činnosti enginu živého vysílání – každé naladění, přepnutí na záložní zdroj a opětovné připojení – do Logcatu a do exportovaného hlášení. Nechte ho vypnuté, pokud zrovna neřešíte problém; nikdy nemění přehrávání, jen to, kolik se toho zapíše.</string>
     <string name="settings_live_preroll_playlist_picker">Který playlist?</string>
@@ -1210,52 +1186,12 @@
     <string name="settings_font_system_sans">Systémové bezpatkové</string>
     <string name="settings_font_monospace">Neproporcionální</string>
     <string name="settings_subtitle_font">Písmo titulků</string>
-    <string name="settings_glass_preset_title">Předvolba vzhledu</string>
-    <string name="settings_glass_preset_clear">Čiré</string>
-    <string name="settings_glass_preset_balanced">Vyvážené</string>
-    <string name="settings_glass_preset_tinted">Tónované</string>
-    <string name="settings_glass_preset_custom">Vlastní</string>
-    <string name="settings_glass_preset_clear_description">Více barev tapety se středním rozostřením.</string>
-    <string name="settings_glass_preset_balanced_description">Doporučená čistota, hloubka a čitelnost.</string>
-    <string name="settings_glass_preset_tinted_description">Výraznější barva povrchu pro rušné nebo světlé pozadí.</string>
-    <string name="settings_glass_preset_custom_description">Použít uložené hodnoty průhlednosti a rozostření.</string>
     <string name="settings_ambient_glow">Okolní záře</string>
     <string name="settings_ambient_glow_description">Přidá do plného rozhraní záři ve stylu úvodního nastavení</string>
     <string name="settings_ambient_glow_dialog_description">Přidá do rozhraní bez skla jemnou záři v barvě motivu. Pomalé pulzování se lehce mění, když jsou zapnuté animace.</string>
     <string name="settings_ambient_glow_effect">Záře</string>
     <string name="settings_ambient_glow_pulse">Pomalé pulzování</string>
-    <string name="settings_glass_preset_ultra_clear">Velmi čiré</string>
-    <string name="settings_glass_preset_opaque">Neprůhledné</string>
-    <string name="settings_glass_preset_ultra_clear_description">Maximum detailů tapety s lehkým rozostřením.</string>
-    <string name="settings_glass_preset_opaque_description">Nejvyšší hutnost panelu s nejsilnějším rozostřením.</string>
-    <string name="settings_glass_preset_aurora">Aurora</string>
-    <string name="settings_glass_preset_aurora_description">Tenké sklo s nejsilnějším mrazem – vytvořeno pro telefon.</string>
-    <string name="settings_glass_highlight_title">Síla zvýraznění</string>
-    <string name="settings_glass_highlight_description">Upravte světlo a okraj skla při zaměření.</string>
     <string name="settings_glass_live_preview">Živý náhled</string>
-    <string name="settings_glass_screen_description">Průsvitné matné panely, obrázek na pozadí a průhlednost</string>
-    <string name="settings_glass_master_description">Průsvitné matné panely přes fotografii na pozadí nebo přes vlastní pozadí aplikace.</string>
-    <string name="settings_glass_background_image">Vyberte obrázek na pozadí</string>
-    <string name="settings_glass_background_blur_title">Rozostření / Matnost</string>
-    <string name="settings_glass_section_appearance">Vzhled</string>
-    <string name="settings_glass_section_fine_tuning">Pokročilé možnosti</string>
-    <string name="settings_glass_section_behavior">Chování</string>
-    <string name="settings_glass_surface_all">Vše</string>
-    <string name="settings_glass_background_action_description">Vyberte obrázek na pozadí</string>
-    <string name="settings_glass_transparency_short_description">20–100 · 5</string>
-    <string name="settings_glass_blur_short_description">0–100 · 10</string>
-    <string name="settings_glass_highlight_short_description">Upravte světlo a okraj skla při zaměření.</string>
-    <string name="settings_glass_full_transparency_short">Povolit plnou průhlednost</string>
-    <string name="settings_glass_full_transparency_short_description">Vypne automatickou hranici čitelnosti pro nejčistší možné sklo.</string>
-    <string name="settings_glass_depth_effects_short">Hloubka a stíny</string>
-    <string name="settings_glass_depth_effects_short_description">Zapne světlo sledující zaměření, jemnou paralaxu a pohyb hloubky.</string>
-    <string name="settings_glass_shine_short">Přelet světla</string>
-    <string name="settings_glass_shine_short_description">Při zobrazení panelu jím přejede pruh světla.</string>
-    <string name="settings_glass_reset_balanced">Obnovit výchozí: Vyvážené</string>
-    <string name="settings_glass_full_transparency_title">Povolit plnou průhlednost</string>
-    <string name="settings_glass_full_transparency_description">Vypne automatickou hranici čitelnosti pro nejčistší možné sklo.</string>
-    <string name="settings_glass_depth_title">Hloubka a stíny</string>
-    <string name="settings_glass_depth_description">Zapne světlo sledující zaměření, jemnou paralaxu a pohyb hloubky.</string>
     <string name="settings_row_menu_pin">Připnout do Rychlé</string>
     <string name="settings_row_menu_unpin">Odebrat z Rychlé</string>
     <string name="settings_row_menu_move_up">Posunout nahoru</string>
@@ -1263,8 +1199,6 @@
     <string name="settings_quick_empty_title">Zatím nic připnuto</string>
     <string name="settings_quick_empty_hint">Podržte OK na libovolném nastavení a zvolte „Připnout do Rychlé“.</string>
     <string name="settings_quick_empty_hint_touch">Podržte libovolné nastavení a zvolte „Připnout do Rychlé“.</string>
-    <string name="settings_results_title">Výsledky</string>
-    <string name="settings_results_summary">Každá shoda, ať leží kdekoli — i s cestou k ní</string>
     <plurals name="settings_setting_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> nastavení</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> nastavení</item>
@@ -1283,45 +1217,29 @@
     <string name="settings_guide_width_summary">Seznam kanálů %1$d%% · Časová osa EPG %2$d%%</string>
     <string name="settings_guide_width_help">• Seznam kanálů a časová osa EPG sdílejí jeden řádek, takže součet musí být 100%%.\n• Rozšířením seznamu kanálů uvidíte menší část časové osy; délky pořadů ani časové měřítko se nezmění.\n• Oba sloupce zůstávají široké alespoň 10%%.\n• Obnovení nastaví seznam kanálů na 10%% a časovou osu EPG na 90%%.\n• Vypnutí přizpůsobení obnoví standardní rozvržení bez ztráty vašich hodnot.</string>
     <string name="settings_guide_width_channels">Seznam kanálů</string>
-    <string name="settings_guide_width_epg">Časová osa EPG</string>
     <string name="settings_selection_highlight">Zvýraznění výběru</string>
     <string name="settings_selection_highlight_description">Barva a tloušťka rámečku kolem vybrané položky</string>
-    <string name="settings_nav_bar_customization">Přizpůsobení navigačního panelu</string>
-    <string name="settings_playback_mobile">Mobil</string>
-    <string name="settings_playback_tv_only_note">Živý náhled a zkratky dálkového ovladače jsou funkce televize – na telefonu nejsou k dispozici.</string>
     <string name="settings_background_playback">Přehrávání na pozadí</string>
     <string name="settings_background_playback_description">Nechat zvuk hrát i po odchodu z aplikace</string>
     <string name="settings_pip">Obraz v obraze</string>
-    <string name="settings_pip_description">Při odchodu z aplikace zmenšit video do plovoucího okna</string>
     <string name="settings_data_saver">Spořič dat</string>
     <string name="settings_data_saver_description">Nepřehrávat přes mobilní data</string>
     <string name="settings_gesture_sensitivity">Citlivost gest</string>
-    <string name="settings_gesture_sensitivity_description">Jak daleko musíš přejet, aby se změnila hlasitost, jas nebo pozice</string>
     <string name="settings_downloads_wifi_only">Stahovat jen přes Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Počkat na Wi-Fi místo použití mobilních dat</string>
-    <string name="settings_search_keywords_background_playback">pozadi zvuk audio odchod aplikace pokracovat sluzba</string>
-    <string name="settings_search_keywords_pip">obraz v obraze plovouci okno prekryti male</string>
-    <string name="settings_search_keywords_data_saver">sporic dat mobilni data spotreba roaming setrit</string>
-    <string name="settings_search_keywords_gestures">gesto prejeti citlivost dotyk tazeni</string>
-    <string name="settings_mini_player_style">Styl minipřehrávače</string>
     <string name="settings_mini_player_style_description">Jak vás přehrávání provází při prohlížení</string>
     <string name="settings_mini_player_style_floating">Plovoucí okno</string>
     <string name="settings_mini_player_style_docked">Ukotvená lišta</string>
     <string name="settings_pip_size">Velikost okna</string>
-    <string name="settings_pip_size_description">Jak velké plovoucí okno začíná. Velikost změníte prsty.</string>
     <string name="settings_pip_size_small">Malé</string>
     <string name="settings_pip_size_medium">Střední</string>
     <string name="settings_pip_size_large">Velké</string>
     <string name="settings_pip_snap">Přichytávat k okrajům</string>
-    <string name="settings_pip_snap_description">Pusťte okno a přilne k nejbližšímu okraji</string>
     <string name="settings_audio_on_screen_off">Jen zvuk po zhasnutí obrazovky</string>
-    <string name="settings_audio_on_screen_off_description">Přestane dekódovat obraz, který nikdo nevidí, a šetří baterii</string>
     <string name="settings_audio_on_mobile_data">Jen zvuk na mobilních datech</string>
     <string name="settings_audio_on_mobile_data_description">Začít bez obrazu, když není Wi-Fi</string>
     <string name="settings_audio_per_channel">Pamatovat jen zvuk u kanálu</string>
-    <string name="settings_audio_per_channel_description">Kanál sledovaný bez obrazu se příště otevře stejně</string>
     <string name="local_sync_title">Místní synchronizace</string>
-    <string name="local_sync_description">Sdílejte svá data s druhým zařízením přes Wi-Fi</string>
     <string name="local_sync_host_hint">Na druhém zařízení také zapněte Režim synchronizace, klepněte na Připojit a vyberte toto.</string>
     <string name="local_sync_qr_description">QR kód s adresou tohoto zařízení</string>
     <string name="local_sync_pin_is">PIN: <xliff:g id="pin">%1$s</xliff:g></string>
@@ -1371,18 +1289,42 @@
     <string name="local_sync_received_items">Přijaté položky: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">Vaše data byla odeslána</string>
     <string name="local_sync_failed">Synchronizace selhala</string>
-    <string name="local_sync_error_unreachable">Toto zařízení se nepodařilo kontaktovat. Otevřete na něm OwnTV → Nastavení → Data → Místní synchronizace a zapněte Režim synchronizace. Obě zařízení musí být na stejné Wi-Fi.</string>
+    <string name="local_sync_error_unreachable">Toto zařízení se nepodařilo kontaktovat. Otevřete na něm OwnTV → Více → Místní synchronizace a zapněte Režim synchronizace. Obě zařízení musí být na stejné Wi-Fi.</string>
     <string name="local_sync_error_unauthorized">Druhé zařízení odmítlo spojení. PIN může být špatný, nebo si toto zařízení už nepamatuje.</string>
     <string name="local_sync_error_bad_payload">Přijatá data se nepodařilo přečíst. Pokud jste použili heslo, ověřte, že je na obou zařízeních stejné.</string>
     <string name="local_sync_error_unknown">Něco se pokazilo. Zkuste to znovu.</string>
     <string name="local_sync_mode">Režim synchronizace</string>
-    <string name="local_sync_mode_description">Umožní ostatním zařízením najít toto. Zůstane zapnutý, dokud je tato obrazovka otevřená.</string>
-    <string name="local_sync_mode_pill">Režim synchronizace zapnut</string>
     <string name="local_sync_connect">Připojit</string>
     <string name="local_sync_connect_description">Najděte jiné zařízení se zapnutým režimem synchronizace</string>
     <string name="local_sync_last_synced">Naposledy synchronizováno: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="local_sync_already_paired">Již spárováno</string>
     <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">Synchronizuje se jen používaný profil: zde <xliff:g id="profile">%1$s</xliff:g>, s profilem používaným na druhém zařízení.</string>
+    <string name="local_auto_sync_title">Automatická synchronizace</string>
+    <string name="local_auto_sync_for_device">Co toto zařízení samo synchronizuje se zařízením <xliff:g id="device">%1$s</xliff:g> a jak často.</string>
+    <string name="local_auto_sync_enable">Automatická synchronizace s tímto zařízením</string>
+    <string name="local_auto_sync_enable_hint">Otevřete Místní synchronizaci i na druhém zařízení: bude požádáno o povolení.</string>
+    <string name="local_auto_sync_waiting">Čeká se, až to <xliff:g id="device">%1$s</xliff:g> povolí…</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> automatickou synchronizaci nepovolilo.</string>
+    <string name="local_auto_sync_accept_title">Povolit automatickou synchronizaci?</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g> se chce s tímto zařízením synchronizovat samo, kdykoli je OwnTV otevřené na obou. Dovnitř se dostane jen to, co povolíte na tomto zařízení, a kterékoli z nich ji může vypnout.</string>
+    <string name="local_auto_sync_accept">Povolit</string>
+    <string name="local_auto_sync_decline">Nepovolit</string>
+    <string name="local_auto_sync_what_to_sync">Co toto zařízení synchronizuje</string>
+    <string name="local_auto_sync_when">Jak často</string>
+    <string name="local_auto_sync_timing_immediately">Pokaždé, když se některá z aplikací otevře nebo zavře</string>
+    <string name="local_auto_sync_timing_daily">Denně</string>
+    <string name="local_auto_sync_timing_weekly">Týdně</string>
+    <string name="local_auto_sync_note">Automatická synchronizace slučuje oběma směry a co bylo smazáno, zůstane smazané. Každé zařízení rozhoduje, co propustí: playlisty s přihlašovacími údaji a Nastavení putují jen tam, kde jsou zaškrtnuté.</string>
+    <string name="local_auto_sync_last_run">Poslední automatická synchronizace: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> synchronizuje: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">Profily: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">Spáruje tento profil, <xliff:g id="profile">%1$s</xliff:g>, s profilem používaným na zařízení <xliff:g id="device">%2$s</xliff:g>.</string>
+    <string name="local_auto_sync_turned_off">Automatická synchronizace vypnuta na zařízení <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_auto_sync_unreachable">Zařízení <xliff:g id="device">%1$s</xliff:g> nedostupné, zkusí se to znovu</string>
+    <string name="local_auto_sync_listen">Naslouchat automatické synchronizaci</string>
+    <string name="local_auto_sync_listen_description">Zapnuto: spárovaná zařízení se s tímto mohou synchronizovat, kdykoli je zde OwnTV otevřené. Vypnuto: jen při zapnutém režimu synchronizace.</string>
+    <string name="local_auto_sync_listening">Naslouchá</string>
     <string name="more_pane_last_backup">Poslední záloha</string>
     <string name="more_pane_encrypted">Zašifrováno</string>
     <string name="more_group_your_things">Vaše věci</string>
@@ -1391,13 +1333,18 @@
     <string name="more_fav_movies_series">Filmy a seriály</string>
     <string name="more_fav_empty_title">Zatím žádné oblíbené</string>
     <string name="more_fav_empty_body">Podržte OK na kanálu, filmu nebo seriálu a zvolte „Přidat k oblíbeným“.</string>
+    <string name="more_fav_empty_body_mobile">Podržte prst na kanálu, filmu nebo seriálu a zvolte „Přidat k oblíbeným“.</string>
     <string name="more_history_empty">Zatím nic zhlédnuto</string>
     <string name="more_backup_never_title">Nikdy nezálohováno</string>
     <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> a všechna přizpůsobení jsou jen v této televizi.</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> a všechna přizpůsobení jsou jen v tomto telefonu.</string>
     <string name="more_backup_now">Zálohovat nyní</string>
     <string name="more_backup_now_body">Uložit soubor v této televizi, nebo ho vzdáleně poslat do jiného zařízení</string>
+    <string name="more_backup_now_body_mobile">Uložit soubor v tomto telefonu, nebo ho poslat do jiného zařízení</string>
     <string name="more_backup_file_tv">Soubor v této televizi</string>
+    <string name="more_backup_file_tv_mobile">Soubor v tomto telefonu</string>
     <string name="more_restore_body">Ze souboru v této televizi, nebo na dálku z jiného zařízení</string>
+    <string name="more_restore_body_mobile">Ze souboru v tomto telefonu, nebo na dálku z jiného zařízení</string>
     <string name="more_backup_included">Co obsahuje</string>
     <string name="more_about_up_to_date">Aktuální</string>
     <string name="more_about_checked">Zkontrolováno <xliff:g id="value">%1$s</xliff:g></string>
@@ -1419,7 +1366,9 @@
     <string name="more_sync_unpair">Zrušit párování</string>
     <string name="more_about_license">GPLv3 · zdarma a open source</string>
     <string name="more_about_description">Váš vlastní přehrávač IPTV pro Android TV. Neposkytuje žádné kanály ani obsah; přidáváte vlastní legálně dostupné zdroje.</string>
+    <string name="more_about_description_mobile">Váš vlastní přehrávač IPTV pro Android. Neposkytuje žádné kanály ani obsah; přidáváte vlastní legálně dostupné zdroje.</string>
     <string name="more_about_scan">Naskenujte telefonem.</string>
+    <string name="more_about_scan_mobile">Naskenujte, nebo klepnutím otevřete</string>
     <plurals name="more_playlist_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> playlist</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> playlisty</item>
@@ -1444,6 +1393,18 @@
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> jazyků</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> jazyků</item>
     </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="one">Připnuto: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="few">Připnuto: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="many">Připnuto: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="other">Připnuto: <xliff:g id="count">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="one">Probíhá: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="few">Probíhá: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="many">Probíhá: <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="other">Probíhá: <xliff:g id="count">%1$d</xliff:g></item>
+    </plurals>
     <string name="settings_backup_location">Umístění</string>
     <string name="settings_multiview">Multiview</string>
     <string name="settings_multiview_description">Sledujte několik živých kanálů najednou. Kolik jich bude, určujete pokaždé sami, nejvýše však tolik — každá dlaždice využívá jedno připojení poskytovatele.</string>
@@ -1455,6 +1416,7 @@
     <string name="settings_multiview_use_anyway">Přesto použít</string>
     <string name="settings_app_icon">Ikona aplikace</string>
     <string name="settings_app_icon_summary">Barva ikony a loga OwnTV</string>
+    <string name="settings_app_icon_sheet_mobile">Jak se OwnTV zobrazí na vaší domovské obrazovce. Aplikace se jednou restartuje.</string>
     <string name="settings_brand_accent">Logo v barvě zvýraznění</string>
     <string name="app_icon_petrol">Petrolejová</string>
     <string name="app_icon_sunflower">Slunečnice</string>
@@ -1478,8 +1440,21 @@
     <string name="settings_nav_hide_after_desc">Jen plovoucí: jak dlouho lišta čeká, když ji fokus opustí</string>
     <string name="settings_nav_widen">Rozšířit při výběru</string>
     <string name="settings_nav_widen_desc">Ukotvená a kompaktní: při výběru lišty ukáže názvy přes obsah</string>
+    <string name="settings_nav_menu_labels">Popisky nabídky</string>
+    <string name="settings_nav_menu_labels_desc">Názvy sekcí vedle ikon: nikdy, když má lišta výběr, nebo vždy</string>
+    <string name="settings_nav_menu_labels_focused">Při výběru</string>
+    <string name="settings_nav_menu_labels_always">Vždy</string>
+    <string name="settings_nav_menu_labels_summary">Popisky: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">popisky, názvy, text, jen ikony, lišta, postranní panel, nabídka, rozšířit, široká</string>
     <string name="settings_nav_menu_items">Položky nabídky</string>
     <string name="settings_nav_menu_items_desc">Dynamické: podle obsahu playlistu · Pevné: vyberete si sami</string>
+    <string name="settings_nav_bar">Lišta</string>
+    <string name="settings_nav_labels">Popisky</string>
+    <string name="settings_nav_icons_only">Jen ikony</string>
+    <string name="settings_nav_hide_scrolling">Skrývat při posouvání</string>
+    <string name="settings_nav_hide_scrolling_desc">Lišta zmizí při posouvání dolů a vrátí se při posouvání nahoru</string>
+    <string name="settings_sheet_counts">Zobrazit počty</string>
+    <string name="settings_sheet_counts_desc">Počty kanálů a titulů v panelech</string>
     <string name="settings_search_keywords_navigation">lišta, postranní panel, nabídka, navigace, skrýt, plovoucí, ukotvená, velikost, kompaktní, široká, délka, celá výška</string>
     <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
     <string name="settings_nav_size_desc">Kompaktní: ikony · Normální: názvy · Široká: názvy a počty · Extra široká: s podrobnostmi</string>
@@ -1530,7 +1505,6 @@
     <string name="settings_part_guide_catchup">Průvodce a zpětné sledování</string>
     <string name="settings_vp_cat_controls_resume">Ovládání a pokračování</string>
     <string name="settings_pinned_from">Připnuto ze skupiny <xliff:g id="group">%1$s</xliff:g></string>
-    <string name="settings_forget">Zapomenout</string>
     <string name="settings_check_now">Zkontrolovat</string>
     <string name="settings_line_epg_offset">Posunout celého průvodce, když zdroj uvádí špatné časy</string>
     <string name="settings_line_reminders">Co se stane, když připomínka nastane</string>
@@ -1550,7 +1524,7 @@
     <string name="settings_line_guide_width">Seznam kanálů a časová osa</string>
     <string name="settings_line_browsing">Pamatovat poslední kategorii a položku</string>
     <string name="settings_line_home">Vyberte, seřaďte a filtrujte řádky</string>
-    <string name="settings_line_content_menus">Přeskupit akce v každé nabídce</string>
+    <string name="settings_line_content_menus">Přeskupit nebo skrýt akce v každé nabídce</string>
     <string name="settings_line_remote_shortcuts">Přiřadit volná tlačítka ovladače</string>
     <string name="settings_line_customize">Skrýt a zobrazit, přejmenovat a seřadit</string>
     <string name="settings_line_metadata">Plakáty, děj, obsazení a hodnocení pro filmy a seriály</string>
@@ -1563,14 +1537,14 @@
     <string name="settings_line_dns">Vlastní server DNS</string>
     <string name="settings_line_quick_live_preview">Přehrát vybraný kanál v živé TV</string>
     <string name="settings_line_preview_sound">Zvuk v živém náhledu</string>
+    <string name="settings_line_preview_on_ok">Nejdřív náhled, pak celá obrazovka</string>
     <string name="settings_line_quick_channel_numbers">Naladit kanál zadáním čísla na ovladači</string>
-    <string name="settings_line_hdr">Vysoký dynamický rozsah v mpv</string>
+    <string name="settings_line_prefer_sdr">SDR, když stream nabízí obojí</string>
     <string name="settings_line_quick_autoplay">Další díl se spustí sám</string>
     <string name="settings_line_live_engine">Který přehrávač otevírá kanály a záloha</string>
     <string name="settings_line_saved_live_choices">Kanály, které jste přepnuli ručně</string>
     <string name="settings_line_vod_engine">Který přehrávač otevírá filmy a díly</string>
     <string name="settings_line_saved_choices">Filmy a díly, které jste přepnuli ručně</string>
-    <string name="settings_line_learned_fixes">Co se přehrávač naučil o každém poskytovateli</string>
     <string name="settings_line_external">VLC, MX Player… pro každou sekci</string>
     <string name="settings_line_vod_buffer">Jak daleko dopředu se filmy načítají</string>
     <string name="settings_line_vod_timeout">Čekání na neodpovídající server</string>
@@ -1588,6 +1562,7 @@
     <string name="settings_line_night_mode">Hlasité scény ztlumit, dialogy zesílit</string>
     <string name="settings_line_leveling">Každý kanál stejně hlasitý</string>
     <string name="settings_line_audio_sync">Posunout zvuk dříve nebo později</string>
+    <string name="settings_line_output_audio_delay">Další zpoždění pro aktuální výstup</string>
     <string name="settings_line_saved_audio_sync">Zpoždění uložená v přehrávači</string>
     <string name="settings_line_audio_lang">Přehraje tuto stopu, když ji stream má</string>
     <string name="settings_line_sub_lang">Zapnout titulky v tomto jazyce</string>
@@ -1595,7 +1570,6 @@
     <string name="settings_title_fonts">Písma a velikost textu</string>
     <string name="settings_title_saved_live_choices">Uložené volby přehrávače živé TV</string>
     <string name="settings_title_saved_choices">Uložené volby přehrávače</string>
-    <string name="settings_title_learned_fixes">Naučené opravy streamů</string>
     <string name="settings_title_tunneled">Tunelované přehrávání</string>
     <string name="settings_title_saved_zoom">Uložené přiblížení</string>
     <string name="settings_title_saved_volume">Uložená hlasitost</string>
@@ -1614,6 +1588,7 @@
     <string name="settings_line_autoplay">A do další řady</string>
     <string name="settings_line_tiles">Každá dlaždice je další stream</string>
     <string name="settings_line_mini">Velikost a poloha</string>
+    <string name="settings_line_pip">Sledujte dál v malém okně</string>
     <string name="settings_line_rec_reserve">Nikdy nenahrávat na všech připojeních</string>
     <string name="settings_line_rec_watching">Bez druhého streamu</string>
     <string name="settings_line_rec_pre_roll">Před začátkem pořadu</string>
@@ -1624,7 +1599,7 @@
     <string name="settings_help_playlists">Přidejte playlist z odkazu, přihlášení Xtream, portálu Stalker nebo souboru, znovu ho synchronizujte nebo ho odeberte.</string>
     <string name="settings_help_epg_sources">Přidejte zdroj průvodce XMLTV podle odkazu, obnovte ho nebo ho odeberte. Zdroje plní TV průvodce a řádky pořadů v živé TV.</string>
     <string name="settings_help_guide_days">Kolik dní pořadů dopředu průvodce uchovává. Méně dní znamená rychlejší obnovu průvodce a menší databázi.</string>
-    <string name="settings_help_catchup">Zpětné sledování přehrává pořady z archivu poskytovatele. Většina poskytovatelů se řídí hodinami televize; pokud záznam začíná ve špatný čas, zvolte pevný posun UTC. Zde také vyberete přehrávač pro zpětné sledování.</string>
+    <string name="settings_help_catchup_timezone">Zpětné sledování přehrává pořady z archivu poskytovatele. Automaticky použije časové pásmo, které poskytovatel hlásí, a když žádné nehlásí, hodiny televize; pokud záznam přesto začíná ve špatný čas, zvolte pevný posun UTC. Zde také vyberete přehrávač pro zpětné sledování.</string>
     <string name="settings_help_theme">OwnTV je navržen pro tmavý motiv. Systém se řídí nastavením televize, pokud ho má; světlý se hodí do světlé místnosti.</string>
     <string name="settings_help_accent">Obarví tlačítka, záři výběru, ukazatele průběhu a zvýraznění všude. Vyberte předvolbu, nebo stiskněte OK pro paletu a libovolný hex kód.</string>
     <string name="settings_help_focus">Rámeček kolem prvku, který je vybraný. Zvolte jeho barvu a tloušťku, aby byl z gauče dobře vidět.</string>
@@ -1643,6 +1618,8 @@
     <string name="settings_help_startup">Co OwnTV zobrazí po spuštění: Domů, naposledy sledovaný kanál, oblíbené, nebo kanál, který vyberete.</string>
     <string name="settings_help_check_updates">Hned vyhledá na GitHubu novější OwnTV a nabídne instalaci. Playlisty, oblíbené a nastavení zůstanou, jak jsou.</string>
     <string name="settings_help_update_startup">Při každém spuštění OwnTV hledá novou verzi a dá vědět, když nějaká je. Bez zeptání se nic nenainstaluje.</string>
+    <string name="settings_help_auto_start_boot">Otevře OwnTV samo, jakmile televize nastartuje, na obrazovce zvolené v nastavení Spuštění aplikace. Android dovolí aplikaci otevřít se sama, jen pokud smí zobrazovat přes ostatní aplikace, proto se po zapnutí otevře obrazovka tohoto oprávnění. Některé televize ho nenabízejí a tam automatické spuštění fungovat nemůže.</string>
+    <string name="settings_help_auto_start_wake">Otevře OwnTV pokaždé, když se televize probudí z režimu spánku, i když jste ji probudili kvůli jiné aplikaci. Pokud Spuštění aplikace otevírá kanál, každé probuzení spustí tento stream. Dokud je to zapnuté, OwnTV udržuje malou službu na pozadí s tichým oznámením. Stejně jako automatické spuštění po zapnutí potřebuje oprávnění zobrazovat přes ostatní aplikace.</string>
     <string name="settings_help_dns">Vyhledává adresy poskytovatele přes zvolený server DNS místo serveru vaší sítě — hodí se, když je síť blokuje nebo přesměrovává.</string>
     <string name="settings_help_live_engine">ExoPlayer otevírá kanály mnohem rychleji a jako jediný umí živé titulky. mpv přehraje kanály, které ExoPlayer nezvládne, včetně neobvyklého zvuku. Kombinované volby zkusí druhý přehrávač, když první selže.</string>
     <string name="settings_help_hw">Používá hardwarový dekodér televize: plynulé 4K a méně tepla. Vypněte jen tehdy, když se některé streamy trhají nebo ukazují kostičky; práci pak převezme softwarový dekodér.</string>
@@ -1653,9 +1630,11 @@
     <string name="settings_help_sub_lang">Titulky v tomto jazyce se zapnou samy, když je stream má. Jinak zůstanou vypnuté, dokud v přehrávači nevyberete stopu.</string>
     <string name="settings_help_live_preview">Vybraný kanál hraje v náhledu vedle seznamu živé TV, takže uvidíte, co běží, dřív než ho otevřete. Vyžaduje rozvržení s místem pro náhled.</string>
     <string name="settings_help_preview_audio">Přehraje zvuk náhledu i jeho obraz. Vypnuto nechá procházení v tichosti.</string>
+    <string name="settings_help_preview_on_ok">Vyberte, kde OK na kanálu nejdřív přehraje kanál v náhledu a další OK na stejném kanálu ho otevře na celou obrazovku. V živé TV pak náhled při procházení zůstane na tom kanálu. Kde je to vypnuté, OK otevře kanál hned na celou obrazovku a náhled sleduje výběr.</string>
     <string name="settings_help_timeshift_window">Jak daleko zpět může Pozastavit a přetočit živou TV jít u kanálu bez archivu. Delší uchová víc z kanálu v úložišti zařízení.</string>
     <string name="settings_help_resume">Zeptat se nabídne Pokračovat nebo Začít znovu, když má film nebo díl uloženou pozici. Vždy pokračovat naváže tam, kde jste skončili; Nikdy nepokračovat začne od začátku.</string>
     <string name="settings_help_mini">Malý přehrávač, který při procházení nechá kanál běžet v rohu. Zvolte jeho velikost a roh, ve kterém je.</string>
+    <string name="settings_help_pip">Stiskněte Domů nebo otevřete jinou aplikaci, když video hraje na celou obrazovku nebo v minipřehrávači, a bude hrát dál v malém okně nad zbytkem televize. Znovu otevřete OwnTV a video se vrátí na celou obrazovku; zavřením okna přehrávání zastavíte. Multiview zůstává v OwnTV.</string>
     <string name="settings_key_palette">Paleta</string>
     <string name="settings_live_preview_note">Změny se tu ukazují hned, ještě než řádek opustíte.</string>
     <string name="settings_synced_at">Synchronizováno <xliff:g id="when">%1$s</xliff:g></string>
@@ -1750,6 +1729,8 @@
     <string name="settings_remote_scan">Naskenujte nebo otevřete v prohlížeči</string>
     <string name="settings_remote_or_open">nebo otevřete</string>
     <string name="settings_remote_details_note">Údaje se zobrazí zde; import spustíte ovladačem.</string>
+    <string name="settings_remote_edit_note">Změny vyplní obrazovku úprav; Uložit stisknete ovladačem.</string>
+    <string name="settings_help_edit_from_phone">Otevře tento playlist v prohlížeči na telefonu, tabletu nebo počítači ve stejné síti Wi-Fi. Hesla, adresy MAC a adresy playlistů M3U se tam nikdy nezobrazují: nechte je prázdné, aby zůstaly. Co odešlete, vyplní tuto obrazovku, a nic se nezmění, dokud nestisknete Uložit.</string>
     <string name="settings_key_stop_back">Zastavit a zpět</string>
     <string name="settings_source_type">Typ</string>
     <string name="settings_line_source_type">Xtream, M3U nebo portál Stalker</string>
@@ -1771,6 +1752,8 @@
     <string name="settings_bg_picture">Obrázek</string>
     <string name="settings_bg_plain">Prosté</string>
     <string name="settings_line_bg_picture_none">Vyberte obrázek z této televize nebo přes Remote</string>
+    <string name="settings_line_bg_picture_none_mobile">Vyberte obrázek z tohoto telefonu</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · z tohoto telefonu</string>
     <string name="settings_bg_change">Změnit</string>
     <string name="settings_bg_none">Žádný</string>
     <string name="settings_bg_look">Vzhled obrázku</string>
@@ -1791,9 +1774,121 @@
     <string name="settings_line_bg_accent_light">Vaše akcentní barva září v rohu</string>
     <string name="settings_glass_section">Sklo</string>
     <string name="settings_line_glass_switch">Lišta, panely, nabídky a okna jsou matná</string>
+    <string name="settings_line_glass_switch_mobile">Lišty, panely, nabídky a okna jsou matná</string>
     <string name="settings_help_glass_chrome">Zmatní plovoucí části: lištu, panely kategorií, nabídky, okna a tlačítka nahoře. Seznamy a plakáty zůstávají ploché.</string>
     <string name="settings_glass_opacity">Krytí skla</string>
     <string name="settings_line_glass_opacity">Méně ukáže více pozadí</string>
     <string name="settings_line_glass_reset">Barvy Stage, sklo zapnuto, <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
     <string name="settings_bg_preview_note">Živá TV s tímto pozadím. Změny se ukazují, jak se pohybujete.</string>
+    <string name="settings_root_hint_mobile">Podržením řádku ho připnete do Rychlé</string>
+    <string name="settings_card_layout_mobile">Navigace, Domů, seznamy, nabídky</string>
+    <string name="settings_card_watching_mobile">Přeskakování, pokračování, minipřehrávač, nahrávání</string>
+    <string name="settings_line_live_preview_mobile">Přehrát vybraný kanál nahoře v Živém vysílání</string>
+    <string name="settings_line_hw_mobile">Použít vlastní dekodér telefonu</string>
+    <string name="settings_line_surround_mobile">5.1 a 7.1 tak, jak je telefon dostane</string>
+    <string name="settings_line_passthrough_mobile">Bez dekódování do připojeného přijímače</string>
+    <string name="settings_line_navigation_mobile">Lišta dole: popisky, skrývání při posouvání, položky</string>
+    <string name="settings_vod_view_mobile">Zobrazení Filmů a Seriálů</string>
+    <string name="settings_line_vod_view_mobile">Jak se kategorie otevře</string>
+    <string name="settings_guide_size_mobile">Velikost TV programu</string>
+    <string name="settings_line_guide_size_mobile">Kolik času mřížka ukazuje najednou</string>
+    <string name="settings_line_download_folder_mobile">Kam se ukládají filmy, díly a nahrávky</string>
+    <string name="settings_browsing_value_both">Obojí</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> řádek</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> řádky</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> řádků</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> řádků</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> skrytá</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> skryté</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> skrytých</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> skrytých</item>
+    </plurals>
+    <string name="settings_catchup_timezone_label">Časové pásmo</string>
+    <string name="settings_help_add_from_phone_mobile">Otevřete adresu nebo naskenujte kód v prohlížeči libovolného zařízení ve stejné Wi-Fi — počítače, tabletu nebo televize —, vyplňte tam svůj playlist a odešlete ho sem. Mnohem rychlejší než psát adresu URL na telefonu.</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U nebo Stalker</string>
+    <string name="setup_local_file_hint_mobile">.m3u nebo .m3u8 v tomto telefonu</string>
+    <plurals name="settings_sources_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> zdroj</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> zdroje</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> zdrojů</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> zdrojů</item>
+    </plurals>
+    <string name="settings_sources_status_default">Výchozí</string>
+    <string name="settings_epg_sources_addresses_note">Adresy se zobrazují bez uživatelského jména a hesla.</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kategorie</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> kategorie</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> kategorií</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kategorií</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">Podržte řádek: Přejmenovat · Přesunout · Skrýt · nebo začněte rozsah a změňte jich víc najednou.</string>
+    <string name="settings_line_quick_channel_numbers_mobile">Zadejte číslo pro přepnutí kanálu</string>
+    <string name="settings_line_playlists_mobile">Přidat, znovu synchronizovat nebo odebrat M3U / Xtream / Stalker</string>
+    <string name="settings_line_accent_mobile">Obarví tlačítka, zvýraznění a lišty všude</string>
+    <string name="settings_line_glass_bg_mobile">Matné lišty a panely, obrázek pozadí</string>
+    <string name="settings_line_popup_size_mobile">Změní velikost panelů a nabídek bez změny textu</string>
+    <string name="settings_line_animations_mobile">Vypnuto je svižnější na starších telefonech</string>
+    <string name="settings_line_vod_buffer_mobile">Jak daleko dopředu se načítají filmy a catch-up</string>
+    <string name="settings_line_vod_timeout_mobile">Jak dlouho čekat na mlčící server</string>
+    <string name="settings_line_vod_reconnects_mobile">Kolikrát se ztracený stream znovu otevře</string>
+    <string name="settings_line_sw_decode_mobile">Nad 1080p softwarově, když hardwarový dekodér selže</string>
+    <string name="settings_line_rec_mobile_data_mobile">Vypnuto: nahrávka přes mobilní data se přeskočí</string>
+    <string name="settings_line_pip_mobile">Zmenšit video do okna při opuštění aplikace</string>
+    <string name="settings_line_pip_size_mobile">Jak velké plovoucí okno začíná</string>
+    <string name="settings_line_pip_snap_mobile">Okno se přichytí k nejbližšímu okraji</string>
+    <string name="settings_line_audio_screen_off_mobile">Nedekódovat video, které nikdo nevidí</string>
+    <string name="settings_line_audio_per_channel_mobile">Příště se otevře stejně</string>
+    <string name="settings_line_seek_step_mobile">Jak daleko skočí jedno klepnutí zpět nebo vpřed</string>
+    <string name="settings_line_rewind_step_mobile">Jak daleko skočí jedno klepnutí na živém kanálu</string>
+    <string name="settings_line_gesture_mobile">Jak moc přejetí mění hlasitost, jas nebo pozici</string>
+    <string name="settings_line_rec_watching_mobile">Tlačítko nahrávání v přehrávači</string>
+    <string name="settings_line_rec_pre_roll_mobile">Začít před uvedeným začátkem</string>
+    <string name="settings_line_rec_post_roll_mobile">Pokračovat po uvedeném konci</string>
+    <string name="settings_line_sub_lang_mobile">Automaticky vybrat tuto stopu titulků</string>
+    <string name="settings_line_sub_style_mobile">Velikost, písmo, barva, poloha, pozadí</string>
+    <string name="settings_customize_short_mobile">Přizpůsobit</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> pořad</item>
+        <item quantity="few"><xliff:g id="count">%1$s</xliff:g> pořady</item>
+        <item quantity="many"><xliff:g id="count">%1$s</xliff:g> pořadů</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> pořadů</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="one">catch-up na <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="few">catch-up na <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="many">catch-up na <xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="other">catch-up na <xliff:g id="count">%1$s</xliff:g></item>
+    </plurals>
+    <string name="settings_skip_group">Přeskakování úvodu a titulků</string>
+    <string name="settings_skip_intro">Úvod</string>
+    <string name="settings_skip_recap">Shrnutí</string>
+    <string name="settings_skip_credits">Závěrečné titulky</string>
+    <string name="settings_skip_preview">Upoutávka</string>
+    <string name="settings_line_skip_part">Vypnuto, tlačítko nebo automatické přeskočení</string>
+    <string name="settings_skip_part_description">Co se stane, když se tato část přehrává. Časy pocházejí z TheIntroDB, sdílené diváky, pro filmy a epizody spárované s podrobnostmi o filmech a seriálech.</string>
+    <string name="settings_skip_mode_button">Zobrazit tlačítko</string>
+    <string name="settings_skip_mode_auto">Přeskočit automaticky</string>
+    <string name="settings_skip_button_show">Tlačítko přeskočení</string>
+    <string name="settings_line_skip_button_show">Jak dlouho zůstane tlačítko na obrazovce</string>
+    <string name="settings_skip_button_start">Prvních 10 sekund</string>
+    <string name="settings_skip_button_whole">Celá část</string>
+    <string name="settings_theintrodb_account">Účet TheIntroDB</string>
+    <string name="settings_line_theintrodb">Volitelný klíč pro více dotazů</string>
+    <string name="settings_theintrodb_api_key">API klíč TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">Není potřeba: časy fungují bez klíče. Pro vlastní klíč se přihlaste na theintrodb.org, otevřete „Docs“ a zkopírujte „Your API Key“.</string>
+    <string name="settings_theintrodb_check">Ověřit klíč</string>
+    <string name="settings_theintrodb_connected">Připojeno · příspěvky: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Bez klíče · bezplatný limit této sítě</string>
+    <string name="settings_theintrodb_invalid">Klíč nebyl přijat</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB není dostupná</string>
+    <string name="settings_theintrodb_key_received">Klíč TheIntroDB přijat</string>
+    <string name="settings_theintrodb_attribution">Časy přeskakování poskytuje TheIntroDB a jeho komunita. Tento produkt není schválen TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadata</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Přeskakování úvodu, shrnutí a titulků</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB nemá všechny filmy a seriály: časy přidávají diváci. Pokud nějaký chybí, můžete ho přidat sami – přihlaste se na theintrodb.org a odešlete časy, a všichni dostanou tlačítko přeskočení.</string>
 </resources>

@@ -13,6 +13,7 @@
     <string name="common_ok">OK</string>
     <string name="common_on">Be</string>
     <string name="common_off">Ki</string>
+    <string name="common_share">Megosztás</string>
     <string name="common_never">Soha</string>
     <string name="common_exit">Kilépés</string>
     <string name="common_resume">Folytatás</string>
@@ -23,9 +24,6 @@
     <string name="common_title">Cím</string>
     <string name="common_search_hint">Keresés…</string>
     <string name="common_search">Keresés</string>
-    <string name="common_weather_fahrenheit"><xliff:g id="temperature">%1$d</xliff:g>°F</string>
-    <string name="common_weather_celsius"><xliff:g id="temperature">%1$d</xliff:g>°C</string>
-    <string name="common_weather_city"><xliff:g id="temperature">%1$s</xliff:g> · <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_nav_search">Keresés</string>
     <string name="common_nav_home">Kezdőlap</string>
     <string name="common_nav_live_tv">Élő TV</string>
@@ -33,14 +31,13 @@
     <string name="common_nav_series">Sorozatok</string>
     <string name="common_nav_downloads">Letöltések</string>
     <string name="common_nav_guide">Műsorújság</string>
+    <string name="common_nav_guide_short">Műsor</string>
     <string name="common_nav_library">Könyvtár</string>
     <string name="common_nav_more">Továbbiak</string>
     <string name="common_cast">Átküldés</string>
     <string name="common_nav_settings">Beállítások</string>
     <string name="shell_no_source">Nincs forrás</string>
     <string name="shell_now_playing">Most játszott</string>
-    <string name="common_something_went_wrong">Valami hiba történt</string>
-    <string name="common_move_instructions">▲/▼ mozgatás · OK mentés · Vissza megszakítás</string>
     <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
     <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
@@ -85,6 +82,8 @@
     <string name="sync_status_cancelled">Szinkronizálás megszakítva · <xliff:g id="source">%1$s</xliff:g></string>
     <string name="sync_status_download"><xliff:g id="title">%1$s</xliff:g> letöltése</string>
     <string name="sync_status_download_with_progress"><xliff:g id="title">%1$s</xliff:g> letöltése · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">Letöltés zárolt kategóriából</string>
+    <string name="sync_status_download_locked_with_progress">Letöltés zárolt kategóriából · <xliff:g id="percent">%1$d</xliff:g>%%</string>
     <string name="sync_status_trending_starting">Szinkronizálás kész · <xliff:g id="source">%1$s</xliff:g> · Most felkapott összeállítása</string>
     <string name="sync_status_trending_detail_waiting">Várakozás a TMDB jelöltek válaszára</string>
     <string name="sync_status_trending_detail_received">TMDB-jelöltek · Filmek: <xliff:g id="movies">%1$d</xliff:g> · Sorozatok: <xliff:g id="series">%2$d</xliff:g></string>
@@ -166,6 +165,7 @@
     <string name="common_show">Megjelenítés</string>
     <string name="common_qr_code_companion_url">QR-kód a társalkalmazás URL-jéhez</string>
     <string name="sync_error_guide_empty">Ez a műsorújság jelenleg üres. Lehet, hogy a szolgáltató még nem tette közzé — próbáld meg később.</string>
+    <string name="sync_error_guide_no_matching_channels">A műsorújság egyik csatornája sem egyezik még a lejátszási listád csatornáival. Nyisd meg a Műsorújságot, és az EPG automatikus párosítása gombbal párosítsd őket név szerint.</string>
     <string name="shell_rail_profile_line"><xliff:g id="playlist">%1$s</xliff:g> · váltás</string>
     <string name="shell_rail_detail_last">Utoljára: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="shell_rail_detail_resume">Folytatás: <xliff:g id="title">%1$s</xliff:g></string>
@@ -179,4 +179,8 @@
     <string name="shell_now_playing_audio">Hang</string>
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <string name="common_dismiss">Elvetés</string>
+    <string name="database_migration_title">Adatbázis-migráció folyamatban</string>
+    <string name="database_migration_body">Ez a verzió új adatbázis-formátumban tárolja a csatornáidat, filmjeidet és sorozataidat. Ez csak egyszer történik meg, és nagy lejátszási listáknál akár 2 percig is tarthat.</string>
+    <string name="database_migration_keep">A lejátszási listáid, kedvenceid és előzményeid megmaradnak. Semmi sem töltődik le újra. Kérjük, ne kapcsold ki a tévét, és ne zárd be az alkalmazást.</string>
+    <string name="database_migration_keep_mobile">A lejátszási listáid, kedvenceid és előzményeid megmaradnak. Semmi sem töltődik le újra. Kérjük, hagyd nyitva az alkalmazást.</string>
 </resources>

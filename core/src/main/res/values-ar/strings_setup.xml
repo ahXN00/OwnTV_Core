@@ -26,12 +26,8 @@
     <string name="setup_folder_example">مثلاً: تلفازي</string>
     <string name="setup_from_current_folder">..</string>
     <string name="setup_move_indicator">↕</string>
-    <string name="setup_welcome_to">مرحبًا بك في</string>
-    <string name="setup_welcome_tagline">مشغّل IPTV الخاص بك.</string>
     <string name="setup_get_started">البدء</string>
     <string name="setup_display_size_title">اجعل القراءة مريحة</string>
-    <string name="setup_display_size_description">حدّد حجم الواجهة ونصّها. يمكنك تغيير كليهما لاحقًا من الإعدادات.</string>
-    <string name="setup_display_size_preview">إذا كنت تقرأ هذا بسهولة من مكان جلوسك، فالحجم مناسب.</string>
     <string name="setup_before_you_start">قبل البدء</string>
     <string name="setup_disclaimer">OwnTV هو مشغّل وسائط فقط. ولا يتضمن أي قنوات أو قوائم تشغيل أو محتوى. أنت مسؤول عن إضافة مصادر Xtream أو M3U أو Stalker الخاصة بك التي يحق لك الوصول إليها قانونيًا.</string>
     <string name="setup_i_understand">فهمت</string>
@@ -39,14 +35,11 @@
     <string name="setup_setup_choice_description">ابدأ من جديد، أو استعد ملفاتك الشخصية وقوائم التشغيل والمفضّلة من ملف نسخة احتياطية أو من جهاز آخر.</string>
     <string name="setup_new_profile">ملف شخصي جديد</string>
     <string name="setup_create_profile_add_sources">أنشئ ملفًا شخصيًا وأضف مصادر</string>
-    <string name="setup_restore_backup">استعادة نسخة احتياطية</string>
     <string name="setup_import_profiles_playlists">استيراد الملفات الشخصية وقوائم التشغيل من ملف</string>
     <string name="setup_sync_device">من جهاز آخر</string>
     <string name="setup_sync_device_description">انسخ كل شيء من جهاز OwnTV الآخر عبر الواي فاي</string>
     <string name="setup_add_playlist">إضافة قائمة تشغيل</string>
     <string name="setup_add_playlist_description">أضف مصدرًا لهذا الملف الشخصي، أو أعدّه لاحقًا.</string>
-    <string name="setup_new">جديد</string>
-    <string name="setup_add_m3u_xtream">إضافة مصدر M3U أو Xtream أو Stalker</string>
     <string name="setup_existing">موجود</string>
     <string name="setup_use_other_profile_playlists">استخدام قوائم تشغيل ملف شخصي آخر</string>
     <string name="setup_import">استيراد</string>
@@ -95,6 +88,8 @@
         <item quantity="other">تمت استعادة <xliff:g id="items">%1$d</xliff:g> من العناصر. أعِد مزامنة مصادرك لتحميل المحتوى.</item>
     </plurals>
     <string name="setup_passwords_omitted">أعد إدخال أي كلمات مرور محفوظة بعد ذلك.</string>
+    <string name="setup_need_password">لا توجد كلمة مرور محفوظة، لذا لم يتم التحميل بعد: <xliff:g id="names">%1$s</xliff:g>. افتح قائمة التشغيل في الإعدادات وأدخل كلمة المرور الخاصة بها.</string>
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="zero">تم تخطي <xliff:g id="count">%1$d</xliff:g> من المصادر لأن هذا الإصدار لا يدعم أنواع قوائم التشغيل الخاصة بها.</item>
         <item quantity="one">تم تخطي <xliff:g id="count">%1$d</xliff:g> مصدر لأن هذا الإصدار لا يدعم نوع قائمة التشغيل الخاص به.</item>
@@ -109,6 +104,7 @@
     <string name="setup_opening">جارٍ الفتح…</string>
     <string name="setup_add_source">إضافة مصدر</string>
     <string name="setup_edit_source">تعديل المصدر</string>
+    <string name="setup_edit_from_phone">التعديل من جهاز آخر</string>
     <string name="setup_edit_source_description">حدّث تفاصيل هذا المصدر، أو غيّر إعداد التحديث التلقائي الخاص به.</string>
     <string name="setup_byo_source_description">OwnTV هو مشغّل — أضف مصدر Xtream أو M3U أو Stalker الخاص بك.</string>
     <string name="setup_xtream">Xtream</string>
@@ -176,13 +172,6 @@
     <string name="companion_pin_aria">PIN</string>
     <string name="companion_continue">متابعة</string>
     <string name="companion_pin_mismatch">PIN هذا غير مطابق — حاول مجددًا.</string>
-    <string name="companion_tmdb_page_title">إرسال مفتاح TMDB</string>
-    <string name="companion_tmdb_heading">أرسل مفتاح TMDB الخاص بك</string>
-    <string name="companion_tmdb_description">سجّل الدخول إلى TMDB أدناه، وانسخ مفتاح API‏ (v3 auth)، والصقه هنا وأرسله إلى التلفزيون. المفتاح الشخصي مجاني ولا حد يومي له عمليًا.</string>
-    <string name="companion_tmdb_get_key">فتح إعدادات API في TMDB</string>
-    <string name="companion_tmdb_invalid">لا يبدو هذا مفتاح API لـ TMDB. انسخ قيمة \"API Key (v3 auth)\".</string>
-    <string name="companion_tmdb_sent_body">وصل مفتاح TMDB إلى التلفزيون. اضغط حفظ هناك لبدء استخدامه.</string>
-    <string name="companion_tmdb_sent_link">إرسال مفتاح آخر</string>
     <string name="companion_service_config_empty">أدخل مفتاح API أو عنوان Worker أو كليهما.</string>
     <string name="companion_service_config_invalid_key">لا يبدو مفتاح API هذا صحيحًا.</string>
     <string name="companion_service_config_invalid_url">أدخل عنوان Worker صحيحًا يبدأ بـ HTTPS.</string>
@@ -202,6 +191,12 @@
     <string name="companion_saved_heading">تم الإرسال إلى تلفازك ✓</string>
     <string name="companion_saved_source_body">أصبح <xliff:g id="name">%1$s</xliff:g> الآن على شاشة إضافة مصدر في التلفاز. تحقّق من التفاصيل هناك واضغط على «بدء الاستيراد» باستخدام جهاز التحكم عن بُعد.</string>
     <string name="companion_saved_send_another">إرسال مصدر آخر</string>
+    <string name="companion_edit_page_title">OwnTV — تعديل المصدر</string>
+    <string name="companion_edit_heading">تعديل <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="companion_edit_description">غيّر ما تحتاج إليه واضغط إرسال إلى التلفاز. الحقل المتروك فارغًا يحتفظ بقيمته الحالية. تظهر التغييرات على التلفاز — اضغط حفظ هناك بجهاز التحكم.</string>
+    <string name="companion_keep_current">اتركه فارغًا للاحتفاظ بالقيمة الحالية</string>
+    <string name="companion_saved_edit_body">أصبحت تغييرات <xliff:g id="name">%1$s</xliff:g> الآن على شاشة التعديل في التلفاز. راجعها هناك واضغط حفظ بجهاز التحكم.</string>
+    <string name="companion_saved_edit_again">تغيير شيء آخر</string>
     <string name="companion_saved_backup_body">أصبحت نسختك الاحتياطية الآن على التلفاز. أمسك جهاز التحكم عن بُعد واختر الأجزاء التي تريد استعادتها.</string>
     <string name="companion_saved_backup_link">إرسال ملف مختلف</string>
     <string name="companion_saved_image_body">أصبحت صورتك الآن خلفية التلفاز.</string>
@@ -241,9 +236,11 @@
     <string name="setup_prefer_hls_live_tv">تفضيل HLS للبث التلفزيوني المباشر</string>
     <string name="setup_hide_new_categories">إخفاء الفئات الجديدة افتراضيًا</string>
     <string name="setup_hide_new_categories_description">على مستوى الملف الشخصي: تبدأ الفئات التي تظهر في عمليات المزامنة المستقبلية مخفية. يمكنك رؤيتها في أي وقت في شاشة التخصيص.</string>
-    <string name="setup_prefer_hls_description">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. تستخدم المشاهدة المتأخرة MPEG-TS دائمًا.</string>
-    <string name="setup_prefer_hls_description_supported">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. تستخدم المشاهدة المتأخرة MPEG-TS دائمًا. يُبلغ مزود الخدمة لديك عن دعم HLS.</string>
-    <string name="setup_prefer_hls_description_unsupported">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. تستخدم المشاهدة المتأخرة MPEG-TS دائمًا. لا يُبلغ مزود الخدمة لديك عن دعم HLS — يمكنك تجربته على أي حال.</string>
+    <string name="setup_prefer_hls_description">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS.</string>
+    <string name="setup_prefer_hls_description_supported">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. يُبلغ مزود الخدمة لديك عن دعم HLS.</string>
+    <string name="setup_prefer_hls_description_unsupported">أعطِ الأولوية لـ HLS (.m3u8) على MPEG-TS في تلفزيون مباشر. يتراجع إلى MPEG-TS إذا فشل HLS. لا يُبلغ مزود الخدمة لديك عن دعم HLS — يمكنك تجربته على أي حال.</string>
+    <string name="setup_prefer_hls_catchup">تفضيل HLS للمشاهدة المتأخرة</string>
+    <string name="setup_prefer_hls_catchup_description">اطلب برامج المشاهدة المتأخرة بصيغة HLS (.m3u8) بدلاً من MPEG-TS. يتراجع إلى MPEG-TS إذا فشل HLS. لا يوفّر المشاهدة المتأخرة بصيغة HLS إلا بعض المزوّدين.</string>
     <string name="setup_hls_test_support">اختبر دعم HLS</string>
     <string name="setup_hls_testing">جارٍ اختبار HLS…</string>
     <string name="setup_hls_test_failed">فشل الاختبار: <xliff:g id="reason">%1$s</xliff:g></string>
@@ -275,10 +272,20 @@
     <string name="setup_key_previous_step">الخطوة السابقة</string>
     <string name="setup_welcome_title">مرحبًا بك في OwnTV</string>
     <string name="setup_welcome_sub">مشغّل IPTV الخاص بك. اختر لغة للبدء، ويمكنك تغييرها لاحقًا من الإعدادات.</string>
+    <plurals name="setup_languages_all">
+        <item quantity="zero">جميع اللغات (<xliff:g id="count">%1$d</xliff:g>)</item>
+        <item quantity="one">جميع اللغات (<xliff:g id="count">%1$d</xliff:g>)</item>
+        <item quantity="two">جميع اللغات (<xliff:g id="count">%1$d</xliff:g>)</item>
+        <item quantity="few">جميع اللغات (<xliff:g id="count">%1$d</xliff:g>)</item>
+        <item quantity="many">جميع اللغات (<xliff:g id="count">%1$d</xliff:g>)</item>
+        <item quantity="other">جميع اللغات (<xliff:g id="count">%1$d</xliff:g>)</item>
+    </plurals>
     <string name="setup_display_sub">حجم الواجهة ونصها على هذا التلفاز. يتغيّر الصف أدناه أثناء الضبط.</string>
+    <string name="setup_display_sub_mobile">حجم الواجهة ونصها على هذا الهاتف. يتغيّر الصف أدناه أثناء الضبط.</string>
     <string name="setup_line_zoom">كل ما على الشاشة</string>
     <string name="setup_line_font">النص فقط</string>
     <string name="setup_line_app_icon">طريقة ظهور OwnTV على الشاشة الرئيسية للتلفاز</string>
+    <string name="setup_line_app_icon_mobile">طريقة ظهور OwnTV على شاشتك الرئيسية</string>
     <string name="setup_restore_card_line">من ملف، أو عن بُعد من جهاز آخر</string>
     <string name="setup_device_appear">تظهر هنا الأجهزة التي فُعّل فيها وضع المزامنة</string>
     <string name="setup_device_address_hint">أو اكتب عنوان الجهاز الآخر</string>

@@ -78,14 +78,21 @@ have numbers that can disagree.
 ### 🎬 Playback (`:player-core`)
 - **Dual engine** — libmpv (FFmpeg) for maximum codec compatibility, ExoPlayer (Media3) for
   near-instant Live TV, with an automatic fallback ladder between them
+- **Every sound format on both engines** — ExoPlayer falls back to the FFmpeg that ships with the mpv
+  engine for audio the device can't decode (DTS, TrueHD, MP2…), after the device's own decoders and
+  passthrough
 - **HLS, MPEG-DASH and raw MPEG-TS**, chosen from what the playlist declares, what the response
   actually is, and what the panel has already been caught doing — plus **Widevine / ClearKey** for
-  channels that publish a licence server (ExoPlayer only; mpv has no CDM)
+  channels that publish a licence server, and ClearKey keys written into the playlist itself
+  (ExoPlayer only; mpv has no CDM)
 - **Watchdogs that assume the stream is hostile** — no-frame detection, stall recovery, surface
   resets, reconnect logic, and a live diagnostics log
 - Zero-copy **4K HDR** direct rendering, frame-rate matching, throughput tracking, resolution and
   codec reporting, volume boost, subtitle shift and language selection
 - Live timeline geometry for catch-up/rewind, hero and preview engines for browse screens
+- **Skip intro, recap, end credits and preview** — times from [TheIntroDB](https://theintrodb.org/),
+  asked from the device with the user's optional key, kept in memory only; the end credits drive the
+  next-episode card
 
 ### 🗄️ Data & sync (`:core`)
 - **Room** database with the full migration chain, plus paging
@@ -124,7 +131,7 @@ app pins a core version by hand.
 
 ## 🛠️ Building
 
-Requires **JDK 21** and an Android SDK. Put the SDK path in `local.properties`:
+Requires **JDK 25** and an Android SDK. Put the SDK path in `local.properties`:
 
 ```properties
 sdk.dir=C:/Path/To/Android/Sdk
@@ -257,7 +264,7 @@ Contributions, bug reports and ideas are welcome. Two things to know before open
 
 <img src="extras/partner-logos/Weblate_logo.svg" alt="Weblate" width="200">
 
-Core holds every string in the suite, and it speaks 26 languages because people translate it on
+Core holds every string in the suite, and it speaks 28 languages because people translate it on
 [**Weblate**](https://weblate.org/), which hosts the project free of charge for libre software.
 Thank you to Weblate and to every translator who has given OwnTV their language.
 
@@ -269,6 +276,12 @@ Movie & series metadata and trailers are provided by [TMDB](https://www.themovie
 <img src="extras/partner-logos/opensubtitles_logo.svg" alt="OpenSubtitles" width="200">
 
 Subtitle search and downloads are powered by [OpenSubtitles](https://www.opensubtitles.com/).
+
+<img src="extras/partner-logos/theintrodb_logo.svg" alt="TheIntroDB" height="120">
+
+Skip times for intros, recaps, end credits and previews come from [TheIntroDB](https://theintrodb.org/),
+a free database built by its community — anyone can add the times a title is still missing there. The
+TheIntroDB logo is the project's own artwork, used unchanged under CC BY-SA 4.0.
 
 ### ▶️ Playback engines
 

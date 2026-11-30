@@ -26,12 +26,8 @@
     <string name="setup_folder_example">es. La mia TV</string>
     <string name="setup_from_current_folder">..</string>
     <string name="setup_move_indicator">↕</string>
-    <string name="setup_welcome_to">BENVENUTO SU</string>
-    <string name="setup_welcome_tagline">Il tuo player IPTV.</string>
     <string name="setup_get_started">Inizia</string>
     <string name="setup_display_size_title">Rendilo comodo da leggere</string>
-    <string name="setup_display_size_description">Imposta la dimensione dell\'interfaccia e del suo testo. Puoi cambiarle entrambe più tardi in Impostazioni.</string>
-    <string name="setup_display_size_preview">Se leggi questo senza sforzo dal tuo posto, la dimensione è giusta.</string>
     <string name="setup_before_you_start">Prima di iniziare</string>
     <string name="setup_disclaimer">OwnTV è solo un player multimediale. Non include canali, playlist né contenuti. Sei responsabile dell\'aggiunta delle tue fonti Xtream, M3U o Stalker accessibili legalmente.</string>
     <string name="setup_i_understand">Ho capito</string>
@@ -39,14 +35,11 @@
     <string name="setup_setup_choice_description">Inizia da zero oppure recupera profili, playlist e preferiti da un file di backup o da un altro dispositivo.</string>
     <string name="setup_new_profile">Nuovo profilo</string>
     <string name="setup_create_profile_add_sources">Crea un profilo e aggiungi fonti</string>
-    <string name="setup_restore_backup">Ripristina backup</string>
     <string name="setup_import_profiles_playlists">Importa profili e playlist da un file</string>
     <string name="setup_sync_device">Da un altro dispositivo</string>
     <string name="setup_sync_device_description">Copia tutto dall’altro dispositivo OwnTV tramite Wi-Fi</string>
     <string name="setup_add_playlist">Aggiungi una playlist</string>
     <string name="setup_add_playlist_description">Aggiungi una fonte per questo profilo oppure configurane una in seguito.</string>
-    <string name="setup_new">Nuova</string>
-    <string name="setup_add_m3u_xtream">Aggiungi una fonte M3U, Xtream o Stalker</string>
     <string name="setup_existing">Esistenti</string>
     <string name="setup_use_other_profile_playlists">Usa le playlist di un altro profilo</string>
     <string name="setup_import">Importa</string>
@@ -89,6 +82,8 @@
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> elementi ripristinati. Risincronizza le fonti per caricare i contenuti.</item>
     </plurals>
     <string name="setup_passwords_omitted">Reinserisci in seguito le password salvate.</string>
+    <string name="setup_need_password">Nessuna password salvata, quindi non ancora caricata: <xliff:g id="names">%1$s</xliff:g>. Apri la playlist nelle Impostazioni e inserisci la sua password.</string>
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> fonte è stata ignorata perché questa versione non supporta il relativo tipo di playlist.</item>
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> fonti sono state ignorate perché questa versione non supporta i relativi tipi di playlist.</item>
@@ -100,6 +95,7 @@
     <string name="setup_opening">Apertura…</string>
     <string name="setup_add_source">Aggiungi una fonte</string>
     <string name="setup_edit_source">Modifica fonte</string>
+    <string name="setup_edit_from_phone">Modifica da un altro dispositivo</string>
     <string name="setup_edit_source_description">Aggiorna i dettagli di questa fonte oppure modifica l\'impostazione di aggiornamento automatico.</string>
     <string name="setup_byo_source_description">OwnTV è un player: aggiungi la tua fonte Xtream, M3U o Stalker.</string>
     <string name="setup_xtream">Xtream</string>
@@ -167,13 +163,6 @@
     <string name="companion_pin_aria">PIN</string>
     <string name="companion_continue">Continua</string>
     <string name="companion_pin_mismatch">Il PIN non corrisponde: riprova.</string>
-    <string name="companion_tmdb_page_title">Invia chiave TMDB</string>
-    <string name="companion_tmdb_heading">Invia la tua chiave TMDB</string>
-    <string name="companion_tmdb_description">Accedi a TMDB qui sotto, copia la tua chiave API (v3 auth), incollala qui e inviala alla TV. Una chiave personale è gratuita e non ha praticamente alcun limite giornaliero.</string>
-    <string name="companion_tmdb_get_key">Apri le impostazioni API di TMDB</string>
-    <string name="companion_tmdb_invalid">Non sembra una chiave API TMDB. Copia il valore «API Key (v3 auth)».</string>
-    <string name="companion_tmdb_sent_body">La tua chiave TMDB è ora sulla TV. Premi Salva per iniziare a usarla.</string>
-    <string name="companion_tmdb_sent_link">Invia un’altra chiave</string>
     <string name="companion_service_config_empty">Inserisci una chiave API, un URL Worker o entrambi.</string>
     <string name="companion_service_config_invalid_key">Questa chiave API non sembra valida.</string>
     <string name="companion_service_config_invalid_url">Inserisci un URL Worker HTTPS valido.</string>
@@ -193,6 +182,12 @@
     <string name="companion_saved_heading">Inviato alla tua TV ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> è ora nella schermata Aggiungi fonte della TV. Controlla lì i dettagli e premi Avvia importazione con il telecomando.</string>
     <string name="companion_saved_send_another">Invia un\'altra fonte</string>
+    <string name="companion_edit_page_title">OwnTV — Modifica fonte</string>
+    <string name="companion_edit_heading">Modifica <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="companion_edit_description">Cambia ciò che serve e premi Invia alla TV. Un campo lasciato vuoto mantiene il valore attuale. Le modifiche compaiono sulla TV: premi Salva lì con il telecomando.</string>
+    <string name="companion_keep_current">Lascia vuoto per mantenere il valore attuale</string>
+    <string name="companion_saved_edit_body">Le modifiche a <xliff:g id="name">%1$s</xliff:g> sono ora nella schermata di modifica della TV. Controllale lì e premi Salva con il telecomando.</string>
+    <string name="companion_saved_edit_again">Cambia qualcos’altro</string>
     <string name="companion_saved_backup_body">Il backup è ora sulla TV. Prendi il telecomando e scegli quali parti ripristinare.</string>
     <string name="companion_saved_backup_link">Invia un altro file</string>
     <string name="companion_saved_image_body">L\'immagine è ora lo sfondo della TV.</string>
@@ -232,9 +227,11 @@
     <string name="setup_prefer_hls_live_tv">Preferisci HLS per la TV in diretta</string>
     <string name="setup_hide_new_categories">Nascondi le nuove categorie per impostazione predefinita</string>
     <string name="setup_hide_new_categories_description">Per tutto il profilo: le categorie che appariranno nelle sincronizzazioni future saranno inizialmente nascoste. Puoi visualizzarle in qualsiasi momento in Personalizza.</string>
-    <string name="setup_prefer_hls_description">Preferisci HLS (.m3u8) rispetto a MPEG-TS per la TV in diretta. Torna a MPEG-TS se HLS non funziona. Il catch-up usa sempre MPEG-TS.</string>
-    <string name="setup_prefer_hls_description_supported">Preferisci HLS (.m3u8) rispetto a MPEG-TS per la TV in diretta. Torna a MPEG-TS se HLS non funziona. Il catch-up usa sempre MPEG-TS. Il tuo provider dichiara il supporto HLS.</string>
-    <string name="setup_prefer_hls_description_unsupported">Preferisci HLS (.m3u8) rispetto a MPEG-TS per la TV in diretta. Torna a MPEG-TS se HLS non funziona. Il catch-up usa sempre MPEG-TS. Il tuo provider non dichiara il supporto HLS — puoi comunque provarlo.</string>
+    <string name="setup_prefer_hls_description">Preferisci HLS (.m3u8) rispetto a MPEG-TS per la TV in diretta. Torna a MPEG-TS se HLS non funziona.</string>
+    <string name="setup_prefer_hls_description_supported">Preferisci HLS (.m3u8) rispetto a MPEG-TS per la TV in diretta. Torna a MPEG-TS se HLS non funziona. Il tuo provider dichiara il supporto HLS.</string>
+    <string name="setup_prefer_hls_description_unsupported">Preferisci HLS (.m3u8) rispetto a MPEG-TS per la TV in diretta. Torna a MPEG-TS se HLS non funziona. Il tuo provider non dichiara il supporto HLS — puoi comunque provarlo.</string>
+    <string name="setup_prefer_hls_catchup">Preferisci HLS per il catch-up</string>
+    <string name="setup_prefer_hls_catchup_description">Richiedi i programmi in catch-up come HLS (.m3u8) invece di MPEG-TS. Torna a MPEG-TS se HLS non funziona. Solo alcuni provider offrono il catch-up come HLS.</string>
     <string name="setup_hls_test_support">Testa il supporto HLS</string>
     <string name="setup_hls_testing">Test HLS in corso…</string>
     <string name="setup_hls_test_failed">Test non riuscito: <xliff:g id="reason">%1$s</xliff:g></string>
@@ -266,10 +263,17 @@
     <string name="setup_key_previous_step">Passo precedente</string>
     <string name="setup_welcome_title">Benvenuto in OwnTV</string>
     <string name="setup_welcome_sub">Il tuo lettore IPTV. Scegli una lingua per iniziare: potrai cambiarla più tardi nelle Impostazioni.</string>
+    <plurals name="setup_languages_all">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> lingua</item>
+        <item quantity="many">Tutte le <xliff:g id="count">%1$d</xliff:g> lingue</item>
+        <item quantity="other">Tutte le <xliff:g id="count">%1$d</xliff:g> lingue</item>
+    </plurals>
     <string name="setup_display_sub">Quanto sono grandi l’interfaccia e il testo su questa TV. La riga qui sotto cambia mentre regoli.</string>
+    <string name="setup_display_sub_mobile">Quanto sono grandi l’interfaccia e il testo su questo telefono. La riga qui sotto cambia mentre regoli.</string>
     <string name="setup_line_zoom">Tutto ciò che è sullo schermo</string>
     <string name="setup_line_font">Solo il testo</string>
     <string name="setup_line_app_icon">Come appare OwnTV nella schermata iniziale della TV</string>
+    <string name="setup_line_app_icon_mobile">Come appare OwnTV nella tua schermata Home</string>
     <string name="setup_restore_card_line">Da un file, o da remoto da un altro dispositivo</string>
     <string name="setup_device_appear">Qui compaiono i dispositivi con la modalità Sync attiva</string>
     <string name="setup_device_address_hint">oppure digita l’indirizzo dell’altro dispositivo</string>

@@ -15,8 +15,8 @@ import tv.own.owntv.core.sync.SyncManager
 import tv.own.owntv.core.sync.SyncResult
 
 /**
- * Adds/links sources to a profile and runs imports. The setup wizard (Phase 6) and playlist screen
- * (Phase 13) drive this; the actual parsing/inserting lives in [SyncManager].
+ * Adds/links sources to a profile and runs imports. The setup wizard and the playlist screen
+ * drive this; the actual parsing/inserting lives in [SyncManager].
  */
 class SourceRepository(
     private val sourceDao: SourceDao,
@@ -38,6 +38,7 @@ class SourceRepository(
         userAgent: String? = null, epgUrl: String? = null,
         syncLive: Boolean = true, syncMovies: Boolean = true, syncSeries: Boolean = true,
         preferHls: Boolean = false,
+        catchupPreferHls: Boolean = false,
         httpReferer: String? = null,
     ): SourceEntity = addAndLink(
         profileId,
@@ -45,16 +46,20 @@ class SourceRepository(
             name = name, type = SourceType.XTREAM, url = serverUrl,
             username = username, password = password, userAgent = userAgent, epgUrl = epgUrl,
             syncLive = syncLive, syncMovies = syncMovies, syncSeries = syncSeries,
-            preferHls = preferHls, httpReferer = httpReferer,
+            preferHls = preferHls, catchupPreferHls = catchupPreferHls, httpReferer = httpReferer,
         ),
     )
 
     suspend fun addM3uSource(
         profileId: Long, name: String, url: String, userAgent: String? = null, epgUrl: String? = null,
         httpReferer: String? = null,
+        catchupPreferHls: Boolean = false,
     ): SourceEntity = addAndLink(
         profileId,
-        SourceEntity(name = name, type = SourceType.M3U, url = url, userAgent = userAgent, epgUrl = epgUrl, httpReferer = httpReferer),
+        SourceEntity(
+            name = name, type = SourceType.M3U, url = url, userAgent = userAgent, epgUrl = epgUrl, httpReferer = httpReferer,
+            catchupPreferHls = catchupPreferHls,
+        ),
     )
 
     suspend fun addStalkerSource(
@@ -63,10 +68,12 @@ class SourceRepository(
         signature: String? = null, userAgent: String? = null,
         syncLive: Boolean = true, syncMovies: Boolean = true, syncSeries: Boolean = true,
         httpReferer: String? = null,
+        login: String? = null, password: String? = null,
     ): SourceEntity = addAndLink(
         profileId,
         SourceEntity(
             name = name, type = SourceType.STALKER, url = portalUrl, mac = mac,
+            username = login, password = password,
             stalkerSerialNumber = serialNumber, stalkerDeviceId = deviceId,
             stalkerDeviceId2 = deviceId2, stalkerSignature = signature, userAgent = userAgent,
             syncLive = syncLive, syncMovies = syncMovies, syncSeries = syncSeries,
@@ -81,7 +88,7 @@ class SourceRepository(
     }
 
     /**
-     * Deletes the playlist and everything remembered for its items (owner decision 13): engine pins,
+     * Deletes the playlist and everything remembered for its items: engine pins,
      * sound-only marks, audio delays, and every profile's zoom, volume and track choices. Those rows
      * are keyed by content, not by a foreign key, so without this they outlived the playlist forever.
      */
@@ -105,8 +112,6 @@ class SourceRepository(
         listOf(tv.own.owntv.core.model.MediaType.LIVE, tv.own.owntv.core.model.MediaType.MOVIE, tv.own.owntv.core.model.MediaType.SERIES)
             .forEach { categoryDao.clear(sourceId, it) }
     }
-
-    suspend fun updateSource(source: SourceEntity) = sourceDao.update(source)
 
     /**
      * [onProgress] is deliberately **last**: Kotlin binds a trailing lambda to the final parameter,
@@ -151,7 +156,7 @@ class SourceRepository(
                 .onFailure { Log.w(TAG, "userData relink failed sourceId=${source.id} ms=${SystemClock.elapsedRealtime() - relinkStartedAt}", it) }
         }
         // Episodes are fetched lazily on show-open, never by the syncer, so a resync would otherwise
-        // leave every already-opened show frozen on the episode list it cached the first time (S8).
+        // leave every already-opened show frozen on the episode list it cached the first time.
         // Zeroing the stamps makes the user's "I'll just resync" actually refresh them, on demand
         // and one show at a time — no episode fetch storm across a 46k-series catalog.
         if (result is SyncResult.Success && effective.series) {
@@ -164,14 +169,6 @@ class SourceRepository(
 
     fun getLastSyncStats(sourceId: Long): tv.own.owntv.core.sync.SyncRunStats? =
         syncManager.getLastSyncStats(sourceId)
-
-    /**
-     * Is this source's catalogue whole, or is a lazy add still filling it in? (Plan N1f-4.)
-     *
-     * Not the same question as "has it synced" — a lazily-added Stalker source is stamped synced
-     * while only its first page per category is stored.
-     */
-    suspend fun catalogueComplete(sourceId: Long): Boolean = syncManager.catalogueComplete(sourceId)
 
     /** Per-mediaType row counts of a snapshot, e.g. "types={LIVE=8, MOVIE=6}" — upgrade-path diagnostics. */
     private fun org.json.JSONArray.typeCounts(): String {

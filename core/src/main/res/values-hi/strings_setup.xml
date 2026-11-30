@@ -26,12 +26,8 @@
     <string name="setup_folder_example">जैसे, मेरा टीवी</string>
     <string name="setup_from_current_folder">..</string>
     <string name="setup_move_indicator">↕</string>
-    <string name="setup_welcome_to">स्वागत है</string>
-    <string name="setup_welcome_tagline">आपका अपना IPTV प्लेयर।</string>
     <string name="setup_get_started">शुरू करें</string>
     <string name="setup_display_size_title">पढ़ने में आरामदायक बनाएं</string>
-    <string name="setup_display_size_description">इंटरफ़ेस और उसके टेक्स्ट का आकार तय करें। दोनों को बाद में सेटिंग्स में बदल सकते हैं।</string>
-    <string name="setup_display_size_preview">अगर आप इसे अपनी जगह से आसानी से पढ़ पा रहे हैं, तो आकार सही है।</string>
     <string name="setup_before_you_start">शुरू करने से पहले</string>
     <string name="setup_disclaimer">OwnTV केवल एक मीडिया प्लेयर है। इसमें कोई चैनल, प्लेलिस्ट या सामग्री शामिल नहीं है। अपने ऐसे Xtream, M3U या Stalker स्रोत जोड़ने की ज़िम्मेदारी आपकी है जिन तक आपकी कानूनी पहुँच है।</string>
     <string name="setup_i_understand">मैं समझ गया</string>
@@ -39,14 +35,11 @@
     <string name="setup_setup_choice_description">नई शुरुआत करें या किसी बैकअप फ़ाइल या दूसरे डिवाइस से अपनी प्रोफ़ाइलें, प्लेलिस्ट और पसंदीदा वापस लाएँ।</string>
     <string name="setup_new_profile">नई प्रोफ़ाइल</string>
     <string name="setup_create_profile_add_sources">प्रोफ़ाइल बनाएँ और स्रोत जोड़ें</string>
-    <string name="setup_restore_backup">बैकअप रीस्टोर करें</string>
     <string name="setup_import_profiles_playlists">फ़ाइल से प्रोफ़ाइलें और प्लेलिस्ट इंपोर्ट करें</string>
     <string name="setup_sync_device">दूसरे डिवाइस से</string>
     <string name="setup_sync_device_description">वाई-फ़ाई से अपने दूसरे OwnTV डिवाइस से सब कुछ कॉपी करें</string>
     <string name="setup_add_playlist">प्लेलिस्ट जोड़ें</string>
     <string name="setup_add_playlist_description">इस प्रोफ़ाइल के लिए कोई स्रोत जोड़ें या बाद में सेट अप करें।</string>
-    <string name="setup_new">नया</string>
-    <string name="setup_add_m3u_xtream">M3U, Xtream या Stalker स्रोत जोड़ें</string>
     <string name="setup_existing">मौजूदा</string>
     <string name="setup_use_other_profile_playlists">किसी दूसरी प्रोफ़ाइल की प्लेलिस्ट का उपयोग करें</string>
     <string name="setup_import">इंपोर्ट करें</string>
@@ -87,6 +80,8 @@
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> आइटम रीस्टोर किए गए। सामग्री लोड करने के लिए अपने स्रोतों को रीसिंक करें।</item>
     </plurals>
     <string name="setup_passwords_omitted">इसके बाद सहेजे गए पासवर्ड दोबारा दर्ज करें।</string>
+    <string name="setup_need_password">कोई पासवर्ड सहेजा नहीं गया, इसलिए अभी लोड नहीं हुआ: <xliff:g id="names">%1$s</xliff:g>। सेटिंग में प्लेलिस्ट खोलें और उसका पासवर्ड दर्ज करें।</string>
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> स्रोत छोड़ दिया गया क्योंकि यह संस्करण उसके प्लेलिस्ट प्रकार का समर्थन नहीं करता।</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> स्रोत छोड़ दिए गए क्योंकि यह संस्करण उनके प्लेलिस्ट प्रकारों का समर्थन नहीं करता।</item>
@@ -97,6 +92,7 @@
     <string name="setup_opening">खोला जा रहा है…</string>
     <string name="setup_add_source">स्रोत जोड़ें</string>
     <string name="setup_edit_source">स्रोत में बदलाव करें</string>
+    <string name="setup_edit_from_phone">दूसरे डिवाइस से बदलें</string>
     <string name="setup_edit_source_description">इस स्रोत का विवरण अपडेट करें या इसकी ऑटो रीफ़्रेश सेटिंग बदलें।</string>
     <string name="setup_byo_source_description">OwnTV एक प्लेयर है — अपना Xtream, M3U या Stalker स्रोत जोड़ें।</string>
     <string name="setup_xtream">Xtream</string>
@@ -164,13 +160,6 @@
     <string name="companion_pin_aria">PIN</string>
     <string name="companion_continue">जारी रखें</string>
     <string name="companion_pin_mismatch">वह PIN मेल नहीं खाता — फिर से कोशिश करें।</string>
-    <string name="companion_tmdb_page_title">TMDB कुंजी भेजें</string>
-    <string name="companion_tmdb_heading">अपनी TMDB कुंजी भेजें</string>
-    <string name="companion_tmdb_description">नीचे TMDB में साइन इन करें, अपनी API कुंजी (v3 auth) कॉपी करें, यहाँ पेस्ट करें और टीवी पर भेजें। निजी कुंजी मुफ़्त है और उस पर व्यावहारिक रूप से कोई दैनिक सीमा नहीं है।</string>
-    <string name="companion_tmdb_get_key">TMDB API सेटिंग्स खोलें</string>
-    <string name="companion_tmdb_invalid">यह TMDB API कुंजी जैसी नहीं लगती। \"API Key (v3 auth)\" मान कॉपी करें।</string>
-    <string name="companion_tmdb_sent_body">आपकी TMDB कुंजी अब टीवी पर है। उपयोग शुरू करने के लिए वहाँ सहेजें दबाएँ।</string>
-    <string name="companion_tmdb_sent_link">दूसरी कुंजी भेजें</string>
     <string name="companion_service_config_empty">API कुंजी, Worker URL, या दोनों दर्ज करें।</string>
     <string name="companion_service_config_invalid_key">यह API कुंजी मान्य नहीं लगती।</string>
     <string name="companion_service_config_invalid_url">मान्य HTTPS Worker URL दर्ज करें।</string>
@@ -190,6 +179,12 @@
     <string name="companion_saved_heading">आपके टीवी पर भेज दिया गया ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> अब टीवी की स्रोत जोड़ें स्क्रीन पर है। वहाँ विवरण जाँचें और रिमोट कंट्रोल पर इंपोर्ट शुरू करें दबाएँ।</string>
     <string name="companion_saved_send_another">कोई दूसरा स्रोत भेजें</string>
+    <string name="companion_edit_page_title">OwnTV — स्रोत में बदलाव करें</string>
+    <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> में बदलाव करें</string>
+    <string name="companion_edit_description">जो बदलना है बदलें और टीवी पर भेजें दबाएं। खाली छोड़ा गया फ़ील्ड अपना मौजूदा मान रखता है। बदलाव टीवी पर दिखेंगे — वहां रिमोट से सहेजें दबाएं।</string>
+    <string name="companion_keep_current">मौजूदा मान रखने के लिए खाली छोड़ें</string>
+    <string name="companion_saved_edit_body"><xliff:g id="name">%1$s</xliff:g> के बदलाव अब टीवी की बदलाव स्क्रीन पर हैं। वहां उन्हें जांचें और रिमोट से सहेजें दबाएं।</string>
+    <string name="companion_saved_edit_again">कुछ और बदलें</string>
     <string name="companion_saved_backup_body">आपका बैकअप अब टीवी पर है। रिमोट कंट्रोल उठाएँ और चुनें कि कौन-से हिस्से रीस्टोर करने हैं।</string>
     <string name="companion_saved_backup_link">कोई दूसरी फ़ाइल भेजें</string>
     <string name="companion_saved_image_body">आपका चित्र अब टीवी की पृष्ठभूमि है।</string>
@@ -229,9 +224,11 @@
     <string name="setup_prefer_hls_live_tv">लाइव टीवी के लिए HLS को प्राथमिकता दें</string>
     <string name="setup_hide_new_categories">नई श्रेणियाँ डिफ़ॉल्ट रूप से छिपाएँ</string>
     <string name="setup_hide_new_categories_description">पूरी प्रोफ़ाइल के लिए: भविष्य के सिंक में दिखाई देने वाली श्रेणियाँ शुरुआत में छिपी रहेंगी। उन्हें कस्टमाइज़ करें में कभी भी देखें।</string>
-    <string name="setup_prefer_hls_description">लाइव टीवी के लिए MPEG-TS के मुकाबले HLS (.m3u8) को प्राथमिकता दें। HLS विफल होने पर MPEG-TS पर वापस आ जाता है। कैच-अप हमेशा MPEG-TS का उपयोग करता है।</string>
-    <string name="setup_prefer_hls_description_supported">लाइव टीवी के लिए MPEG-TS के मुकाबले HLS (.m3u8) को प्राथमिकता दें। HLS विफल होने पर MPEG-TS पर वापस आ जाता है। कैच-अप हमेशा MPEG-TS का उपयोग करता है। आपका प्रदाता HLS समर्थन बताता है।</string>
-    <string name="setup_prefer_hls_description_unsupported">लाइव टीवी के लिए MPEG-TS के मुकाबले HLS (.m3u8) को प्राथमिकता दें। HLS विफल होने पर MPEG-TS पर वापस आ जाता है। कैच-अप हमेशा MPEG-TS का उपयोग करता है। आपका प्रदाता HLS समर्थन नहीं बताता — आप फिर भी इसे आज़मा सकते हैं।</string>
+    <string name="setup_prefer_hls_description">लाइव टीवी के लिए MPEG-TS के मुकाबले HLS (.m3u8) को प्राथमिकता दें। HLS विफल होने पर MPEG-TS पर वापस आ जाता है।</string>
+    <string name="setup_prefer_hls_description_supported">लाइव टीवी के लिए MPEG-TS के मुकाबले HLS (.m3u8) को प्राथमिकता दें। HLS विफल होने पर MPEG-TS पर वापस आ जाता है। आपका प्रदाता HLS समर्थन बताता है।</string>
+    <string name="setup_prefer_hls_description_unsupported">लाइव टीवी के लिए MPEG-TS के मुकाबले HLS (.m3u8) को प्राथमिकता दें। HLS विफल होने पर MPEG-TS पर वापस आ जाता है। आपका प्रदाता HLS समर्थन नहीं बताता — आप फिर भी इसे आज़मा सकते हैं।</string>
+    <string name="setup_prefer_hls_catchup">कैच-अप के लिए HLS को प्राथमिकता दें</string>
+    <string name="setup_prefer_hls_catchup_description">कैच-अप कार्यक्रमों को MPEG-TS के बजाय HLS (.m3u8) के रूप में मांगें। HLS विफल होने पर MPEG-TS पर वापस आ जाता है। केवल कुछ प्रदाता ही कैच-अप को HLS के रूप में देते हैं।</string>
     <string name="setup_hls_test_support">HLS समर्थन जाँचें</string>
     <string name="setup_hls_testing">HLS जाँच हो रही है…</string>
     <string name="setup_hls_test_failed">जाँच विफल रही: <xliff:g id="reason">%1$s</xliff:g></string>
@@ -263,10 +260,16 @@
     <string name="setup_key_previous_step">पिछला चरण</string>
     <string name="setup_welcome_title">OwnTV में आपका स्वागत है</string>
     <string name="setup_welcome_sub">आपका अपना IPTV प्लेयर। शुरू करने के लिए भाषा चुनें — बाद में सेटिंग्स में बदल सकते हैं।</string>
+    <plurals name="setup_languages_all">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> भाषा</item>
+        <item quantity="other">सभी <xliff:g id="count">%1$d</xliff:g> भाषाएँ</item>
+    </plurals>
     <string name="setup_display_sub">इस टीवी पर इंटरफ़ेस और उसका टेक्स्ट कितना बड़ा है। नीचे की पंक्ति साथ-साथ बदलती है।</string>
+    <string name="setup_display_sub_mobile">इस फ़ोन पर इंटरफ़ेस और उसका टेक्स्ट कितना बड़ा है। नीचे की पंक्ति साथ-साथ बदलती है।</string>
     <string name="setup_line_zoom">स्क्रीन पर सब कुछ</string>
     <string name="setup_line_font">सिर्फ़ टेक्स्ट</string>
     <string name="setup_line_app_icon">टीवी की होम स्क्रीन पर OwnTV कैसा दिखता है</string>
+    <string name="setup_line_app_icon_mobile">आपकी होम स्क्रीन पर OwnTV कैसा दिखता है</string>
     <string name="setup_restore_card_line">किसी फ़ाइल से, या दूसरे डिवाइस से दूर से</string>
     <string name="setup_device_appear">सिंक मोड चालू वाले डिवाइस यहाँ दिखते हैं</string>
     <string name="setup_device_address_hint">या दूसरे डिवाइस का पता लिखें</string>

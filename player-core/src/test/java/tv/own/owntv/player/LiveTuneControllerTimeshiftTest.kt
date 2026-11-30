@@ -27,7 +27,7 @@ import java.nio.file.Files
 import kotlin.concurrent.thread
 
 /**
- * P16c — the controller with local timeshift on: which channels play from a saved copy, that both
+ * The controller with local timeshift on: which channels play from a saved copy, that both
  * engines of the ladder are handed the copy (never the provider), and that leaving parks it. Real
  * buffers against a fake provider on loopback, so this runs on real time.
  */
@@ -35,6 +35,8 @@ class LiveTuneControllerTimeshiftTest {
 
     private val provider = ServerSocket(0)
     @Volatile private var open = true
+    /** An outage: the provider drops every connection at once, so a copy spends its reconnect budget. */
+    @Volatile private var outage = false
     private val dir = Files.createTempDirectory("ts-controller").toFile()
     private val manager = TimeshiftManager(OkHttpClient(), { dir })
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -43,6 +45,7 @@ class LiveTuneControllerTimeshiftTest {
         thread(isDaemon = true) {
             while (open) {
                 val s = runCatching { provider.accept() }.getOrNull() ?: break
+                if (outage) { runCatching { s.close() }; continue }
                 thread(isDaemon = true) {
                     runCatching {
                         s.use {
@@ -50,7 +53,7 @@ class LiveTuneControllerTimeshiftTest {
                             while (r.readLine()?.isNotEmpty() == true) {}
                             val out = it.getOutputStream()
                             out.write("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n".toByteArray())
-                            while (open) {
+                            while (open && !outage) {
                                 out.write(nullPacket)
                                 out.flush()
                                 Thread.sleep(1)
@@ -87,13 +90,13 @@ class LiveTuneControllerTimeshiftTest {
         override suspend fun watchExo(
             channelName: String,
             stillOurs: () -> Boolean,
-            handOver: suspend (String) -> Unit,
+            handOver: suspend (HandOver) -> Unit,
             onOpened: () -> Unit,
             postponeDeadline: (Long) -> Unit,
             log: (String) -> Unit,
         ) {
             val reason = CompletableDeferred<String?>().also { exoWatch = it }.await()
-            if (reason == null) onOpened() else if (stillOurs()) handOver(reason)
+            if (reason == null) onOpened() else if (stillOurs()) handOver(HandOver(reason))
         }
         override fun mpvPlay(url: String, request: LiveRequest) { mpvHasStream = true; log += "mpv:$url" }
         override fun mpvStop() { mpvHasStream = false }
@@ -102,6 +105,7 @@ class LiveTuneControllerTimeshiftTest {
         override suspend fun awaitMpvOutcome(timeoutMs: Long): MpvOutcome? = withTimeoutOrNull(timeoutMs) {
             CompletableDeferred<MpvOutcome>().await()
         }
+        override suspend fun awaitMpvFailure(): String = CompletableDeferred<String>().await()
         override fun setReconnectProvider(provider: ReconnectUrlProvider?) {}
     }
 
@@ -209,6 +213,83 @@ class LiveTuneControllerTimeshiftTest {
         val (c, engines) = comeBack(tv.own.owntv.core.settings.SettingsRepository.ResumeMode.AUTO, first = 30)
         assertNull(c.localTimeshift.value!!.resumeAtWallMs)
         assertFalse("opened inside the copy, not at its live edge", engines.log.last { it.startsWith("exo:") }.contains("/live."))
+    }
+
+    /** Reads the copy at [url] as a player would: without a reader a copy parks itself after 4 s and stops saving. */
+    private fun readLikeAPlayer(url: String) = thread(isDaemon = true) {
+        runCatching {
+            (java.net.URL(url).openConnection() as java.net.HttpURLConnection).inputStream.use { input ->
+                val buffer = ByteArray(8192)
+                while (input.read(buffer) >= 0) Unit
+            }
+        }
+    }
+
+    /** Waits out a copy's whole reconnect budget (1 + 2 + 4 + 8 + 8 s) and then some. */
+    private suspend fun awaitGiveUp(engines: Engines, what: (List<String>) -> Boolean) {
+        repeat(800) { if (what(engines.log.toList())) return; delay(50) }
+    }
+
+    @Test
+    fun `a copy that loses the connection opens the channel again instead of giving up`() = runBlocking {
+        val engines = Engines()
+        val c = LiveTuneController(scope, engines, Host())
+        val ch = channel(40)
+        c.tune(ch)
+        awaitLog(engines) { log -> log.any { it.startsWith("exo:") } }
+        engines.exoWatch!!.complete(null)
+        readLikeAPlayer(engines.exoUrl!!)
+        outage = true
+        // Re-tuned during the outage: the new copy is refused, so the channel plays directly.
+        awaitGiveUp(engines) { log -> log.contains("exo:${ch.streamUrl}") }
+        assertTrue("re-opened on its direct address: ${engines.log}", engines.log.contains("exo:${ch.streamUrl}"))
+        assertFalse("never given up on screen", engines.log.contains("exo-abandon"))
+        assertNull(c.localTimeshift.value)
+    }
+
+    @Test
+    fun `a pane showing a copy that loses the connection previews the channel directly`() = runBlocking {
+        val engines = Engines()
+        val c = LiveTuneController(scope, engines, Host())
+        val ch = channel(50)
+        c.tune(ch)
+        awaitLog(engines) { log -> log.any { it.startsWith("exo:") } }
+        engines.exoWatch!!.complete(null)
+        // Back from full screen: the pane keeps showing (and saving) the copy.
+        c.detach()
+        c.preview(ch, muted = true)
+        assertNotNull(c.localTimeshift.value)
+        readLikeAPlayer(engines.exoUrl!!)
+        outage = true
+        awaitGiveUp(engines) { log -> log.contains("exo:${ch.streamUrl}") }
+        assertTrue("previewed on its direct address: ${engines.log}", engines.log.contains("exo:${ch.streamUrl}"))
+        assertNull(c.localTimeshift.value)
+    }
+
+    @Test
+    fun `the wait for a saved copy's first data is charged to the Give up after budget`() = runBlocking {
+        // A provider that accepts the connection and never answers: the copy waits, then is refused.
+        val silent = ServerSocket(0)
+        val held = java.util.concurrent.CopyOnWriteArrayList<java.net.Socket>()
+        thread(isDaemon = true) { while (true) held += runCatching { silent.accept() }.getOrNull() ?: break }
+        try {
+            val engines = Engines()
+            val host = object : LiveTuneController.Host by Host() {
+                override suspend fun globalBudgetSecs() = 3
+                override fun nowMs(): Long = System.nanoTime() / 1_000_000
+            }
+            val c = LiveTuneController(scope, engines, host)
+            c.tune(ChannelEntity(id = 60, sourceId = 1, name = "ch60", streamUrl = "http://127.0.0.1:${silent.localPort}/live/60.ts"))
+            // The wait alone outlasts the 3 s budget, so the tune ends as soon as the copy is refused
+            // instead of 3 s after it.
+            val abandoned = { log: List<String> -> log.any { it.endsWith("-abandon") } }
+            awaitGiveUp(engines) { log -> log.any { it.startsWith("exo:") } || abandoned(log) }
+            repeat(30) { if (!abandoned(engines.log.toList())) delay(50) }
+            assertTrue("given up within the budget, not after another one: ${engines.log}", abandoned(engines.log.toList()))
+        } finally {
+            held.forEach { runCatching { it.close() } }
+            silent.close()
+        }
     }
 
     private companion object {

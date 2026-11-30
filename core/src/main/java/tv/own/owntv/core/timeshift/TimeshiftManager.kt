@@ -17,7 +17,7 @@ import java.io.File
 import java.util.UUID
 
 /**
- * Which timeshift buffers exist and whether each is downloading (N4, decision 25). Process-wide: one
+ * Which timeshift buffers exist and whether each is downloading. Process-wide: one
  * buffer downloading at most — the channel being watched — and at most one *parked*: a channel the user
  * left, kept for [TimeshiftRules.PARKED_GRACE_MS] so coming back offers "Resume from buffer".
  *
@@ -51,8 +51,18 @@ class TimeshiftManager(
         var closeJob: Job? = null
         /** The wall-clock instant on screen when the user left, for "Resume from buffer". */
         var leftAtWallMs: Long? = null
+        /** When it was parked, on the wall clock — see [outlived]. */
+        var parkedAtWallMs: Long? = null
         val parked: Boolean get() = download == null
     }
+
+    /**
+     * Parked past [TimeshiftRules.PARKED_GRACE_MS] on the wall clock. The close timer alone cannot be
+     * trusted for that: it counts only while the CPU runs, and a television in standby sleeps it, so a
+     * buffer parked for an hour is still there when the screen comes back.
+     */
+    private fun outlived(buffer: Buffer): Boolean =
+        buffer.parkedAtWallMs?.let { clock() - it > TimeshiftRules.PARKED_GRACE_MS } == true
 
     private var active: Buffer? = null
     private var parked: Buffer? = null
@@ -91,7 +101,9 @@ class TimeshiftManager(
             }
             // The parked buffer is taken out BEFORE the channel being left is parked: parking evicts
             // whatever is parked, and on a return (A → B → A) that is exactly the buffer wanted.
-            val back = parked?.takeIf { it.session.channelKey == channelKey }
+            val waiting = parked?.takeIf { it.session.channelKey == channelKey }
+            val back = waiting?.takeUnless(::outlived)
+            if (waiting != null && back == null) closeBuffer(waiting) // too old to resume: a new one below
             if (back != null) {
                 parked = null
                 back.closeJob?.cancel()
@@ -124,12 +136,19 @@ class TimeshiftManager(
         session.onReadersChanged = { onReadersChanged(buffer) }
         // The first piece, or the download's refusal — whichever comes first.
         val deadline = clock() + firstPieceTimeoutMs
-        while (clock() < deadline && !result.isCompleted) {
-            if (withContext(Dispatchers.IO) { session.awaitFirstPiece(FIRST_PIECE_SLICE_MS) }) {
-                // Idle-parking counts from here: the player is about to be told the address.
-                onReadersChanged(buffer)
-                return Opened(session, null)
+        try {
+            while (clock() < deadline && !result.isCompleted) {
+                if (withContext(Dispatchers.IO) { session.awaitFirstPiece(FIRST_PIECE_SLICE_MS) }) {
+                    // Idle-parking counts from here: the player is about to be told the address.
+                    onReadersChanged(buffer)
+                    return Opened(session, null)
+                }
             }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            // The caller gave up during the wait (a newer tune, Back). It never learns of this buffer, so
+            // nothing else would stop the download: it would hold the provider connection until the next tune.
+            closeBuffer(buffer)
+            throw e
         }
         val why = if (result.isCompleted) result.await().toString() else "no data in ${firstPieceTimeoutMs}ms"
         android.util.Log.i(TAG, "not buffering: $why")
@@ -171,6 +190,7 @@ class TimeshiftManager(
 
     private fun startDownloadLocked(buffer: Buffer, result: kotlinx.coroutines.CompletableDeferred<TimeshiftDownloader.Result>? = null) {
         buffer.idleJob?.cancel()
+        buffer.parkedAtWallMs = null
         val downloader = TimeshiftDownloader(
             client = client,
             session = buffer.session,
@@ -192,8 +212,10 @@ class TimeshiftManager(
                     is TimeshiftDownloader.Result.Refused -> outcome.why
                     is TimeshiftDownloader.Result.Unsupported -> outcome.why
                 }
-                _gaveUp.tryEmit(buffer.session.token to why)
+                // Closed before it is announced: the controller opens the channel again at once, and [open]
+                // must not hand that tune this dying buffer as the channel's running one.
                 closeBuffer(buffer)
+                _gaveUp.tryEmit(buffer.session.token to why)
             }
         }
     }
@@ -204,6 +226,9 @@ class TimeshiftManager(
         buffer.download = null
         buffer.idleJob?.cancel()
         buffer.session.endPiece(durationMs = null)
+        // Whatever is saved next follows a hole, and a player opening the live edge meanwhile waits for it.
+        buffer.session.markGap()
+        buffer.parkedAtWallMs = clock()
         buffer.leftAtWallMs = leftAtWallMs ?: buffer.session.playableEdgeWallMs()
         // One parked buffer at most: the older one is gone.
         parked?.takeIf { it !== buffer }?.let { old -> scope.launch { closeBuffer(old) } }
@@ -240,6 +265,12 @@ class TimeshiftManager(
                     parked = null
                     buffer.closeJob?.cancel()
                     active?.let { parkLocked(it, leftAtWallMs = null) }
+                    // Back after the grace (a standby): what was saved before is too old to keep. The
+                    // player stays connected and is served from the first new piece.
+                    if (outlived(buffer)) {
+                        buffer.session.discardSaved()
+                        buffer.leftAtWallMs = null
+                    }
                     buffer.session.markGap()
                     startDownloadLocked(buffer)
                     active = buffer

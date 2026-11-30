@@ -22,7 +22,7 @@ import tv.own.owntv.core.stalker.StalkerClient
 import tv.own.owntv.core.settings.SettingsRepository
 
 /**
- * Phase 12 — backup & restore of the painful-to-re-enter setup: **profiles** (name/avatar/kids/PIN),
+ * Backup & restore of the painful-to-re-enter setup: **profiles** (name/avatar/kids/PIN),
  * **sources** (URLs + credentials + per-source UA) and their profile links, plus per-profile
  * **customizations** (hidden/renamed/reordered categories & channels), favorites, watch history,
  * resume positions and manual Move positions — as a JSON file. The user picks which [Section]s to
@@ -44,7 +44,7 @@ class BackupManager(
     private val tmdbOverrides: tv.own.owntv.core.metadata.MetadataOverrideStore,
     private val metadataDao: tv.own.owntv.core.database.dao.MetadataDao,
     private val openSubAuth: tv.own.owntv.core.subtitles.OpenSubtitlesAuthStore,
-    /** `filesDir/backgrounds` — where the Glass effect wallpaper lives, so a backup can carry it. */
+    /** `filesDir/backgrounds` — where the background picture lives, so a backup can carry it. */
     private val backgroundsDir: File,
     /** `filesDir/subtitles` — the shared subtitle file cache (see SubtitleRepository), carried too. */
     private val subtitlesDir: File,
@@ -69,7 +69,7 @@ class BackupManager(
      * Writes the chosen [sections] into [folder] as `owntv-backup.own`; returns the file path.
      *
      * The output is a [BackupContainer]: the same backup JSON this class has always produced, plus
-     * the Glass effect wallpaper's actual bytes when one is set. Exporting bare `.json` is gone (the
+     * the background picture's actual bytes when one is set. Exporting bare `.json` is gone (the
      * path in it was device-local and its contents were readable to anyone) — restore still accepts
      * old `.json` files, and always will.
      *
@@ -91,6 +91,12 @@ class BackupManager(
          * session, not a backup the user can restore from — counting it hid "Never backed up".
          */
         recordAsBackup: Boolean = true,
+        /**
+         * Local sync: each profile's own settings (landing screen, languages, sports, last categories)
+         * travel even when Settings is not ticked — they belong to the viewer, not the device. Its PINs and
+         * download switch never travel this way.
+         */
+        profileSettings: Boolean = false,
     ): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
             // Profile scoping: only the ticked profiles' rows and per-profile data enter the file.
@@ -107,7 +113,7 @@ class BackupManager(
             val seal: ((String) -> JSONObject)? = key?.let { k -> { plain -> BackupCrypto.encrypt(k, plain) } }
 
             val root = JSONObject().apply {
-                put("version", 24) // v24: "preferredLanguages" — each profile's preferred audio/subtitle language ({ "<profileId>": { "a", "s" } }); the shared pref_audio_lang/pref_sub_lang settings stay as the fallback for a profile with no entry. v23: "playbackQuirks" — what a stream needs, shared by every profile (sound-only marks and audio delays; the engine pins stay in compatMode so older readers still get them), and playbackPrefs carry the remembered track languages ("al"/"sl"). A playbackPrefs "d" from an older file restores into the shared delay. v22: sources carry the measured stream limit (maxConnections + maxConnectionsProbedAt), because measuring it costs minutes and interrupts playback and the answer belongs to the account, not the device. v21: "tombstones" — the user data the user DELETED, so a merge (restore or local sync) does not reinstate it. Older readers ignore the block and behave exactly as they do today. v20: playbackPrefs carry the per-item A/V-sync offset. v19: sources carry the per-playlist Live TV engine and Live latency overrides. v18: per-profile specific-channel startup targets. v17: startupModes/customizePins moved SOURCES→SETTINGS (readers accept both); PIN hashes and legacy URL-shaped player keys are encrypted-only; sources carry preferHls/livePrerollSecs/hlsSupported; source-keyed blocks scoped to the ticked profiles' sources. v16: optional Stalker serial/device IDs/signature. v15: custom category membership (issue #87) rides userData as kind "member"; customCategories blobs pass through unremapped. v14: .own container (wallpaper rides along). v13: sources.syncLive/Movies/Series. v12: per-profile OpenSubtitles login (encrypted-only). v11: profile-scoped export. v10: sources.mac. v9: custom TMDB names, encrypted TMDB key
+                put("version", 28) // v28: "profileDisplay" — each profile's own zoom, text size, popup text size and recent searches ({ "<profileId>": { "z", "f", "p", "r" } }); the shared ui_zoom_percent / font_size_percent / popup_font_size_percent in "settings" stay as the fallback for a profile with no entry, recent_searches is no longer read for a profile. v27: sources carry "catchupPreferHls" (absent = off). v26: "settingsPins" — each profile's Settings lock PIN hash, sealed like "customizePins" (encrypted backups only); "settingsLockMenus" — each profile's "also lock long-press changes" switch ({ "<profileId>": true }). "downloadsAllowed" — each profile's Allow downloads switch ({ "<profileId>": false }); a profile with no entry may download. "lastCategories" — each profile's remembered Live TV / Movies / Series category in portable form ({ "<profileId>": { "last_live_category": "FAV", … } }); the device-wide last_*_category values in "settings" are no longer written and, from older files, restore as the fallback for profiles with none of their own. Sources carry "ignoreConnectionLimit" (absent = off). A Move keeps only the moved items' positions (customizations "catPos" for categories, userData "order" rows for items); older files saved every item of a list, so their folder item orders and category orders ("catOrder") are dropped on import, Favorites kept. v25: "sportsConfigs" — each profile's Settings → Sports blob ({ "<profileId>": { ... } }: followed leagues and teams, filters, alerts, remembered channels by portable name); a file without it restores with the defaults. v24: "preferredLanguages" — each profile's preferred audio/subtitle language ({ "<profileId>": { "a", "s" } }); the shared pref_audio_lang/pref_sub_lang settings stay as the fallback for a profile with no entry. v23: "playbackQuirks" — what a stream needs, shared by every profile (sound-only marks and audio delays; the engine pins stay in compatMode so older readers still get them), and playbackPrefs carry the remembered track languages ("al"/"sl"). A playbackPrefs "d" from an older file restores into the shared delay. v22: sources carry the measured stream limit (maxConnections + maxConnectionsProbedAt), because measuring it costs minutes and interrupts playback and the answer belongs to the account, not the device. v21: "tombstones" — the user data the user DELETED, so a merge (restore or local sync) does not reinstate it. Older readers ignore the block and behave exactly as they do today. v20: playbackPrefs carry the per-item A/V-sync offset. v19: sources carry the per-playlist Live TV engine and Live latency overrides. v18: per-profile specific-channel startup targets. v17: startupModes/customizePins moved SOURCES→SETTINGS (readers accept both); PIN hashes and legacy URL-shaped player keys are encrypted-only; sources carry preferHls/livePrerollSecs/hlsSupported; source-keyed blocks scoped to the ticked profiles' sources. v16: optional Stalker serial/device IDs/signature. v15: custom category membership rides userData as kind "member"; customCategories blobs pass through unremapped. v14: .own container (wallpaper rides along). v13: sources.syncLive/Movies/Series. v12: per-profile OpenSubtitles login (encrypted-only). v11: profile-scoped export. v10: sources.mac. v9: custom TMDB names, encrypted TMDB key
                 put("sections", JSONArray().apply { sections.forEach { put(it.name) } })
                 if (salt != null) put("crypto", BackupCrypto.cryptoBlock(salt))
                 // Ticked profiles always ride (backup is profile-based); restore needs SOURCES to apply them.
@@ -166,6 +172,7 @@ class BackupManager(
                     userData.exportTombstones(kinds.intersect(UserDataResolver.TOMBSTONE_KINDS), pids)
                         .takeIf { it.length() > 0 }?.let { put("tombstones", it) }
                 }
+                if (profileSettings && Section.SETTINGS !in sections) putProfileSettings(pidKeys)
                 if (Section.SETTINGS in sections) {
                     val s = settings.exportSettings() // non-secret keys, incl. proxy host/port/user/enabled
                     // Proxy password rides here as an encrypted object (key not in the settings whitelist,
@@ -177,6 +184,8 @@ class BackupManager(
                     if (seal != null && tmdbKey.isNotEmpty()) s.put("tmdb_key_enc", seal(tmdbKey))
                     val openSubtitlesKey = settings.currentOpenSubtitlesApiKey()
                     if (seal != null && openSubtitlesKey.isNotEmpty()) s.put("opensub_api_key_enc", seal(openSubtitlesKey))
+                    val theIntroDbKey = settings.currentTheIntroDbApiKey()
+                    if (seal != null && theIntroDbKey.isNotEmpty()) s.put("theintrodb_key_enc", seal(theIntroDbKey))
                     put("settings", s)
                     // Which device wrote this, so a restore can hold back the hardware settings when
                     // it lands somewhere else (see DeviceIdentity).
@@ -184,20 +193,22 @@ class BackupManager(
                     // Per-profile landing screen + the Customize PIN lock. These moved out of the
                     // SOURCES block in v17: neither is a playlist or a credential, so a user who
                     // deselected "Sources" was silently dropping them. Readers accept both places.
-                put("startupModes", filterByProfile(settings.exportStartupModes(), pidKeys))
-                put("startupChannels", filterByProfile(settings.exportStartupChannels(), pidKeys))
-                put("preferredLanguages", filterByProfile(settings.exportPreferredLanguages(), pidKeys))
+                    putProfileSettings(pidKeys)
+                    put("downloadsAllowed", filterByProfile(settings.exportDownloadsAllowed(), pidKeys))
                     // The Customize PIN is stored as a salted hash, but a 4-digit PIN behind one SHA-256
                     // pass is seconds of offline brute force — so it follows the same rule as every other
                     // secret: encrypted with the backup passphrase, or left out entirely.
                     if (seal != null) {
                         put("customizePins", sealValues(filterByProfile(settings.exportCustomizePins(), pidKeys), seal))
+                        // The Settings lock's own PIN, by the same rule.
+                        put("settingsPins", sealValues(filterByProfile(settings.exportSettingsLockPins(), pidKeys), seal))
                     }
+                    put("settingsLockMenus", filterByProfile(settings.exportSettingsLockMenus(), pidKeys))
                     // Per-item "compatibility mode" engine pins (Live + VOD).
                     //
                     // These are keyed by [enginePinKey] — "<sourceId>:<MEDIA_TYPE>:<remoteId>" — so the
                     // source id DOES have to be remapped on restore (the older comment here claimed they
-                    // were stream-URL keyed; that stopped being true when P6 introduced the stable key,
+                    // were stream-URL keyed; that stopped being true when the stable key was introduced,
                     // and an unremapped id silently pinned the wrong source's items). Rows are scoped to
                     // the ticked profiles' sources for the same reason. Keys still in the legacy
                     // stream-URL shape carry no source id and frequently embed the account's username
@@ -478,7 +489,7 @@ class BackupManager(
             .getOrNull()
     }
 
-    /** The current Glass effect background as a container asset, or null when unset/missing/oversized. */
+    /** The current background picture as a container asset, or null when unset/missing/oversized. */
     private suspend fun currentWallpaper(): BackupContainer.Asset? {
         val path = settings.bgImagePath.first().trim()
         if (path.isEmpty()) return null
@@ -527,6 +538,8 @@ class BackupManager(
         val primary = runCatching { read(file) }
         primary.getOrNull()?.let { return it }
         (primary.exceptionOrNull() as? WrongPasswordException)?.let { throw it }
+        // The kind only — never the message, which could quote file content.
+        Log.w(TAG, "Backup unreadable: ${primary.exceptionOrNull()?.javaClass?.simpleName}")
         val bak = File(file.parentFile, "${file.name}$BAK_SUFFIX")
         if (bak.exists()) {
             runCatching { read(bak) }.getOrNull()?.let { return it }
@@ -553,7 +566,24 @@ class BackupManager(
          * `deviceSettings`. Only meaningful when [sections] has [Section.SETTINGS].
          */
         val fromOtherDevice: Boolean = true,
+        /** The file's profiles whose name a profile on this device already has (as [import] matches them). */
+        val clashes: List<ProfileClash> = emptyList(),
     )
+
+    /** A profile in the file named like [deviceProfileId] here: [import] asks for a [ProfileRestoreChoice]. */
+    data class ProfileClash(val fileProfileId: Long, val name: String, val deviceProfileId: Long)
+
+    /** What a restore does with a profile in the file that has the name of one already here. */
+    sealed interface ProfileRestoreChoice {
+        /** Keep what it has here and add what the file brings (the default). */
+        data object Merge : ProfileRestoreChoice
+
+        /** Clear its data here in the restored sections first, then restore the file's. */
+        data object Replace : ProfileRestoreChoice
+
+        /** Restore the file's profile as a new one named [name] (numbered if that is taken too). */
+        data class KeepBoth(val name: String) : ProfileRestoreChoice
+    }
 
     /** True when [file] is a container that cannot be inspected at all without the backup password. */
     suspend fun isSealed(file: File): Boolean = withContext(Dispatchers.IO) {
@@ -562,7 +592,7 @@ class BackupManager(
 
     /**
      * Outcome of a restore: how many rows/entries were applied, and how many `sources[]` entries were
-     * left out because this build doesn't know their [SourceType] (B4 — see [sourceFrom]).
+     * left out because this build doesn't know their [SourceType] (see [sourceFrom]).
      */
     /**
      * Why a file is being applied. The two are not the same instruction and must not share one.
@@ -624,6 +654,7 @@ class BackupManager(
                 encrypted = root.has("crypto"),
                 sealed = sealed,
                 fromOtherDevice = !DeviceIdentity.sameDevice(DeviceIdentity.fromJson(root.optJSONObject("device")), settings.deviceIdentity()),
+                clashes = clashes(root),
             )
         }
     }
@@ -667,6 +698,8 @@ class BackupManager(
         file: File,
         sections: Set<Section> = Section.entries.toSet(),
         backupPassword: String? = null,
+        /** Local sync: count as [import] with the same `intoProfile` would apply it. */
+        intoProfile: Long? = null,
     ): Result<Preview> = withContext(Dispatchers.IO) {
         runCatching {
             val (root, _) = readBackup(file, backupPassword)
@@ -681,8 +714,10 @@ class BackupManager(
             for (i in 0 until fileProfiles.length()) {
                 val incoming = profileFrom(fileProfiles.getJSONObject(i), noSecrets)
                 val existing = deviceProfiles.firstOrNull { profileMatchKey(it.name) == profileMatchKey(incoming.name) }
+                if (intoProfile != null) continue
                 if (existing != null) profileIdByFileId[incoming.id] = existing.id else newProfiles++
             }
+            if (intoProfile != null) syncedFileProfile(root, fileProfiles)?.let { profileIdByFileId[it] = intoProfile }
 
             var newSources = 0
             val sourceIdByFileId = HashMap<Long, Long>()
@@ -714,6 +749,7 @@ class BackupManager(
             }
 
             val kinds = kindsFor(sections)
+            val fileVersion = root.optInt("version", 0)
             val counts = HashMap<String, Int>()
             var deletions = 0
             if (kinds.isNotEmpty()) {
@@ -722,6 +758,7 @@ class BackupManager(
                         val e = arr.getJSONObject(i)
                         val kind = e.optString("kind")
                         if (kind !in kinds) continue
+                        if (isOldListOrder(e, fileVersion)) continue
                         val pid = profileIdByFileId[e.optLong("p", -1)] ?: continue
                         sourceIdByFileId[e.optLong("src", -1)]?.let { e.put("src", it) }
                         if (!userData.wouldAdd(pid, kind, e)) continue
@@ -768,9 +805,29 @@ class BackupManager(
         }
     }
 
+    /** The file's profiles that have the name of a profile already on this device. */
+    private suspend fun clashes(root: JSONObject): List<ProfileClash> {
+        val byName = profileDao.getAllOnce().associateBy { profileMatchKey(it.name) }
+        val fileProfiles = root.optJSONArray("profiles") ?: return emptyList()
+        return (0 until fileProfiles.length()).mapNotNull { i ->
+            val o = fileProfiles.getJSONObject(i)
+            val here = byName[profileMatchKey(o.optString("name"))] ?: return@mapNotNull null
+            ProfileClash(o.optLong("id"), o.optString("name"), here.id)
+        }
+    }
+
+    /**
+     * Local sync merges the other device's profile in use into this device's profile in use, whatever
+     * their names: the file's active profile (or its only one) is the one taken; the rest are skipped.
+     */
+    private fun syncedFileProfile(root: JSONObject, fileProfiles: JSONArray): Long? {
+        val ids = (0 until fileProfiles.length()).map { fileProfiles.getJSONObject(it).optLong("id") }
+        return root.optLong("activeProfileId", -1L).takeIf { it in ids } ?: ids.firstOrNull()
+    }
+
     /**
      * Applies the chosen [sections] of the file (only those it actually contains) as a MERGE — a
-     * restore never deletes anything that already exists on the device (owner decision, 2026-07-18):
+     * restore never deletes anything that already exists on the device:
      *
      * - Profiles are matched **by name** (case-insensitive): a match is updated in place (avatar,
      *   kids flag, PIN); a new name is added (with a fresh id if the file's id is taken). Device
@@ -799,9 +856,23 @@ class BackupManager(
          * The user asked for the hardware settings of *another* device (decoder, engines, frame rate,
          * HDR, surround) and its per-channel engine pins. A restore of this device's own
          * backup applies them anyway; a file from elsewhere — a restore or a local sync alike — keeps
-         * this device's unless this is true (owner decision 9, extended to sync on 2026-09-23).
+         * this device's unless this is true. Local sync follows the same rule.
          */
         deviceSettings: Boolean = false,
+        /**
+         * This device's profiles the restore must leave exactly as they are: protected ones the user did
+         * not unlock (see [tv.own.owntv.core.profile.ProfileProtection]). Their file entries are not
+         * mapped, so every per-profile block skips them, and the playlists they use are not rewritten.
+         */
+        holdBack: Set<Long> = emptySet(),
+        /** Restore: what to do with each same-name profile, by its id in the file; [ProfileRestoreChoice.Merge] when absent. */
+        profileChoices: Map<Long, ProfileRestoreChoice> = emptyMap(),
+        /**
+         * Local sync: the profile here that the other device's profile in use merges into, whatever the
+         * names. No profile row is added or changed, its PINs and download switch stay as they are, and
+         * its own settings come along even when Settings is not ticked (see [export]'s `profileSettings`).
+         */
+        intoProfile: Long? = null,
     ): Result<ImportSummary> = withContext(Dispatchers.IO) {
         runCatching {
             val (root, payload) = readBackup(file, backupPassword)
@@ -830,7 +901,7 @@ class BackupManager(
             }
 
             var count = 0
-            // Sources whose "type" this build can't parse: skipped rather than coerced (B4), and
+            // Sources whose "type" this build can't parse: skipped rather than coerced, and
             // reported back so the restore message can say what was left out.
             var skippedSources = 0
             // Locale is deliberately deferred until every other restore operation and the marker
@@ -844,17 +915,24 @@ class BackupManager(
             // the SOURCES section isn't being restored, matching still runs read-only so the other
             // sections can attach to the right device rows; unmatched ids fall through unchanged.
             val profileIdMap = HashMap<Long, Long>()
+            // Profiles here whose data a Replace cleared (their customizations are cleared with the merge).
+            val replacedProfiles = HashSet<Long>()
+            // The file's ids of the profiles [holdBack] keeps as they are: left unmapped, and never
+            // allowed through the unmapped-id fallback below either.
+            val heldBackFileIds = HashSet<Long>()
             // Each restored profile paired with its entry in the file, so the pictures the container
             // carries can be written once the database work is done.
             val restoredAvatars = ArrayList<Pair<Long, JSONObject>>()
             val sourceIdMap = HashMap<Long, Long>()
             var epgIdMap: Map<Long, Long> = emptyMap()
+            // A device with no usable active profile (first run) adopts this one once everything is in.
+            var profileToAdopt: Long? = null
 
             val fileProfiles = root.optJSONArray("profiles") ?: JSONArray()
             val fileSources = root.optJSONArray("sources") ?: JSONArray()
             val applySources = Section.SOURCES in sections && (root.has("profiles") || root.has("sources"))
 
-            // Interrupted-restore marker (B2): set before the first write of any kind, cleared only
+            // Interrupted-restore marker: set before the first write of any kind, cleared only
             // after the last one. A restore spans the database AND several DataStore files, so no
             // single transaction can cover it; the marker is what makes a half-applied restore
             // visible instead of silent (the shell prompts about it at the next launch).
@@ -865,11 +943,11 @@ class BackupManager(
                     "encrypted=${crypto != null} key=${key != null} profiles=${fileProfiles.length()} sources=${fileSources.length()}",
             )
 
-            // MERGE-restore (owner decision): a restore never deletes existing profiles or sources.
+            // MERGE-restore: a restore never deletes existing profiles or sources.
             // One transaction wraps the profile/source/link row writes — the part where a partial
             // apply would be actively wrong (a source inserted but its profile link missing). The
             // DataStore-backed sections below (settings, customizations, engine pins, logins) can't
-            // join it, and neither can the user-data resolve, which is deliberately chunked (B3) so
+            // join it, and neither can the user-data resolve, which is deliberately chunked so
             // a large restore doesn't hold one write transaction for its whole duration.
             db.transaction {
                 // --- profiles: match by NAME (case-insensitive) — ids are per-device counters and
@@ -877,10 +955,28 @@ class BackupManager(
                 // new name → insert (keeping the file id only when it's free).
                 val deviceProfiles = profileDao.getAllOnce()
                 val byName = deviceProfiles.associateBy { profileMatchKey(it.name) }
+                val heldBackSources = if (holdBack.isEmpty()) emptySet() else
+                    sourceDao.allLinks().filter { it.profileId in holdBack }.mapTo(mutableSetOf()) { it.sourceId }
                 val takenProfileIds = deviceProfiles.map { it.id }.toMutableSet()
+                val takenNames = deviceProfiles.mapTo(HashSet()) { profileMatchKey(it.name) }
+                val syncedFrom = intoProfile?.let { syncedFileProfile(root, fileProfiles) }
                 for (i in 0 until fileProfiles.length()) {
                     val incoming = profileFrom(fileProfiles.getJSONObject(i), unseal)
+                    if (intoProfile != null) {
+                        if (incoming.id == syncedFrom) profileIdMap[incoming.id] = intoProfile
+                        continue
+                    }
+                    val choice = profileChoices[incoming.id] ?: ProfileRestoreChoice.Merge
                     val existing = byName[profileMatchKey(incoming.name)]
+                        ?.takeIf { choice !is ProfileRestoreChoice.KeepBoth }
+                    if (existing != null && choice == ProfileRestoreChoice.Replace && existing.id !in holdBack) {
+                        clearProfileData(existing.id, sections)
+                        if (Section.CUSTOMIZE in sections) replacedProfiles += existing.id
+                    }
+                    if (existing != null && existing.id in holdBack) {
+                        heldBackFileIds += incoming.id
+                        continue
+                    }
                     // Which local profile each entry ended up as, so its picture can be written to
                     // disk AFTER this transaction — a database transaction is no place for file I/O.
                     fun claimedAvatar(localId: Long) {
@@ -905,7 +1001,9 @@ class BackupManager(
                         }
                         applySources -> {
                             val keepId = incoming.id > 0 && incoming.id !in takenProfileIds
-                            val rowId = profileDao.insert(if (keepId) incoming else incoming.copy(id = 0))
+                            val named = if (choice is ProfileRestoreChoice.KeepBoth) incoming.copy(name = freeName(choice.name, takenNames)) else incoming
+                            takenNames += profileMatchKey(named.name)
+                            val rowId = profileDao.insert(if (keepId) named else named.copy(id = 0))
                             val deviceId = if (keepId) incoming.id else rowId
                             takenProfileIds += deviceId
                             profileIdMap[incoming.id] = deviceId
@@ -921,7 +1019,7 @@ class BackupManager(
                 // Nothing is wiped.
                 val deviceSources = sourceDao.getAllOnce()
                 // Claim-once: a device row leaves this list as soon as an incoming source merges onto
-                // it, so two playlists in the file can never land on the same row (#114).
+                // it, so two playlists in the file can never land on the same row.
                 val unclaimedSources = deviceSources.toMutableList()
                 val takenSourceIds = deviceSources.map { it.id }.toMutableSet()
                 for (i in 0 until fileSources.length()) {
@@ -935,7 +1033,7 @@ class BackupManager(
                         ?.also { unclaimedSources.remove(it) }
                     when {
                         existing != null -> {
-                            if (applySources) {
+                            if (applySources && existing.id !in heldBackSources) {
                                 // Non-secret playlist settings are applied from the FILE when it carries
                                 // them. They used to be skipped, so restoring onto an install that
                                 // already had the playlist kept the device's values and silently lost
@@ -945,6 +1043,8 @@ class BackupManager(
                                 sourceDao.update(
                                     existing.copy(
                                         name = if (srcJson.has("name")) incoming.name else existing.name,
+                                        // A Stalker login is not part of its match key (see sourceMatchKey).
+                                        username = incoming.username ?: existing.username,
                                         password = incoming.password ?: existing.password,
                                         mac = incoming.mac ?: existing.mac,
                                         stalkerSerialNumber = incoming.stalkerSerialNumber ?: existing.stalkerSerialNumber,
@@ -967,6 +1067,10 @@ class BackupManager(
                                         vodEnginePreference = if (srcJson.has("vodEnginePreference")) incoming.vodEnginePreference else existing.vodEnginePreference,
                                         liveTuneTimeoutSecs = if (srcJson.has("liveTuneTimeoutSecs")) incoming.liveTuneTimeoutSecs else existing.liveTuneTimeoutSecs,
                                         httpReferer = if (srcJson.has("httpReferer")) incoming.httpReferer else existing.httpReferer,
+                                        cleanChannelNames = if (srcJson.has("cleanChannelNames")) incoming.cleanChannelNames else existing.cleanChannelNames,
+                                        channelNameStrip = if (srcJson.has("channelNameStrip")) incoming.channelNameStrip else existing.channelNameStrip,
+                                        ignoreConnectionLimit = if (srcJson.has("ignoreConnectionLimit")) incoming.ignoreConnectionLimit else existing.ignoreConnectionLimit,
+                                        catchupPreferHls = if (srcJson.has("catchupPreferHls")) incoming.catchupPreferHls else existing.catchupPreferHls,
                                         liveLatencyCustomSecs = if (srcJson.has("liveLatencyCustomSecs")) incoming.liveLatencyCustomSecs else existing.liveLatencyCustomSecs,
                                         // A measurement this device already took beats the file's: it
                                         // was taken on this network, against this provider, now.
@@ -1014,10 +1118,13 @@ class BackupManager(
                 // a merge restore must not switch the profile out from under someone mid-session.
                 // Which one it adopts now comes from the file (v17) instead of being whichever id the
                 // map happened to yield first; older files fall back to that same arbitrary pick.
+                // Only chosen here; it is applied at the very end. An active profile is what lets the
+                // app leave first-run setup, so adopting it now opened the app on a profile whose
+                // favourites, history and settings had not been written yet.
                 if (settings.activeProfileId.first() !in profileIds) {
                     val preferred = root.optLong("activeProfileId", -1L)
                         .takeIf { it > 0 }?.let { profileIdMap[it] }
-                    (preferred ?: profileIdMap.values.firstOrNull())?.let { settings.setActiveProfile(it) }
+                    profileToAdopt = preferred ?: profileIdMap.values.firstOrNull()
                 }
                 // Pre-v17 files carried these in the SOURCES block, so keep honouring that for them.
                 // v17+ files are handled in the SETTINGS block, where they now belong.
@@ -1043,6 +1150,8 @@ class BackupManager(
             }
 
             if (Section.CUSTOMIZE in sections) {
+                // A Replace clears the profile's customizations before the file's are merged in.
+                replacedProfiles.forEach { customize.clearProfile(it) }
                 root.optJSONObject("customizations")?.let { o ->
                     // Remap "cust_<pid>_<TYPE>" keys and the "<sourceId>:…" content keys inside each
                     // value, then MERGE — other profiles' customizations stay untouched.
@@ -1101,7 +1210,9 @@ class BackupManager(
                         val e = arr.getJSONObject(i)
                         if (e.optString("kind") !in kinds) continue
                         val fileP = e.optLong("p", -1)
+                        if (fileP in heldBackFileIds) continue
                         val p = profileIdMap[fileP] ?: if (applySources) continue else fileP
+                        if (p in holdBack) continue
                         e.put("p", p)
                         val src = e.optLong("src", -1)
                         sourceIdMap[src]?.let { e.put("src", it) }
@@ -1125,7 +1236,7 @@ class BackupManager(
                 // are recorded here, so the very next step cannot re-insert what this one removed.
                 root.optJSONArray("tombstones")?.let { userData.applyTombstones(remapUserData(it)) }
                 root.optJSONArray("userData")?.let { arr ->
-                    val filtered = remapUserData(arr)
+                    val filtered = remapUserData(arr).withoutOldListOrders(fileVersion)
                     // Refused records were dropped for good, not queued — counting them is what let a
                     // restore report "N items restored" having reinstated none of them.
                     val refused = userData.importAll(filtered)
@@ -1133,6 +1244,9 @@ class BackupManager(
                 }
             }
 
+            if (intoProfile != null && Section.SETTINGS !in sections && fileVersion >= 17) {
+                importProfileSettings(root, profileIdMap, sourceIdMap, profileDao.getAllOnce().map { it.id }.toSet())
+            }
             if (Section.SETTINGS in sections) {
                 // Decision 9: another device's hardware settings — the global ones below and the
                 // per-channel engine pins — only come along when the user ticked them.
@@ -1156,6 +1270,9 @@ class BackupManager(
             if (s.has("opensub_api_key_enc")) {
                 unseal(s.opt("opensub_api_key_enc"))?.let { settings.setOpenSubtitlesApiKey(it) }
             }
+            if (s.has("theintrodb_key_enc")) {
+                unseal(s.opt("theintrodb_key_enc"))?.let { settings.setTheIntroDbApiKey(it) }
+            }
                     count += s.length()
                 }
                 // After importSettings, because that is what wrote the file's (device-local) bg path.
@@ -1163,20 +1280,19 @@ class BackupManager(
                 // Per-profile landing screen + Customize PIN lock (v17: moved here from SOURCES).
                 if (fileVersion >= 17) {
                     val pids = profileDao.getAllOnce().map { it.id }.toSet()
-                root.optJSONObject("startupModes")?.let { settings.importStartupModes(remapProfileKeys(it, profileIdMap), pids) }
-                root.optJSONObject("startupChannels")?.let {
-                    settings.importStartupChannels(
-                        remapProfileKeys(it, profileIdMap),
-                        pids,
-                        sourceIdMap,
-                    )
-                }
-                settings.repairSpecificStartupModes(pids)
-                root.optJSONObject("preferredLanguages")?.let { settings.importPreferredLanguages(remapProfileKeys(it, profileIdMap), pids) }
+                    importProfileSettings(root, profileIdMap, sourceIdMap, pids)
+                    // A profile sync leaves the profile's locks and its download switch as they are here.
+                    if (intoProfile == null) {
+                root.optJSONObject("downloadsAllowed")?.let { settings.importDownloadsAllowed(remapProfileKeys(it, profileIdMap), pids) }
                     // Encrypted-only since v17, so this restores the lock exactly when the passphrase
                     // is available and otherwise leaves the device's own Customize PIN untouched.
                     root.optJSONObject("customizePins")?.let { o ->
                         settings.importCustomizePins(remapProfileKeys(unsealValues(o, unseal), profileIdMap), pids)
+                    }
+                    root.optJSONObject("settingsPins")?.let { o ->
+                        settings.importSettingsLockPins(remapProfileKeys(unsealValues(o, unseal), profileIdMap), pids)
+                    }
+                    root.optJSONObject("settingsLockMenus")?.let { settings.importSettingsLockMenus(remapProfileKeys(it, profileIdMap), pids) }
                     }
                 }
                 // Per-item compatibility-mode engine pins. Optional; merged (union) into the current
@@ -1271,6 +1387,9 @@ class BackupManager(
                     }.getOrDefault(0)
                 }
             }
+            // Before the marker is cleared: a restore killed in between still reports itself as
+            // interrupted rather than leaving a profile that looks complete.
+            profileToAdopt?.let { settings.setActiveProfile(it) }
             settings.clearRestoreMarker()
             // Locale writes are last by design: all restore work and the interrupted-restore marker
             // are complete before LocalizedContent can observe a script-family change and recreate
@@ -1432,7 +1551,39 @@ class BackupManager(
         return applied
     }
 
-    /** Confirms the derived key opens at least one encrypted secret in the file (GCM tag check). */
+    /** Each profile's own settings that belong to the viewer, not the device: landing screen, languages, sizes and searches, sports, last categories. */
+    private suspend fun JSONObject.putProfileSettings(pidKeys: Set<String>) {
+        put("startupModes", filterByProfile(settings.exportStartupModes(), pidKeys))
+        put("startupChannels", filterByProfile(settings.exportStartupChannels(), pidKeys))
+        put("preferredLanguages", filterByProfile(settings.exportPreferredLanguages(), pidKeys))
+        put("profileDisplay", filterByProfile(settings.exportProfileDisplay(), pidKeys))
+        put("sportsConfigs", filterByProfile(settings.exportSportsConfigs(), pidKeys))
+        put("lastCategories", filterByProfile(settings.exportLastCategories(), pidKeys))
+    }
+
+    /** [putProfileSettings]'s blocks back, onto the profiles they map to. */
+    private suspend fun importProfileSettings(root: JSONObject, profileIdMap: Map<Long, Long>, sourceIdMap: Map<Long, Long>, pids: Set<Long>) {
+        root.optJSONObject("startupModes")?.let { settings.importStartupModes(remapProfileKeys(it, profileIdMap), pids) }
+        root.optJSONObject("startupChannels")?.let { settings.importStartupChannels(remapProfileKeys(it, profileIdMap), pids, sourceIdMap) }
+        settings.repairSpecificStartupModes(pids)
+        root.optJSONObject("preferredLanguages")?.let { settings.importPreferredLanguages(remapProfileKeys(it, profileIdMap), pids) }
+        root.optJSONObject("profileDisplay")?.let { settings.importProfileDisplay(remapProfileKeys(it, profileIdMap), pids) }
+        root.optJSONObject("sportsConfigs")?.let { settings.importSportsConfigs(remapProfileKeys(it, profileIdMap), pids) }
+        root.optJSONObject("lastCategories")?.let { settings.importLastCategories(remapProfileKeys(it, profileIdMap), pids) }
+    }
+
+    /** A Replace: [profileId]'s favorites, history, resume positions and manual order here, for the restored [sections]. */
+    private suspend fun clearProfileData(profileId: Long, sections: Set<Section>) {
+        if (Section.FAVORITES in sections) db.favoriteDao().clearProfile(profileId)
+        if (Section.HISTORY in sections) db.historyDao().clear(profileId)
+        if (Section.RESUME in sections) db.progressDao().clearProfile(profileId)
+        if (Section.MANUAL_REORDER in sections) {
+            db.contentOrderDao().clearProfile(profileId)
+            db.customCategoryDao().clearProfileMembers(profileId)
+        }
+    }
+
+        /** Confirms the derived key opens at least one encrypted secret in the file (GCM tag check). */
     private fun validatePassphrase(root: JSONObject, key: javax.crypto.SecretKey): Boolean {
         firstEncryptedSecret(root)?.let { sealed ->
             return runCatching { BackupCrypto.decrypt(key, sealed); true }.getOrDefault(false)
@@ -1450,7 +1601,7 @@ class BackupManager(
                 if (BackupCrypto.isEncrypted(pin)) return pin as JSONObject
             }
         }
-        root.optJSONObject("customizePins")?.let { pins ->
+        listOfNotNull(root.optJSONObject("customizePins"), root.optJSONObject("settingsPins")).forEach { pins ->
             pins.keys().forEach { k ->
                 val sealed = pins.opt(k)
                 if (BackupCrypto.isEncrypted(sealed)) return sealed as JSONObject
@@ -1472,6 +1623,7 @@ class BackupManager(
         root.optJSONObject("settings")?.opt("proxy_pass_enc")?.let { if (BackupCrypto.isEncrypted(it)) return it as JSONObject }
         root.optJSONObject("settings")?.opt("tmdb_key_enc")?.let { if (BackupCrypto.isEncrypted(it)) return it as JSONObject }
         root.optJSONObject("settings")?.opt("opensub_api_key_enc")?.let { if (BackupCrypto.isEncrypted(it)) return it as JSONObject }
+        root.optJSONObject("settings")?.opt("theintrodb_key_enc")?.let { if (BackupCrypto.isEncrypted(it)) return it as JSONObject }
         // A per-profile OpenSubtitles login is encrypted too — probe it so an all-OpenSubtitles backup validates.
         root.optJSONArray("openSubtitles")?.let { arr ->
             for (i in 0 until arr.length()) {
@@ -1486,7 +1638,7 @@ class BackupManager(
         if (Section.FAVORITES in sections) add("fav")
         if (Section.HISTORY in sections) add("his")
         if (Section.RESUME in sections) add("prog")
-        // "sort" (per-series season/episode order) and "member" (custom category membership, #87)
+        // "sort" (per-series season/episode order) and "member" (custom category membership)
         // ride with MANUAL_REORDER: all are per-profile, per-item ordering preferences, so one tick
         // covers everything the user has hand-ordered.
         if (Section.MANUAL_REORDER in sections) { add("order"); add("sort"); add("member") }
@@ -1551,6 +1703,10 @@ class BackupManager(
         put("vodEnginePreference", s.vodEnginePreference ?: JSONObject.NULL)
         put("liveTuneTimeoutSecs", s.liveTuneTimeoutSecs ?: JSONObject.NULL)
         put("httpReferer", s.httpReferer ?: JSONObject.NULL)
+        put("cleanChannelNames", s.cleanChannelNames)
+        put("channelNameStrip", s.channelNameStrip ?: JSONObject.NULL)
+        put("ignoreConnectionLimit", s.ignoreConnectionLimit)
+        put("catchupPreferHls", s.catchupPreferHls)
         put("liveLatencyCustomSecs", s.liveLatencyCustomSecs)
         // v22: the measured stream limit and when it was measured.
         //
@@ -1567,7 +1723,7 @@ class BackupManager(
 
     /**
      * Maps one `sources[]` entry, or **null when its `type` isn't a [SourceType] this build knows**
-     * (B4). It used to coerce an unknown type to [SourceType.M3U], which silently turned a newer
+     * It used to coerce an unknown type to [SourceType.M3U], which silently turned a newer
      * build's Stalker/other portal into a broken M3U row pointing at a portal URL — worse than not
      * restoring it, because the user has no way to tell it apart from a real playlist. Callers skip
      * and count these, and the restore summary says how many were left out.
@@ -1611,6 +1767,10 @@ class BackupManager(
             vodEnginePreference = o.optStringOrNull("vodEnginePreference"),
             liveTuneTimeoutSecs = o.optIntOrNull("liveTuneTimeoutSecs"),
             httpReferer = o.optStringOrNull("httpReferer"),
+            cleanChannelNames = o.optBoolean("cleanChannelNames", false),
+            channelNameStrip = o.optStringOrNull("channelNameStrip"),
+            ignoreConnectionLimit = o.optBoolean("ignoreConnectionLimit", false),
+            catchupPreferHls = o.optBoolean("catchupPreferHls", false),
             // Pre-v22 backups omit both, which restores as "nothing known, never measured" — exactly
             // what those installs had, and what makes a Re-test the obvious next step.
             maxConnections = o.optInt("maxConnections", 0),
@@ -1721,15 +1881,17 @@ internal fun profileMatchKey(name: String) = name.trim().lowercase()
  * serves several accounts; the password is not, so a re-exported backup with a rotated password
  * still updates the existing row instead of duplicating it.
  *
- * The MAC joins the key for **Stalker only** (#114). A Stalker source has no username, and several
- * playlists routinely share one portal URL, so type+url+username made every Stalker playlist in a
- * backup the same source: they all merged onto one device row, each one overwriting its MAC, and
- * every playlist's favorites/history/customizations collapsed onto that single row. Other source
- * types ignore the argument, so their keys are unchanged.
+ * The MAC joins the key for **Stalker only**. Several Stalker playlists routinely share one portal
+ * URL, so type+url made every Stalker playlist in a backup the same source: they all merged onto one
+ * device row, each one overwriting its MAC, and every playlist's favorites/history/customizations
+ * collapsed onto that single row. Other source types ignore the argument, so their keys are unchanged.
+ *
+ * A Stalker key leaves the username out: a portal login is a setting of the MAC's playlist, not its
+ * identity, so adding or changing one must not turn the playlist into a different one on restore.
  */
 internal fun sourceMatchKey(type: String, url: String, username: String?, mac: String? = null): String {
-    val base = "$type|${url.trim()}|${username.orEmpty()}"
-    return if (type == SourceType.STALKER.name) "$base|${normalizeMacForMatch(mac)}" else base
+    if (type == SourceType.STALKER.name) return "$type|${url.trim()}||${normalizeMacForMatch(mac)}"
+    return "$type|${url.trim()}|${username.orEmpty()}"
 }
 
 /** Compare MACs by value, not by punctuation: `aabb…` and `AA:BB:…` are the same portal login. */
@@ -1741,7 +1903,7 @@ private fun normalizeMacForMatch(mac: String?): String =
 /**
  * The device row [incoming] merges onto, or null to insert it as a new source. [candidates] holds
  * only rows no earlier incoming source has already claimed — a device row must never be claimed
- * twice, which is what let several Stalker playlists pile onto one row (#114).
+ * twice, which is what let several Stalker playlists pile onto one row.
  *
  * Exact key first. A Stalker source then falls back to portal+username when the MAC is unknown on
  * either side: a backup written WITHOUT a passphrase omits the MAC entirely (it is a secret), and
@@ -1800,6 +1962,23 @@ internal fun remapContentContextKey(contextKey: String, sourceIdMap: Map<Long, L
  * verbatim. The `customCats` array holds OBJECTS (id/name/icon) rather than strings, so the array
  * branch handles both element kinds; without this the whole blob fell back unremapped.
  */
+/**
+ * True for a manual item order from a file older than v26. Those files saved the whole list on every Move, so
+ * each item would keep a fixed place and the sort chip could never sort the list again; they are dropped and
+ * the list starts from the playlist's order. Favorites has no sort chip, so its order is kept.
+ */
+internal fun isOldListOrder(record: JSONObject, fileVersion: Int): Boolean =
+    fileVersion < 26 && record.optString("kind") == "order" &&
+        record.optString("ctx") != tv.own.owntv.core.database.entity.ContentOrderEntity.FAV_CONTEXT
+
+/** [this] without the records [isOldListOrder] drops. */
+internal fun JSONArray.withoutOldListOrders(fileVersion: Int): JSONArray {
+    if (fileVersion >= 26) return this
+    val out = JSONArray()
+    for (i in 0 until length()) optJSONObject(i)?.let { if (!isOldListOrder(it, fileVersion)) out.put(it) }
+    return out
+}
+
 internal fun remapCustomizationValue(raw: String, sourceIdMap: Map<Long, Long>): String {
     if (sourceIdMap.isEmpty()) return raw
     fun remapContentKey(k: String): String {
@@ -1816,7 +1995,7 @@ internal fun remapCustomizationValue(raw: String, sourceIdMap: Map<Long, Long>):
                     for (i in 0 until v.length()) {
                         val e = v.opt(i)
                         when (e) {
-                            // Keyed list (hiddenCats, catOrder): remap content keys; custom keys pass through.
+                            // Keyed list (hiddenCats, catOrder, lockedCats): remap content keys; custom keys pass through.
                             is String -> put(remapContentKey(e))
                             // customCats objects: ids are "custom:<uuid>" (never remapped); copy verbatim.
                             is JSONObject -> put(e)
@@ -1962,4 +2141,12 @@ private fun jsonStrings(arr: JSONArray?): List<String> {
         if (v is String && v.isNotBlank()) out += v
     }
     return out
+}
+
+/** [wanted], or "[wanted] 2", "[wanted] 3"… — the first that no profile here has ([taken] holds match keys). */
+internal fun freeName(wanted: String, taken: Set<String>): String {
+    if (profileMatchKey(wanted) !in taken) return wanted
+    var n = 2
+    while (profileMatchKey("$wanted $n") in taken) n++
+    return "$wanted $n"
 }

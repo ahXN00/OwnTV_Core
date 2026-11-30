@@ -12,10 +12,6 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> element sat på pause</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> elementer sat på pause</item>
     </plurals>
-    <plurals name="content_downloads_failed">
-        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> download mislykkedes</item>
-        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> downloads mislykkedes</item>
-    </plurals>
     <string name="content_genre_action">Action</string>
     <string name="content_genre_adult">Voksen</string>
     <string name="content_genre_anime">Anime</string>
@@ -39,48 +35,61 @@
     <string name="content_restore_incomplete_title">En gendannelse blev ikke færdig</string>
     <string name="content_restore_incomplete_message">Appen lukkede under gendannelsen af <xliff:g id="description">%1$s</xliff:g>, så noget af det mangler muligvis. Intet blev slettet — kør den samme gendannelse igen via Indstillinger → Sikkerhedskopi og gendannelse for at udfylde resten.</string>
     <string name="content_playlist_picker_title">Vis afspilningsliste</string>
-    <string name="content_playlist_picker_description">Vælg, hvilken afspilningsliste du vil gennemse. Valget gælder overalt og huskes.</string>
     <string name="content_avatar_picker_title">Vælg din avatar</string>
     <string name="content_category_browser_title">Kategorier</string>
     <string name="content_channel_overlay_title">Kanaler</string>
     <string name="content_live_now">Live nu</string>
     <string name="content_live_next">Live næste</string>
-    <!-- Translators: Slot label for the archived programme currently being replayed (catch-up), beside the live card. -->
     <string name="content_archive_playing">Afspiller</string>
-    <!-- Translators: Slot label for the programme that aired immediately after the one being replayed. Reads as "and then this was on". -->
     <string name="content_archive_then">Derefter</string>
-    <!-- Translators: Label above the player clock showing the date and time the programme being replayed originally aired, as opposed to the real time now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_programme">Programtid</string>
-    <!-- Translators: Label above the player clock showing the real time and date now. Keep it short: it sits above a large clock. -->
     <string name="content_clock_current">Aktuel tid</string>
     <string name="content_media_overview">Oversigt</string>
     <string name="content_media_cast">Medvirkende</string>
     <string name="content_media_press_back">Tryk på Tilbage for at lukke</string>
     <string name="content_add_favourite">Føj til favoritter</string>
     <string name="content_remove_favourite">Fjern fra favoritter</string>
+    <string name="content_favourite_added_named">Føjet til favoritter: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Fjernet fra favoritter: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Markér som set</string>
     <string name="content_mark_unwatched">Markér som ikke set</string>
     <string name="content_move">Flyt</string>
+    <string name="content_category_restore_playlist">Gendan listens standard</string>
+    <string name="content_category_restore_custom">Gendan standard</string>
+    <string name="content_category_restore_question">Dette vil:</string>
+    <plurals name="content_category_restore_hidden">
+        <item quantity="one">vise <xliff:g id="count">%1$d</xliff:g> skjult element igen</item>
+        <item quantity="other">vise <xliff:g id="count">%1$d</xliff:g> skjulte elementer igen</item>
+    </plurals>
+    <plurals name="content_category_restore_moved">
+        <item quantity="one">tilbageføre <xliff:g id="count">%1$d</xliff:g> flyttet element</item>
+        <item quantity="other">tilbageføre <xliff:g id="count">%1$d</xliff:g> flyttede elementer</item>
+    </plurals>
+    <string name="content_category_restore_order">rydde din egen rækkefølge</string>
+    <string name="content_category_restore_nothing">Kategorien har allerede afspilningslistens standard</string>
+    <string name="content_category_lock">Lås med PIN</string>
+    <string name="content_category_locked_placeholder">Denne kategori er låst</string>
+    <plurals name="content_category_pin_wait">
+        <item quantity="one">For mange forkerte PIN-koder. Prøv igen om <xliff:g id="count">%1$d</xliff:g> sekund</item>
+        <item quantity="other">For mange forkerte PIN-koder. Prøv igen om <xliff:g id="count">%1$d</xliff:g> sekunder</item>
+    </plurals>
     <string name="content_move_to_category">Flyt til kategori…</string>
     <string name="content_remove_from_category">Fjern fra denne kategori</string>
     <string name="content_download">Download</string>
     <string name="content_download_all_episodes">Download alle afsnit</string>
+    <plurals name="content_download_episodes_confirm">
+        <item quantity="one">Download <xliff:g id="count">%1$d</xliff:g> afsnit?</item>
+        <item quantity="other">Download <xliff:g id="count">%1$d</xliff:g> afsnit?</item>
+    </plurals>
+    <string name="content_download_episodes_confirm_message">De gemmes på denne enhed og fylder på lageret.</string>
     <string name="content_play">Afspil</string>
-    <string name="content_next_up">Næste</string>
     <string name="content_favorited">Føjet til favoritter</string>
     <string name="content_favorite">Føj til favoritter</string>
-    <string name="content_show_watched">Vis sete</string>
-    <string name="content_hide_watched">Skjul sete</string>
-    <string name="content_sorting">Sortering</string>
-    <string name="content_episode_options">Afsnitsindstillinger</string>
     <string name="content_seasons">Sæsoner</string>
     <string name="content_episodes">Afsnit</string>
     <string name="content_oldest_first">Ældste først</string>
     <string name="content_newest_first">Nyeste først</string>
-    <string name="content_last_watched">Sidst set</string>
-    <string name="content_play_external">Afspil med ekstern afspiller</string>
     <string name="content_delete_subtitles">Slet OpenSub-undertekster</string>
-    <string name="content_tmdb_details">TMDB-oplysninger</string>
     <string name="content_play_trailer">Afspil trailer</string>
     <string name="content_refetch_tmdb">Hent TMDB-oplysninger igen</string>
     <string name="content_set_tmdb_name">Angiv TMDB-navn</string>
@@ -89,14 +98,11 @@
     <string name="content_no_movies_here">Ingen film her.</string>
     <string name="content_no_series_here">Ingen serier her.</string>
     <string name="content_no_episodes">Ingen tilgængelige afsnit.</string>
+    <string name="content_episodes_load_failed">Afsnittene kunne ikke hentes fra udbyderen (<xliff:g id="reason">%1$s</xliff:g>).</string>
     <string name="content_no_movies_found">Der blev ikke fundet nogen film for “<xliff:g id="query">%1$s</xliff:g>”</string>
     <plurals name="content_count_movies">
         <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> film)</item>
         <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> film)</item>
-    </plurals>
-    <plurals name="content_count_series">
-        <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> serie)</item>
-        <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> serier)</item>
     </plurals>
     <string name="content_provider">Udbyder</string>
     <string name="content_provider_name">Udbyder: %1$s</string>
@@ -106,20 +112,17 @@
     <string name="content_already_downloaded">Allerede downloadet — se menuen Downloads.</string>
     <string name="content_refetching_tmdb">Henter TMDB-oplysninger igen…</string>
     <string name="content_researching_tmdb">Søger igen på TMDB…</string>
-    <string name="content_resume_at">Fortsæt <xliff:g id="position">%1$s</xliff:g></string>
     <string name="content_duration_hours"><xliff:g id="hours">%1$d</xliff:g> t. <xliff:g id="minutes">%2$d</xliff:g> min.</string>
     <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g> min.</string>
     <string name="content_rating">★ <xliff:g id="rating">%1$.1f</xliff:g></string>
     <string name="content_metadata_separator">"  •  "</string>
-    <string name="content_genres_separator">" · "</string>
     <string name="content_season_episode">S<xliff:g id="season">%1$d</xliff:g> · A<xliff:g id="episode">%2$d</xliff:g></string>
     <string name="content_season_episode_title">S<xliff:g id="season">%1$d</xliff:g> · A<xliff:g id="episode">%2$d</xliff:g> <xliff:g id="title">%3$s</xliff:g></string>
     <string name="content_season">Sæson <xliff:g id="season">%1$d</xliff:g></string>
-    <string name="content_season_progress">Sæson <xliff:g id="season">%1$d</xliff:g> · <xliff:g id="completed">%2$d</xliff:g>/<xliff:g id="total">%3$d</xliff:g></string>
     <string name="content_no_epg">Ingen EPG</string>
-    <string name="content_epg">EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Arkiv</string>
+    <string name="content_channel_archive">Arkiv</string>
     <string name="content_play_external_short">Afspil i ekstern afspiller</string>
     <string name="content_rename">Omdøb</string>
     <string name="content_rename_channel">Omdøb kanal</string>
@@ -133,68 +136,40 @@
     <string name="content_rewind_at">Spol tilbage · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_catchup_prompt">Vælg et nyligt program, som skal afspilles igen fra begyndelsen.</string>
     <string name="content_catchup_empty">Der er endnu ingen nyere programguidedata for denne kanal — sørg for, at dens EPG er matchet (hold den nede, eller brug Match EPG).</string>
-    <!-- Translators: Title of the list that jumps a live channel back to a chosen time in its catch-up archive. Also the label of the player button that opens it. Keep it short: it is a button label on a TV remote UI. -->
     <string name="content_catchup_jump">Gå tilbage til…</string>
-    <!-- Translators: Instructional text above the list of times to jump back to in a live channel's catch-up archive. -->
     <string name="content_catchup_jump_prompt">Vælg et tidspunkt at starte fra. Der kræves ingen programoversigt.</string>
-    <!-- Translators: Last row of the catch-up time list, and the title of the picker it opens, where the user enters any day and time within the archive instead of picking a suggested one. -->
     <string name="content_catchup_jump_exact">Vælg præcist tidspunkt…</string>
-    <!-- Translators: TV remote instructions in the exact-time picker. "OK" is the select/enter button on the remote; keep whatever name that button is given elsewhere in this app. -->
     <string name="content_catchup_jump_hint">Tryk på OK på dagen, timen eller minuttet, skift værdien med op og ned, og tryk på OK igen.</string>
+    <string name="content_catchup_jump_programme_start">Starten af “<xliff:g id="title">%1$s</xliff:g>”</string>
+    <string name="content_catchup_jump_programme_start_untitled">Programmets start</string>
+    <string name="content_catchup_jump_programme_start_at">Startede kl. <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_epg_match_prompt">Vælg kanalen i programguiden for “<xliff:g id="channel">%1$s</xliff:g>”.</string>
     <string name="content_epg_match_prompt_current">Vælg kanalen i programguiden for “<xliff:g id="channel">%1$s</xliff:g>”. Nuværende: <xliff:g id="match">%2$s</xliff:g></string>
     <string name="content_search_guide_channels">Søg efter kanaler i programguiden…</string>
     <string name="content_no_epg_data">Ingen EPG-data endnu — tilføj en EPG-kilde under Indstillinger.</string>
     <string name="content_no_guide_channels">Ingen kanaler i programguiden matcher “<xliff:g id="query">%1$s</xliff:g>”.</string>
     <string name="content_clear_match">Ryd match</string>
-    <string name="content_live_now_label">NU</string>
-    <string name="content_live_next_label">NÆSTE · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_live_time_range_plain"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="stop">%2$s</xliff:g></string>
     <string name="content_category_favorites">Favoritter</string>
     <string name="content_category_history">Historik</string>
     <string name="content_category_all_channels">Alle kanaler</string>
-    <string name="content_category_united_kingdom">Storbritannien</string>
-    <string name="content_category_united_states">USA</string>
-    <string name="content_category_germany">Tyskland</string>
-    <string name="content_category_sports">Sport</string>
     <string name="content_category_all_movies">Alle film</string>
-    <string name="content_category_action">Action</string>
-    <string name="content_category_drama">Drama</string>
-    <string name="content_category_comedy">Komedie</string>
-    <string name="content_category_horror">Gyser</string>
     <string name="content_category_all_series">Alle serier</string>
-    <string name="content_category_animation">Animation</string>
-    <string name="content_category_documentary">Dokumentar</string>
-    <string name="content_category_all_downloads">Alle downloads</string>
-    <string name="content_category_movies">Film</string>
-    <string name="content_category_series">Serier</string>
-    <string name="content_zero_channels">0 kanaler</string>
-    <string name="content_zero_movies">0 film</string>
-    <string name="content_zero_series">0 serier</string>
-    <string name="content_zero_downloads">0 downloads</string>
-    <string name="content_nothing_here">Her er ikke noget endnu</string>
     <string name="content_add_source">Tilføj en kilde</string>
     <string name="content_preview_select_channel">Vælg en kanal for at se en forhåndsvisning her.</string>
     <string name="content_offline_banner">Du er offline — afspilning og opdateringer fungerer ikke, før du har forbindelse igen.</string>
     <string name="content_subtitle_select_file">Vælg lokal undertekstfil</string>
     <string name="content_subtitle_load_failed">Undertekstfilen kunne ikke indlæses.</string>
-    <string name="content_history">Historik</string>
     <string name="content_all_playlists">Alle afspilningslister</string>
     <string name="content_search_categories">Søg i kategorier…</string>
-    <string name="content_no_categories_match">Ingen kategorier matcher</string>
     <string name="content_action_resume">Fortsæt</string>
     <string name="content_action_play">Afspil</string>
-    <string name="content_action_next_up">Næste</string>
     <string name="content_action_last_channel">Seneste kanal</string>
-    <string name="content_empty_section"><xliff:g id="section">%1$s</xliff:g> kommer i en senere fase. Tilføj en M3U- eller Xtream-kilde for at udfylde denne liste.</string>
     <string name="content_progress_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
-    <string name="content_section_category"><xliff:g id="section">%1$s</xliff:g> / <xliff:g id="category">%2$s</xliff:g></string>
-    <string name="content_preview_player">Din egen IPTV-afspiller.</string>
     <string name="content_live_time_range"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="end">%2$s</xliff:g></string>
     <string name="content_live_time_remaining"><xliff:g id="end">%1$s</xliff:g> · <xliff:g id="minutes">%2$d</xliff:g> min. tilbage</string>
     <string name="content_downloads_title">Downloads</string>
     <string name="content_downloads_empty">Ingen downloads endnu. Åbn en film eller et afsnit, og tryk på Download.</string>
-    <string name="content_downloads_storage">Lagerplads</string>
     <string name="content_downloads_options">Downloadindstillinger</string>
     <string name="content_downloads_storage_free"><xliff:g id="free">%1$s</xliff:g> GB ledig ud af <xliff:g id="total">%2$s</xliff:g> GB</string>
     <string name="content_storage_internal">Intern lagerplads</string>
@@ -204,51 +179,54 @@
     <string name="content_storage_chosen_folder">Valgt mappe</string>
     <string name="content_storage_folder_lost">Den mappe er ikke længere tilgængelig. Vælg den igen, eller vælg en anden.</string>
     <string name="content_storage_folder_fallback">Din downloadmappe er ikke tilgængelig lige nu, så downloads gemmes i OwnTV\'s egen mappe, indtil den er tilbage.</string>
-    <string name="content_downloads_completed"><xliff:g id="size">%1$s</xliff:g> downloadet</string>
-    <string name="content_downloads_failure_message">Download mislykkedes — der kunne ikke oprettes forbindelse til kilden. Tryk på Prøv igen.</string>
     <string name="content_downloads_queued">I kø…</string>
-    <string name="content_downloads_count"><xliff:g id="count">%1$d</xliff:g></string>
-    <string name="content_downloads_active">Aktive</string>
-    <string name="content_downloads_completed_group">Fuldførte</string>
     <string name="content_downloads_failed_group">Mislykkede</string>
-    <string name="content_downloads_progress"><xliff:g id="percent">%1$d</xliff:g>%% · <xliff:g id="downloaded">%2$s</xliff:g> / <xliff:g id="total">%3$s</xliff:g></string>
-    <string name="content_downloads_progress_unknown">Downloader… <xliff:g id="downloaded">%1$s</xliff:g></string>
-    <string name="content_downloads_folder_separator">" › "</string>
     <string name="content_downloads_play">Afspil</string>
     <string name="content_downloads_external">Ekstern</string>
     <string name="content_downloads_pause">Sæt på pause</string>
-    <string name="content_downloads_unknown_size">—</string>
     <string name="content_downloads_group_downloading">Downloader</string>
     <string name="content_downloads_group_on_tv">På dette tv</string>
+    <string name="content_downloads_group_on_phone">På denne telefon</string>
+    <string name="content_downloads_ready_short">Klar</string>
     <string name="content_downloads_ready">Klar til at se</string>
     <string name="content_downloads_paused">Sat på pause</string>
+    <string name="content_downloads_file_missing">Filen mangler: den er ikke længere på drevet</string>
+    <string name="content_downloads_delete_title">Slet “<xliff:g id="name">%1$s</xliff:g>”?</string>
+    <string name="content_downloads_delete_message">Fjerner filen fra denne enhed. Den kan downloades igen senere.</string>
+    <string name="content_downloads_reason_account_busy">Kontoen er optaget: en anden stream bruger forbindelsen</string>
+    <string name="content_downloads_reason_refused">Serveren afviste linket</string>
+    <string name="content_downloads_reason_not_found">Serveren har ikke længere denne fil</string>
+    <string name="content_downloads_reason_server_error">Serverfejl</string>
+    <string name="content_downloads_reason_http">Serveren sendte ikke filen</string>
+    <string name="content_downloads_reason_connection_lost">Forbindelsen blev afbrudt</string>
+    <string name="content_downloads_reason_folder">Downloadmappen er ikke tilgængelig</string>
+    <string name="content_downloads_reason_no_space">Ikke nok plads</string>
+    <string name="content_downloads_reason_too_large">For stor til dette drev: det kan ikke gemme filer over 4 GB. Vælg en anden downloadmappe, eller formatér drevet som exFAT</string>
+    <string name="content_downloads_reason_waiting_watching">Venter: starter, når du holder op med at se</string>
+    <string name="content_downloads_reason_paused_watching">Sat på pause, mens du ser</string>
+    <string name="content_downloads_reason_with_code"><xliff:g id="reason">%1$s</xliff:g> (HTTP <xliff:g id="code">%2$d</xliff:g>)</string>
+    <string name="content_download_watch_title">Denne playliste tillader kun én stream</string>
+    <string name="content_download_watch_body">En download fra <xliff:g id="playlist">%1$s</xliff:g> brugte den, så den er sat på pause indtil videre. Vil du se, eller lukke afspilleren og fortsætte downloadet?</string>
+    <string name="content_download_watch_watch">Sæt download på pause, og se</string>
+    <string name="content_download_watch_keep">Fortsæt download</string>
+    <string name="content_download_watch_remember">Spørg ikke igen</string>
+    <string name="content_download_watch_setting">Se under download</string>
+    <string name="content_download_watch_setting_description">For playlister, der kun tillader én stream: hvad der sker med et download, når du starter afspilning.</string>
+    <string name="content_download_watch_ask">Spørg hver gang</string>
+    <string name="content_download_watch_pause">Sæt download på pause</string>
     <string name="content_downloads_starts_after">I kø · starter efter <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_downloads_speed"><xliff:g id="size">%1$s</xliff:g> MB/s</string>
     <string name="content_epg_create_profile">Opret en profil for at se programguiden.</string>
     <string name="content_epg_filter_hides_all">Alle kanaler er skjult af det aktuelle filter. Skift sortering for at se guiden.</string>
     <string name="content_epg_add_playlist">Tilføj en afspilningsliste for at se programguiden.</string>
     <string name="content_epg_no_channels_query">Der blev ikke fundet nogen kanaler i programguiden for “<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Programguidedata er gemt, men deres kanal-id\'er matcher ikke dine kanalers EPG-id\'er — dette EPG-feed tilhører muligvis en anden kanalpakke fra udbyderen.</string>
+    <string name="content_epg_mismatched_ids">Programguidedata er gemt, men deres kanal-id\'er matcher ikke dine kanalers EPG-id\'er. Brug “Match EPG automatisk”, og match derefter hver kanal, der stadig mangler en guide, med “Match EPG” i dens menu.</string>
     <string name="content_epg_catchup_unavailable">Arkiv er ikke tilgængeligt for denne kanal.</string>
     <string name="content_epg_matched_no_programmes">Matchet — men denne kanal i programguiden har endnu ingen aktuelle programmer i EPG-feedet.</string>
     <string name="content_epg_add_playlist_first">Tilføj først en afspilningsliste.</string>
     <string name="content_epg_no_match_data">Der er endnu ingen EPG-data at matche med.</string>
     <string name="content_epg_all_matched">Alt er allerede matchet.</string>
     <string name="content_epg_no_match">Der blev ikke fundet et EPG-match for “<xliff:g id="channel">%1$s</xliff:g>” — prøv at vælge manuelt.</string>
-    <plurals name="content_epg_stats_channels">
-        <item quantity="one">Programguiden er indlæst: <xliff:g id="channels">%1$d</xliff:g> kanal.</item>
-        <item quantity="other">Programguiden er indlæst: <xliff:g id="channels">%1$d</xliff:g> kanaler.</item>
-    </plurals>
-    <plurals name="content_epg_stats_programmes">
-        <item quantity="one">Programguiden indeholder <xliff:g id="programmes">%1$d</xliff:g> program.</item>
-        <item quantity="other">Programguiden indeholder <xliff:g id="programmes">%1$d</xliff:g> programmer.</item>
-    </plurals>
-    <string name="content_epg_stats_loaded"><xliff:g id="channels">%1$s</xliff:g> <xliff:g id="programmes">%2$s</xliff:g> <xliff:g id="catchup">%3$s</xliff:g></string>
-    <string name="content_epg_stats_no_catchup">Der er ingen tilgængelige arkivkanaler.</string>
-    <plurals name="content_epg_stats_catchup_available">
-        <item quantity="one">Arkiv er tilgængeligt på <xliff:g id="count">%1$d</xliff:g> kanal.</item>
-        <item quantity="other">Arkiv er tilgængeligt på <xliff:g id="count">%1$d</xliff:g> kanaler.</item>
-    </plurals>
     <plurals name="content_epg_auto_matched_applied">
         <item quantity="one"><xliff:g id="applied">%1$d</xliff:g> kanal blev matchet automatisk.</item>
         <item quantity="other"><xliff:g id="applied">%1$d</xliff:g> kanaler blev matchet automatisk.</item>
@@ -269,13 +247,11 @@
     <string name="content_epg_no_programme">Intet program på dette tidspunkt.</string>
     <string name="content_epg_add_description">Tilføj en EPG-kilde (XMLTV) for at fylde programguiden med programmer.</string>
     <string name="content_epg_guide_category">Programguidekategori</string>
-    <string name="content_epg_all_categories">Alle kategorier</string>
     <string name="content_epg_search_hint">Søg efter kanaler i programguiden…</string>
     <string name="content_epg_add">Tilføj EPG</string>
     <string name="content_epg_add_favourite">Føj til favoritter</string>
     <string name="content_epg_remove_favourite">Fjern fra favoritter</string>
     <string name="content_epg_jump_now">Gå til nu</string>
-    <string name="content_epg_review_matches">Gennemgå EPG-match</string>
     <string name="content_epg_include_logos">Medtag guidens logoer</string>
     <string name="content_epg_review_description">Disse kanaler blev matchet efter navn, men matchet var ikke sikkert. Acceptér de rigtige, og spring resten over.</string>
     <string name="content_epg_accept">Acceptér</string>
@@ -287,7 +263,6 @@
     <string name="content_epg_all">Alle</string>
     <string name="content_epg_sort_alpha">A–Å</string>
     <string name="content_epg_sort_provider">Udbyder</string>
-    <string name="content_epg_sort_live">Live-tv</string>
     <string name="content_epg_sort_catchup">Arkiv</string>
     <string name="content_epg_sort_favorites">Favoritter</string>
     <string name="content_epg_sort_button">Sortér: <xliff:g id="label">%1$s</xliff:g></string>
@@ -311,11 +286,11 @@
     <string name="content_epg_offset_use_global">Brug global</string>
     <string name="content_preview_single_stream">Forhåndsvisning er slået fra – din udbyder tillader kun én stream ad gangen</string>
     <string name="content_playlist_picker_subtitle">Gælder overalt og huskes</string>
+    <string name="content_playlist_marks_note">Med »Alle playlister« viser hver række mærket for den playliste, den kommer fra.</string>
     <string name="content_action_next_episode">Næste afsnit</string>
     <string name="content_search_in">Søg i <xliff:g id="name">%1$s</xliff:g></string>
     <string name="content_live_guide_view">Guidevisning</string>
     <string name="content_key_watch">Se</string>
-    <string name="content_key_schedule">Program</string>
     <string name="content_key_options">Indstillinger</string>
     <string name="content_live_groups">Grupper</string>
     <string name="content_menu_group_watch">Se</string>
@@ -361,9 +336,15 @@
     <string name="content_key_menu">Menu</string>
     <string name="content_key_enter">Gå ind</string>
     <string name="content_key_select">Vælg</string>
+    <string name="content_key_unselect">Fravælg</string>
+    <string name="content_key_page">Side</string>
+    <string name="content_history_overlay_hint">De kanaler, du sidst så, nyeste først</string>
     <string name="content_watched_duration"><xliff:g id="value">%1$s</xliff:g> set</string>
     <string name="content_menu_group_show">Vis</string>
     <string name="content_epg_show_empty">Kanaler uden guide</string>
+    <string name="content_epg_show_preview">Videoforhåndsvisning</string>
+    <string name="content_epg_view_timeline">Tidslinje</string>
+    <string name="content_menu_group_view">Visning</string>
     <string name="content_vod_providers">Udbydere</string>
     <string name="content_sort_movies_title">Sortér film</string>
     <string name="content_sort_series_title">Sortér serier</string>
@@ -374,6 +355,9 @@
     <string name="content_sort_date_added_hint">Nyeste først</string>
     <string name="content_menu_group_library">Bibliotek</string>
     <string name="content_menu_group_details">Detaljer</string>
+    <string name="content_programme_details">Programdetaljer</string>
+    <string name="content_programmes_earlier">Tidligere</string>
+    <string name="content_programmes_later">Senere</string>
     <string name="content_movie_details">Filmdetaljer</string>
     <string name="content_series_details">Seriedetaljer</string>
     <plurals name="content_vod_title_count">
@@ -394,4 +378,12 @@
     <string name="content_play_from_start">Afspil fra start</string>
     <string name="content_episode_details">Afsnitsdetaljer</string>
     <string name="content_season_specials">Specialafsnit</string>
+    <string name="content_poster_size">Plakatstørrelse</string>
+    <string name="content_vod_more_in">Mere i <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Tjek TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB har tider for: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB kender titlen, men har endnu ingen tider.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB har endnu ikke denne titel.</string>
+    <string name="theintrodb_check_no_tmdb">Titlen er ikke knyttet til TMDB, så TheIntroDB kan ikke tjekkes. »Angiv TMDB-navn« kan rette det.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB-id <xliff:g id="id">%1$d</xliff:g></string>
 </resources>

@@ -8,7 +8,7 @@ import java.io.OutputStream
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * One channel's timeshift buffer on disk (N4): a folder of short pieces, the oldest dropped as the
+ * One channel's timeshift buffer on disk: a folder of short pieces, the oldest dropped as the
  * newest arrive, and any number of readers following it — each reader is a player watching from some
  * piece onwards, at the live edge or behind it.
  *
@@ -55,6 +55,12 @@ class TimeshiftSession(
 
     @Volatile var container: Container = Container.TS
         private set
+
+    /**
+     * The stream clock (MPEG-TS PCR, ms) of the newest saved picture, or null when nothing is saved or the
+     * stream has no such clock. A reconnect skips what it already has up to here — see [TsCutter].
+     */
+    @Volatile var savedPcrMs: Long? = null
     private var initFile: File? = null
     private var initBytes: ByteArray? = null
 
@@ -91,6 +97,12 @@ class TimeshiftSession(
 
     /** The connection broke; the next piece follows a hole. */
     fun markGap() = synchronized(lock) { pendingGap = true }
+
+    /** Delete every saved piece but stay open: readers wait for the next piece, as at a new buffer's start. */
+    fun discardSaved() = synchronized(lock) {
+        dropAllLocked()
+        lock.notifyAll()
+    }
 
     fun beginPiece() = synchronized(lock) {
         finishOpenPieceLocked(durationMs = null)
@@ -232,7 +244,10 @@ class TimeshiftSession(
     private inner class Reader(fromIndex: Long?) : InputStream() {
         private var index = synchronized(lock) {
             val first = pieces.firstOrNull()?.index ?: 0L
-            val live = pieces.lastOrNull()?.let { newest ->
+            // After a hole (a parked buffer, a dropped connection) the live edge is the piece still to
+            // come. Starting on the last saved one would play it and then jump by the whole hole in the
+            // stream's own timestamps, which a player counts as buffered and waits out with no picture.
+            val live = if (pendingGap) nextIndex else pieces.lastOrNull()?.let { newest ->
                 val edge = minOf(newest.wallStartMs + durationOfLocked(newest), clock())
                 pieces.lastOrNull { it.wallStartMs <= edge }?.index ?: newest.index
             }
@@ -343,6 +358,7 @@ class TimeshiftSession(
     }
 
     private fun dropAllLocked() {
+        savedPcrMs = null
         runCatching { out?.close() }
         out = null
         pieces.forEach { it.file.delete() }

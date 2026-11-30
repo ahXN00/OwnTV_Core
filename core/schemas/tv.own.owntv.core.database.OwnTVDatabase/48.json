@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 48,
-    "identityHash": "21a426b6ec2d5a7d78493026ebd1abf9",
+    "identityHash": "0f0a7c5beeeab83c32f399020f944688",
     "entities": [
       {
         "tableName": "profiles",
@@ -2234,7 +2234,7 @@
       },
       {
         "tableName": "downloads",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `profileId` INTEGER NOT NULL, `mediaType` TEXT NOT NULL, `itemId` INTEGER NOT NULL, `title` TEXT NOT NULL, `posterUrl` TEXT, `streamUrl` TEXT NOT NULL, `filePath` TEXT, `status` TEXT NOT NULL, `downloadedBytes` INTEGER NOT NULL, `totalBytes` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `profileId` INTEGER NOT NULL, `mediaType` TEXT NOT NULL, `itemId` INTEGER NOT NULL, `title` TEXT NOT NULL, `posterUrl` TEXT, `streamUrl` TEXT NOT NULL, `filePath` TEXT, `status` TEXT NOT NULL, `downloadedBytes` INTEGER NOT NULL, `totalBytes` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `reason` TEXT, `httpCode` INTEGER, FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -2311,6 +2311,16 @@
             "columnName": "updatedAt",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "reason",
+            "columnName": "reason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "httpCode",
+            "columnName": "httpCode",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -3427,68 +3437,6 @@
         ]
       },
       {
-        "tableName": "vod_tmdb_meta",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`localKey` TEXT NOT NULL, `type` TEXT NOT NULL, `year` INTEGER, `rating` REAL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`localKey`))",
-        "fields": [
-          {
-            "fieldPath": "localKey",
-            "columnName": "localKey",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "type",
-            "columnName": "type",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "year",
-            "columnName": "year",
-            "affinity": "INTEGER"
-          },
-          {
-            "fieldPath": "rating",
-            "columnName": "rating",
-            "affinity": "REAL"
-          },
-          {
-            "fieldPath": "updatedAt",
-            "columnName": "updatedAt",
-            "affinity": "INTEGER",
-            "notNull": true
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": false,
-          "columnNames": [
-            "localKey"
-          ]
-        },
-        "indices": [
-          {
-            "name": "index_vod_tmdb_meta_type_year",
-            "unique": false,
-            "columnNames": [
-              "type",
-              "year"
-            ],
-            "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_vod_tmdb_meta_type_year` ON `${TABLE_NAME}` (`type`, `year`)"
-          },
-          {
-            "name": "index_vod_tmdb_meta_type_rating",
-            "unique": false,
-            "columnNames": [
-              "type",
-              "rating"
-            ],
-            "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_vod_tmdb_meta_type_rating` ON `${TABLE_NAME}` (`type`, `rating`)"
-          }
-        ]
-      },
-      {
         "tableName": "trending_snapshots",
         "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sourceId` INTEGER NOT NULL, `status` TEXT NOT NULL, `metadataLanguage` TEXT NOT NULL, `refreshedAt` INTEGER NOT NULL, `candidateFetchedAt` INTEGER NOT NULL, `generationId` TEXT NOT NULL, `itemCount` INTEGER NOT NULL, `matchedItemCount` INTEGER NOT NULL DEFAULT 0, `lastAttemptAt` INTEGER NOT NULL DEFAULT 0, `lastAttemptStatus` TEXT NOT NULL DEFAULT 'NEVER', `failureStage` TEXT, PRIMARY KEY(`sourceId`), FOREIGN KEY(`sourceId`) REFERENCES `sources`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
@@ -4244,7 +4192,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '21a426b6ec2d5a7d78493026ebd1abf9')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0f0a7c5beeeab83c32f399020f944688')"
     ]
   }
 }
