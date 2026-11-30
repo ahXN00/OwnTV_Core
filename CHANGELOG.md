@@ -24,6 +24,7 @@
 
 - **🎬 Stalker films: the film's file is linked first, as a MAG box does (ahXN00/OwnTV#390)**
 - **🎞️ Stalker films and episodes: a file listed with its storage URL is linked by its file id (ahXN00/OwnTV#397)** (rebuilt from community PR #98 by @imom39a)
+- **📺 Stalker episodes of a film-catalogue show: the episode number is sent with its file, so they no longer play HTTP 404 (ahXN00/OwnTV#403)**
 - **🎯 Stalker films no longer play another title on portals that answer the file lookup with their newest films, and open without that lookup's wait**
 - **🔄 Local sync: an episode watched on the other device reaches Continue Watching without opening the show (ahXN00/OwnTV#394)**
 - **🛟 "Restore did not finish" no longer flashes during a local sync (ahXN00/OwnTV#394)**

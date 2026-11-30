@@ -42,7 +42,7 @@ class StreamUrlResolver(
         movieId: String? = null,
     ): String {
         if (source.type != SourceType.STALKER) return storedUrl
-        StalkerClient.parseVodEpisodeRef(storedUrl)?.let { return resolveVodEpisode(source, it) }
+        StalkerClient.parseVodEpisodeRef(storedUrl)?.let { return resolveVodEpisode(source, it, episode) }
         // Many portals embed the full playable URL right in the channel cmd — play it as-is. Only a
         // placeholder cmd (localhost / no query) needs create_link (which on the former kind blanks
         // the stream id → HTTP 405). Series episodes are the exception: the season cmd is shared by
@@ -119,10 +119,11 @@ class StreamUrlResolver(
 
     /**
      * An episode of a show from the film catalogue's three-level tree: list the episode's files for
-     * its cmd, then `create_link` it as a film. The episode number is not sent — the file already
-     * is the episode.
+     * its cmd, then `create_link` it with the episode number as `series=<episode>`, as a MAG box
+     * does. Some portals pick the episode by that number alone and ignore which file the cmd names:
+     * without it they link another episode's stream, which the stream server answers with HTTP 404.
      */
-    private suspend fun resolveVodEpisode(source: SourceEntity, ref: StalkerClient.VodEpisodeRef): String {
+    private suspend fun resolveVodEpisode(source: SourceEntity, ref: StalkerClient.VodEpisodeRef, episode: Int?): String {
         val mac = source.mac?.let { StalkerClient.canonicalizeMac(it) }
             ?: throw java.io.IOException("Stalker source ${source.id} has no valid MAC")
         val creds = source.stalkerCredentials(mac)
@@ -132,7 +133,9 @@ class StreamUrlResolver(
                     session.apiBase, mac, session.token, creds.userAgent, ref.movieId, ref.seasonId, ref.episodeId,
                 ).cmd
             } ?: throw java.io.IOException("Portal listed no file for episode ${ref.episodeId}")
-            retryThrottled { stalkerClient.createLink(session.apiBase, mac, session.token, creds.userAgent, cmd, type = "vod") }
+            retryThrottled {
+                stalkerClient.createLink(session.apiBase, mac, session.token, creds.userAgent, cmd, type = "vod", episode = episode)
+            }
         }
     }
 
