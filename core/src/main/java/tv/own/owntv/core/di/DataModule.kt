@@ -128,6 +128,15 @@ val dataModule = module {
     // provider, metadataDao, settings, overrideStore — the on-demand resolve + cache orchestrator (plan §7, §11.2 U5b).
     single { tv.own.owntv.core.metadata.MetadataRepository(get(), get(), get(), get(), get()) }
     single { tv.own.owntv.core.metadata.OriginalLanguageLookup(get(), get(), get()) }
+    // Background TMDB year + rating fill for the Movies / Series filters (vod_tmdb_meta, v48).
+    // repo, metadataDao, movieDao, seriesDao, budget.
+    single {
+        val settings = get<tv.own.owntv.core.settings.SettingsRepository>()
+        tv.own.owntv.core.metadata.VodMetaBackfill(
+            get(), get(), get(), get(), get(),
+            metered = { settings.metadataConfig().tier == tv.own.owntv.core.metadata.MetadataConfig.Tier.DEFAULT_WORKER },
+        )
+    }
     // Gates the TMDB Trending download to once every 5–8 days per playlist and holds the shared
     // candidate list; deliberately DataStore, not Room (derived state, no migration, no backup).
     single { tv.own.owntv.core.trending.TrendingScheduleStore(androidContext()) }

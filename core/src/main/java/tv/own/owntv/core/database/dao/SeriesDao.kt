@@ -400,4 +400,32 @@ interface SeriesDao {
     /** One-time cleanup of pre-stable-key M3U rows (remoteId was always NULL under clear-then-insert). */
     @Query("DELETE FROM series WHERE sourceId = :sourceId AND remoteId IS NULL")
     suspend fun deleteNullRemoteIds(sourceId: Long)
+
+    // --- TMDB year / rating filter (v48): joins vod_tmdb_meta on the stable local key. Titles TMDB has
+    //     not been asked about yet (or could not match) are excluded while a filter is on. ---
+
+    @Query(
+        "SELECT m.* FROM series m JOIN vod_tmdb_meta t ON t.localKey = 'tv:' || m.sourceId || ':' || COALESCE(m.remoteId, m.name) " +
+            "WHERE m.sourceId IN (:sourceIds) AND (:categoryId IS NULL OR m.categoryId = :categoryId) " +
+            "AND (:minYear IS NULL OR t.year >= :minYear) AND (:minRating IS NULL OR t.rating >= :minRating) " +
+            "AND (:query = '' OR m.name LIKE '%' || :query || '%') " +
+            "ORDER BY CASE WHEN :byRating = 1 THEN t.rating END DESC, m.name ASC",
+    )
+    fun pagingFiltered(
+        sourceIds: List<Long>, categoryId: Long?, minYear: Int?, minRating: Double?, query: String, byRating: Int,
+    ): PagingSource<Int, SeriesEntity>
+
+    /** Titles still to ask TMDB about: no row yet, or an empty "no match" row older than [retryBefore]. */
+    @Query(
+        "SELECT m.* FROM series m LEFT JOIN vod_tmdb_meta t ON t.localKey = 'tv:' || m.sourceId || ':' || COALESCE(m.remoteId, m.name) " +
+            "WHERE m.sourceId IN (:sourceIds) AND (t.localKey IS NULL OR (t.year IS NULL AND t.rating IS NULL AND t.updatedAt < :retryBefore)) " +
+            "ORDER BY m.addedAt DESC, m.id DESC LIMIT :limit",
+    )
+    suspend fun pendingTmdbMeta(sourceIds: List<Long>, retryBefore: Long, limit: Int): List<SeriesEntity>
+
+    @Query(
+        "SELECT COUNT(*) FROM series m LEFT JOIN vod_tmdb_meta t ON t.localKey = 'tv:' || m.sourceId || ':' || COALESCE(m.remoteId, m.name) " +
+            "WHERE m.sourceId IN (:sourceIds) AND (t.localKey IS NULL OR (t.year IS NULL AND t.rating IS NULL AND t.updatedAt < :retryBefore))",
+    )
+    fun observePendingTmdbMeta(sourceIds: List<Long>, retryBefore: Long): kotlinx.coroutines.flow.Flow<Int>
 }

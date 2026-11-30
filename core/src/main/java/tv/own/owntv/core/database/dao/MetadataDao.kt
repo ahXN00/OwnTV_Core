@@ -77,4 +77,15 @@ interface MetadataDao {
 
     @Query("DELETE FROM metadata_match WHERE updatedAt < :cutoff")
     suspend fun evictMatchesOlderThan(cutoff: Long): Int
+
+    // --- flat TMDB year/rating for the VOD filters (v48) ---
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertVodMeta(row: tv.own.owntv.core.database.entity.VodTmdbMetaEntity)
+
+    @Query("DELETE FROM vod_tmdb_meta")
+    suspend fun clearVodMeta()
+
+    @Query("SELECT COUNT(*) FROM vod_tmdb_meta WHERE type = :type AND (year IS NOT NULL OR rating IS NOT NULL)")
+    fun observeVodMetaCount(type: String): kotlinx.coroutines.flow.Flow<Int>
 }

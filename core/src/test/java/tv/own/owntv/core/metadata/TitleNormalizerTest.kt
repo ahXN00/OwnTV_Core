@@ -60,4 +60,19 @@ class TitleNormalizerTest {
     fun seasonTailNeverEmptiesTheQuery() {
         assertEquals("S01E01", q("S01E01"))
     }
+
+    @Test
+    fun stripsMidTitlePipeSegmentsAndTurkishProviderTags() {
+        // TV build: this provider's "Title |Year| TR-EN" and episodic "Show | 6. Bölüm | date" formats.
+        val n = TitleNormalizer.normalize("Fuze |2026| TR-EN")
+        assertEquals("Fuze", n.query)
+        assertEquals(2026, n.year)
+        assertEquals("Ghost in the Cell", q("Ghost in the Cell |2026| TRSUB."))
+        assertEquals("Hope", q("Hope |2026| TRSUB"))
+        assertEquals("Sevdan Bir Ateş", q("Sevdan Bir Ateş | 6. Bölüm | 14.10.2026"))
+        assertEquals("The Mentalist", q("The Mentalist (2008) TR-SUB"))
+        assertEquals("Bulantı", q("Bulantı - 2015"))
+        // A leading tag is still peeled first, so the title is the segment kept.
+        assertEquals("The Batman", q("EN| The Batman | 2022"))
+    }
 }

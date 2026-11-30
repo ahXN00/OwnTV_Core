@@ -69,3 +69,19 @@ data class MetadataMatchEntity(
     val confidence: Double,   // 0..1 match confidence (0 for negative)
     val updatedAt: Long,
 )
+
+/**
+ * TMDB year and rating of a catalogue title, kept in one flat row so the Movies / Series filters can
+ * JOIN on it (v48). Keyed on the same stable `type:sourceId:remoteId|name` key as [MetadataMatchEntity],
+ * so a re-sync that renumbers the content ids leaves it valid. A row with both [year] and [rating] null
+ * is an "asked TMDB, nothing usable" marker: it stops the background fill asking again until it is old
+ * enough to retry. A pure cache; safe to wipe.
+ */
+@Entity(tableName = "vod_tmdb_meta", indices = [Index("type", "year"), Index("type", "rating")])
+data class VodTmdbMetaEntity(
+    @PrimaryKey val localKey: String,
+    val type: String,         // movie | tv
+    val year: Int?,
+    val rating: Double?,
+    val updatedAt: Long,
+)

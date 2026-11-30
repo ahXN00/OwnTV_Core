@@ -46,7 +46,8 @@ object TitleNormalizer {
     // Trailing UPPERCASE language tag providers append ("Movie Name FR", "Show LAT").
     // Case-sensitive on purpose: a title-case word like "Fr"/"Sub" is never touched, and the risky
     // real-word codes (IT, US) are deliberately excluded.
-    private val TRAILING_LANG_TAG = Regex("""\s+(?:FR|EN|DE|ES|PT|NL|PL|TR|AR|RU|LAT|SUB|DUB|MULTI)$""")
+    // TV build: also the Turkish provider's subtitle/audio tags ("TR-EN", "TRSUB.", "TR-SUB", "TR-DUB").
+    private val TRAILING_LANG_TAG = Regex("""\s+(?:FR|EN|DE|ES|PT|NL|PL|TR|AR|RU|LAT|SUB|DUB|MULTI|TR-?(?:EN|ENG|SUB|DUB|ALTYAZI)|EN-TR)\.?$""")
 
     // A 4-digit year, optionally in parens/brackets: (2021), [1999], 2015.
     private val YEAR = Regex("""[\[(]?\b(19\d{2}|20\d{2})\b[\])]?""")
@@ -68,6 +69,10 @@ object TitleNormalizer {
         //    then provider prefixes that end at a " - " separator ("4K-OSN+ - Gangs of London").
         var prev: String
         do { prev = s; s = s.replace(PIPE_TAG, ""); s = stripDashPrefix(s) } while (s != prev)
+
+        // 2b. TV build: a pipe left inside the title separates the title from provider fields
+        //     ("Fuze |2026| TR-EN", "Show | 6. Bölüm | 14.10.2026"): keep the first segment with letters.
+        if ('|' in s) s = s.split('|').firstOrNull { seg -> seg.any { it.isLetter() } } ?: s
 
         // 3. Remove bracketed tags, quality markers, flags, and any remaining year token.
         s = s.replace(BRACKET_TAG, " ")

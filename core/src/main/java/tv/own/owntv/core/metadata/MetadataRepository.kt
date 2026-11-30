@@ -45,6 +45,9 @@ class MetadataRepository(
      */
     private val seasonFetchLock = kotlinx.coroutines.sync.Mutex()
 
+    /** How many titles of [type] the VOD filters can see (TMDB year or rating known). */
+    fun observeVodMetaCount(type: String): kotlinx.coroutines.flow.Flow<Int> = dao.observeVodMetaCount(type)
+
     /** The metadata language the cache keys are scoped by; blank keeps the pre-language key format. */
     private suspend fun currentLang(): String = settings.metadataConfig().resolvedLanguage
 
@@ -674,8 +677,8 @@ class MetadataRepository(
 
     companion object {
         private const val TAG = "MetadataRepository"
-        private const val TYPE_MOVIE = "movie"
-        private const val TYPE_TV = "tv"
+        const val TYPE_MOVIE = "movie"
+        const val TYPE_TV = "tv"
         private const val TYPE_EPISODE = "episode"
 
         /** Not real metadata — a "this season has been fetched" flag, so a season TMDB does not have
@@ -688,8 +691,9 @@ class MetadataRepository(
         /**
          * Bump when a matcher change makes previously cached misses wrong — existing installs then drop
          * their negative rows once ([healNegativeMatchesOnce]). 1 = scoring against `original_title`.
+         * 2 (TV build) = mid-title pipes and Turkish provider tags stripped ("Fuze |2026| TR-EN").
          */
-        private const val MATCH_HEURISTICS_VERSION = 1
+        private const val MATCH_HEURISTICS_VERSION = 2
 
         /**
          * Focus debounce for on-demand metadata resolves, shared by the movie / series / episode panes.
