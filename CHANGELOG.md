@@ -17,6 +17,7 @@
 - **🎬 End credits start the next-episode countdown and count as watched**
 - **🔑 TheIntroDB settings: per-part choice, skip button timing, optional API key with daily quota, key from the phone**
 - **🔍 "Check TheIntroDB" in the film, series and episode long-press menus**
+- **⏱️ Skip button: "First 30 seconds" choice**
 - **❤️ Remote shortcuts "Add or remove favorite" and "Record or download"** (rebuilt from community PR #95 by @Pax24fr)
 - **🔐 DRM: the newer Kodi `drm` and `drm_legacy` playlist lines (ahXN00/OwnTV#393)**
 

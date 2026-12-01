@@ -10,9 +10,15 @@ enum class SkipMode {
     }
 }
 
-/** How long the skip button stays on screen: its first seconds (and whenever the controls open), or the whole part. */
-enum class SkipButtonShow {
-    START, WHOLE;
+/**
+ * How long the skip button stays on screen: the first [firstMs] of the part (and whenever the controls
+ * open), or the whole part when [firstMs] is null. The names are what settings and backups store.
+ */
+enum class SkipButtonShow(val firstMs: Long?) {
+    START(10_000L), START_30(30_000L), WHOLE(null);
+
+    /** Whether the button still shows [msInside] after the playhead entered the part. */
+    fun showsAt(msInside: Long): Boolean = firstMs == null || msInside < firstMs
 
     companion object {
         val DEFAULT = START
