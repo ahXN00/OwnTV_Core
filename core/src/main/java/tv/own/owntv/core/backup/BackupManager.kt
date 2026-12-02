@@ -195,6 +195,7 @@ class BackupManager(
                     // deselected "Sources" was silently dropping them. Readers accept both places.
                     putProfileSettings(pidKeys)
                     put("downloadsAllowed", filterByProfile(settings.exportDownloadsAllowed(), pidKeys))
+                    put("historyEnabled", filterByProfile(settings.exportHistoryEnabled(), pidKeys))
                     // The Customize PIN is stored as a salted hash, but a 4-digit PIN behind one SHA-256
                     // pass is seconds of offline brute force — so it follows the same rule as every other
                     // secret: encrypted with the backup passphrase, or left out entirely.
@@ -1284,6 +1285,7 @@ class BackupManager(
                     // A profile sync leaves the profile's locks and its download switch as they are here.
                     if (intoProfile == null) {
                 root.optJSONObject("downloadsAllowed")?.let { settings.importDownloadsAllowed(remapProfileKeys(it, profileIdMap), pids) }
+                root.optJSONObject("historyEnabled")?.let { settings.importHistoryEnabled(remapProfileKeys(it, profileIdMap), pids) }
                     // Encrypted-only since v17, so this restores the lock exactly when the passphrase
                     // is available and otherwise leaves the device's own Customize PIN untouched.
                     root.optJSONObject("customizePins")?.let { o ->

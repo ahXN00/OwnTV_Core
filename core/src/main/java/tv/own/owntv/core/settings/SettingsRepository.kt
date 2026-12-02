@@ -537,6 +537,11 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val PIP_ENABLED = booleanPreferencesKey("pip_enabled")
         val DATA_SAVER = booleanPreferencesKey("data_saver")
         val GESTURE_SENSITIVITY_PCT = intPreferencesKey("gesture_sensitivity_pct")
+        // What the player's swipes do on a touch screen. Every default is the behaviour the phone app
+        // already had, so nobody's gestures change until they ask.
+        val SWIPE_SIDEWAYS_LIVE = stringPreferencesKey("swipe_sideways_live")
+        val SWIPE_DOWN_ACTION = stringPreferencesKey("swipe_down_action")
+        val SWIPE_LEVELS = booleanPreferencesKey("swipe_levels")
         val DOWNLOADS_WIFI_ONLY = booleanPreferencesKey("downloads_wifi_only")
         val DOWNLOAD_WATCH_CHOICE = stringPreferencesKey("download_watch_choice")
         // The mobility layer, all of it touch-host only: a window that floats over another app, a
@@ -812,6 +817,28 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         .distinctUntilChanged()
 
     private fun downloadsAllowedKey(profileId: Long) = booleanPreferencesKey("$DOWNLOADS_ALLOWED_PREFIX$profileId")
+
+    /**
+     * Whether this profile keeps a watch history for [type]'s section — Live TV, Movies or Series
+     * (an episode counts as Series). Off stops new History entries for that section and hides its
+     * titles from Continue watching on Home and the TV launcher, which are built from resume points;
+     * for Live TV it also keeps channels out of the recent-channels rows. The resume points themselves
+     * are still saved, so opening a title still offers Resume. What is already in History stays until
+     * the user clears it; rows a sync brings in follow Local sync's own switches.
+     */
+    fun historyEnabled(profileId: Long, type: tv.own.owntv.core.model.MediaType): Flow<Boolean> =
+        prefsFlow { it[historyEnabledKey(profileId, type)] ?: true }
+
+    /** [historyEnabled] read once — the check every history write and Continue watching build makes. */
+    suspend fun savesHistory(profileId: Long, type: tv.own.owntv.core.model.MediaType): Boolean =
+        historyEnabled(profileId, type).first()
+
+    suspend fun setHistoryEnabled(profileId: Long, type: tv.own.owntv.core.model.MediaType, enabled: Boolean) {
+        context.dataStore.edit { it[historyEnabledKey(profileId, type)] = enabled }
+    }
+
+    private fun historyEnabledKey(profileId: Long, type: tv.own.owntv.core.model.MediaType) =
+        booleanPreferencesKey("$HISTORY_ENABLED_PREFIX${historySection(type)}_$profileId")
 
     // --- Home: per-profile row order / visibility / hero filters. ---
     private fun homeConfigKey(profileId: Long) = stringPreferencesKey("home_config_$profileId")
@@ -1560,6 +1587,37 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     val gestureSensitivityPct: Flow<Int> = prefsFlow { it[Keys.GESTURE_SENSITIVITY_PCT] ?: 100 }
     suspend fun setGestureSensitivityPct(pct: Int) {
         context.dataStore.edit { it[Keys.GESTURE_SENSITIVITY_PCT] = pct.coerceIn(50, 200) }
+    }
+
+    /** What a sideways swipe does while Live TV plays: move through the catch-up window, or zap. */
+    enum class SwipeSidewaysLive { SEEK, CHANNEL }
+
+    val swipeSidewaysLive: Flow<SwipeSidewaysLive> = prefsFlow { prefs ->
+        prefs[Keys.SWIPE_SIDEWAYS_LIVE]?.let { runCatching { SwipeSidewaysLive.valueOf(it) }.getOrNull() }
+            ?: SwipeSidewaysLive.SEEK
+    }
+    suspend fun setSwipeSidewaysLive(mode: SwipeSidewaysLive) {
+        context.dataStore.edit { it[Keys.SWIPE_SIDEWAYS_LIVE] = mode.name }
+    }
+
+    /** What a swipe down the player does: shrink it into the mini player, or (Live TV) open the channel list. */
+    enum class SwipeDownAction { MINI_PLAYER, CHANNELS }
+
+    val swipeDownAction: Flow<SwipeDownAction> = prefsFlow { prefs ->
+        prefs[Keys.SWIPE_DOWN_ACTION]?.let { runCatching { SwipeDownAction.valueOf(it) }.getOrNull() }
+            ?: SwipeDownAction.MINI_PLAYER
+    }
+    suspend fun setSwipeDownAction(action: SwipeDownAction) {
+        context.dataStore.edit { it[Keys.SWIPE_DOWN_ACTION] = action.name }
+    }
+
+    /**
+     * Brightness and volume on the left and right edges of the player. On by default; off, the whole
+     * width swipes like the middle does, and both stay on the player's buttons.
+     */
+    val swipeLevels: Flow<Boolean> = prefsFlow { it[Keys.SWIPE_LEVELS] ?: true }
+    suspend fun setSwipeLevels(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.SWIPE_LEVELS] = enabled }
     }
 
     /** Hold downloads until Wi-Fi. Off by default, for the same reason the data saver is. */
@@ -3327,6 +3385,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             // The mobility layer's two choices. Same reasoning as the touch-host booleans below: a phone
             // restored from a phone keeps them, a television never reads them.
             Keys.MINI_PLAYER_STYLE, Keys.PIP_SIZE,
+            // The player's swipe choices, touch hosts only like the two above.
+            Keys.SWIPE_SIDEWAYS_LIVE, Keys.SWIPE_DOWN_ACTION,
             // Settings personalization: Quick pins (including their order) and the independently arranged
             // action order for each of the four long-press content menus.
             Keys.QUICK_PINNED,
@@ -3372,7 +3432,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.BG_ACCENT_LIGHT, Keys.BRAND_ACCENT_TRIANGLE,
             // Touch-host settings. They travel even though a television has no row for them: a phone
             // restored from a phone must keep them, and a television simply ignores what it never reads.
-            Keys.BACKGROUND_PLAYBACK, Keys.PIP_ENABLED, Keys.DATA_SAVER, Keys.DOWNLOADS_WIFI_ONLY,
+            Keys.BACKGROUND_PLAYBACK, Keys.PIP_ENABLED, Keys.DATA_SAVER, Keys.DOWNLOADS_WIFI_ONLY, Keys.SWIPE_LEVELS,
             Keys.PHONE_NAV_LABELS, Keys.PHONE_NAV_HIDE_ON_SCROLL, Keys.SHEET_COUNTS,
             Keys.PIP_ON_BACK, Keys.PIP_SNAP, Keys.AUDIO_ON_SCREEN_OFF, Keys.AUDIO_ON_MOBILE_DATA,
             Keys.AUDIO_PER_CHANNEL,
@@ -3700,6 +3760,35 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         }
     }
 
+    // --- Backup: per-profile "save watch history" (dynamic "history_enabled_<id>" keys) ---
+
+    /** Exports every profile's history switches as { "<profileId>": { "live": true, "movies": false, "series": true } }. */
+    suspend fun exportHistoryEnabled(): org.json.JSONObject {
+        val out = org.json.JSONObject()
+        context.dataStore.data.first().asMap().forEach { (k, v) ->
+            if (!k.name.startsWith(HISTORY_ENABLED_PREFIX) || v !is Boolean) return@forEach
+            val (section, pid) = k.name.removePrefix(HISTORY_ENABLED_PREFIX).split('_', limit = 2).takeIf { it.size == 2 } ?: return@forEach
+            if (section !in HISTORY_SECTIONS) return@forEach
+            (out.optJSONObject(pid) ?: org.json.JSONObject().also { out.put(pid, it) }).put(section, v)
+        }
+        return out
+    }
+
+    /** Restores the switches only for profile ids in [existingProfileIds] (others are dropped safely). */
+    suspend fun importHistoryEnabled(o: org.json.JSONObject, existingProfileIds: Set<Long>) {
+        context.dataStore.edit { prefs ->
+            o.keys().forEach { key ->
+                val pid = key.toLongOrNull()?.takeIf { it in existingProfileIds } ?: return@forEach
+                val sections = o.optJSONObject(key) ?: return@forEach
+                HISTORY_SECTIONS.forEach { section ->
+                    if (sections.has(section)) {
+                        prefs[booleanPreferencesKey("$HISTORY_ENABLED_PREFIX${section}_$pid")] = sections.optBoolean(section, true)
+                    }
+                }
+            }
+        }
+    }
+
     // --- Backup: per-profile sports settings (dynamic "sports_config_<id>" keys) ---
 
     /** Exports all per-profile sports blobs as { "<profileId>": { ... } }. */
@@ -3950,6 +4039,17 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 /** Per-profile sports settings blob; the profile id follows. */
 internal const val SPORTS_CONFIG_PREFIX = "sports_config_"
 internal const val DOWNLOADS_ALLOWED_PREFIX = "downloads_allowed_"
+internal const val HISTORY_ENABLED_PREFIX = "history_enabled_"
+
+/** The three History sections a profile can switch off, as stored and backed up. */
+internal val HISTORY_SECTIONS = listOf("live", "movies", "series")
+
+/** The History section [type] belongs to: an episode is Series. */
+internal fun historySection(type: tv.own.owntv.core.model.MediaType): String = when (type) {
+    tv.own.owntv.core.model.MediaType.LIVE -> "live"
+    tv.own.owntv.core.model.MediaType.MOVIE -> "movies"
+    tv.own.owntv.core.model.MediaType.SERIES, tv.own.owntv.core.model.MediaType.EPISODE -> "series"
+}
 
 /** Per-profile preferred-language keys; the profile id follows. */
 internal const val PREF_AUDIO_LANG_PREFIX = "pref_audio_lang_"

@@ -63,12 +63,20 @@ class StreamUrlResolverTest {
         val client = RecordingClient(resolved = "http://realhost/ep/playlist.m3u8?token=fresh")
         val r = resolver(client = client)
         val stored = StalkerClient.vodEpisodeRef("45258", "31971", "998626")
-        // Callers pass the episode number for every Stalker episode; the file is already the episode,
-        // so it must not reach create_link as `series=`.
+        // Some portals pick the episode by `series=` alone and ignore the file in the cmd, so the
+        // episode number goes to create_link with the file, as a MAG box sends it.
         assertEquals("http://realhost/ep/playlist.m3u8?token=fresh", r.resolve(stalkerSource(stored), stored, vod = true, episode = 11))
         assertEquals(listOf("45258", "31971", "998626"), client.lastVodEpisodeQuery)
         assertEquals("/media/file_998882.mpg", client.lastCmd)
         assertEquals("vod", client.lastType)
+        assertEquals(11, client.lastEpisode)
+    }
+
+    @Test fun resolve_vodEpisodeWithoutANumberSendsNoSeriesParam() = runBlocking {
+        val client = RecordingClient()
+        val stored = StalkerClient.vodEpisodeRef("45258", "31971", "998626")
+        resolver(client = client).resolve(stalkerSource(stored), stored, vod = true)
+        assertEquals("/media/file_998882.mpg", client.lastCmd)
         assertNull(client.lastEpisode)
     }
 
