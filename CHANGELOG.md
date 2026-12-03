@@ -35,6 +35,11 @@
 - **🌐 Update check asks again when GitHub briefly fails**
 - **⏳ Stalker: Play asks the portal again when a running sync gets it refused (HTTP 429) (ahXN00/OwnTV#398)** (from community PR #99 by @imom39a)
 - **🐢 Stalker sync waits before asking again when a portal says "retry after 0 seconds"**
+- **⏪ Catch-up of interlaced channels plays smoothly on mpv, on the hardware decoder**
+- **📏 Catch-up scrub bar shows the programme's real length**
+- **🔊 Surround failsafe no longer cuts the sound on interlaced channels**
+- **🔐 Pause and rewind works on AES-128 encrypted HLS channels**
+- **📺 Continue chip and "Last channel" no longer show a channel from a deleted playlist**
 
 ## core-1.0.72 — 2026-11-22
 

@@ -106,6 +106,9 @@ internal class MpvHarness {
 
     init {
         online()
+        // What the player learns about a panel lasts the session, which in a JVM is every test after it:
+        // a software rescue in one test would start the next test's catch-up in software.
+        LiveStreamQuirks.clearForTest()
         // The diagnostics tail runs `logcat`, which a JVM has not got. Its restarts sleep through
         // SystemClock, and Robolectric's sleep moves the clock every watchdog reads — so let it give up
         // before the player starts.

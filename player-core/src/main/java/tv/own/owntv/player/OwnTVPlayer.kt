@@ -95,6 +95,9 @@ data class MediaMeta(
     /** The film's or show's title art (TMDB logo), drawn in place of its name; null = the name as text.
      *  Arrives after the load starts — see [OwnTVPlayer.setTitleLogo]. */
     val titleLogoUrl: String? = null,
+    /** A catch-up programme's length from the guide. A raw TS archive has none of its own, and both
+     *  engines guess one from the bitrate (a 285 min programme read 1045 min), so this one wins. */
+    val programmeLengthMs: Long? = null,
 ) {
     /** What title art is keyed on: the show for an episode, so one logo covers the whole queue. */
     internal val artKey: String? get() = trackKey ?: contentKey
@@ -818,8 +821,8 @@ class OwnTVPlayer(
     // hwdec=mediacodec-copy) to draw them — which copies every 4K HDR frame and made playback unwatchable
     // on TV-class hardware. That fallback is GONE: video now ALWAYS stays on the direct path, and image
     // subs on a VOD are handled by handing playback to ExoPlayer (see [handoffToExo]) instead.
-    // ...with TWO exceptions, both [ItemState.forceCopyThisLoad]: the copy rescue rung, reached after the
-    // direct path has failed to produce a frame, and a catch-up archive, which starts there (see [loadUrl]).
+    // ...with one exception, [ItemState.forceCopyThisLoad]: the copy rescue rung, reached after the direct
+    // path has failed to produce a frame.
     private fun targetHwdec(): String = when {
         !hwDecodingActive() -> "no"
         item.forceCopyThisLoad -> "mediacodec-copy"
@@ -916,6 +919,7 @@ class OwnTVPlayer(
                 cacheTrimmed = cacheTrimmed,
                 brokenTimestamps = LiveStreamQuirks.hasBrokenTimestamps(url),
                 directRender = useDirect(),
+                hardwareDecode = targetHwdec() != "no",
                 archive = item.archiveThisItem,
                 forceFullProbe = item.forceFullProbe,
                 // Error tolerance: this load's retry rung, or a stream already caught needing it this session.
@@ -1855,7 +1859,7 @@ class OwnTVPlayer(
         }
         override fun onPositionDuration(positionMs: Long, durationMs: Long, bufferedMs: Long) {
             _position.value = positionMs
-            if (durationMs > 0) _duration.value = durationMs
+            if (durationMs > 0 && _currentMeta.value.programmeLengthMs == null) _duration.value = durationMs
             _bufferedMs.value = bufferedMs
         }
         override fun onFirstFrame() {
@@ -2131,26 +2135,16 @@ class OwnTVPlayer(
     }
 
     /**
-     * A catch-up that plays but keeps losing frames ([ArchiveDropCheck]). On the copy path the GPU copy is
-     * too slow for this device, so the programme reopens once on the direct hardware path, from its start
-     * (archives have no Range support); the frozen-first-frame watchdog still guards that path. In software
-     * it goes to ExoPlayer, which decodes in hardware. Returns true when playback was moved.
+     * A catch-up that plays but keeps losing frames ([ArchiveDropCheck]) on the copy path or in software:
+     * the direct path already failed it, so it goes to ExoPlayer, which decodes in hardware. Returns true
+     * when playback was moved.
      */
     private suspend fun rescueArchiveDrops(dropped: Long, windowMs: Long): Boolean {
         val (hwdec, fps) = readOnMpv { m -> m.getPropertyString("hwdec-current") to m.getPropertyDouble("container-fps") }
             ?: return false
         if (!ArchiveDropCheck.tooMany(dropped, fps ?: Double.NaN, windowMs)) return false
-        val url = currentUrl ?: return false
         val detail = "catch-up dropped $dropped frames in ${windowMs / 1000}s at ${fps}fps on hwdec='$hwdec'"
-        return when (ArchiveDropCheck.action(hwdec, item.triedDirectAfterDrops)) {
-            ArchiveDropCheck.Action.DIRECT -> {
-                item.triedDirectAfterDrops = true
-                item.forceCopyThisLoad = false
-                android.util.Log.w(TAG, "$detail — reopening on the direct hardware path")
-                LiveDiagnosticsLog.event("$detail — reopening on the direct hardware path")
-                reloadAfterRescue(url, 0L)
-                true
-            }
+        return when (ArchiveDropCheck.action(hwdec)) {
             ArchiveDropCheck.Action.EXOPLAYER ->
                 fallbackToExoVod(PlaybackFailure.MpvOpenDecode, mpvStuck = false).also { handed ->
                     // Only when it happened: an mpv-only engine setting refuses the handover.
@@ -2165,7 +2159,7 @@ class OwnTVPlayer(
 
     /**
      * The mid-GOP rescue: this catch-up archive was opened in hardware and produced no picture, so
-     * reopen it in software and remember the panel for the rest of the session
+     * reopen it in software and remember the channel for the rest of the session
      * ([LiveStreamQuirks.rememberArchiveNeedsSoftware]).
      *
      * This is the counterpart of opening archives in hardware by default. It runs BEFORE the generic
@@ -2781,8 +2775,8 @@ class OwnTVPlayer(
             setOptionString("vo", if (useDirect()) "mediacodec_embed" else "gpu")
             setOptionString("gpu-context", "android")
             // The current item's decoder, not merely "direct or not": a core rebuilt by a hard reset keeps the
-            // item state, and the next catch-up archive (same copy path, so no reconfig runs) would
-            // otherwise decode in software, which drops frames at 1080p on a TV CPU.
+            // item state, and an item on the copy rung (same path, so no reconfig runs) would otherwise
+            // decode in software, which drops frames at 1080p on a TV CPU.
             setOptionString("hwdec", targetHwdec())
             setOptionString("hwdec-codecs", HWDEC_CODECS)
             setOptionString("ao", "audiotrack")
@@ -2972,6 +2966,8 @@ class OwnTVPlayer(
         vodEngineOverride: tv.own.owntv.core.player.EnginePreference? = null,
         /** v44 — see [MediaMeta.trackKey]; null keys the remembered tracks on [contentKey]. */
         trackKey: String? = null,
+        /** A catch-up programme's length from the guide; see [MediaMeta.programmeLengthMs]. */
+        programmeLengthMs: Long? = null,
     ) {
         this.vodEngineOverride = vodEngineOverride
         // The provider belongs to the load. A VOD load with none clears whatever the previous
@@ -2995,7 +2991,10 @@ class OwnTVPlayer(
         if (!muted) setVolume(defaultVolume) // …and at the default volume; loadUrl re-applies any per-item override
         loadUrl(
             url,
-            MediaMeta(title, subtitle, year, logoUrl, contentKey, seasonNumber, episodeNumber, rewindStartMs, trackKey),
+            MediaMeta(
+                title, subtitle, year, logoUrl, contentKey, seasonNumber, episodeNumber, rewindStartMs, trackKey,
+                programmeLengthMs = programmeLengthMs,
+            ),
             isLive,
             startPositionMs,
             muted,
@@ -3242,7 +3241,7 @@ class OwnTVPlayer(
             // from this load's own arguments closes that window. Same-item reloads (retry, engine
             // switch, reconnect) keep their live values — they pass resetRetries=false.
             _position.value = startPositionMs
-            _duration.value = 0L
+            _duration.value = meta.programmeLengthMs ?: 0L
             _bufferedMs.value = 0L
             // A/V-sync starts at the Settings default and unremembered, until applyRememberedPrefs
             // below says otherwise. Inside the new-item branch on purpose: a retry, a software
@@ -3256,26 +3255,23 @@ class OwnTVPlayer(
             // catch-up archive starts mid-GOP, which SOME hardware decoders can't recover from (audio
             // plays, no video frame ever arrives) — but most cope, and pinning every archive to software
             // cost all of them hardware decoding. So an archive opens in hardware like everything else
-            // and only starts in software on a panel already caught failing this session
+            // and only starts in software on a channel already caught failing this session
             // ([tryArchiveSoftwareRescue] does the catching). Everything else follows the user's
             // hardware-decoding setting. (Software renders via GL, broken on the emulator, so skip it there.)
             val wantSoftware = isArchive && !glUnsupported && LiveStreamQuirks.archiveNeedsSoftware(url)
-            // A catch-up archive opens on the copy path — hardware decode, frames drawn through GL — instead
-            // of the direct surface. On the TCL the direct decoder froze on an archive's first frame in about
-            // one open in four and took mpv's core lock with it, so nothing could reset or retry; the
-            // copy path never hands the decoder the surface. Archives are ≤1080p, where the copy is cheap.
-            val wantCopy = isArchive && !wantSoftware && !glUnsupported && hwDecoding
+            // A catch-up archive opens on the direct surface like a film. It used to start on the copy path
+            // because the direct decoder could freeze on an archive's first frame and hold mpv's core lock;
+            // the engine now fails a stalled decoder after 3 s and drops the slices before the first keyframe,
+            // and the copy path itself cannot decode 1080i H.264 on the TCL (no output from two buffers, then
+            // software at 50 fields a second). The copy rung stays in the rescue ladder behind it.
             val needReconfig = item.forceSoftwareThisLoad != wantSoftware || item.ccSoftwareOverride ||
-                item.forceCopyThisLoad != wantCopy
+                item.forceCopyThisLoad
             // THE reset. Everything a new item must not inherit is in [ItemState]; the values that are not
             // simply cleared are handed to the constructor, so the whole thing stays one statement.
             item = ItemState(
                 altFormatBaseUrl = url,
                 archiveThisItem = isArchive,
                 forceSoftwareThisLoad = wantSoftware,
-                forceCopyThisLoad = wantCopy,
-                // Already on the copy rung: the rescue ladder goes on to software, not back to copy.
-                triedCopyRescue = wantCopy,
             )
             sessionExternalSubs.clear() // genuinely new item → its own external-sub session
             applySubtitleDelay(0) // timing never carries onto another item/subtitle
@@ -5109,7 +5105,7 @@ class OwnTVPlayer(
                 logLiveFirstPosition()
                 maybeRefineFilmCache()
             }
-            "duration" -> _duration.value = value * 1000
+            "duration" -> if (_currentMeta.value.programmeLengthMs == null) _duration.value = value * 1000
             // Seconds of demuxed data ahead of the playhead → an absolute media time, so the HUD's ghost
             // means the same thing on both engines.
             "demuxer-cache-duration" -> _bufferedMs.value = _position.value + value * 1000
@@ -5480,7 +5476,7 @@ class OwnTVPlayer(
                     if (getPropertyString("pause") == "yes") return@mpvAsync    // paused audio is not stalled audio
                     val cfps = getPropertyString("container-fps")?.toDoubleOrNull() ?: 0.0
                     val vfps = getPropertyString("estimated-vf-fps")?.toDoubleOrNull() ?: 0.0
-                    val runaway = cfps > 1.0 && vfps > cfps * 1.5
+                    val runaway = SurroundRunaway.factor(cfps, vfps, getPropertyString("deinterlace-active") == "yes")
 
                     val nowAudioPts = getPropertyString("audio-pts")?.toDoubleOrNull()
                     val nowTimePos = getPropertyString("time-pos")?.toDoubleOrNull()
@@ -5492,7 +5488,7 @@ class OwnTVPlayer(
                         nowAudioPts != null && kotlin.math.abs(nowAudioPts - startAudioPts) < 0.25
 
                     val reason = when {
-                        runaway -> "audio drained ${"%.1f".format(vfps / cfps)}× too fast"
+                        runaway != null -> "audio drained ${"%.1f".format(runaway)}× too fast"
                         audioFrozen -> "audio output produced no sound"
                         else -> return@mpvAsync
                     }
@@ -6131,8 +6127,6 @@ internal data class ItemState(
      *  for the 4K file the direct path cannot open at all. */
     @field:Volatile var forceCopyThisLoad: Boolean = false,
     @field:Volatile var triedCopyRescue: Boolean = false,
-    /** A catch-up that dropped too many frames on the copy path was moved to the direct path: once only. */
-    @field:Volatile var triedDirectAfterDrops: Boolean = false,
     /** CEA-608/708 CC text is decoder side data the hardware decoder never surfaces, so the synthetic CC
      *  track stays empty under hwdec. While a CC track is selected we decode in software. */
     @field:Volatile var ccSoftwareOverride: Boolean = false,

@@ -142,7 +142,7 @@ object LiveStreamQuirks {
     private val noHlsVariantMpvStreams = urlLessonSet()
     private val tolerantDemuxStreams = urlLessonSet()
     private val prerollDefeatedStreams = urlLessonSet()
-    private val softwareArchiveHosts = ConcurrentHashMap.newKeySet<String>()
+    private val softwareArchiveChannels = urlLessonSet()
     private val uaBlockingHosts = ConcurrentHashMap.newKeySet<String>()
     private val untrustedCertificateHosts = ConcurrentHashMap.newKeySet<String>()
     private val providerMessages = ConcurrentHashMap<String, Pair<Int, String>>()
@@ -499,25 +499,29 @@ object LiveStreamQuirks {
     fun defeatsPreroll(url: String): Boolean = url in prerollDefeatedStreams
 
     /**
-     * Record that this panel's catch-up archive needs a SOFTWARE video decoder.
+     * Record that this channel's catch-up archive needs a SOFTWARE video decoder.
      *
-     * Archive (timeshift) segments start mid-GOP, and some TV-class hardware decoders can't resync from
-     * that: the decoder accepts the format, audio plays, and no video frame is ever emitted (Realtek OMX:
-     * "setPortMode … DynamicANWBuffer failed", "BAD CODEC: stride 1920 -> 64"). A software decoder picks
-     * up cleanly at the next keyframe.
+     * Some TV-class hardware decoders accept an archive and never emit a video frame (Realtek OMX:
+     * "setPortMode … DynamicANWBuffer failed", "BAD CODEC: stride 1920 -> 64"); a software decoder plays
+     * it. Archives open in hardware and drop to software only once the channel has been caught failing;
+     * the cost is one silent retry on that channel's first catch-up of the session.
      *
-     * Catch-up used to be pinned to software *unconditionally* for that reason, which cost every panel
-     * hardware decoding — including the majority whose decoders cope fine. So archives now open in
-     * hardware and drop to software only once this panel has actually been caught failing; the cost of a
-     * panel that does fail is one silent retry on the session's first catch-up.
-     *
-     * Panel-wide, because the mid-GOP archive mux is a property of the panel's timeshift server, not of
-     * one channel. Session-only like the rest: one stalled open must not cost every later app start its
-     * hardware decoder, and the stall does not reproduce on every open of the same panel.
+     * Per channel, not per panel: the engine now drops the slices before an archive's first keyframe, so
+     * a mid-GOP start no longer fails the whole panel, and what is left is the stream itself (a 1080i
+     * channel the copy path could not decode sent every channel of the panel to software). Keyed by host
+     * and stream, without the programme's start or length, so every programme of the channel shares it.
+     * Session-only like the rest: one stalled open must not cost every later app start its hardware decoder.
      */
-    fun rememberArchiveNeedsSoftware(url: String) { softwareArchiveHosts += hostKey(url) }
+    fun rememberArchiveNeedsSoftware(url: String) { softwareArchiveChannels += archiveChannelKey(url) }
 
-    fun archiveNeedsSoftware(url: String): Boolean = hostKey(url) in softwareArchiveHosts
+    fun archiveNeedsSoftware(url: String): Boolean = archiveChannelKey(url) in softwareArchiveChannels
+
+    /** Host plus the archive's stream: the `stream=` query value, or else the last path segment. */
+    private fun archiveChannelKey(url: String): String {
+        val query = url.substringAfter('?', "")
+        val stream = query.split('&').firstOrNull { it.startsWith("stream=") }?.substringAfter('=')
+        return hostKey(url) + "/" + (stream ?: url.substringBefore('?').substringAfterLast('/'))
+    }
 
     /**
      * Record that this panel refuses [tv.own.owntv.core.network.HttpClient.DEFAULT_USER_AGENT], so every
@@ -578,7 +582,7 @@ object LiveStreamQuirks {
     internal fun clearForTest() {
         hlsRedirectHosts.clear(); hlsRedirectStreams.clear(); mixedHlsHosts.clear(); segmentRefusingHosts.clear(); singleSessionHosts.clear()
         dashRedirectHosts.clear()
-        brokenTimestampStreams.clear(); softwareArchiveHosts.clear()
+        brokenTimestampStreams.clear(); softwareArchiveChannels.clear()
         noHlsVariantStreams.clear(); noHlsVariantMpvStreams.clear(); prerollDefeatedStreams.clear()
         tolerantDemuxStreams.clear()
         uaBlockingHosts.clear(); providerMessages.clear()
