@@ -1606,7 +1606,7 @@
     <string name="settings_line_measured_stats">Текущие FPS, битрейт и пропуски кадров</string>
     <string name="settings_line_logging">Полный журнал для отчётов об ошибках</string>
     <string name="settings_help_profiles">У каждого зрителя свои избранное, история, места продолжения и строки на главной. Детский режим показывает только разрешённые категории; PIN-код не даёт другим открыть профиль.</string>
-    <string name="settings_help_playlists">Добавьте плейлист по ссылке, входу Xtream, порталу Stalker или из файла, синхронизируйте заново или удалите.</string>
+    <string name="settings_help_playlists">Добавьте плейлист по ссылке, входу Xtream, порталу Stalker, серверу Jellyfin или из файла, синхронизируйте заново или удалите.</string>
     <string name="settings_help_epg_sources">Добавьте источник телегида XMLTV по ссылке, обновите или удалите его. Источники заполняют телегид и строки передач в прямом эфире.</string>
     <string name="settings_help_guide_days">Сколько дней передач телегид хранит вперёд. Чем меньше дней, тем быстрее обновление и меньше база данных.</string>
     <string name="settings_help_catchup_timezone">Архив воспроизводит передачи из хранилища провайдера. В автоматическом режиме используется часовой пояс, который сообщает провайдер, а если он его не сообщает, часы телевизора; выберите фиксированное смещение UTC, если архив всё равно начинается не вовремя. Здесь же выбирается плеер для архива.</string>
@@ -1729,9 +1729,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Заполните форму в браузере на другом устройстве</string>
     <string name="settings_add_type_here">Ввести здесь</string>
-    <string name="settings_line_add_type_here">Xtream, M3U или Stalker с пульта</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker или Jellyfin с пульта</string>
     <string name="settings_help_add_from_phone">Откройте адрес или отсканируйте код в браузере любого устройства в той же сети Wi-Fi — телефона, компьютера или другого телевизора, — заполните там плейлист и отправьте его сюда. Гораздо быстрее, чем набирать адрес пультом.</string>
-    <string name="settings_help_add_type_here">Введите пультом данные Xtream, адрес M3U или портал Stalker, затем начните импорт на панели.</string>
     <string name="settings_remote_waiting">Ожидание другого устройства</string>
     <string name="settings_remote_nothing_yet">Пока ничего не получено</string>
     <string name="settings_remote_new_pin">Новый PIN</string>
@@ -1743,7 +1742,7 @@
     <string name="settings_help_edit_from_phone">Открывает этот плейлист в браузере на телефоне, планшете или компьютере в той же сети Wi-Fi. Пароли, MAC-адреса и адреса плейлистов M3U там никогда не показываются: оставьте их пустыми, чтобы сохранить. То, что вы отправите, заполнит этот экран, и ничего не изменится, пока вы не нажмёте «Сохранить».</string>
     <string name="settings_key_stop_back">Остановить и назад</string>
     <string name="settings_source_type">Тип</string>
-    <string name="settings_line_source_type">Xtream, M3U или портал Stalker</string>
+    <string name="settings_line_source_type">Xtream, M3U, портал Stalker или Jellyfin</string>
     <string name="settings_choose_local_file">Выбрать локальный файл…</string>
     <string name="settings_line_local_file">.m3u или .m3u8 на этом телевизоре</string>
     <string name="settings_form_optional">Необязательно</string>
@@ -1818,7 +1817,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Часовой пояс</string>
     <string name="settings_help_add_from_phone_mobile">Откройте адрес или отсканируйте код в браузере любого устройства в той же сети Wi-Fi — компьютера, планшета или телевизора, — заполните там плейлист и отправьте его сюда. Гораздо быстрее, чем вводить URL на телефоне.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U или Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker или Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u или .m3u8 на этом телефоне</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> источник</item>
@@ -1836,7 +1835,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Удерживайте строку: Переименовать · Переместить · Скрыть · или начните диапазон, чтобы изменить сразу несколько.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Введите номер, чтобы переключить канал</string>
-    <string name="settings_line_playlists_mobile">Добавить, синхронизировать заново или удалить M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Добавить, синхронизировать заново или удалить M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Окрашивает кнопки, выделения и панели повсюду</string>
     <string name="settings_line_glass_bg_mobile">Матовые панели и листы, фоновое изображение</string>
     <string name="settings_line_popup_size_mobile">Масштабировать листы и меню, не меняя текст</string>

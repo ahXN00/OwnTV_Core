@@ -118,22 +118,28 @@ class SkipSegmentController(
         advanced = false
         skippedPart = null
         if (ctx == null) return
-        val tmdbId = ctx.tmdbId?.toInt()?.takeIf { it > 0 } ?: return
+        val tmdbId = ctx.tmdbId?.toInt()?.takeIf { it > 0 }
         loadJob = scope.launch {
             if (choices.value.allOff) return@launch
             // The context is set right after the load starts: wait for this item's own length.
             val (meta, duration) = combine(player.currentMeta, player.duration) { meta, d -> meta to d }
                 .first { (meta, d) -> d > 0 && matches(ctx, meta) }
             if (player.isLiveContent || player.isArchiveItem) return@launch
-            val key = if (ctx.isEpisode) {
+            // Without a TMDB id only a Jellyfin item has times of its own to offer.
+            if (tmdbId == null && !player.playingJellyfinItem) return@launch
+            val key = if (tmdbId == null) null else if (ctx.isEpisode) {
                 SkipSegmentRepository.Key(tmdbId, ctx.season ?: return@launch, ctx.episode ?: return@launch)
             } else {
                 SkipSegmentRepository.Key(tmdbId, null, null)
             }
-            val segments = SkipSegments.normalize(repository.segmentsFor(key, duration), duration)
+            val primary = SkipSegments.normalize(key?.let { repository.segmentsFor(it, duration) }.orEmpty(), duration)
+            val kinds = primary.mapTo(mutableSetOf()) { it.kind }
+            val fallback = if (SkipKind.INTRO in kinds && SkipKind.CREDITS in kinds) emptyList() else
+                SkipSegments.normalize(player.jellyfinSegments(), duration).filter { it.kind !in kinds }
+            val segments = (primary + fallback).sortedBy { it.startMs }
             if (subtitles.current.value != ctx || player.currentMeta.value.identity() != meta.identity()) return@launch
             loaded.value = Loaded(segments, SkipSegments.endCredits(segments, duration), meta.identity())
-            android.util.Log.i(TAG, "times for tmdb=$tmdbId s=${key.season} e=${key.episode}: ${segments.joinToString { "${it.kind} ${it.startMs / 1000}-${it.endMs / 1000}s" }.ifEmpty { "none" }}")
+            android.util.Log.i(TAG, "times for tmdb=$tmdbId s=${key?.season} e=${key?.episode}: ${segments.joinToString { "${it.kind} ${it.startMs / 1000}-${it.endMs / 1000}s" }.ifEmpty { "none" }}")
             onPosition(player.position.value)
         }
     }

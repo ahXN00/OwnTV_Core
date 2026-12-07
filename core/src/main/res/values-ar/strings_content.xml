@@ -450,4 +450,28 @@
     <string name="theintrodb_check_unlisted">لا يدرج TheIntroDB هذا العنوان بعد.</string>
     <string name="theintrodb_check_no_tmdb">هذا العنوان غير مطابق مع TMDB، لذا لا يمكن التحقق من TheIntroDB. يمكن لـ «تعيين اسم TMDB» إصلاح ذلك.</string>
     <string name="theintrodb_check_tmdb_id">معرّف TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">الملفات</string>
+    <string name="files_empty">لا توجد ملفات فيديو أو صوت في هذا المجلد.</string>
+    <string name="files_folder_unavailable">تعذّر فتح هذا المجلد.</string>
+    <string name="files_modified">تاريخ التعديل</string>
+    <string name="files_sort_ascending">تصاعدي</string>
+    <string name="files_sort_descending">تنازلي</string>
+    <string name="files_delete_failed">تعذر حذف هذا الملف.</string>
+    <string name="files_manage">إدارة المجلدات</string>
+    <string name="files_places_none">لم تُضف أي مجلدات بعد. يعرض قسم الملفات مساحة تخزين هذا الجهاز وأعلى مستوى في كل خادم.</string>
+    <string name="files_add_folder">إضافة مجلد</string>
+    <string name="files_add_this_folder">إضافة هذا المجلد</string>
+    <string name="files_folder_added">تمت الإضافة</string>
+    <string name="files_add_jellyfin">إضافة خادم Jellyfin</string>
+    <string name="files_no_subfolders">لا توجد مجلدات هنا.</string>
+    <string name="files_select_all">تحديد الكل</string>
+    <string name="files_select_none">إلغاء التحديد</string>
+    <plurals name="files_add_selected">
+        <item quantity="zero">إضافة <xliff:g id="count">%1$d</xliff:g> مجلد</item>
+        <item quantity="one">إضافة <xliff:g id="count">%1$d</xliff:g> مجلد</item>
+        <item quantity="two">إضافة <xliff:g id="count">%1$d</xliff:g> مجلدين</item>
+        <item quantity="few">إضافة <xliff:g id="count">%1$d</xliff:g> مجلدات</item>
+        <item quantity="many">إضافة <xliff:g id="count">%1$d</xliff:g> مجلدًا</item>
+        <item quantity="other">إضافة <xliff:g id="count">%1$d</xliff:g> مجلد</item>
+    </plurals>
 </resources>

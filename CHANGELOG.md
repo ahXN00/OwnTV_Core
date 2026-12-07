@@ -11,7 +11,17 @@
 
 ## core-1.0.73 — unreleased
 
+**Database v58 · Backup v29**
+
 ### ✨ New features
+
+- **📁 Local video and audio browsing, folder playback queues and matching subtitle files**
+- **🎵 Audio shuffle, repeat, lyrics, album covers and waveform seeking**
+- **Local file resume for each profile**
+- **Jellyfin sign-in and movie and series library sync**
+- **Jellyfin movie and episode playback with synced resume and watched status**
+- **Jellyfin music, server lyrics, and intro and credits markers**
+- **Local or WebDAV server destinations for movie and episode downloads**
 
 - **⏭️ Skip intro, recap, end credits and preview, from TheIntroDB**
 - **🎬 End credits start the next-episode countdown and count as watched**

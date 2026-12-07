@@ -720,4 +720,41 @@
     <string name="theintrodb_check_no_tmdb">This title isn’t matched with TMDB, so TheIntroDB can’t be checked. Set TMDB name can fix the match.</string>
     <!-- Translators: The title's TMDB identifier shown in the Check TheIntroDB result, e.g. 'TMDB ID 1399'. -->
     <string name="theintrodb_check_tmdb_id">TMDB ID <xliff:g id="id">%1$d</xliff:g></string>
+    <!-- Translators: Name of the section for browsing videos and audio on this device. -->
+    <string name="files_title">Files</string>
+    <!-- Translators: Empty state in a folder with no supported media. -->
+    <string name="files_empty">No videos or audio files in this folder.</string>
+    <!-- Translators: Shown when the selected folder cannot be read. -->
+    <string name="files_folder_unavailable">Couldn’t open this folder.</string>
+    <!-- Translators: Sort option using the date a file was last modified. -->
+    <string name="files_modified">Date modified</string>
+    <!-- Translators: Sort direction from smallest or earliest to largest or latest, or A to Z. -->
+    <string name="files_sort_ascending">Ascending</string>
+    <!-- Translators: Sort direction from largest or latest to smallest or earliest, or Z to A. -->
+    <string name="files_sort_descending">Descending</string>
+    <!-- Translators: Shown when a local video or audio file could not be deleted. -->
+    <string name="files_delete_failed">Couldn’t delete this file.</string>
+    <!-- Translators: Button at the top right of Files that opens the list of folders added to Files. -->
+    <string name="files_manage">Manage folders</string>
+    <!-- Translators: Shown in Manage folders when no folder has been added yet. -->
+    <string name="files_places_none">No folders added yet. Files shows this device’s storage and the top of each server.</string>
+    <!-- Translators: Action in Manage folders that starts adding a folder (from this device, Jellyfin or WebDAV). -->
+    <string name="files_add_folder">Add folder</string>
+    <!-- Translators: Button while browsing: add the folder that is open to Files. -->
+    <string name="files_add_this_folder">Add this folder</string>
+    <!-- Translators: Shown in place of “Add this folder” when the open folder is already in Files. -->
+    <string name="files_folder_added">Added</string>
+    <!-- Translators: Action that goes to Settings to add a Jellyfin server. Jellyfin is a product name; keep it as is. -->
+    <string name="files_add_jellyfin">Add Jellyfin server</string>
+    <!-- Translators: Shown while browsing for a folder to add when the open folder has no folders inside. -->
+    <string name="files_no_subfolders">No folders in here.</string>
+    <!-- Translators: Button while browsing for folders to add: tick every folder in the list. -->
+    <string name="files_select_all">Select all</string>
+    <!-- Translators: Button while browsing for folders to add, shown once every folder is ticked: untick them all. -->
+    <string name="files_select_none">Clear selection</string>
+    <!-- Translators: Button while browsing: add all the ticked folders to Files at once. 'count' is how many are ticked. -->
+    <plurals name="files_add_selected">
+        <item quantity="one">Add <xliff:g id="count">%1$d</xliff:g> folder</item>
+        <item quantity="other">Add <xliff:g id="count">%1$d</xliff:g> folders</item>
+    </plurals>
 </resources>

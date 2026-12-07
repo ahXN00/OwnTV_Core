@@ -400,11 +400,12 @@ class CompanionHttpServer(
             }
 
             // Source submissions — PIN required (query or header), else 401.
-            if (method == "POST" && (path == "/xtream" || path == "/m3u" || path == "/stalker")) {
+            if (method == "POST" && (path == "/xtream" || path == "/m3u" || path == "/stalker" || path == "/jellyfin")) {
                 val headerPin = headers["x-companion-pin"].orEmpty()
                 if (!requirePin(queryPin.ifBlank { headerPin })) return sendText(socket, 401, localized(R.string.companion_error_unauthorized))
                 val fallback = when (path) {
                     "/stalker" -> SourceType.STALKER
+                    "/jellyfin" -> SourceType.JELLYFIN
                     "/m3u" -> SourceType.M3U
                     else -> SourceType.XTREAM
                 }

@@ -87,7 +87,7 @@ internal class FakeMpvCore : MpvCore {
  * The real [OwnTVPlayer] on Robolectric, with [FakeMpvCore] cores. Time is Robolectric's paused main
  * looper: [advance] moves it, and with it every `delay` the player's main-thread coroutines wait on.
  */
-internal class MpvHarness {
+internal class MpvHarness(attachInitially: Boolean = true) {
     val app: Context = RuntimeEnvironment.getApplication()
     val cores = CopyOnWriteArrayList<FakeMpvCore>()
     val core: FakeMpvCore get() = cores.last()
@@ -117,7 +117,8 @@ internal class MpvHarness {
 
         val localeStore = LocaleStore.from(app)
         settings = SettingsRepository(app, localeStore)
-        val metadata = MetadataRepository(inert(), inert(), settings, MetadataOverrideStore(app), inert())
+        val metadata = MetadataRepository(inert(), inert(), settings, MetadataOverrideStore(app), inert(), inert(),
+            tv.own.owntv.core.jellyfin.JellyfinClient(app, okhttp3.OkHttpClient()))
         player = OwnTVPlayer(
             context = app,
             settings = settings,
@@ -132,7 +133,7 @@ internal class MpvHarness {
         )
         player.mpvFactory = { FakeMpvCore().also { cores += it } }
         idle()
-        player.attachSurface(surface)
+        if (attachInitially) player.attachSurface(surface)
         settle()
     }
 

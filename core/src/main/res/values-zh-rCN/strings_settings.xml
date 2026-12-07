@@ -1522,7 +1522,7 @@
     <string name="settings_line_measured_stats">实时帧率、码率和丢帧</string>
     <string name="settings_line_logging">供错误报告用的完整日志</string>
     <string name="settings_help_profiles">每位观众都有自己的收藏、观看记录、续播位置和主页行。儿童模式只显示你允许的分类；设置 PIN 后其他人无法打开该配置文件。</string>
-    <string name="settings_help_playlists">通过链接、Xtream 登录、Stalker 门户或文件添加播放列表，也可重新同步或删除。</string>
+    <string name="settings_help_playlists">通过链接、Xtream 登录、Stalker 门户、Jellyfin 服务器或文件添加播放列表，也可重新同步或删除。</string>
     <string name="settings_help_epg_sources">通过链接添加 XMLTV 节目指南源，或刷新、删除它。这些源会填充节目指南和直播电视中的节目信息。</string>
     <string name="settings_help_guide_days">节目指南预先保存多少天的节目。天数越少，指南刷新越快，数据库也越小。</string>
     <string name="settings_help_catchup_timezone">回看会播放提供商存档中的节目。自动模式使用提供商报告的时区，如未报告则按电视自身的时钟运行；如果回看开始时间仍然不对，请选择固定的 UTC 偏移。回看使用哪个播放器也在这里选择。</string>
@@ -1627,9 +1627,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">在另一台设备的浏览器中填写表单</string>
     <string name="settings_add_type_here">在此输入</string>
-    <string name="settings_line_add_type_here">用遥控器输入 Xtream、M3U 或 Stalker</string>
+    <string name="settings_line_add_type_here">用遥控器输入 Xtream、M3U、Stalker 或 Jellyfin</string>
     <string name="settings_help_add_from_phone">在同一 Wi-Fi 下任意设备（手机、电脑或另一台电视）的浏览器中打开地址或扫码，在那里填写播放列表并发送到这里。比用遥控器输入网址快得多。</string>
-    <string name="settings_help_add_type_here">用遥控器输入 Xtream 登录信息、M3U 地址或 Stalker 门户，然后在面板中开始导入。</string>
     <string name="settings_remote_waiting">正在等待另一台设备</string>
     <string name="settings_remote_nothing_yet">尚未收到任何内容</string>
     <string name="settings_remote_new_pin">新 PIN</string>
@@ -1641,7 +1640,7 @@
     <string name="settings_help_edit_from_phone">在同一 Wi-Fi 下的手机、平板或电脑浏览器中打开此播放列表。密码、MAC 地址和 M3U 播放列表地址绝不会显示在那里：留空即可保留。你发送的内容会填入此界面，在你按“保存”之前不会有任何更改。</string>
     <string name="settings_key_stop_back">停止并返回</string>
     <string name="settings_source_type">类型</string>
-    <string name="settings_line_source_type">Xtream、M3U 或 Stalker 门户</string>
+    <string name="settings_line_source_type">Xtream、M3U、Stalker 门户或 Jellyfin</string>
     <string name="settings_choose_local_file">选择本地文件…</string>
     <string name="settings_line_local_file">此电视上的 .m3u 或 .m3u8</string>
     <string name="settings_form_optional">可选</string>
@@ -1710,7 +1709,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">时区</string>
     <string name="settings_help_add_from_phone_mobile">在同一 Wi-Fi 下任意设备（电脑、平板或电视）的浏览器中打开地址或扫描二维码，在那里填写播放列表并发送到这里。比在手机上输入网址快得多。</string>
-    <string name="settings_line_add_type_here_mobile">Xtream、M3U 或 Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream、M3U、Stalker 或 Jellyfin</string>
     <string name="setup_local_file_hint_mobile">此手机上的 .m3u 或 .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个来源</item>
@@ -1722,7 +1721,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">长按一行：重命名 · 移动 · 隐藏 · 或开始一个范围以一次更改多项。</string>
     <string name="settings_line_quick_channel_numbers_mobile">输入号码切换频道</string>
-    <string name="settings_line_playlists_mobile">添加、重新同步或删除 M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">添加、重新同步或删除 M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">为各处的按钮、高亮和栏着色</string>
     <string name="settings_line_glass_bg_mobile">磨砂栏与面板，背景图片</string>
     <string name="settings_line_popup_size_mobile">缩放面板和菜单而不改变文字</string>

@@ -10,6 +10,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,6 +29,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withContext
 import tv.own.owntv.core.R
+import tv.own.owntv.core.database.dao.SourceDao
+import tv.own.owntv.core.database.entity.SourceEntity
+import tv.own.owntv.core.files.AudioLyrics
+import tv.own.owntv.core.files.LocalFile
+import tv.own.owntv.core.files.LocalFileProgress
+import tv.own.owntv.core.files.LocalFileProgressStore
+import tv.own.owntv.core.jellyfin.JellyfinClient
+import tv.own.owntv.core.jellyfin.JellyfinMusicItem
+import tv.own.owntv.core.jellyfin.JellyfinPlayback
+import tv.own.owntv.core.jellyfin.JellyfinProgress
+import tv.own.owntv.core.jellyfin.JellyfinProgressEvent
+import tv.own.owntv.core.jellyfin.JellyfinProgressKind
+import tv.own.owntv.core.skip.RawSkipSegment
 import tv.own.owntv.core.i18n.LocaleStore
 import tv.own.owntv.core.network.HttpClient
 import tv.own.owntv.core.network.StreamHeaders
@@ -73,6 +88,8 @@ private val BITMAP_SUB_CODECS = setOf(
     "hdmv_pgs_subtitle", "pgssub", "dvd_subtitle", "dvdsub", "vobsub", "dvb_subtitle", "dvbsub", "xsub",
 )
 
+enum class MediaKind { VIDEO, AUDIO }
+
 /** Metadata shown in the player HUD (breadcrumb path, year, channel logo). */
 @Immutable
 data class MediaMeta(
@@ -98,9 +115,19 @@ data class MediaMeta(
     /** A catch-up programme's length from the guide. A raw TS archive has none of its own, and both
      *  engines guess one from the bitrate (a 285 min programme read 1045 min), so this one wins. */
     val programmeLengthMs: Long? = null,
+    val kind: MediaKind = MediaKind.VIDEO,
+    val localFile: LocalFile? = null,
+    val localProfileId: Long? = null,
+    val audioLyricsFile: String? = null,
+    val audioCoverFile: String? = null,
+    /** A server file's [audioLyricsFile] or [audioCoverFile] copied to this device, as a path; null for a device file. */
+    val fetchSidecar: (suspend (String) -> String?)? = null,
+    val localSubtitles: List<OwnTVPlayer.ExternalSub> = emptyList(),
+    val jellyfinTrack: JellyfinMusicItem? = null,
 ) {
     /** What title art is keyed on: the show for an episode, so one logo covers the whole queue. */
     internal val artKey: String? get() = trackKey ?: contentKey
+    internal val isAudioItem: Boolean get() = kind == MediaKind.AUDIO
 }
 
 /** An item in a play queue (e.g. a season's episodes), for prev/next.
@@ -120,6 +147,9 @@ data class PlaylistItem(
     /** The container this item declares for itself (v43), as
      *  [tv.own.owntv.core.player.ManifestType.key]; null = infer from the URL. */
     val manifestType: String? = null,
+    /** Copies external subtitle documents just before the queued local file is loaded. */
+    val resolveLocalSubtitles: (suspend () -> List<OwnTVPlayer.ExternalSub>)? = null,
+    val jellyfinSourceId: Long? = null,
 )
 
 /** Whether prev/next are available in the current queue. */
@@ -181,6 +211,12 @@ class OwnTVPlayer(
     private val localeStore: LocaleStore,
     private val playbackPrefs: tv.own.owntv.core.player.PlaybackPrefsStore,
     private val originalLanguage: tv.own.owntv.core.metadata.OriginalLanguageLookup,
+    // Both apps pass all four (EngineBindings). They are optional only because the engine tests run
+    // on Robolectric with no database, which the progress stores and the source lookup need.
+    private val localProgress: LocalFileProgressStore? = null,
+    private val jellyfin: JellyfinClient? = null,
+    private val jellyfinSources: SourceDao? = null,
+    private val jellyfinProgress: JellyfinProgress? = null,
 ) : MPVLib.EventObserver, SleepTimer.ItemEnd {
     private val toastRenderer = PlayerToastRenderer(context, localeStore)
 
@@ -698,6 +734,69 @@ class OwnTVPlayer(
     @Volatile private var backgroundRestore: BackgroundRestore? = null
     private var playlist: List<PlaylistItem> = emptyList()
     private var playlistIndex = 0
+    private val _audioQueue = MutableStateFlow(AudioQueue())
+    val audioQueue = _audioQueue.asStateFlow()
+    private val _audioShuffle = MutableStateFlow(false)
+    val audioShuffle = _audioShuffle.asStateFlow()
+    private val _audioRepeat = MutableStateFlow(AudioRepeat.OFF)
+    val audioRepeat = _audioRepeat.asStateFlow()
+    private var shuffledAudioOrder = emptyList<Int>()
+
+    private fun audioOrder(): List<Int> =
+        if (_audioShuffle.value) shuffledAudioOrder else playlist.indices.toList()
+
+    private fun isAudioQueue(): Boolean =
+        playlist.getOrNull(playlistIndex)?.meta?.kind == MediaKind.AUDIO &&
+            playlist.all { it.meta.kind == MediaKind.AUDIO }
+
+    fun toggleAudioShuffle() {
+        _audioShuffle.value = !_audioShuffle.value
+        shuffledAudioOrder = if (_audioShuffle.value && isAudioQueue()) shuffledFromCurrent() else emptyList()
+        updateNav()
+    }
+
+    /** The current track first, the rest of the queue in a random order after it. */
+    private fun shuffledFromCurrent(): List<Int> =
+        listOf(playlistIndex) + playlist.indices.filterNot { it == playlistIndex }.shuffled()
+
+    fun cycleAudioRepeat() {
+        _audioRepeat.value = AudioRepeat.entries[(_audioRepeat.value.ordinal + 1) % AudioRepeat.entries.size]
+        updateNav()
+    }
+
+    private val deletingFiles = mutableSetOf<String>()
+
+    suspend fun deleteLocalFile(file: LocalFile, action: suspend () -> Boolean): Boolean {
+        val path = file.location
+        val opened = currentUrl
+        if (_activeLocalFile.value == path || opened == path ||
+            (opened?.startsWith("file:") == true && android.net.Uri.parse(opened).path == path) ||
+            !deletingFiles.add(path)
+        ) return false
+        try {
+            if (!action()) return false
+            val index = playlist.indexOfFirst { it.meta.localFile?.location == path }
+            if (index >= 0 && index != playlistIndex) {
+                playlist = playlist.filterIndexed { i, _ -> i != index }
+                shuffledAudioOrder = shuffledAudioOrder.filterNot { it == index }.map { if (it > index) it - 1 else it }
+                if (playlistIndex > index) playlistIndex--
+                updateNav()
+            }
+            return true
+        } finally {
+            deletingFiles.remove(path)
+        }
+    }
+
+    private fun queueItemAvailable(index: Int): Boolean =
+        playlist[index].meta.localFile?.location !in deletingFiles
+
+    fun playAudioQueueItem(index: Int) {
+        if (playlist.getOrNull(playlistIndex)?.meta?.kind != MediaKind.AUDIO) return
+        val order = if (isAudioQueue()) audioOrder() else playlist.indices.toList()
+        playlistIndex = order.getOrNull(index)?.takeIf(::queueItemAvailable) ?: return
+        playCurrent()
+    }
     // mpv's android video output needs a surface at loadfile time, or it deselects video (audio-only).
     // So when no surface is attached yet we defer the load until attachSurface().
     private var surfaceAttached = false
@@ -1049,6 +1148,40 @@ class OwnTVPlayer(
     private var autoFrameRateLive = false
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val _activeLocalFile = MutableStateFlow<String?>(null)
+    val activeLocalFile = _activeLocalFile.asStateFlow()
+    private var localProgressJob: Job? = null
+    private var savedLocalPosition: Long? = null
+    private var localExoStarted = false
+
+    private fun saveLocalPosition() {
+        val store = localProgress ?: return
+        val meta = _currentMeta.value
+        val file = meta.localFile?.takeIf { it.location == _activeLocalFile.value } ?: return
+        val profile = meta.localProfileId?.takeIf { it >= 0 } ?: return
+        val size = file.sizeBytes ?: return
+        val length = _duration.value
+        if (length <= 0 || (!_playbackStarted.value && !localExoStarted)) return
+        val position = _position.value.coerceIn(0, length)
+        if (savedLocalPosition == position) return
+        savedLocalPosition = position
+        val progress = LocalFileProgress(profile, file.location, size, position, length, System.currentTimeMillis())
+        store.enqueue(progress)
+    }
+
+    private fun trackLocalFile(meta: MediaMeta) {
+        saveLocalPosition()
+        localProgressJob?.cancel()
+        savedLocalPosition = null
+        localExoStarted = false
+        _activeLocalFile.value = meta.localFile?.location
+        localProgressJob = if (localProgress != null && meta.localProfileId != null) scope.launch {
+            while (true) {
+                delay(10_000)
+                saveLocalPosition()
+            }
+        } else null
+    }
 
     /**
      * All mpv commands/property writes run on this single worker thread, never on the UI thread.
@@ -1105,7 +1238,13 @@ class OwnTVPlayer(
         try {
             // A document has no path for mpv to open, so it is handed an already-open descriptor
             // instead. Everything else passes through untouched.
-            command(arrayOf("loadfile", contentFds.playable(url)))
+            val playable = contentFds.playable(url)
+            // Files attaches its matching subtitles explicitly so both engines use the same tracks.
+            if (currentMetaSnapshot().localFile != null) {
+                command(arrayOf("loadfile", playable, "replace", "-1", "sub-auto=no"))
+            } else {
+                command(arrayOf("loadfile", playable))
+            }
             markActiveFile(true)
         } catch (t: Throwable) {
             if (counted) rollbackPendingStopCounter(reason)
@@ -1445,6 +1584,7 @@ class OwnTVPlayer(
         override fun logMessage(prefix: String, level: Int, text: String) {
             val t = text.trim()
             if (t.isEmpty()) return
+            if (t.contains("MediaBrowser Client=", ignoreCase = true)) return
             if (isLiveContent && BROKEN_PTS_RX.containsMatchIn(t)) noteBrokenTimestamp()
             if (isLiveContent) LiveStreamQuirks.eofReconnectOffset(t)?.let(::noteEofReconnect)
             // A broken-timestamp warning says "invalid", but it is a per-frame symptom, not a failure: kept, it
@@ -1858,6 +1998,7 @@ class OwnTVPlayer(
             }
         }
         override fun onPositionDuration(positionMs: Long, durationMs: Long, bufferedMs: Long) {
+            if (_activeLocalFile.value != null && _isPlaying.value && positionMs > 0) localExoStarted = true
             _position.value = positionMs
             if (durationMs > 0 && _currentMeta.value.programmeLengthMs == null) _duration.value = durationMs
             _bufferedMs.value = bufferedMs
@@ -2229,7 +2370,7 @@ class OwnTVPlayer(
         }
     }
 
-    private fun startExo(url: String, pos: Long, surface: Surface, sub: TrackOption?) {
+    private fun startExo(url: String, pos: Long, surface: Surface?, sub: TrackOption?) {
         exoActive = true
         _engineChip.value = "EXO"
         _exoActiveState.value = true // mount the SubtitleView overlay now (only while Exo owns playback)
@@ -2237,6 +2378,7 @@ class OwnTVPlayer(
         _subText.value = null // mpv's text overlay is off during the handoff
         val budget = playerBudget ?: PlayerBudget.of(context).also { playerBudget = it }
         val engine = exoEngine ?: ExoSubtitleEngine(context, streamingHttp, budget, exoCallbacks, exoAudioDelay).also { exoEngine = it }
+        engine.setVideoTrackDisabled(currentMetaSnapshot().isAudioItem || _audioOnly.value)
         // Keep the handoff engine on the same audio policy as mpv, and let its watchdog restart the item
         // on a stereo sink — the session latch is already set by the time this fires, so `start` rebuilds.
         engine.surroundMode = surroundMode
@@ -2348,6 +2490,10 @@ class OwnTVPlayer(
         scope.launch {
             delay(DECODER_RELEASE_MS)
             if (generation != loadGeneration || !exoActive || currentUrl != url) return@launch
+            if (currentMetaSnapshot().isAudioItem) {
+                startExo(url, pos, surface = null, sub = sub)
+                return@launch
+            }
             pendingUrl = url
             load.pendingSeekMs = pos
             load.pendingStartPaused = false
@@ -2371,13 +2517,14 @@ class OwnTVPlayer(
         if (isLiveContent || exoActive || item.triedExoVodFallback) return false
         if (!itemEngine.allowsHandover) {
             android.util.Log.w(TAG, "VOD failed on mpv but the engine setting is mpv-only — no fallback")
-            return false
+            return transcodeInsteadOfExo(mpvError)
         }
         val url = currentUrl ?: return false
-        if (attachedSurface == null) return false
+        val localAudio = currentMetaSnapshot().isAudioItem
+        if (attachedSurface == null && !localAudio) return false
         if (!audioCodecSafeForExo()) {
             android.util.Log.w(TAG, "VOD failed on mpv but audio codec unsafe for ExoPlayer — no fallback")
-            return false
+            return transcodeInsteadOfExo(mpvError)
         }
         item.triedExoVodFallback = true
         item.exoVodFallback = true
@@ -2410,6 +2557,10 @@ class OwnTVPlayer(
             scope.launch {
                 delay(CORE_RESET_SETTLE_MS)
                 if (resetGen != loadGeneration) return@launch // superseded (user zapped/backed out meanwhile)
+                if (localAudio) {
+                    startExo(url, pos, surface = null, sub = null)
+                    return@launch
+                }
                 pendingUrl = url
                 load.pendingSeekMs = pos
                 load.pendingExoSub = null
@@ -2427,7 +2578,8 @@ class OwnTVPlayer(
                 scope.launch {
                     delay(SURFACE_HANDOFF_MS) // let mpv's MediaCodec release — a busy decoder would fail Exo instantly
                     if (gen != loadGeneration) return@launch // another item started meanwhile; it owns the surface
-                    val s = attachedSurface ?: return@launch
+                    val s = attachedSurface.takeUnless { localAudio }
+                    if (s == null && !localAudio) return@launch
                     startExo(url, pos, s, sub = null)
                 }
             }
@@ -2500,7 +2652,8 @@ class OwnTVPlayer(
         } else {
             // → ExoPlayer. Marked primary so an Exo failure falls back to mpv instead of erroring as
             // "both engines failed"; same mpv-first single-connection ordering as the preferred-engine path.
-            if (attachedSurface == null) return
+            val localAudio = currentMetaSnapshot().isAudioItem
+            if (attachedSurface == null && !localAudio) return
             android.util.Log.i(TAG, "HUD engine toggle: mpv → ExoPlayer")
             // The same rule as the other direction: a catch-up archive has no Range support, so it restarts
             // at its beginning. Handed an offset, ExoPlayer waited on it with one input buffer queued until
@@ -2535,6 +2688,10 @@ class OwnTVPlayer(
                 scope.launch {
                     delay(DECODER_RELEASE_MS) // let mpv's MediaCodec finish releasing before ExoPlayer claims the decoder
                     if (gen != loadGeneration) return@launch // superseded meanwhile
+                    if (localAudio) {
+                        startExo(url, pos, surface = null, sub = carrySub)
+                        return@launch
+                    }
                     // Start Exo on a FRESH surface: attachSurface sees load.pendingExoStart and routes the
                     // recreated surface straight into startExo (mpv never touches it).
                     pendingUrl = url
@@ -2582,6 +2739,7 @@ class OwnTVPlayer(
 
     /** The engine fallback ALSO failed: stop ExoPlayer and surface one combined error. */
     private fun failBothEngines(exoError: PlaybackFailure) {
+        if (tryJellyfinTranscode { failBothEngines(exoError) }) return
         android.util.Log.w(TAG, "VOD failed on BOTH engines — mpv: '$mpvFailureBeforeFallback' / exo: '$exoError'")
         deactivateExo()
         _isPlaying.value = false
@@ -2611,15 +2769,31 @@ class OwnTVPlayer(
      * loadUrl is what actually prevents the back-to-back >1080p 0x80001000.
      */
     private fun advanceAfterNaturalEnd() {
+        if (resolvingQueueGeneration == queueLoadGeneration) return
+        finishJellyfinPlayback(completed = true)
+        val localFile = currentMetaSnapshot().localFile != null
+        if (localFile) {
+            _isPlaying.value = false
+            _buffering.value = false
+            if (_duration.value > 0) _position.value = _duration.value
+            saveLocalPosition()
+        }
         if (stopAtItemEnd) {
             stopAtItemEnd = false
             _stoppedAtItemEnd.tryEmit(Unit)
             return
         }
-        if (!autoPlayNext || item.autoNextCancelled) return
+        if (item.autoNextCancelled || (!autoPlayNext && !isAudioQueue())) return
         val advance: () -> Unit = when {
+            isAudioQueue() -> ({
+                audioQueueNext(audioOrder().filter(::queueItemAvailable), playlistIndex, _audioRepeat.value)?.let {
+                    playlistIndex = it
+                    playCurrent()
+                }
+            })
             playlist.isEmpty() -> if (item.archiveThisItem) ({ _archiveEnded.tryEmit(Unit) }) else return
             playlistIndex < playlist.size - 1 -> ({ next() })
+            localFile -> return
             else -> ({ _queueEnded.tryEmit(Unit) })
         }
         val gen = loadGeneration
@@ -2764,7 +2938,8 @@ class OwnTVPlayer(
         android.util.Log.w(TAG, "Could not prepare subtitle fonts: ${it.message}")
     }.getOrNull()
 
-    private fun ensureInit() {
+    /** [audioItem]: the item about to load is audio, which may start the core before any surface exists. */
+    private fun ensureInit(audioItem: Boolean = currentMetaSnapshot().isAudioItem) {
         if (initialized) return
         val budget = PlayerBudget.of(context)
         playerBudget = budget
@@ -2772,7 +2947,9 @@ class OwnTVPlayer(
         val subtitleFontsDir = prepareSubtitleFontsDir()
         mpv = mpvFactory(context)?.apply {
             subtitleFontsDir?.let { setOptionString("sub-fonts-dir", it.absolutePath) }
-            setOptionString("vo", if (useDirect()) "mediacodec_embed" else "gpu")
+            // An audio item can start the core before any SurfaceView exists, and the direct video
+            // output cannot initialise without a native window, so audio starts on no video output.
+            setOptionString("vo", if (audioItem) "null" else if (useDirect()) "mediacodec_embed" else "gpu")
             setOptionString("gpu-context", "android")
             // The current item's decoder, not merely "direct or not": a core rebuilt by a hard reset keeps the
             // item state, and an item on the copy rung (same path, so no reconfig runs) would otherwise
@@ -2968,7 +3145,18 @@ class OwnTVPlayer(
         trackKey: String? = null,
         /** A catch-up programme's length from the guide; see [MediaMeta.programmeLengthMs]. */
         programmeLengthMs: Long? = null,
+        jellyfinSourceId: Long? = null,
+        jellyfinOfflineUri: String? = null,
     ) {
+        finishJellyfinPlayback()
+        jellyfinAlternate = null
+        if (!isLive && jellyfinSourceId != null && jellyfinOfflineUri == null) {
+            val meta = MediaMeta(title, subtitle, year, logoUrl, contentKey, seasonNumber, episodeNumber,
+                trackKey = trackKey, programmeLengthMs = programmeLengthMs)
+            playEpisodes(listOf(PlaylistItem(url, meta, jellyfinSourceId = jellyfinSourceId)), 0, startPositionMs,
+                userAgent, startPaused = startPaused)
+            return
+        }
         this.vodEngineOverride = vodEngineOverride
         // The provider belongs to the load. A VOD load with none clears whatever the previous
         // item left behind; live keeps the field as-is when none is passed, because LiveViewModel
@@ -3001,6 +3189,15 @@ class OwnTVPlayer(
             isArchive = isArchive,
             startPaused = startPaused,
         )
+        if (!isLive && jellyfinSourceId != null && jellyfinOfflineUri != null) {
+            val generation = loadGeneration
+            scope.launch {
+                val source = jellyfinSources?.getById(jellyfinSourceId) ?: return@launch
+                val profile = settings.activeProfileIdNow()
+                if (loadGeneration == generation) trackJellyfinPlayback(source, jellyfinOfflineUri, null,
+                    transcode = false, profileId = profile)
+            }
+        }
     }
 
     /** Play a queue (a season's episodes) starting at [startIndex] — enables prev/next.
@@ -3014,6 +3211,7 @@ class OwnTVPlayer(
         vodEngineOverride: tv.own.owntv.core.player.EnginePreference? = null,
         /** Open paused at [startPositionMs] — a background restore of an episode that was paused. */
         startPaused: Boolean = false,
+        preserveAudioOrder: Boolean = false,
     ) {
         // Headers are a per-ITEM property in a queue (an M3U episode line can carry its own
         // #EXTVLCOPT), so they're applied in loadItem, not once for the whole queue.
@@ -3022,24 +3220,31 @@ class OwnTVPlayer(
         playlist = items
         playlistIndex = startIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0))
         val item = items.getOrNull(playlistIndex) ?: return
+        if (_audioShuffle.value && isAudioQueue() &&
+            (shuffledAudioOrder.size != items.size || !preserveAudioOrder)
+        ) {
+            shuffledAudioOrder = shuffledFromCurrent()
+        }
         _zoomMode.value = defaultZoom
         setVolume(defaultVolume)
         loadItem(item, startPositionMs, startPaused)
         updateNav()
     }
 
-    fun next() {
-        if (playlistIndex < playlist.size - 1) {
-            playlistIndex++
-            playCurrent()
-        }
-    }
+    fun next() = moveInQueue(1)
 
-    fun previous() {
-        if (playlistIndex > 0) {
-            playlistIndex--
-            playCurrent()
-        }
+    fun previous() = moveInQueue(-1)
+
+    private fun moveInQueue(direction: Int) {
+        val audio = isAudioQueue()
+        val order = (if (audio) audioOrder() else playlist.indices.toList()).filter(::queueItemAvailable)
+        val candidate = order.indexOf(playlistIndex) + direction
+        val target = order.getOrNull(candidate)
+            ?: if (audio && _audioRepeat.value == AudioRepeat.ALL && order.size > 1) {
+                if (direction > 0) order.first() else order.last()
+            } else return
+        playlistIndex = target
+        playCurrent()
     }
 
     private fun playCurrent() {
@@ -3049,11 +3254,205 @@ class OwnTVPlayer(
         _queueItemChanged.tryEmit(playlistIndex)
     }
 
+    private var queueLoadGeneration = 0
+    /** The queue load whose URL is still being fetched (a Jellyfin PlaybackInfo, a Stalker link), or -1.
+     *  The previous track keeps playing meanwhile, and its end must not advance the queue a second time. */
+    private var resolvingQueueGeneration = -1
+    private var jellyfinAlternate: (suspend () -> JellyfinPlayback)? = null
+    private var jellyfinPlayback: JellyfinPlaybackState? = null
+    private var jellyfinReportJob: Job? = null
+    /** Subtitle files fetched for the Jellyfin item now loaded; removed when another item or a stop replaces it. */
+    private val jellyfinSubtitleFiles = mutableListOf<String>()
+
+    private fun deleteJellyfinSubtitles() {
+        if (jellyfinSubtitleFiles.isEmpty()) return
+        val files = jellyfinSubtitleFiles.toList()
+        jellyfinSubtitleFiles.clear()
+        scope.launch(Dispatchers.IO) { files.forEach { java.io.File(it).delete() } }
+    }
+
+    /** The item now loaded came from a Jellyfin playlist (its playback session is open). */
+    val playingJellyfinItem: Boolean get() = jellyfinPlayback != null
+
+    suspend fun jellyfinSegments(): List<RawSkipSegment> {
+        val playback = jellyfinPlayback ?: return emptyList()
+        return jellyfin?.segments(playback.source, playback.uri).orEmpty()
+    }
+
+    internal suspend fun jellyfinLyrics(track: JellyfinMusicItem): AudioLyrics? {
+        val playback = jellyfinPlayback?.takeIf { it.uri == track.uri } ?: return null
+        return jellyfin?.lyrics(playback.source, track.uri)
+    }
+
+    internal suspend fun jellyfinAlbumArt(url: String): android.graphics.Bitmap? = jellyfin?.albumArt(url)
+
+    private class JellyfinPlaybackState(
+        val source: SourceEntity,
+        val uri: String,
+        val media: JellyfinPlayback?,
+        val transcode: Boolean,
+        val profileId: Long?,
+        var started: Boolean = false,
+    )
+
+    private fun trackJellyfinPlayback(
+        source: SourceEntity,
+        uri: String,
+        media: JellyfinPlayback?,
+        transcode: Boolean,
+        profileId: Long? = null,
+    ) {
+        val playback = JellyfinPlaybackState(source, uri, media, transcode, profileId)
+        jellyfinPlayback = playback
+        jellyfinReportJob = scope.launch {
+            _isPlaying.first { it }
+            if (jellyfinPlayback !== playback) return@launch
+            playback.started = true
+            if (media != null) reportJellyfin(playback, JellyfinProgressKind.START)
+            while (true) {
+                delay(10_000)
+                reportJellyfin(playback, JellyfinProgressKind.PROGRESS)
+            }
+        }
+    }
+
+    private fun reportJellyfin(
+        playback: JellyfinPlaybackState,
+        kind: JellyfinProgressKind,
+        completed: Boolean = false,
+    ) {
+        jellyfinProgress?.enqueue(playback.source, playback.uri, JellyfinProgressEvent(
+            kind = kind,
+            positionMs = if (completed) maxOf(_position.value, _duration.value) else _position.value.coerceAtLeast(0L),
+            playSessionId = playback.media?.playSessionId,
+            mediaSourceId = playback.media?.mediaSourceId,
+            transcode = playback.transcode,
+            paused = !_isPlaying.value,
+            watched = completed,
+            offline = playback.media == null,
+            audio = currentMetaSnapshot().kind == MediaKind.AUDIO,
+            profileId = playback.profileId,
+        ))
+    }
+
+    private fun finishJellyfinPlayback(completed: Boolean = false) {
+        jellyfinReportJob?.cancel()
+        jellyfinReportJob = null
+        val playback = jellyfinPlayback
+        jellyfinPlayback = null
+        if (playback?.started == true) reportJellyfin(playback, JellyfinProgressKind.STOP, completed)
+    }
+
+    /** A Jellyfin item mpv cannot play and ExoPlayer may not take (mpv-only setting, or audio
+     *  ExoPlayer would mangle) still has the server's transcode as its last rung. */
+    private fun transcodeInsteadOfExo(mpvError: PlaybackFailure): Boolean {
+        if (jellyfinAlternate == null) return false
+        loadGeneration++
+        errorCheckJob?.cancel(); videoCheckJob?.cancel()
+        load.expectingPlayback = false
+        return tryJellyfinTranscode {
+            _isPlaying.value = false
+            _buffering.value = false
+            _error.value = mpvError
+        }
+    }
+
+    private fun tryJellyfinTranscode(onFail: () -> Unit): Boolean {
+        val requestTranscode = jellyfinAlternate ?: return false
+        jellyfinAlternate = null
+        val gen = loadGeneration
+        val queueGen = queueLoadGeneration
+        val start = engineSwitchResumePos()
+        val paused = load.pendingStartPaused
+        deactivateExo()
+        _buffering.value = true
+        scope.launch {
+            val media = try { requestTranscode() } catch (_: java.io.IOException) { null }
+            if (gen != loadGeneration || queueGen != queueLoadGeneration) return@launch
+            val transcode = media?.transcodeUrl
+            if (media == null || transcode == null) {
+                onFail()
+                return@launch
+            }
+            val playback = jellyfinPlayback
+            if (playback != null) {
+                finishJellyfinPlayback()
+                trackJellyfinPlayback(playback.source, playback.uri, media, transcode = true)
+            }
+            vodEngineOverride = tv.own.owntv.core.player.EnginePreference.EXO_FIRST
+            loadUrl(transcode, currentMetaSnapshot(), isLive = false, startPositionMs = start, startPaused = paused)
+        }
+        return true
+    }
+
     /** Load a queue item. A plain item loads its stored URL synchronously (unchanged path); an item
      *  with [PlaylistItem.resolveUrl] awaits the fresh URL off-main first, aborting if a newer
      *  load/stop supersedes it meanwhile (same generation guard as the live reconnect resolve). */
     private fun loadItem(item: PlaylistItem, startPositionMs: Long, startPaused: Boolean = false) {
+        val queueGeneration = ++queueLoadGeneration
+        finishJellyfinPlayback()
+        jellyfinAlternate = null
+        deleteJellyfinSubtitles()
+        val jellyfinSourceId = item.jellyfinSourceId
+        val jellyfinClient = jellyfin
+        if (jellyfinSourceId != null && jellyfinClient != null) {
+            val gen = loadGeneration
+            _buffering.value = true
+            resolvingQueueGeneration = queueGeneration
+            scope.launch {
+                try {
+                    val jellyfinSource = jellyfinSources?.getById(jellyfinSourceId)
+                        ?: throw java.io.IOException("Missing Jellyfin source")
+                    val media = jellyfinClient.playback(jellyfinSource, item.url, item.meta.kind == MediaKind.AUDIO)
+                    // Fetched side by side: a film with many external tracks would otherwise wait one
+                    // round trip per track before its first frame.
+                    val subs = kotlinx.coroutines.coroutineScope {
+                        media.subtitles.map { track ->
+                            async {
+                                try {
+                                    val file = jellyfinClient.downloadSubtitle(jellyfinSource, track)
+                                    ExternalSub(file.absolutePath, track.title, track.language, ExternalSubtitleSource.LOCAL)
+                                } catch (_: java.io.IOException) { null }
+                            }
+                        }.awaitAll().filterNotNull()
+                    }
+                    jellyfinSubtitleFiles += subs.map { it.path }
+                    if (gen != loadGeneration || queueGeneration != queueLoadGeneration) return@launch
+                    // A stream that redirects off the server plays from its target, without the token.
+                    val (url, ownServer) = media.directUrl?.let { jellyfinClient.directTarget(jellyfinSource, it) }
+                        ?: (requireNotNull(media.transcodeUrl) to true)
+                    if (gen != loadGeneration || queueGeneration != queueLoadGeneration) return@launch
+                    val authenticated = item.copy(httpHeaders = if (ownServer) jellyfinClient.playbackHeaders(jellyfinSource) else null)
+                    currentHeaders = StreamHeaders.decode(authenticated.httpHeaders)
+                    currentUserAgent = queueUserAgent
+                    tunedUserAgent = queueUserAgent
+                    tunedHttpHeaders = authenticated.httpHeaders
+                    currentDrm = null
+                    currentManifestType = null
+                    reconnectUrlProvider = null
+                    vodEngineOverride = if (media.directUrl == null) tv.own.owntv.core.player.EnginePreference.EXO_FIRST
+                        else tv.own.owntv.core.player.EnginePreference.MPV_FIRST
+                    if (media.directUrl != null) jellyfinAlternate = {
+                        jellyfinClient.playback(jellyfinSource, item.url,
+                            audio = item.meta.kind == MediaKind.AUDIO, transcode = true, mediaSourceId = media.mediaSourceId)
+                    }
+                    _isPlaying.value = false
+                    resolvingQueueGeneration = -1
+                    loadUrl(url, item.meta.copy(localSubtitles = item.meta.localSubtitles + subs),
+                        isLive = false, startPositionMs = startPositionMs, startPaused = startPaused)
+                    trackJellyfinPlayback(jellyfinSource, item.url, media, transcode = media.directUrl == null)
+                } catch (_: java.io.IOException) {
+                    if (gen == loadGeneration && queueGeneration == queueLoadGeneration) {
+                        resolvingQueueGeneration = -1
+                        _buffering.value = false
+                        _error.value = PlaybackFailure.StreamLink
+                    }
+                }
+            }
+            return
+        }
         val resolve = item.resolveUrl
+        val resolveSubtitles = item.resolveLocalSubtitles
         // Per-item headers replace (never merge with) the previous item's, so a queue that mixes
         // header-carrying and plain episodes can't leak one item's Referer onto the next.
         currentHeaders = StreamHeaders.decode(item.httpHeaders)
@@ -3067,31 +3466,47 @@ class OwnTVPlayer(
         // instead of replaying a dead URL. An item with a stable URL clears the previous item's
         // provider: the lifetime is the load, never the player.
         reconnectUrlProvider = resolve?.let { tv.own.owntv.core.stalker.ReconnectUrlProvider { it() } }
-        if (resolve == null) {
+        if (resolve == null && resolveSubtitles == null) {
             loadUrl(item.url, item.meta, isLive = false, startPositionMs, startPaused = startPaused)
             return
         }
         val gen = loadGeneration
         _buffering.value = true // resolving counts as loading — keep the spinner up instead of a dead frame
+        resolvingQueueGeneration = queueGeneration
         scope.launch {
             val url = try {
-                kotlinx.coroutines.withContext(Dispatchers.IO) { resolve() }
+                kotlinx.coroutines.withContext(Dispatchers.IO) { resolve?.invoke() ?: item.url }
             } catch (e: Exception) {
                 android.util.Log.w(TAG, "queue item resolve failed: ${e.message}")
-                if (gen == loadGeneration) {
+                if (gen == loadGeneration && queueGeneration == queueLoadGeneration) {
+                    resolvingQueueGeneration = -1
                     _buffering.value = false
                     _error.value = PlaybackFailure.StreamLink
                 }
                 return@launch
             }
-            if (gen != loadGeneration) return@launch // superseded by another load/stop meanwhile
-            loadUrl(url, item.meta, isLive = false, startPositionMs, startPaused = startPaused)
+            val meta = resolveSubtitles?.invoke()?.let { item.meta.copy(localSubtitles = item.meta.localSubtitles + it) }
+                ?: item.meta
+            if (gen != loadGeneration || queueGeneration != queueLoadGeneration) return@launch
+            resolvingQueueGeneration = -1
+            loadUrl(url, meta, isLive = false, startPositionMs, startPaused = startPaused)
         }
     }
 
     private fun updateNav() {
-        _nav.value = NavState(playlistIndex > 0, playlistIndex < playlist.size - 1)
-        _nextUpTitle.value = playlist.getOrNull(playlistIndex + 1)?.meta?.title
+        val audio = isAudioQueue()
+        val order = if (audio) audioOrder() else emptyList()
+        val index = if (audio) order.indexOf(playlistIndex) else playlistIndex
+        val size = if (audio) order.size else playlist.size
+        val wraps = audio && _audioRepeat.value == AudioRepeat.ALL && size > 1
+        _nav.value = NavState(index > 0 || wraps, index < size - 1 || wraps)
+        _nextUpTitle.value = (if (audio) order.getOrNull(index + 1) else playlistIndex + 1)
+            ?.let { playlist.getOrNull(it)?.meta?.title }
+        _audioQueue.value = when {
+            audio -> AudioQueue(order.map { playlist[it].meta }, index)
+            playlist.getOrNull(playlistIndex)?.meta?.kind == MediaKind.AUDIO -> AudioQueue(playlist.map { it.meta }, index)
+            else -> AudioQueue()
+        }
     }
 
     /** The metadata of the item currently loaded — every reload (retry, reconnect, engine switch,
@@ -3173,9 +3588,13 @@ class OwnTVPlayer(
         startPaused: Boolean = false,
     ) {
         // Internal retries keep the current item's notice; a new item must never inherit it.
-        if (resetRetries) clearToast()
+        if (resetRetries) {
+            clearToast()
+            trackLocalFile(meta)
+        }
+        val wasLocalAudio = currentMetaSnapshot().isAudioItem
         abandonedLiveUrl = null
-        ensureInit()
+        ensureInit(meta.isAudioItem)
         restoreTrimmedCache()
         // THE per-load reset. Everything this load must not inherit from the previous one is in
         // [LoadState], so forgetting it is one assignment that cannot be partially done. The four values
@@ -3230,7 +3649,7 @@ class OwnTVPlayer(
         // this load had listed a track (a series' language was lost on the ExoPlayer → mpv switch).
         _audioTrackList.value = emptyList(); _audioCount.value = 0
         _subTrackList.value = emptyList(); _subCount.value = 0
-        _audioOnlyMedia.value = false // re-decided per load, once this item's tracks are known
+        _audioOnlyMedia.value = meta.isAudioItem // other items are classified once their tracks are known
         // A genuinely new item resets the failure budget; an auto-retry / software-fallback reload of
         // the SAME item passes resetRetries=false to keep that state — see [ItemState].
         if (resetRetries) {
@@ -3274,6 +3693,7 @@ class OwnTVPlayer(
                 forceSoftwareThisLoad = wantSoftware,
             )
             sessionExternalSubs.clear() // genuinely new item → its own external-sub session
+            sessionExternalSubs.addAll(meta.localSubtitles)
             applySubtitleDelay(0) // timing never carries onto another item/subtitle
             if (needReconfig) mpvAsync { applyRenderConfig() }
         }
@@ -3307,7 +3727,10 @@ class OwnTVPlayer(
         // fences, mpv dropping frames — until the surface was recreated, while after a 50 fps channel or
         // a stop it presents the full rate. A fresh surface costs that one zap ~0.3 s.
         val afterLowFrameRateLive = isLive && mpvHasActiveFile.get() && previousFps != null && previousFps <= LOW_FPS_SURFACE_RESET
-        val needsFreshSurface = (lastVideoHeightPx > 1080 || forceSurfaceReset || afterLowFrameRateLive) && surfaceAttached
+        val localAudio = meta.isAudioItem
+        if (localAudio) enterAudioOnly()
+        else if (wasLocalAudio) exitAudioOnly()
+        val needsFreshSurface = !localAudio && (lastVideoHeightPx > 1080 || forceSurfaceReset || afterLowFrameRateLive) && surfaceAttached
         // Read the stable key first, then the legacy URL key that older builds wrote; a legacy
         // hit is rewritten under the stable key so it survives the next re-sync/Stalker resolve.
         //
@@ -3346,8 +3769,8 @@ class OwnTVPlayer(
             item.exoVodFallback = true // Exo owns VOD playback as an ENGINE — same HUD interception as fallback
             android.util.Log.i(TAG, "VOD starting on ExoPlayer (preferred engine setting)")
             _buffering.value = true
-            val surface = attachedSurface
-            if (surface == null) {
+            val surface = attachedSurface.takeUnless { localAudio }
+            if (surface == null && !localAudio) {
                 // First open: the player screen's SurfaceView isn't composed yet — attachSurface flushes.
                 pendingUrl = url
                 load.pendingExoStart = true
@@ -3377,7 +3800,8 @@ class OwnTVPlayer(
                             _surfaceResetToken.value++
                             return@launch
                         }
-                        val s = attachedSurface ?: return@launch
+                        val s = attachedSurface.takeUnless { localAudio }
+                        if (s == null && !localAudio) return@launch
                         startExo(url, startPositionMs, s, sub = null)
                         if (startPaused) exoEngine?.pause()
                     }
@@ -3410,7 +3834,7 @@ class OwnTVPlayer(
             LiveDiagnosticsLog.event("mpv load waits for a fresh surface (previous item ${lastVideoHeightPx}p)")
             pendingUrl = url
             _surfaceResetToken.value++
-        } else if (surfaceAttached) {
+        } else if (surfaceAttached || localAudio) {
             startLoad(url)
         } else {
             pendingUrl = url
@@ -3817,6 +4241,13 @@ class OwnTVPlayer(
     }
 
     fun togglePlayPause() {
+        val queued = playlist.getOrNull(playlistIndex)
+        if (queued?.meta?.localFile != null && !_isPlaying.value && _duration.value > 0 &&
+            _position.value >= _duration.value
+        ) {
+            loadItem(queued, startPositionMs = 0)
+            return
+        }
         if (exoActive) { exoEngine?.togglePlayPause(); return }
         val url = currentUrl
         val now = android.os.SystemClock.elapsedRealtime()
@@ -4152,6 +4583,12 @@ class OwnTVPlayer(
     }
 
     fun stop() {
+        finishJellyfinPlayback()
+        jellyfinAlternate = null
+        deleteJellyfinSubtitles()
+        saveLocalPosition()
+        localProgressJob?.cancel()
+        _activeLocalFile.value = null
         clearToast()
         deactivateExo() // give the surface back to mpv before tearing down
         load.pendingExoStart = false
@@ -4327,7 +4764,7 @@ class OwnTVPlayer(
         // An episode comes back inside its queue, through the queue's own load: the item's headers, its
         // licence and — for Stalker — a freshly minted link all come from the queue entry.
         if (r.queue.isNotEmpty()) {
-            playEpisodes(r.queue, r.queueIndex, r.positionMs, r.queueUserAgent, r.vodEngineOverride, startPaused = !r.wasPlaying)
+            playEpisodes(r.queue, r.queueIndex, r.positionMs, r.queueUserAgent, r.vodEngineOverride, startPaused = !r.wasPlaying, preserveAudioOrder = true)
             return
         }
         play(
@@ -4441,6 +4878,12 @@ class OwnTVPlayer(
     }
 
     fun release() {
+        // Before the scope dies: the stop report is queued in core and outlives the player.
+        finishJellyfinPlayback()
+        jellyfinSubtitleFiles.forEach { java.io.File(it).delete() }
+        jellyfinSubtitleFiles.clear()
+        saveLocalPosition()
+        _activeLocalFile.value = null
         clearToast()
         holdPlaybackLocks(false)
         contentFds.release()
@@ -5379,7 +5822,10 @@ class OwnTVPlayer(
         _subCount.value = _subTrackList.value.size
         // Re-list previously downloaded subtitles for a VOD item. Fires after
         // the fresh track list is built so restoreExternalSubtitles appends onto it.
-        if (!isLiveContent) onVodFileLoaded?.invoke()
+        if (!isLiveContent) {
+            restoreExternalSubtitles(currentMetaSnapshot().localSubtitles)
+            onVodFileLoaded?.invoke()
+        }
         // Fast-zap safety net: a trimmed probe can miss the audio PMT on a sparse stream, leaving
         // a video-only load. If that happens, re-probe fully (once) so the channel plays with sound.
         if (usedTrimmedProbe && !item.forceFullProbe && _audioTrackList.value.isEmpty()) {

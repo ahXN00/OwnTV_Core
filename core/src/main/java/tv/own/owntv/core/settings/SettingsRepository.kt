@@ -321,6 +321,45 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     private fun <T> positionFlow(key: Preferences.Key<T>): Flow<T?> =
         context.positionStore.data.map { it[key] }.distinctUntilChanged()
 
+    val filesFolder: Flow<String?> = positionFlow(stringPreferencesKey("files_folder"))
+    val filesTree: Flow<String?> = positionFlow(stringPreferencesKey("files_tree"))
+    val filesViewMode: Flow<tv.own.owntv.core.files.FileViewMode> =
+        positionFlow(stringPreferencesKey("files_view_mode")).map { value ->
+            tv.own.owntv.core.files.FileViewMode.entries.firstOrNull { it.name == value }
+                ?: tv.own.owntv.core.files.FileViewMode.LIST
+        }
+    val filesSort: Flow<Pair<tv.own.owntv.core.files.FileSort, Boolean>> =
+        context.positionStore.data.map { prefs ->
+            val mode = prefs[stringPreferencesKey("files_sort")]
+            (tv.own.owntv.core.files.FileSort.entries.firstOrNull { it.name == mode }
+                ?: tv.own.owntv.core.files.FileSort.NAME) to (prefs[booleanPreferencesKey("files_descending")] ?: false)
+        }.distinctUntilChanged()
+
+    suspend fun setFilesFolder(folder: String?) {
+        val key = stringPreferencesKey("files_folder")
+        context.positionStore.edit { if (folder == null) it.remove(key) else it[key] = folder }
+    }
+
+    /** A document ID belongs to one tree. Reset it in the same write when the tree changes. */
+    suspend fun setFilesTree(tree: String) {
+        val treeKey = stringPreferencesKey("files_tree")
+        context.positionStore.edit {
+            if (it[treeKey] != tree) it.remove(stringPreferencesKey("files_folder"))
+            it[treeKey] = tree
+        }
+    }
+
+    suspend fun setFilesViewMode(mode: tv.own.owntv.core.files.FileViewMode) {
+        context.positionStore.edit { it[stringPreferencesKey("files_view_mode")] = mode.name }
+    }
+
+    suspend fun setFilesSort(mode: tv.own.owntv.core.files.FileSort, descending: Boolean) {
+        context.positionStore.edit {
+            it[stringPreferencesKey("files_sort")] = mode.name
+            it[booleanPreferencesKey("files_descending")] = descending
+        }
+    }
+
     /**
      * A remembered position of the profile in use, following profile switches. Each profile keeps its
      * own under `<name>_<profileId>`; one that has not saved one yet reads the value the whole device
@@ -587,6 +626,9 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val SKIP_CREDITS = stringPreferencesKey("skip_credits")
         val SKIP_PREVIEW = stringPreferencesKey("skip_preview")
         val SKIP_BUTTON_SHOW = stringPreferencesKey("skip_button_show")
+        val ONLINE_LYRICS = booleanPreferencesKey("online_lyrics")
+        val ONLINE_COVERS = booleanPreferencesKey("online_covers")
+        val AUDIO_BACK_KEEPS_PLAYING = booleanPreferencesKey("audio_back_keeps_playing")
         val THEINTRODB_API_KEY = stringPreferencesKey("theintrodb_api_key")
         // TMDB content language (ISO 639-1, optionally with region — e.g. "el", "pt-BR"). Blank = the
         // TMDB default (en-US), which is what every install used before this setting existed, so leaving
@@ -873,6 +915,24 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         }
     }
 
+    // --- Files: the folders each profile added, one blob per profile (see [tv.own.owntv.core.files.FilePlaces]). ---
+    private fun filePlacesKey(profileId: Long) = stringPreferencesKey("$FILE_PLACES_PREFIX$profileId")
+
+    /** The active profile's added folders, following profile switches. */
+    val activeFilePlaces: Flow<tv.own.owntv.core.files.FilePlaces> = context.dataStore.data
+        .map { it[filePlacesKey(it[Keys.ACTIVE_PROFILE] ?: -1L)] }
+        .distinctUntilChanged()
+        .map { tv.own.owntv.core.files.FilePlaces.fromJson(it) }
+
+    /** Changes the active profile's added folders. */
+    suspend fun updateFilePlaces(transform: (tv.own.owntv.core.files.FilePlaces) -> tv.own.owntv.core.files.FilePlaces) {
+        context.dataStore.edit { prefs ->
+            val key = filePlacesKey(prefs[Keys.ACTIVE_PROFILE] ?: -1L)
+            val next = transform(tv.own.owntv.core.files.FilePlaces.fromJson(prefs[key]))
+            if (next.places.isEmpty()) prefs.remove(key) else prefs[key] = next.toJson().toString()
+        }
+    }
+
     // --- Startup: auto-open the last-watched live channel (default OFF) — legacy, now migrated to startupMode ---
     val resumeLastChannel: Flow<Boolean> = prefsFlow { it[Keys.RESUME_LAST_CHANNEL] ?: false }
     suspend fun setResumeLastChannel(enabled: Boolean) {
@@ -1106,6 +1166,16 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     suspend fun setSkipButtonShow(show: tv.own.owntv.core.skip.SkipButtonShow) {
         context.dataStore.edit { it[Keys.SKIP_BUTTON_SHOW] = show.name }
     }
+
+    val onlineLyrics: Flow<Boolean> = prefsFlow { it[Keys.ONLINE_LYRICS] ?: true }
+    val onlineCovers: Flow<Boolean> = prefsFlow { it[Keys.ONLINE_COVERS] ?: true }
+
+    suspend fun setOnlineLyrics(enabled: Boolean) { context.dataStore.edit { it[Keys.ONLINE_LYRICS] = enabled } }
+    suspend fun setOnlineCovers(enabled: Boolean) { context.dataStore.edit { it[Keys.ONLINE_COVERS] = enabled } }
+
+    /** Back in the full-screen music player: true = shrink it and keep playing, false = stop the music. */
+    val audioBackKeepsPlaying: Flow<Boolean> = prefsFlow { it[Keys.AUDIO_BACK_KEEPS_PLAYING] ?: true }
+    suspend fun setAudioBackKeepsPlaying(enabled: Boolean) { context.dataStore.edit { it[Keys.AUDIO_BACK_KEEPS_PLAYING] = enabled } }
 
     /** The user's own TheIntroDB key; blank = keyless (the per-network allowance). */
     val theIntroDbApiKey: Flow<String> = prefsFlow { it[Keys.THEINTRODB_API_KEY] ?: "" }
@@ -3417,6 +3487,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             // The saved-copy length; the reader accepts only its own choices.
             Keys.TIMESHIFT_WINDOW_MINUTES)
         val bools = listOf(
+            Keys.ONLINE_LYRICS, Keys.ONLINE_COVERS, Keys.AUDIO_BACK_KEEPS_PLAYING,
             Keys.GUIDE_SHOW_EMPTY, Keys.GUIDE_PREVIEW,
             Keys.LIVE_PREVIEW, Keys.LIVE_PREVIEW_AUDIO, Keys.GUIDE_PREVIEW_ON_OK, Keys.LIVE_PREVIEW_ON_OK, Keys.HERO_PREVIEW, Keys.PREFER_SDR, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE, Keys.AFR_MATCH_RESOLUTION, Keys.AUTO_FRAME_RATE_PROMPTED, Keys.ANDROID_TV_HOME, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P,
             Keys.VOD_PREFER_EXO, Keys.MEASURED_STREAM_STATS, Keys.DETAILED_DIAGNOSTICS, Keys.DIRECT_TUNE, Keys.LIVE_LEFT_RIGHT_REWINDS, Keys.EXTERNAL_PLAYER,
@@ -3818,6 +3889,30 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         }
     }
 
+    // --- Backup: per-profile Files folders (dynamic "file_places_<id>" keys) ---
+
+    /** Exports all per-profile Files folders as { "<profileId>": { "places": [...] } }. */
+    suspend fun exportFilePlaces(): org.json.JSONObject {
+        val out = org.json.JSONObject()
+        context.dataStore.data.first().asMap().forEach { (k, v) ->
+            if (k.name.startsWith(FILE_PLACES_PREFIX) && v is String) {
+                out.put(k.name.removePrefix(FILE_PLACES_PREFIX), tv.own.owntv.core.files.FilePlaces.fromJson(v).toJson())
+            }
+        }
+        return out
+    }
+
+    /** Restores Files folders only for profile ids in [existingProfileIds], read through the same rules as a stored blob. */
+    suspend fun importFilePlaces(o: org.json.JSONObject, existingProfileIds: Set<Long>) {
+        context.dataStore.edit { prefs ->
+            o.keys().forEach { key ->
+                val pid = key.toLongOrNull()?.takeIf { it in existingProfileIds } ?: return@forEach
+                val places = tv.own.owntv.core.files.FilePlaces.fromJson(o.optJSONObject(key)?.toString())
+                if (places.places.isEmpty()) prefs.remove(filePlacesKey(pid)) else prefs[filePlacesKey(pid)] = places.toJson().toString()
+            }
+        }
+    }
+
     // --- Backup: per-profile preferred languages (dynamic "pref_audio_lang_<id>" / "pref_sub_lang_<id>") ---
 
     /** Exports { "<profileId>": { "a": "<audio>", "s": "<subtitle>" } }; a side the profile never chose is absent. */
@@ -4038,6 +4133,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
 
 /** Per-profile sports settings blob; the profile id follows. */
 internal const val SPORTS_CONFIG_PREFIX = "sports_config_"
+internal const val FILE_PLACES_PREFIX = "file_places_"
 internal const val DOWNLOADS_ALLOWED_PREFIX = "downloads_allowed_"
 internal const val HISTORY_ENABLED_PREFIX = "history_enabled_"
 

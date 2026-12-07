@@ -418,4 +418,26 @@
     <string name="theintrodb_check_unlisted">В TheIntroDB этого тайтла пока нет.</string>
     <string name="theintrodb_check_no_tmdb">Тайтл не сопоставлен с TMDB, поэтому проверить TheIntroDB нельзя. Исправить это может «Задать название TMDB».</string>
     <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Файлы</string>
+    <string name="files_empty">В этой папке нет видео и аудиофайлов.</string>
+    <string name="files_folder_unavailable">Не удалось открыть эту папку.</string>
+    <string name="files_modified">Дата изменения</string>
+    <string name="files_sort_ascending">По возрастанию</string>
+    <string name="files_sort_descending">По убыванию</string>
+    <string name="files_delete_failed">Не удалось удалить этот файл.</string>
+    <string name="files_manage">Управление папками</string>
+    <string name="files_places_none">Папки ещё не добавлены. В разделе «Файлы» видны хранилище этого устройства и верхний уровень каждого сервера.</string>
+    <string name="files_add_folder">Добавить папку</string>
+    <string name="files_add_this_folder">Добавить эту папку</string>
+    <string name="files_folder_added">Добавлено</string>
+    <string name="files_add_jellyfin">Добавить сервер Jellyfin</string>
+    <string name="files_no_subfolders">Здесь нет папок.</string>
+    <string name="files_select_all">Выбрать все</string>
+    <string name="files_select_none">Снять выделение</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Добавить <xliff:g id="count">%1$d</xliff:g> папку</item>
+        <item quantity="few">Добавить <xliff:g id="count">%1$d</xliff:g> папки</item>
+        <item quantity="many">Добавить <xliff:g id="count">%1$d</xliff:g> папок</item>
+        <item quantity="other">Добавить <xliff:g id="count">%1$d</xliff:g> папок</item>
+    </plurals>
 </resources>

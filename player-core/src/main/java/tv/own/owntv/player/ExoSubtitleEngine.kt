@@ -373,7 +373,7 @@ class ExoSubtitleEngine(
      *  [fallback] = engine-fallback playback after a terminal mpv failure: no subtitle is auto-selected
      *  (pass subLang = null, subTypeIndex = -1) and errors are worded as engine failures. */
     fun start(
-        url: String, positionMs: Long, surface: Surface, subLang: String?, subTypeIndex: Int,
+        url: String, positionMs: Long, surface: Surface?, subLang: String?, subTypeIndex: Int,
         fallback: Boolean = false,
         // External subtitle files to side-load from the first prepare (engine toggle carry-over);
         // [selectExternalLabel] names the one to select, or null to attach them all unselected.
@@ -458,7 +458,9 @@ class ExoSubtitleEngine(
     }
 
     private fun buildMediaItem(url: String): MediaItem {
-        val builder = MediaItem.Builder().setUri(url)
+        // A raw path can contain URI delimiters in its filename. Only encode filesystem paths.
+        val uri = if (url.startsWith('/')) android.net.Uri.fromFile(java.io.File(url)) else android.net.Uri.parse(url)
+        val builder = MediaItem.Builder().setUri(uri)
         // A protected item. Single-session: a film's content key does not rotate, unlike a live
         // channel's, so there is nothing to renew mid-playback.
         drmConfig?.let { builder.setDrmConfiguration(it.toMediaDrmConfiguration(multiSession = false)) }

@@ -615,7 +615,7 @@
     <string name="settings_line_measured_stats">Zuzeneko fps, bitrate eta galdutako fotogramak</string>
     <string name="settings_line_logging">Trazu osoa akats-txostenetarako</string>
     <string name="settings_help_profiles">Ikusle bakoitzak bere gogokoak, ikusitakoen historia, jarraitzeko puntuak eta Hasierako errenkadak mantentzen ditu. Haurren moduak baimentzen dituzun kategoriak soilik erakusten ditu; PIN batek besteek profila ireki ez dezaten eragozten du.</string>
-    <string name="settings_help_playlists">Gehitu erreprodukzio-zerrenda bat esteka, Xtream saio-hasiera, Stalker ataria edo fitxategi batetik, birsinkronizatu bat, edo kendu.</string>
+    <string name="settings_help_playlists">Gehitu erreprodukzio-zerrenda bat esteka, Xtream saio-hasiera, Stalker ataria, Jellyfin zerbitzaria edo fitxategi batetik, birsinkronizatu bat, edo kendu.</string>
     <string name="settings_help_epg_sources">Gehitu XMLTV gida-jario bat bere estekaren bidez, freskatu, edo kendu. Jarioek Telebista-gida eta Zuzeneko telebistako programa-lerroak betetzen dituzte.</string>
     <string name="settings_help_guide_days">Gidak zenbat egunetako programak gordetzen dituen aurrera. Egun gutxiagok gida-freskatzeak azkarragoak eta datu-basea txikiagoa egiten ditu.</string>
     <string name="settings_live_tv">Zuzeneko telebista</string>
@@ -1577,7 +1577,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Ordu-zona</string>
     <string name="settings_help_add_from_phone_mobile">Ireki helbidea edo eskaneatu kodea Wi-Fi bereko edozein gailuren arakatzailean —ordenagailua, tableta edo telebista—, bete han zure erreprodukzio-zerrenda eta bidali hona. Telefonoan URL bat idaztea baino askoz azkarragoa.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U edo Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker edo Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u edo .m3u8 telefono honetan</string>
     <plurals name="settings_sources_count">
         <item quantity="one">Iturburu <xliff:g id="count">%1$d</xliff:g></item>
@@ -1591,7 +1591,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Eutsi sakatuta errenkada bat: Aldatu izena · Mugitu · Ezkutatu · edo hasi tarte bat asko batera aldatzeko.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Idatzi zenbaki bat katea aldatzeko</string>
-    <string name="settings_line_playlists_mobile">Gehitu, berriro sinkronizatu edo kendu M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Gehitu, berriro sinkronizatu edo kendu M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Botoiak, nabarmentzeak eta barrak koloreztatzen ditu nonahi</string>
     <string name="settings_line_glass_bg_mobile">Barra eta panel izoztuak, atzeko irudia</string>
     <string name="settings_line_popup_size_mobile">Eskalatu panelak eta menuak testua aldatu gabe</string>
@@ -1759,9 +1759,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Bete formularioa beste gailu bateko nabigatzailean</string>
     <string name="settings_add_type_here">Idatzi hemen</string>
-    <string name="settings_line_add_type_here">Xtream, M3U edo Stalker urrutiko aginteaz</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker edo Jellyfin urrutiko aginteaz</string>
     <string name="settings_help_add_from_phone">Ireki helbidea edo eskaneatu kodea Wi-Fi sare berean dagoen edozein gailutako nabigatzailean — telefono bat, ordenagailu bat edo beste telebista bat — bete zure erreprodukzio-zerrenda han eta bidali hona. Askoz azkarragoa da URL bat urrutiko agintearekin idaztea baino.</string>
-    <string name="settings_help_add_type_here">Idatzi Xtream saio-hasiera bat, M3U helbide bat edo Stalker ataria urrutiko agintearekin, eta gero hasi inportazioa panelean.</string>
     <string name="settings_remote_waiting">Beste gailuaren zain</string>
     <string name="settings_remote_nothing_yet">Oraindik ez da ezer jaso</string>
     <string name="settings_remote_new_pin">PIN berria</string>
@@ -1773,7 +1772,7 @@
     <string name="settings_help_edit_from_phone">Erreprodukzio-zerrenda hau Wi-Fi sare bereko telefono, tableta edo ordenagailu bateko arakatzailean irekitzen du. Pasahitzak, MAC helbideak eta M3U zerrenden helbideak ez dira inoiz han erakusten: utzi hutsik gordetzeko. Bidaltzen duzunak pantaila hau betetzen du, eta ez da ezer aldatzen Gorde sakatu arte.</string>
     <string name="settings_key_stop_back">Gelditu eta itzuli</string>
     <string name="settings_source_type">Mota</string>
-    <string name="settings_line_source_type">Xtream, M3U edo Stalker ataria</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker ataria edo Jellyfin</string>
     <string name="settings_choose_local_file">Aukeratu tokiko fitxategi bat…</string>
     <string name="settings_line_local_file">.m3u edo .m3u8 telebista honetan</string>
     <string name="settings_form_optional">Aukerakoa</string>

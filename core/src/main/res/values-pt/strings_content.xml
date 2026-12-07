@@ -402,4 +402,25 @@
     <string name="theintrodb_check_unlisted">O TheIntroDB ainda não lista este título.</string>
     <string name="theintrodb_check_no_tmdb">Este título não está associado ao TMDB, então o TheIntroDB não pode ser verificado. “Definir nome do TMDB” pode corrigir isso.</string>
     <string name="theintrodb_check_tmdb_id">ID do TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Arquivos</string>
+    <string name="files_empty">Não há vídeos nem arquivos de áudio nesta pasta.</string>
+    <string name="files_folder_unavailable">Não foi possível abrir esta pasta.</string>
+    <string name="files_modified">Data de modificação</string>
+    <string name="files_sort_ascending">Crescente</string>
+    <string name="files_sort_descending">Decrescente</string>
+    <string name="files_delete_failed">Não foi possível excluir este arquivo.</string>
+    <string name="files_manage">Gerenciar pastas</string>
+    <string name="files_places_none">Nenhuma pasta adicionada ainda. Arquivos mostra o armazenamento deste dispositivo e o nível superior de cada servidor.</string>
+    <string name="files_add_folder">Adicionar pasta</string>
+    <string name="files_add_this_folder">Adicionar esta pasta</string>
+    <string name="files_folder_added">Adicionada</string>
+    <string name="files_add_jellyfin">Adicionar servidor Jellyfin</string>
+    <string name="files_no_subfolders">Nenhuma pasta aqui.</string>
+    <string name="files_select_all">Selecionar tudo</string>
+    <string name="files_select_none">Limpar seleção</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Adicionar <xliff:g id="count">%1$d</xliff:g> pasta</item>
+        <item quantity="many">Adicionar <xliff:g id="count">%1$d</xliff:g> pastas</item>
+        <item quantity="other">Adicionar <xliff:g id="count">%1$d</xliff:g> pastas</item>
+    </plurals>
 </resources>

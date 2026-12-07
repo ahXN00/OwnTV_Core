@@ -1550,7 +1550,7 @@
     <string name="settings_line_measured_stats">লাইভ fps, বিটরেট ও বাদ পড়া ফ্রেম</string>
     <string name="settings_line_logging">বাগ রিপোর্টের জন্য পূর্ণ ট্রেস</string>
     <string name="settings_help_profiles">প্রত্যেক দর্শকের নিজস্ব প্রিয়, দেখার ইতিহাস, আবার শুরুর জায়গা ও হোম সারি থাকে। কিডস মোড শুধু আপনার অনুমতি দেওয়া বিভাগ দেখায়; PIN অন্য কাউকে প্রোফাইল খুলতে দেয় না।</string>
-    <string name="settings_help_playlists">লিংক, Xtream লগইন, Stalker পোর্টাল বা ফাইল থেকে প্লেলিস্ট যোগ করুন, আবার সিঙ্ক করুন বা সরান।</string>
+    <string name="settings_help_playlists">লিংক, Xtream লগইন, Stalker পোর্টাল, Jellyfin সার্ভার বা ফাইল থেকে প্লেলিস্ট যোগ করুন, আবার সিঙ্ক করুন বা সরান।</string>
     <string name="settings_help_epg_sources">লিংক দিয়ে XMLTV গাইড ফিড যোগ করুন, রিফ্রেশ করুন বা সরান। ফিড দিয়ে টিভি গাইড ও লাইভ টিভির অনুষ্ঠান-সারি ভরে।</string>
     <string name="settings_help_guide_days">গাইড কত দিনের অনুষ্ঠান আগে থেকে রাখবে। কম দিন হলে গাইড দ্রুত রিফ্রেশ হয় আর ডেটাবেস ছোট থাকে।</string>
     <string name="settings_help_catchup_timezone">ক্যাচ-আপ আপনার প্রোভাইডারের আর্কাইভ থেকে অনুষ্ঠান চালায়। স্বয়ংক্রিয় বিকল্পটি প্রোভাইডারের জানানো সময় অঞ্চল ব্যবহার করে, কিছু না জানালে টিভির নিজের ঘড়ি; তবুও ক্যাচ-আপ ভুল সময়ে শুরু হলে একটি নির্দিষ্ট UTC অফসেট বেছে নিন। ক্যাচ-আপ কোন প্লেয়ারে চলবে, তাও এখানে বাছবেন।</string>
@@ -1661,9 +1661,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">অন্য ডিভাইসের ব্রাউজারে ফর্ম পূরণ করুন</string>
     <string name="settings_add_type_here">এখানে লিখুন</string>
-    <string name="settings_line_add_type_here">রিমোট দিয়ে Xtream, M3U বা Stalker</string>
+    <string name="settings_line_add_type_here">রিমোট দিয়ে Xtream, M3U, Stalker বা Jellyfin</string>
     <string name="settings_help_add_from_phone">একই ওয়াই-ফাইয়ের যেকোনো ডিভাইসের — ফোন, কম্পিউটার বা অন্য টিভি — ব্রাউজারে ঠিকানা খুলুন বা কোড স্ক্যান করুন, সেখানে প্লেলিস্ট পূরণ করে এখানে পাঠান। রিমোট দিয়ে URL লেখার চেয়ে অনেক দ্রুত।</string>
-    <string name="settings_help_add_type_here">রিমোট দিয়ে Xtream লগইন, M3U ঠিকানা বা Stalker পোর্টাল লিখুন, তারপর প্যানেল থেকে ইমপোর্ট শুরু করুন।</string>
     <string name="settings_remote_waiting">অন্য ডিভাইসের অপেক্ষায়</string>
     <string name="settings_remote_nothing_yet">এখনও কিছু আসেনি</string>
     <string name="settings_remote_new_pin">নতুন PIN</string>
@@ -1675,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">একই Wi-Fi-তে থাকা কোনো ফোন, ট্যাবলেট বা কম্পিউটারের ব্রাউজারে এই প্লেলিস্ট খোলে। পাসওয়ার্ড, MAC ঠিকানা ও M3U প্লেলিস্টের ঠিকানা সেখানে কখনো দেখানো হয় না: রাখতে চাইলে খালি রাখুন। আপনি যা পাঠান তা এই স্ক্রিন ভরে দেয়, আর সংরক্ষণ করুন চাপার আগে কিছুই বদলায় না।</string>
     <string name="settings_key_stop_back">থামান ও ফিরে যান</string>
     <string name="settings_source_type">ধরন</string>
-    <string name="settings_line_source_type">Xtream, M3U বা Stalker পোর্টাল</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker পোর্টাল বা Jellyfin</string>
     <string name="settings_choose_local_file">লোকাল ফাইল বাছুন…</string>
     <string name="settings_line_local_file">এই টিভিতে .m3u বা .m3u8</string>
     <string name="settings_form_optional">ঐচ্ছিক</string>
@@ -1746,7 +1745,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">সময় অঞ্চল</string>
     <string name="settings_help_add_from_phone_mobile">একই ওয়াই-ফাইয়ের যেকোনো ডিভাইসের — কম্পিউটার, ট্যাবলেট বা টিভি — ব্রাউজারে ঠিকানা খুলুন বা কোড স্ক্যান করুন, সেখানে প্লেলিস্ট পূরণ করে এখানে পাঠান। ফোনে URL লেখার চেয়ে অনেক দ্রুত।</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U বা Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker বা Jellyfin</string>
     <string name="setup_local_file_hint_mobile">এই ফোনে .m3u বা .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g>টি উৎস</item>
@@ -1760,7 +1759,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">একটি সারি চেপে ধরুন: নাম পরিবর্তন · সরান · লুকান · অথবা একসঙ্গে অনেকগুলো বদলাতে একটি পরিসর শুরু করুন।</string>
     <string name="settings_line_quick_channel_numbers_mobile">চ্যানেল বদলাতে একটি নম্বর লিখুন</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker যোগ, পুনরায় সিঙ্ক বা সরান</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin যোগ, পুনরায় সিঙ্ক বা সরান</string>
     <string name="settings_line_accent_mobile">সব জায়গায় বোতাম, হাইলাইট ও বার রাঙায়</string>
     <string name="settings_line_glass_bg_mobile">ঝাপসা বার ও শিট, ব্যাকগ্রাউন্ড ছবি</string>
     <string name="settings_line_popup_size_mobile">লেখা না বদলে শিট ও মেনুর আকার বদলান</string>

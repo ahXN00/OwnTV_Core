@@ -402,4 +402,25 @@
     <string name="theintrodb_check_unlisted">TheIntroDB non elenca ancora questo titolo.</string>
     <string name="theintrodb_check_no_tmdb">Questo titolo non è associato a TMDB, quindi TheIntroDB non può essere controllato. “Imposta nome TMDB” può correggerlo.</string>
     <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">File</string>
+    <string name="files_empty">Questa cartella non contiene video o file audio.</string>
+    <string name="files_folder_unavailable">Impossibile aprire questa cartella.</string>
+    <string name="files_modified">Data di modifica</string>
+    <string name="files_sort_ascending">Crescente</string>
+    <string name="files_sort_descending">Decrescente</string>
+    <string name="files_delete_failed">Impossibile eliminare questo file.</string>
+    <string name="files_manage">Gestisci cartelle</string>
+    <string name="files_places_none">Nessuna cartella aggiunta. File mostra la memoria di questo dispositivo e il livello principale di ogni server.</string>
+    <string name="files_add_folder">Aggiungi cartella</string>
+    <string name="files_add_this_folder">Aggiungi questa cartella</string>
+    <string name="files_folder_added">Aggiunta</string>
+    <string name="files_add_jellyfin">Aggiungi server Jellyfin</string>
+    <string name="files_no_subfolders">Nessuna cartella qui.</string>
+    <string name="files_select_all">Seleziona tutto</string>
+    <string name="files_select_none">Cancella selezione</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Aggiungi <xliff:g id="count">%1$d</xliff:g> cartella</item>
+        <item quantity="many">Aggiungi <xliff:g id="count">%1$d</xliff:g> cartelle</item>
+        <item quantity="other">Aggiungi <xliff:g id="count">%1$d</xliff:g> cartelle</item>
+    </plurals>
 </resources>

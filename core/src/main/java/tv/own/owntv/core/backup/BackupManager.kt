@@ -50,6 +50,8 @@ class BackupManager(
     private val subtitlesDir: File,
     /** Writes a restored profile picture into `filesDir/avatars`; the one thing that puts files there. */
     private val avatarStore: tv.own.owntv.core.profile.ProfileAvatarStore,
+    private val downloadServerProfile: tv.own.owntv.core.download.DownloadServerProfileStore? = null,
+    private val jellyfinProgress: tv.own.owntv.core.jellyfin.JellyfinProgress? = null,
 ) {
     /** What a backup can contain; the user multi-selects these for export and restore. Profiles are
      *  NOT a section: every backup is inherently profile-based — the export flow's first step picks
@@ -113,7 +115,7 @@ class BackupManager(
             val seal: ((String) -> JSONObject)? = key?.let { k -> { plain -> BackupCrypto.encrypt(k, plain) } }
 
             val root = JSONObject().apply {
-                put("version", 28) // v28: "profileDisplay" — each profile's own zoom, text size, popup text size and recent searches ({ "<profileId>": { "z", "f", "p", "r" } }); the shared ui_zoom_percent / font_size_percent / popup_font_size_percent in "settings" stay as the fallback for a profile with no entry, recent_searches is no longer read for a profile. v27: sources carry "catchupPreferHls" (absent = off). v26: "settingsPins" — each profile's Settings lock PIN hash, sealed like "customizePins" (encrypted backups only); "settingsLockMenus" — each profile's "also lock long-press changes" switch ({ "<profileId>": true }). "downloadsAllowed" — each profile's Allow downloads switch ({ "<profileId>": false }); a profile with no entry may download. "lastCategories" — each profile's remembered Live TV / Movies / Series category in portable form ({ "<profileId>": { "last_live_category": "FAV", … } }); the device-wide last_*_category values in "settings" are no longer written and, from older files, restore as the fallback for profiles with none of their own. Sources carry "ignoreConnectionLimit" (absent = off). A Move keeps only the moved items' positions (customizations "catPos" for categories, userData "order" rows for items); older files saved every item of a list, so their folder item orders and category orders ("catOrder") are dropped on import, Favorites kept. v25: "sportsConfigs" — each profile's Settings → Sports blob ({ "<profileId>": { ... } }: followed leagues and teams, filters, alerts, remembered channels by portable name); a file without it restores with the defaults. v24: "preferredLanguages" — each profile's preferred audio/subtitle language ({ "<profileId>": { "a", "s" } }); the shared pref_audio_lang/pref_sub_lang settings stay as the fallback for a profile with no entry. v23: "playbackQuirks" — what a stream needs, shared by every profile (sound-only marks and audio delays; the engine pins stay in compatMode so older readers still get them), and playbackPrefs carry the remembered track languages ("al"/"sl"). A playbackPrefs "d" from an older file restores into the shared delay. v22: sources carry the measured stream limit (maxConnections + maxConnectionsProbedAt), because measuring it costs minutes and interrupts playback and the answer belongs to the account, not the device. v21: "tombstones" — the user data the user DELETED, so a merge (restore or local sync) does not reinstate it. Older readers ignore the block and behave exactly as they do today. v20: playbackPrefs carry the per-item A/V-sync offset. v19: sources carry the per-playlist Live TV engine and Live latency overrides. v18: per-profile specific-channel startup targets. v17: startupModes/customizePins moved SOURCES→SETTINGS (readers accept both); PIN hashes and legacy URL-shaped player keys are encrypted-only; sources carry preferHls/livePrerollSecs/hlsSupported; source-keyed blocks scoped to the ticked profiles' sources. v16: optional Stalker serial/device IDs/signature. v15: custom category membership rides userData as kind "member"; customCategories blobs pass through unremapped. v14: .own container (wallpaper rides along). v13: sources.syncLive/Movies/Series. v12: per-profile OpenSubtitles login (encrypted-only). v11: profile-scoped export. v10: sources.mac. v9: custom TMDB names, encrypted TMDB key
+                put("version", 30) // v30: "filePlaces" — each profile's folders added to Files. v29: Jellyfin activity and download server profile. v28: "profileDisplay" — each profile's own zoom, text size, popup text size and recent searches ({ "<profileId>": { "z", "f", "p", "r" } }); the shared ui_zoom_percent / font_size_percent / popup_font_size_percent in "settings" stay as the fallback for a profile with no entry, recent_searches is no longer read for a profile. v27: sources carry "catchupPreferHls" (absent = off). v26: "settingsPins" — each profile's Settings lock PIN hash, sealed like "customizePins" (encrypted backups only); "settingsLockMenus" — each profile's "also lock long-press changes" switch ({ "<profileId>": true }). "downloadsAllowed" — each profile's Allow downloads switch ({ "<profileId>": false }); a profile with no entry may download. "lastCategories" — each profile's remembered Live TV / Movies / Series category in portable form ({ "<profileId>": { "last_live_category": "FAV", … } }); the device-wide last_*_category values in "settings" are no longer written and, from older files, restore as the fallback for profiles with none of their own. Sources carry "ignoreConnectionLimit" (absent = off). A Move keeps only the moved items' positions (customizations "catPos" for categories, userData "order" rows for items); older files saved every item of a list, so their folder item orders and category orders ("catOrder") are dropped on import, Favorites kept. v25: "sportsConfigs" — each profile's Settings → Sports blob ({ "<profileId>": { ... } }: followed leagues and teams, filters, alerts, remembered channels by portable name); a file without it restores with the defaults. v24: "preferredLanguages" — each profile's preferred audio/subtitle language ({ "<profileId>": { "a", "s" } }); the shared pref_audio_lang/pref_sub_lang settings stay as the fallback for a profile with no entry. v23: "playbackQuirks" — what a stream needs, shared by every profile (sound-only marks and audio delays; the engine pins stay in compatMode so older readers still get them), and playbackPrefs carry the remembered track languages ("al"/"sl"). A playbackPrefs "d" from an older file restores into the shared delay. v22: sources carry the measured stream limit (maxConnections + maxConnectionsProbedAt), because measuring it costs minutes and interrupts playback and the answer belongs to the account, not the device. v21: "tombstones" — the user data the user DELETED, so a merge (restore or local sync) does not reinstate it. Older readers ignore the block and behave exactly as they do today. v20: playbackPrefs carry the per-item A/V-sync offset. v19: sources carry the per-playlist Live TV engine and Live latency overrides. v18: per-profile specific-channel startup targets. v17: startupModes/customizePins moved SOURCES→SETTINGS (readers accept both); PIN hashes and legacy URL-shaped player keys are encrypted-only; sources carry preferHls/livePrerollSecs/hlsSupported; source-keyed blocks scoped to the ticked profiles' sources. v16: optional Stalker serial/device IDs/signature. v15: custom category membership rides userData as kind "member"; customCategories blobs pass through unremapped. v14: .own container (wallpaper rides along). v13: sources.syncLive/Movies/Series. v12: per-profile OpenSubtitles login (encrypted-only). v11: profile-scoped export. v10: sources.mac. v9: custom TMDB names, encrypted TMDB key
                 put("sections", JSONArray().apply { sections.forEach { put(it.name) } })
                 if (salt != null) put("crypto", BackupCrypto.cryptoBlock(salt))
                 // Ticked profiles always ride (backup is profile-based); restore needs SOURCES to apply them.
@@ -165,6 +167,8 @@ class BackupManager(
                         if (e.optLong("p", -1) in pids) filtered.put(e)
                     }
                     put("userData", filtered)
+                    jellyfinProgress?.exportBackup(linkedSourceIds, Section.RESUME in sections, Section.HISTORY in sections)
+                        ?.takeIf { it.length() > 0 }?.let { put("jellyfinActivity", it) }
                     // The deletions that go with them (v21). A file carrying only the surviving rows
                     // is indistinguishable from one written before the user removed anything, so a
                     // merge — which is what both restore and local sync are — silently reinstates
@@ -186,6 +190,7 @@ class BackupManager(
                     if (seal != null && openSubtitlesKey.isNotEmpty()) s.put("opensub_api_key_enc", seal(openSubtitlesKey))
                     val theIntroDbKey = settings.currentTheIntroDbApiKey()
                     if (seal != null && theIntroDbKey.isNotEmpty()) s.put("theintrodb_key_enc", seal(theIntroDbKey))
+                    downloadServerProfile?.export(seal)?.let { s.put("download_server", it) }
                     put("settings", s)
                     // Which device wrote this, so a restore can hold back the hardware settings when
                     // it lands somewhere else (see DeviceIdentity).
@@ -1248,6 +1253,11 @@ class BackupManager(
             if (intoProfile != null && Section.SETTINGS !in sections && fileVersion >= 17) {
                 importProfileSettings(root, profileIdMap, sourceIdMap, profileDao.getAllOnce().map { it.id }.toSet())
             }
+            root.optJSONObject("jellyfinActivity")?.let { activity ->
+                val permittedSources = profileIdMap.values.flatMap { sourceDao.sourceIdsForProfile(it) }.toSet()
+                jellyfinProgress?.restoreBackup(activity, sourceIdMap, permittedSources,
+                    Section.RESUME in sections, Section.HISTORY in sections)
+            }
             if (Section.SETTINGS in sections) {
                 // Decision 9: another device's hardware settings — the global ones below and the
                 // per-channel engine pins — only come along when the user ticked them.
@@ -1264,6 +1274,9 @@ class BackupManager(
                     // Proxy password: decrypt if we have a key; if encrypted but no key, leave blank.
                     if (s.has("proxy_pass_enc")) {
                         unseal(s.opt("proxy_pass_enc"))?.let { settings.setProxyPassword(it) }
+                    }
+                    s.optJSONObject("download_server")?.let { server ->
+                        downloadServerProfile?.restore(server, unseal)
                     }
             if (s.has("tmdb_key_enc")) {
                 unseal(s.opt("tmdb_key_enc"))?.let { settings.setTmdbApiKey(it) }
@@ -1560,6 +1573,7 @@ class BackupManager(
         put("preferredLanguages", filterByProfile(settings.exportPreferredLanguages(), pidKeys))
         put("profileDisplay", filterByProfile(settings.exportProfileDisplay(), pidKeys))
         put("sportsConfigs", filterByProfile(settings.exportSportsConfigs(), pidKeys))
+        put("filePlaces", filterByProfile(settings.exportFilePlaces(), pidKeys))
         put("lastCategories", filterByProfile(settings.exportLastCategories(), pidKeys))
     }
 
@@ -1571,6 +1585,7 @@ class BackupManager(
         root.optJSONObject("preferredLanguages")?.let { settings.importPreferredLanguages(remapProfileKeys(it, profileIdMap), pids) }
         root.optJSONObject("profileDisplay")?.let { settings.importProfileDisplay(remapProfileKeys(it, profileIdMap), pids) }
         root.optJSONObject("sportsConfigs")?.let { settings.importSportsConfigs(remapProfileKeys(it, profileIdMap), pids) }
+        root.optJSONObject("filePlaces")?.let { settings.importFilePlaces(remapProfileKeys(it, profileIdMap), pids) }
         root.optJSONObject("lastCategories")?.let { settings.importLastCategories(remapProfileKeys(it, profileIdMap), pids) }
     }
 
@@ -1624,6 +1639,14 @@ class BackupManager(
         }
         root.optJSONObject("settings")?.opt("proxy_pass_enc")?.let { if (BackupCrypto.isEncrypted(it)) return it as JSONObject }
         root.optJSONObject("settings")?.opt("tmdb_key_enc")?.let { if (BackupCrypto.isEncrypted(it)) return it as JSONObject }
+        root.optJSONObject("settings")?.optJSONObject("download_server")?.opt("password")
+            ?.let { if (BackupCrypto.isEncrypted(it)) return it as JSONObject }
+        root.optJSONObject("settings")?.optJSONObject("download_server")?.optJSONArray("servers")?.let { servers ->
+            for (i in 0 until servers.length()) {
+                val password = servers.optJSONObject(i)?.opt("password")
+                if (BackupCrypto.isEncrypted(password)) return password as JSONObject
+            }
+        }
         root.optJSONObject("settings")?.opt("opensub_api_key_enc")?.let { if (BackupCrypto.isEncrypted(it)) return it as JSONObject }
         root.optJSONObject("settings")?.opt("theintrodb_key_enc")?.let { if (BackupCrypto.isEncrypted(it)) return it as JSONObject }
         // A per-profile OpenSubtitles login is encrypted too — probe it so an all-OpenSubtitles backup validates.

@@ -12,6 +12,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.first
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -767,6 +768,59 @@ class OwnTVDatabaseMigrationTest {
                 assertEquals("702", it.getText(1))
                 assertTrue(it.isNull(2))
             }
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun migrateVersion57To58_addsLocalProgressAndKeepsProfiles() {
+        context.deleteDatabase(DB_NAME)
+        context.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null).use { previous ->
+            executeSchemaQueries(previous, "tv.own.owntv.core.database.OwnTVDatabase/57.json")
+            previous.execSQL("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, createdAt) VALUES (9, 'Viewer', 0, 0, 0, 1)")
+            previous.version = 57
+        }
+        val db = openWithAllMigrations()
+        try {
+            openForAssertions(db).use { sqlite ->
+                sqlite.prepare("SELECT name FROM profiles WHERE id = 9").use {
+                    assertTrue(it.step())
+                    assertEquals("Viewer", it.getText(0))
+                }
+                sqlite.prepare("SELECT COUNT(*) FROM local_file_progress").use {
+                    assertTrue(it.step())
+                    assertEquals(0L, it.getLong(0))
+                }
+            }
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun localFileProgressUsesProfileAndSizeAndPrunesExpiredRows() = runBlocking {
+        val db = ownTVTestDatabase()
+        try {
+            db.useWriterConnection { connection ->
+                connection.usePrepared("INSERT INTO profiles (id, name, avatarColor, avatarId, isKids, createdAt) VALUES (1, 'Viewer', 0, 0, 0, 1), (2, 'Guest', 0, 0, 0, 1)") {
+                    it.step()
+                }
+            }
+            val dao = db.localFileProgressDao()
+            val store = tv.own.owntv.core.files.LocalFileProgressStore(dao)
+            val file = tv.own.owntv.core.files.LocalFile("/movie.mp4", "movie.mp4", tv.own.owntv.core.files.LocalFileKind.VIDEO, 120)
+            val current = tv.own.owntv.core.files.LocalFileProgress(1, file.location, 120, 10_000, 30_000, System.currentTimeMillis())
+            store.save(current)
+            dao.upsert(current.copy(path = "/old.mp4", updatedAt = 0))
+            store.prune()
+            val rows = store.observe(1).first()
+            assertEquals(10_000L, store.resumePosition(rows, file))
+            assertEquals(null, store.resumePosition(rows, file.copy(sizeBytes = 121)))
+            assertTrue(store.observe(2).first().isEmpty())
+            assertEquals(listOf(file.location), dao.observe(1, -1).first().map { it.path })
+            store.save(current.copy(positionMs = 30_000))
+            assertTrue(store.observe(1).first().isEmpty())
         } finally {
             db.close()
         }

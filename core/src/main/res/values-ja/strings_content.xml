@@ -370,4 +370,23 @@
     <string name="theintrodb_check_unlisted">TheIntroDB にはまだこの作品がありません。</string>
     <string name="theintrodb_check_no_tmdb">この作品は TMDB と照合されていないため、TheIntroDB を確認できません。「TMDB 名を設定」で修正できます。</string>
     <string name="theintrodb_check_tmdb_id">TMDB ID <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">ファイル</string>
+    <string name="files_empty">このフォルダに動画や音声ファイルはありません。</string>
+    <string name="files_folder_unavailable">このフォルダを開けませんでした。</string>
+    <string name="files_modified">更新日</string>
+    <string name="files_sort_ascending">昇順</string>
+    <string name="files_sort_descending">降順</string>
+    <string name="files_delete_failed">このファイルを削除できませんでした。</string>
+    <string name="files_manage">フォルダを管理</string>
+    <string name="files_places_none">まだフォルダが追加されていません。ファイルには、このデバイスのストレージと各サーバーの最上位が表示されます。</string>
+    <string name="files_add_folder">フォルダを追加</string>
+    <string name="files_add_this_folder">このフォルダを追加</string>
+    <string name="files_folder_added">追加済み</string>
+    <string name="files_add_jellyfin">Jellyfin サーバーを追加</string>
+    <string name="files_no_subfolders">ここにはフォルダがありません。</string>
+    <string name="files_select_all">すべて選択</string>
+    <string name="files_select_none">選択を解除</string>
+    <plurals name="files_add_selected">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 個のフォルダを追加</item>
+    </plurals>
 </resources>

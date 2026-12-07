@@ -95,6 +95,8 @@ have numbers that can disagree.
   next-episode card
 
 ### 🗄️ Data & sync (`:core`)
+
+- **Jellyfin 10.10+** sign-in with Quick Connect or a password, movie and series playback with two-way resume, and live music browsing. Movies and episodes can download to the device or a configured writable WebDAV folder.
 - **Room** database with the full migration chain, plus paging
 - Source parsing and sync for **M3U**, **Xtream Codes** and **Stalker/Ministra (MAC portal)** —
   incremental upserts, category fallbacks, and relinking of favourites, history and progress
@@ -105,6 +107,7 @@ have numbers that can disagree.
   tombstones that make a deletion survive it, and a payload the two devices seal between
   themselves without ever asking the user for a passphrase
 - Profiles, downloads, settings storage, TMDB metadata and trending, weather, update checks
+- Local video and audio browsing, folder queues, and matching subtitle files
 
 ### 🌍 Strings & translations (`:core`)
 - Six Android resource components, **26 packaged locales**, and the toolkit that guards them:
@@ -278,6 +281,8 @@ Movie & series metadata and trailers are provided by [TMDB](https://www.themovie
 Subtitle search and downloads are powered by [OpenSubtitles](https://www.opensubtitles.com/).
 
 <img src="extras/partner-logos/theintrodb_logo.svg" alt="TheIntroDB" height="120">
+
+**Lyrics and album art** are provided by [LRCLIB](https://lrclib.net/), [MusicBrainz](https://musicbrainz.org/) and the [Cover Art Archive](https://coverartarchive.org/).
 
 Skip times for intros, recaps, end credits and previews come from [TheIntroDB](https://theintrodb.org/),
 a free database built by its community — anyone can add the times a title is still missing there. The

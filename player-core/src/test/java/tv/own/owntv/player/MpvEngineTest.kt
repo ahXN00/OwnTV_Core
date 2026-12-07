@@ -10,6 +10,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import tv.own.owntv.core.files.LocalFile
+import tv.own.owntv.core.files.LocalFileKind
 
 /**
  * The mpv engine driven end to end through [MpvCore]: what [OwnTVPlayer] does with mpv's END_FILE —
@@ -88,6 +90,142 @@ class MpvEngineTest {
     }
 
     // --- films ----------------------------------------------------------------------------------------
+
+    /** The next-episode card and the end-credits card read this title; without it neither appears. */
+    @Test
+    fun episodeQueueNamesTheNextEpisode() {
+        val episodes = listOf("S1 E1", "S1 E2").map { PlaylistItem("http://example.test/$it.mkv", MediaMeta(title = it)) }
+        h.player.playEpisodes(episodes, startIndex = 0)
+        h.settle()
+        assertEquals("S1 E2", h.player.nextUpTitle.value)
+
+        h.player.next()
+        h.settle()
+        assertEquals(null, h.player.nextUpTitle.value)
+    }
+
+    /** A video after a track leaves the audio-only mode the track switched on, with no help from the app. */
+    @Test
+    fun videoAfterAnAudioTrackLeavesAudioOnly() {
+        val file = LocalFile("/music/track.mp3", "track.mp3", LocalFileKind.AUDIO)
+        h.player.playEpisodes(listOf(PlaylistItem(file.location, MediaMeta(title = "track", kind = MediaKind.AUDIO, localFile = file))), 0)
+        h.settle()
+        assertTrue(h.player.audioOnly.value)
+
+        h.player.playEpisodes(listOf(PlaylistItem("http://example.test/film.mkv", MediaMeta(title = "film"))), 0)
+        h.settle()
+        assertFalse(h.player.audioOnly.value)
+    }
+
+    @Test
+    fun localAudioQueueContinuesWithoutAVideoSurface() {
+        val tracks = listOf("first.mp3", "second.flac").map { name ->
+            val file = LocalFile("/music/$name", name, LocalFileKind.AUDIO)
+            PlaylistItem(file.location, MediaMeta(title = file.title, kind = MediaKind.AUDIO, localFile = file))
+        }
+        h.player.detachSurface()
+        h.player.playEpisodes(tracks, startIndex = 0)
+        h.settle()
+        assertEquals(listOf(tracks[0].url), h.core.loads)
+        assertTrue(h.player.audioOnly.value)
+        assertTrue(h.player.audioOnlyMedia.value)
+        assertTrue(h.player.nav.value.hasNext)
+
+        h.player.next()
+        h.settle()
+        assertEquals(tracks.map { it.url }, h.core.loads)
+        assertEquals(tracks[1].meta, h.player.currentMeta.value)
+        assertTrue(h.player.nav.value.hasPrev)
+        assertFalse(h.player.nav.value.hasNext)
+    }
+
+    @Test
+    fun localAudioAppliesShuffleAndRepeatAtNaturalEnd() {
+        val tracks = listOf("first.mp3", "second.flac", "third.m4a").map { name ->
+            val file = LocalFile("/music/$name", name, LocalFileKind.AUDIO)
+            PlaylistItem(file.location, MediaMeta(title = file.title, kind = MediaKind.AUDIO, localFile = file))
+        }
+        h.player.detachSurface()
+        h.player.playEpisodes(tracks, startIndex = 2)
+        h.player.toggleAudioShuffle()
+        h.player.cycleAudioRepeat()
+        h.settle()
+
+        val order = h.player.audioQueue.value.items
+        assertEquals(tracks[2].meta, order.first())
+        assertEquals(tracks.map { it.meta }.toSet(), order.toSet())
+
+        h.opened(positionSecs = 24, durationSecs = 25)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.DECODER_RELEASE_MS + 100)
+        assertEquals(order[1], h.player.currentMeta.value)
+
+        h.player.cycleAudioRepeat()
+        h.opened(positionSecs = 24, durationSecs = 25)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.DECODER_RELEASE_MS + 100)
+        assertEquals(order[1], h.player.currentMeta.value)
+        assertEquals(order[1].localFile?.location, h.core.loads.last())
+        assertEquals(3, h.core.loads.size)
+    }
+
+    @Test
+    fun localFileSuppressesMpvSubtitleDiscoveryForThatLoadOnly() {
+        val file = LocalFile("/movies/Film.mkv", "Film.mkv", LocalFileKind.VIDEO)
+        h.player.playEpisodes(listOf(PlaylistItem(file.location, MediaMeta(localFile = file))), startIndex = 0)
+        h.settle()
+        val localLoad = h.core.commands.last { it.first() == "loadfile" }
+        assertEquals(listOf("loadfile", file.location, "replace", "-1", "sub-auto=no"), localLoad)
+
+        h.playFilm(F1)
+        assertEquals(listOf("loadfile", F1), h.core.commands.last { it.first() == "loadfile" })
+    }
+
+    @Test
+    fun coldAudioSessionUsesNoVideoOutputUntilASurfaceIsAttached() {
+        h = MpvHarness(attachInitially = false)
+        val file = LocalFile("/music/Track.flac", "Track.flac", LocalFileKind.AUDIO)
+        h.player.playEpisodes(
+            listOf(PlaylistItem(file.location, MediaMeta(kind = MediaKind.AUDIO, localFile = file))),
+            startIndex = 0,
+        )
+        h.settle()
+        assertEquals("null", h.core.props["vo"])
+        assertEquals("no", h.core.props["vid"])
+
+        h.player.exitAudioOnly()
+        h.player.stop()
+        h.settle()
+        assertEquals("null", h.core.props["vo"])
+        assertEquals("auto", h.core.props["vid"])
+
+        h.recreateSurface()
+        h.playFilm(F1)
+        assertEquals("mediacodec_embed", h.core.props["vo"])
+        assertEquals(F1, h.core.loads.last())
+    }
+
+    @Test
+    fun lastLocalAudioItemPublishesItsCompletedPositionAndStopsPlaying() {
+        val file = LocalFile("/music/Track.flac", "Track.flac", LocalFileKind.AUDIO)
+        h.player.detachSurface()
+        h.player.playEpisodes(
+            listOf(PlaylistItem(file.location, MediaMeta(kind = MediaKind.AUDIO, localFile = file))),
+            startIndex = 0,
+        )
+        h.settle()
+        h.opened(positionSecs = 24, durationSecs = 25)
+        assertTrue(h.player.isPlaying.value)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.DECODER_RELEASE_MS + 100)
+        assertFalse(h.player.isPlaying.value)
+        assertEquals(25_000L, h.player.position.value)
+        assertEquals(listOf(file.location), h.core.loads)
+        h.player.togglePlayPause()
+        h.settle()
+        assertTrue(h.player.isPlaying.value)
+        assertEquals(listOf(file.location, file.location), h.core.loads)
+    }
 
     @Test
     fun filmCutMidStreamReloadsOnceThenShowsLostConnection() {

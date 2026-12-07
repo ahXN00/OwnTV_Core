@@ -104,6 +104,7 @@ internal object CompanionHttpProtocol {
         val type = when (rawType) {
             "m3u", "m3u8" -> SourceType.M3U
             "stalker" -> SourceType.STALKER
+            "jellyfin" -> SourceType.JELLYFIN
             else -> SourceType.XTREAM
         }
 
@@ -113,13 +114,15 @@ internal object CompanionHttpProtocol {
         val playlistContent = pick(fields, "playlistFile", "playlist_file")
         val playlistFileName = pick(fields, "playlistFileName", "playlist_file_name").trim()
         val user = pick(fields, "user", "username").trim()
-        val pass = pick(fields, "pass", "password").trim()
+        // A Jellyfin password is sent to the server as typed; spaces at its ends can be part of it.
+        val pass = pick(fields, "pass", "password").let { if (type == SourceType.JELLYFIN) it else it.trim() }
         val portalUrl = pick(fields, "portalUrl", "portal_url").trim()
         val mac = pick(fields, "mac", "macAddress", "mac_address").trim()
 
         // An edit may leave any field empty: it keeps the playlist's current value (CompanionSourceEdit).
         if (requireFields) when (type) {
             SourceType.STALKER -> if (portalUrl.isBlank() || mac.isBlank()) return null
+            SourceType.JELLYFIN -> if (server.isBlank()) return null
             // One of the two is required, not both: a URL to fetch, or a file to save.
             SourceType.M3U -> if (server.isBlank() && playlistContent.isBlank()) return null
             SourceType.XTREAM, SourceType.LOCAL_BACKUP -> if (server.isBlank() || user.isBlank() || pass.isBlank()) return null

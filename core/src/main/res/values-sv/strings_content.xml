@@ -386,4 +386,24 @@
     <string name="theintrodb_check_unlisted">TheIntroDB har inte den här titeln än.</string>
     <string name="theintrodb_check_no_tmdb">Titeln är inte kopplad till TMDB, så TheIntroDB kan inte kontrolleras. ”Ange TMDB-namn” kan rätta det.</string>
     <string name="theintrodb_check_tmdb_id">TMDB-id <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Filer</string>
+    <string name="files_empty">Det finns inga videor eller ljudfiler i den här mappen.</string>
+    <string name="files_folder_unavailable">Det gick inte att öppna mappen.</string>
+    <string name="files_modified">Ändringsdatum</string>
+    <string name="files_sort_ascending">Stigande</string>
+    <string name="files_sort_descending">Fallande</string>
+    <string name="files_delete_failed">Det gick inte att ta bort filen.</string>
+    <string name="files_manage">Hantera mappar</string>
+    <string name="files_places_none">Inga mappar har lagts till än. Filer visar enhetens lagring och översta nivån på varje server.</string>
+    <string name="files_add_folder">Lägg till mapp</string>
+    <string name="files_add_this_folder">Lägg till den här mappen</string>
+    <string name="files_folder_added">Tillagd</string>
+    <string name="files_add_jellyfin">Lägg till Jellyfin-server</string>
+    <string name="files_no_subfolders">Inga mappar här.</string>
+    <string name="files_select_all">Markera alla</string>
+    <string name="files_select_none">Rensa markering</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Lägg till <xliff:g id="count">%1$d</xliff:g> mapp</item>
+        <item quantity="other">Lägg till <xliff:g id="count">%1$d</xliff:g> mappar</item>
+    </plurals>
 </resources>

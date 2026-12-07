@@ -1522,7 +1522,7 @@
     <string name="settings_line_measured_stats">リアルタイムの fps・ビットレート・ドロップフレーム</string>
     <string name="settings_line_logging">不具合報告用の完全なログ</string>
     <string name="settings_help_profiles">視聴者ごとにお気に入り、視聴履歴、再開位置、ホームの行を持てます。キッズモードでは許可したカテゴリだけを表示し、PIN を設定すると他の人はプロフィールを開けません。</string>
-    <string name="settings_help_playlists">リンク、Xtream ログイン、Stalker ポータル、ファイルからプレイリストを追加し、再同期または削除します。</string>
+    <string name="settings_help_playlists">リンク、Xtream ログイン、Stalker ポータル、Jellyfin サーバー、ファイルからプレイリストを追加し、再同期または削除します。</string>
     <string name="settings_help_epg_sources">XMLTV ガイドフィードをリンクで追加し、更新または削除します。フィードは番組表とライブ TV の番組行に使われます。</string>
     <string name="settings_help_guide_days">ガイドが先の何日分の番組を保存するか。日数を減らすとガイドの更新が速くなり、データベースも小さくなります。</string>
     <string name="settings_help_catchup_timezone">キャッチアップはプロバイダーのアーカイブから番組を再生します。自動では、プロバイダーが通知するタイムゾーンを使い、通知がなければテレビ本体の時計に従います。それでも開始時刻がずれる場合は固定の UTC オフセットを選んでください。キャッチアップで使うプレーヤーもここで選びます。</string>
@@ -1627,9 +1627,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">別の機器のブラウザーでフォームに入力</string>
     <string name="settings_add_type_here">ここで入力</string>
-    <string name="settings_line_add_type_here">リモコンで Xtream、M3U、Stalker を入力</string>
+    <string name="settings_line_add_type_here">リモコンで Xtream、M3U、Stalker、Jellyfin を入力</string>
     <string name="settings_help_add_from_phone">同じ Wi-Fi の任意の機器（スマホ、パソコン、別のテレビ）のブラウザーでアドレスを開くかコードを読み取り、プレイリストを入力してここに送信します。リモコンで URL を入力するよりずっと速いです。</string>
-    <string name="settings_help_add_type_here">リモコンで Xtream のログイン、M3U のアドレス、Stalker のポータルを入力し、パネルからインポートを開始します。</string>
     <string name="settings_remote_waiting">別の機器を待っています</string>
     <string name="settings_remote_nothing_yet">まだ何も受信していません</string>
     <string name="settings_remote_new_pin">新しい PIN</string>
@@ -1641,7 +1640,7 @@
     <string name="settings_help_edit_from_phone">同じ Wi-Fi にあるスマートフォン、タブレット、パソコンのブラウザでこのプレイリストを開きます。パスワード、MAC アドレス、M3U プレイリストのアドレスはそこには表示されません。空欄のままにすると保持されます。送信した内容はこの画面に入力され、「保存」を押すまで何も変わりません。</string>
     <string name="settings_key_stop_back">停止して戻る</string>
     <string name="settings_source_type">種類</string>
-    <string name="settings_line_source_type">Xtream、M3U、Stalker ポータル</string>
+    <string name="settings_line_source_type">Xtream、M3U、Stalker ポータル、Jellyfin</string>
     <string name="settings_choose_local_file">ローカルファイルを選ぶ…</string>
     <string name="settings_line_local_file">このテレビ上の .m3u または .m3u8</string>
     <string name="settings_form_optional">任意</string>
@@ -1710,7 +1709,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">タイムゾーン</string>
     <string name="settings_help_add_from_phone_mobile">同じ Wi-Fi の任意の機器（パソコン、タブレット、テレビ）のブラウザーでアドレスを開くかコードを読み取り、プレイリストを入力してここに送信します。スマートフォンで URL を入力するよりずっと速いです。</string>
-    <string name="settings_line_add_type_here_mobile">Xtream、M3U、Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream、M3U、Stalker、Jellyfin</string>
     <string name="setup_local_file_hint_mobile">このスマートフォン上の .m3u または .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 件のソース</item>
@@ -1722,7 +1721,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">行を長押し：名前を変更・移動・非表示・または範囲を指定してまとめて変更。</string>
     <string name="settings_line_quick_channel_numbers_mobile">番号を入力してチャンネルを切り替え</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker を追加・再同期・削除</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin を追加・再同期・削除</string>
     <string name="settings_line_accent_mobile">ボタン、ハイライト、バーをすべて色付け</string>
     <string name="settings_line_glass_bg_mobile">すりガラスのバーとシート、背景画像</string>
     <string name="settings_line_popup_size_mobile">文字を変えずにシートとメニューを拡大縮小</string>

@@ -72,6 +72,9 @@ orgJson = "20260814"
 # Test-only: Gson's streaming reader behind the JVM tests' stand-in for android.util.JsonReader
 # (the android.jar copy is a stub, so the Xtream/Stalker parsers could not be tested).
 gson = "2.11.0"
+# Test-only: the XmlPullParser Android itself ships (KXmlParser); android.jar has only the interface,
+# so the WebDAV folder listing could not be parsed in a JVM test.
+kxml2 = "2.3.0"
 junitExt = "1.3.0"
 # The instrumentation runner itself. `androidx.test.ext:junit` does NOT pull it in, so without this
 # every instrumentation test crashed before its first line with ClassNotFoundException on
@@ -149,6 +152,7 @@ koin-android = { group = "io.insert-koin", name = "koin-android" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+kxml2 = { group = "net.sf.kxml", name = "kxml2", version.ref = "kxml2" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitExt" }
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
