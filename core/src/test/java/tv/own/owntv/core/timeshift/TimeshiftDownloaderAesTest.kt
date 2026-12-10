@@ -7,6 +7,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.buffer
 import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -101,6 +102,41 @@ class TimeshiftDownloaderAesTest {
         val saved = File(dir, "s").walk().filter { it.isFile && it.length() > 0 }.toList()
         assertTrue(saved.isNotEmpty())
         assertTrue("saved pieces are MPEG-TS", saved.all { it.readBytes()[0] == 0x47.toByte() })
+    }
+
+    @Test
+    fun `a key address that answers with an endless body is refused without reading it`() {
+        // No Content-Length, and no end: read whole, this never returns.
+        val endless = object : okhttp3.ResponseBody() {
+            override fun contentType(): okhttp3.MediaType? = null
+            override fun contentLength(): Long = -1
+            override fun source(): okio.BufferedSource = object : okio.Source {
+                override fun read(sink: okio.Buffer, byteCount: Long): Long {
+                    val n = minOf(byteCount, 8_192L)
+                    sink.write(ByteArray(n.toInt()))
+                    return n
+                }
+                override fun timeout() = okio.Timeout.NONE
+                override fun close() {}
+            }.buffer()
+        }
+        val client = OkHttpClient.Builder().addInterceptor(Interceptor { chain ->
+            val path = chain.request().url.encodedPath
+            val body = when {
+                path.endsWith("live.m3u8") -> playlist.toByteArray().toResponseBody()
+                path.endsWith("key.bin") -> endless
+                else -> encrypt(clearSegment(0), 5).toResponseBody()
+            }
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK").body(body).build()
+        }).build()
+        val downloader = TimeshiftDownloader(
+            client,
+            session,
+            TimeshiftDownloader.Target(url = { "http://provider.test/live.m3u8" }, userAgent = "test", headers = emptyMap(), maxVideoHeight = null),
+            windowMs = { 600_000L },
+        )
+        val result = runBlocking { withTimeoutOrNull(3_000) { downloader.run() } }
+        assertTrue("refused: $result", result is TimeshiftDownloader.Result.Refused)
     }
 
     @Test

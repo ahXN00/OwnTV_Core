@@ -3,6 +3,7 @@ package tv.own.owntv.core.files
 import android.content.ContentResolver
 import android.net.Uri
 import android.provider.DocumentsContract
+import androidx.core.net.toUri
 import java.io.File
 import java.io.IOException
 import java.text.Collator
@@ -95,7 +96,7 @@ object LocalFiles {
                 val path = File(file.location)
                 path.isFile && path.length() == file.sizeBytes && path.delete()
             } else {
-                DocumentsContract.deleteDocument(resolver, Uri.parse(file.location))
+                DocumentsContract.deleteDocument(resolver, file.location.toUri())
             }
         }.getOrDefault(false)
     }

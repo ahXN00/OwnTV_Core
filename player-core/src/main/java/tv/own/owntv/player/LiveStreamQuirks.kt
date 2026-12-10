@@ -308,14 +308,16 @@ object LiveStreamQuirks {
     /**
      * Whether an early-EOF line during a live open is worth checking what the response really is: only
      * while the open is still pending, only for a load that mpv opened as raw `.ts` with
-     * `reconnect_at_eof` (that option is what loops), and once per channel.
+     * `reconnect_at_eof` (that option is what loops), and once per channel. Never on a one-use link (a
+     * Stalker portal's, minted per play): asking it again spends it, and can end the session mpv opened.
      */
     fun eofCheckWanted(
         live: Boolean,
         opening: Boolean,
         loopingTsOpen: Boolean,
         alreadyChecked: Boolean,
-    ): Boolean = live && opening && loopingTsOpen && !alreadyChecked
+        oneUseLink: Boolean = false,
+    ): Boolean = live && opening && loopingTsOpen && !alreadyChecked && !oneUseLink
 
     /**
      * Record that [url]'s host serves DASH manifests from URLs that do not say `.mpd` (v43).

@@ -1,6 +1,7 @@
 package tv.own.owntv.core.jellyfin
 
 import android.content.Context
+import androidx.core.content.edit
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -84,11 +85,11 @@ class JellyfinProgress(
                 client.reportOfflinePlayback(source, report.item, report.event)
             } else client.reportPlayback(source, report.item, report.event)
             val queued = pending.getString(key(report), null)?.let(::decode)
-            if (queued != null && queued.event.at <= report.event.at) pending.edit().remove(key(report)).commit()
+            if (queued != null && queued.event.at <= report.event.at) pending.edit(commit = true) { remove(key(report)) }
         } catch (_: IOException) {
             val old = pending.getString(key(report), null)?.let(::decode)
             if (old == null || report.event.at >= old.event.at) {
-                pending.edit().putString(key(report), encode(report)).commit()
+                pending.edit(commit = true) { putString(key(report), encode(report)) }
                 schedule()
             }
         }
@@ -121,14 +122,15 @@ class JellyfinProgress(
     private fun rememberTrack(report: Report) {
         val old = music.getString(key(report), null)?.let(::decode)
         if (old != null && report.event.at < old.event.at) return
-        val editor = music.edit().putString(key(report), encode(report))
         val all = music.all
-        if (all.size >= MAX_MUSIC) {
-            all.mapNotNull { (k, v) -> (v as? String)?.let(::decode)?.let { k to it.event.at } }
-                .filter { it.first != key(report) }
-                .sortedByDescending { it.second }.drop(MAX_MUSIC - 1).forEach { editor.remove(it.first) }
+        music.edit {
+            putString(key(report), encode(report))
+            if (all.size >= MAX_MUSIC) {
+                all.mapNotNull { (k, v) -> (v as? String)?.let(::decode)?.let { k to it.event.at } }
+                    .filter { it.first != key(report) }
+                    .sortedByDescending { it.second }.drop(MAX_MUSIC - 1).forEach { remove(it.first) }
+            }
         }
-        editor.apply()
     }
 
     fun musicPosition(source: SourceEntity, track: JellyfinMusicItem): Long {
@@ -166,7 +168,7 @@ class JellyfinProgress(
                     val restored = report.copy(sourceId = remap[report.sourceId] ?: report.sourceId)
                     if (restored.sourceId !in sourceIds || sourceFor(restored) == null) continue
                     val old = storage.getString(key(restored), null)?.let(::decode)
-                    if (old == null || restored.event.at > old.event.at) storage.edit().putString(key(restored), encode(restored)).commit()
+                    if (old == null || restored.event.at > old.event.at) storage.edit(commit = true) { putString(key(restored), encode(restored)) }
                 }
             }
             if (resume || history) restore(data.optJSONArray("music"), music)
@@ -192,7 +194,7 @@ class JellyfinProgress(
                     }
                 }
             }
-            pending.edit().remove(key).commit()
+            pending.edit(commit = true) { remove(key) }
         }
         !retry
     }

@@ -63,6 +63,8 @@ zxing = "3.5.4"
 # Charset detection for local subtitle files — tiny, pure-Java
 # Mozilla universalchardet port; local .srt files are frequently Windows-125x, not UTF-8.
 juniversalchardet = "2.5.0"
+# XZ-compressed XMLTV guides (`.xml.xz`) — pure Java, no Android deps.
+xz = "1.12"
 
 # --- Test ---
 junit = "4.13.2"
@@ -130,6 +132,7 @@ zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" 
 
 # Charset detection for local subtitle files.
 juniversalchardet = { group = "com.github.albfernandez", name = "juniversalchardet", version.ref = "juniversalchardet" }
+xz = { group = "org.tukaani", name = "xz", version.ref = "xz" }
 
 # Networking (M3U/Xtream fetch)
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }

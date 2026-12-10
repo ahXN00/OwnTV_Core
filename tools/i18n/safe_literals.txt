@@ -1144,6 +1144,7 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT DISTINCT LOWER(TRIM(epgChannelId)) FROM channels
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT DISTINCT LOWER(TRIM(epgChannelId)) FROM channels WHERE epgChannelId IS NOT NULL AND epgChannelId != ''
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT DISTINCT epgChannelId FROM epg_programmes WHERE sourceId IN (:sourceIds)
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT EXISTS(SELECT 1 FROM channels WHERE categoryId IS NULL AND sourceId IN (:sourceIds))
 6	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT c.* FROM channels c
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT c.* FROM channels c INNER JOIN favorites f ON f.itemId = c.id AND f.mediaType = 'LIVE'
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ChannelDao.kt	SELECT c.* FROM channels c INNER JOIN slots sl ON sl.id = c.id ORDER BY sl.slot, sl.grp, sl.tie
@@ -6257,8 +6258,11 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	RESOLUTION
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	TYPE
 2	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	URI
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	$what too large
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	$what too large ($declared bytes)
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 fragmented MP4 HLS
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 key is not a key
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 key
+2	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 key is not a key
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 key: HTTP ${response.code}
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 segment would not decrypt
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	Content-Type
@@ -6272,8 +6276,10 @@
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	encrypted HLS
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	end of stream
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	every HLS variant has separate sound
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	init segment
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	no stream address
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	not an MPEG-TS stream
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	playlist
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	protected DASH
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the DASH manifest is not live
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the DASH representation went away
@@ -7194,6 +7200,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — no fallback left ($detail); leaving ExoPlayer's own reconnects running
 3	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}': $detail
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}': $label — $reason
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}': the portal gave no link for it
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${pane.first.name}' — the pane's saved copy lost the connection ($why); previewing it directly
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	ExoPlayer
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	LiveEngine
@@ -7211,6 +7218,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	stalker resolve failed
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	starting mpv for '${channel.name}' — reason=$reason
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the ExoPlayer preview had already failed
+2	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the portal gave no link for it
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	timeshift: '${channel.name}' cannot be saved — playing it directly
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	timeshift: '${channel.name}' plays from its saved copy
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	tune '${channel.name}' -> ${route.why} [${route.preference.name}]
@@ -7556,6 +7564,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	mpv: the live .ts answered neither a stream nor a playlist — failing now
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	mpv: the live .ts is a stream that ended early — reopening
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	mpv: the live .ts is an HLS playlist — reopening as .m3u8
+1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	mpv: the stop for the early-EOF check is not confirmed — reopening without checking
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	mpv_load live=$isLive url=${HttpClient.redactUrl(url)}
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	msg-level
 2	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	mute

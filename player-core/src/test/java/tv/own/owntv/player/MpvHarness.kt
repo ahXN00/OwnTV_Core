@@ -47,7 +47,14 @@ internal class FakeMpvCore : MpvCore {
     override fun destroy() { destroyed = true }
     override fun attachSurface(surface: Surface) { surfaceDetached = false }
     override fun detachSurface() { surfaceDetached = true }
-    override fun command(cmd: Array<String>) { commands += cmd.toList() }
+    /** Set to keep the next `stop` inside mpv (a core stuck in a network read) until it is counted down. */
+    @Volatile var holdStop: java.util.concurrent.CountDownLatch? = null
+    private val logObservers = CopyOnWriteArrayList<MPVLib.LogObserver>()
+
+    override fun command(cmd: Array<String>) {
+        if (cmd.firstOrNull() == "stop") holdStop?.await()
+        commands += cmd.toList()
+    }
     override fun setOptionString(name: String, value: String): Int { props[name] = value; return 0 }
     override fun getPropertyInt(property: String): Int? = (props[property] as? Number)?.toInt()
     override fun setPropertyInt(property: String, value: Int) { props[property] = value }
@@ -60,8 +67,8 @@ internal class FakeMpvCore : MpvCore {
     override fun observeProperty(property: String, format: Int) {}
     override fun addObserver(o: MPVLib.EventObserver) { observers += o }
     override fun removeObserver(o: MPVLib.EventObserver) { observers -= o }
-    override fun addLogObserver(o: MPVLib.LogObserver) {}
-    override fun removeLogObserver(o: MPVLib.LogObserver) {}
+    override fun addLogObserver(o: MPVLib.LogObserver) { logObservers += o }
+    override fun removeLogObserver(o: MPVLib.LogObserver) { logObservers -= o }
 
     // --- mpv's event thread ---------------------------------------------------------------------
 
@@ -81,6 +88,9 @@ internal class FakeMpvCore : MpvCore {
     fun property(name: String, value: Long) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
 
     fun property(name: String, value: String) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
+
+    /** A line of mpv's log, at "warn". */
+    fun log(text: String) = onEventThread { logObservers.forEach { it.logMessage("ffmpeg", 30, text) } }
 }
 
 /**

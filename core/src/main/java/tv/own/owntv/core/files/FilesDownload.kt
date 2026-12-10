@@ -1,6 +1,7 @@
 package tv.own.owntv.core.files
 
 import android.content.Context
+import androidx.core.content.edit
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -141,7 +142,7 @@ class FilesDownload(
                         else -> null
                     }
                 } ?: throw IOException("No free name")
-                unfinished.edit().putString(location, target.stored).commit()
+                unfinished.edit(commit = true) { putString(location, target.stored) }
                 try {
                     target.openOutput(append = false).use { output ->
                         val input = response.body.byteStream()
@@ -159,7 +160,7 @@ class FilesDownload(
                     target.delete()
                     throw e
                 } finally {
-                    unfinished.edit().remove(location).commit()
+                    unfinished.edit(commit = true) { remove(location) }
                 }
             }
         }

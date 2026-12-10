@@ -5,6 +5,7 @@ import androidx.compose.runtime.Immutable
 import android.content.Context
 import android.view.Surface
 import androidx.core.graphics.createBitmap
+import androidx.core.net.toUri
 import dev.jdtech.mpv.MPVLib
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -770,7 +771,7 @@ class OwnTVPlayer(
         val path = file.location
         val opened = currentUrl
         if (_activeLocalFile.value == path || opened == path ||
-            (opened?.startsWith("file:") == true && android.net.Uri.parse(opened).path == path) ||
+            (opened?.startsWith("file:") == true && opened.toUri().path == path) ||
             !deletingFiles.add(path)
         ) return false
         try {
@@ -1622,7 +1623,8 @@ class OwnTVPlayer(
         val loopingTsOpen =
             streamLavfOptionsFor(url, isLiveContent, LiveStreamQuirks.isHlsUrl(url) && isLiveContent) != STREAM_RECONNECT_OPTIONS
         val opening = !l.fileLoaded && l.expectingPlayback
-        if (!LiveStreamQuirks.eofCheckWanted(isLiveContent, opening, loopingTsOpen, item.eofChecked)) return
+        val oneUseLink = reconnectUrlProvider != null
+        if (!LiveStreamQuirks.eofCheckWanted(isLiveContent, opening, loopingTsOpen, item.eofChecked, oneUseLink)) return
         item.eofChecked = true
         LiveDiagnosticsLog.event("mpv hit EOF at $offset bytes opening a live .ts — checking what the response is")
         val gen = loadGeneration
@@ -1636,7 +1638,9 @@ class OwnTVPlayer(
      * - MPEG-TS, or no answer: a real feed that ended early — reopen it as before, without a second check;
      * - anything else (an HTML page, an empty body): no picture is coming, so fail now rather than at
      *   the open timeout.
-     * The open is stopped first so a one-connection panel is never asked twice at once.
+     * The open is stopped first so a one-connection panel is never asked twice at once — and only once
+     * mpv has confirmed that stop: while it is still inside the open, its socket may still be up, and the
+     * check would be the second connection. Then the channel is simply reopened, behind that stop.
      */
     private suspend fun checkEarlyEof(url: String, gen: Int) {
         if (gen != loadGeneration || currentUrl != url) return
@@ -1645,7 +1649,12 @@ class OwnTVPlayer(
         mpvAsync {
             try { stopWithStopClassification("live eof check") } finally { stopped.complete(Unit) }
         }
-        kotlinx.coroutines.withTimeoutOrNull(MPV_READ_TIMEOUT_MS) { stopped.await() }
+        if (kotlinx.coroutines.withTimeoutOrNull(MPV_READ_TIMEOUT_MS) { stopped.await() } == null) {
+            if (gen != loadGeneration || currentUrl != url) return
+            LiveDiagnosticsLog.event("mpv: the stop for the early-EOF check is not confirmed — reopening without checking")
+            reloadLive(url, resetRetries = false)
+            return
+        }
         val headers = currentHeaders
         val userAgent = effectiveUserAgent(url)
         val start = withContext(Dispatchers.IO) { readResponseStart(url, headers, userAgent) }
@@ -4344,7 +4353,7 @@ class OwnTVPlayer(
         // Already remembering this item? Then the stored number follows the one on screen, or the
         // toggle would keep claiming to remember a value the user has since nudged away from.
         if (_audioDelayRemembered.value) {
-            val key = currentContentKey ?: currentUrl ?: return
+            val key = prefsKey() ?: return
             val ms = _audioDelayMs.value
             scope.launch { playbackPrefs.rememberAudioDelay(key, ms) }
         }
@@ -4472,15 +4481,20 @@ class OwnTVPlayer(
     /** Deliberate zoom choice from the HUD — applied now and remembered for this item. */
     fun setZoomModeByUser(mode: ZoomMode) {
         setZoomMode(mode)
-        val key = currentContentKey ?: currentUrl ?: return
+        val key = prefsKey() ?: return
         scope.launch { playbackPrefs.rememberZoom(key, mode.name) }
     }
+
+    /** What a zoom, volume or audio delay chosen here is remembered under: the item's own key, else the
+     *  address it plays from — never a saved copy's loopback address, which is new every time. */
+    private fun prefsKey(): String? =
+        currentContentKey ?: currentUrl?.takeUnless { tv.own.owntv.core.timeshift.TimeshiftServer.isLocal(it) }
 
     /** Deliberate volume change from the HUD — applied now and remembered for this item. Mute is
      *  deliberately NOT remembered: it is a momentary action, not a preference for the title. */
     fun adjustVolumeByUser(delta: Int) {
         adjustVolume(delta)
-        val key = currentContentKey ?: currentUrl ?: return
+        val key = prefsKey() ?: return
         val level = _volume.value
         scope.launch { playbackPrefs.rememberVolume(key, level) }
     }
@@ -4492,7 +4506,7 @@ class OwnTVPlayer(
      * honest — leaving the stream on an offset it no longer remembers would look like it had failed.
      */
     fun toggleRememberAudioDelay() {
-        val key = currentContentKey ?: currentUrl ?: return
+        val key = prefsKey() ?: return
         val remember = !_audioDelayRemembered.value
         _audioDelayRemembered.value = remember
         val ms = if (remember) _audioDelayMs.value else null
@@ -5815,7 +5829,8 @@ class OwnTVPlayer(
             mpvAsync { applyMpvVideoQuality() }
         }
         val url = currentUrl
-        if (preferSdr && url != null && opened.videoBitrates.values.distinct().size > 1) {
+        // Not on a one-use link (a Stalker portal's): reading the master again would spend it.
+        if (preferSdr && url != null && reconnectUrlProvider == null && opened.videoBitrates.values.distinct().size > 1) {
             preferSdrVariants(url, gen, opened.videoBitrates)
         }
         _audioCount.value = _audioTrackList.value.size

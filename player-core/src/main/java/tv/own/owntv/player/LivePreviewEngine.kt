@@ -1226,6 +1226,8 @@ class LivePreviewEngine(
         mainHandler.removeCallbacks(progressWatchdog)
         mainHandler.removeCallbacks(openWatchdog)
         mainHandler.removeCallbacks(healthyReset)
+        // A panel's "wait N s" counting down would otherwise re-open the channel after this error is on screen.
+        cancelProviderBackOff()
         tune.gaveUp = true
         _stalledSinceMs.value = null
         _isPlaying.value = false; _buffering.value = false
@@ -1915,7 +1917,7 @@ class LivePreviewEngine(
         preMuteVolume = null
         _volume.value = 0
         adjustVolume(back ?: defaultVolume) // also re-aims the LoudnessEnhancer boost
-        if (back == null) applyRememberedPrefs(_currentMeta.value.contentKey ?: lastTunedUrl ?: return, volumeOnly = true)
+        if (back == null) applyRememberedPrefs(prefsKey() ?: return, volumeOnly = true)
     }
 
     /** Push [muted] onto the player: volume, plus the audio-track deselect that also silences a
@@ -2037,16 +2039,7 @@ class LivePreviewEngine(
      * This clears [StreamingHttpClient]'s own pool, not the app-wide one, so EPG/metadata/image
      * connections keep their keep-alive across a zap.
      */
-    private fun releaseHttpConnections() {
-        // Off the main thread: closing sockets is quick but still I/O, and stop() runs on a UI transition.
-        // Its own thread rather than a shared executor, and named so it is identifiable in a trace: this
-        // must not queue behind other work, because the whole point is to free the provider's session
-        // before the next engine asks for the same channel.
-        Thread({
-            runCatching { streamingHttp.evictAll() }
-                .onFailure { LiveDiagnosticsLog.event("connection pool evict failed: ${it.javaClass.simpleName}") }
-        }, "owntv-http-evict").start()
-    }
+    private fun releaseHttpConnections() = HttpEvictor.evict(streamingHttp)
 
     fun release() {
         LiveDiagnosticsLog.event("release() — intentional")
@@ -2398,6 +2391,7 @@ class LivePreviewEngine(
 
     /** Re-ask for the channel the panel deferred. Deliberately identical to the load that was refused. */
     private fun retryAfterProviderBackOff() {
+        if (tune.gaveUp) return // the channel was given up during the wait
         val p = player ?: return
         val url = currentUrl ?: return
         LiveDiagnosticsLog.event("provider back-off elapsed — retrying the same URL on the same engine")
@@ -2819,14 +2813,14 @@ class LivePreviewEngine(
         applyAudioDelay((_audioDelayMs.value + deltaMs).coerceIn(-5_000, 5_000))
         // Remembering this channel already? The stored value follows the one on screen (as on mpv).
         if (_audioDelayRemembered.value) {
-            val key = _currentMeta.value.contentKey ?: lastTunedUrl ?: return
+            val key = prefsKey() ?: return
             val ms = _audioDelayMs.value
             scope.launch { playbackPrefs.rememberAudioDelay(key, ms) }
         }
     }
 
     override fun toggleRememberAudioDelay() {
-        val key = _currentMeta.value.contentKey ?: lastTunedUrl ?: return
+        val key = prefsKey() ?: return
         val remember = !_audioDelayRemembered.value
         _audioDelayRemembered.value = remember
         val ms = if (remember) _audioDelayMs.value else null
@@ -2836,13 +2830,18 @@ class LivePreviewEngine(
 
     override fun setZoomModeByUser(mode: ZoomMode) {
         setZoomMode(mode)
-        val key = _currentMeta.value.contentKey ?: lastTunedUrl ?: return
+        val key = prefsKey() ?: return
         scope.launch { playbackPrefs.rememberZoom(key, mode.name) }
     }
 
+    /** What a zoom, volume or audio delay chosen here is remembered under: the item's own key, else the
+     *  address it plays from — never a saved copy's loopback address, which is new every time. */
+    private fun prefsKey(): String? =
+        _currentMeta.value.contentKey ?: lastTunedUrl?.takeUnless { tv.own.owntv.core.timeshift.TimeshiftServer.isLocal(it) }
+
     override fun adjustVolumeByUser(delta: Int) {
         adjustVolume(delta)
-        val key = _currentMeta.value.contentKey ?: lastTunedUrl ?: return
+        val key = prefsKey() ?: return
         val level = _volume.value
         scope.launch { playbackPrefs.rememberVolume(key, level) }
     }
@@ -3075,6 +3074,12 @@ class LivePreviewEngine(
     private var cachedHttpDataSource: OkHttpDataSource.Factory? = null
     private var cachedDefaultFactory: DefaultMediaSourceFactory? = null
     private var cachedHlsCcFactory: HlsMediaSource.Factory? = null
+    /** Renewed with every player in [build], which also drops the cached factories above so none keeps
+     *  the old one: a DRM provider cannot be shared between players ([InlineClearKeyDrmProvider]). */
+    private var drmProvider = newDrmProvider()
+    private fun newDrmProvider() = tv.own.owntv.core.drm.InlineClearKeyDrmProvider(
+        OkHttpDataSource.Factory(streamingHttp.client).setUserAgent(HttpClient.DEFAULT_USER_AGENT),
+    )
     /** Debug-build HTTP probe for provider-side failures. It persists redacted metadata, a
      *  media-signature classification, and — for FAILED responses only — a short scrubbed text prefix of
      *  the error body, which is usually the panel telling us exactly why it refused ("token expired",
@@ -3318,9 +3323,9 @@ class LivePreviewEngine(
                     )
                     .setTsSubtitleFormats(listOf(cc1)),
             ).setLoadErrorHandlingPolicy(playedLivePolicy)
-                .setDrmSessionManagerProvider(tv.own.owntv.core.drm.InlineClearKeyDrmProvider)
+                .setDrmSessionManagerProvider(drmProvider)
             cachedHlsCcFactory = HlsMediaSource.Factory(cachedHttpDataSource!!)
-                .setDrmSessionManagerProvider(tv.own.owntv.core.drm.InlineClearKeyDrmProvider)
+                .setDrmSessionManagerProvider(drmProvider)
                 // Read per playlist load, so the setting needs no cache reset.
                 .setPlaylistParserFactory(SdrVariants.ParserFactory { preferSdr })
                 .setExtractorFactory(DefaultHlsExtractorFactory(tsFlags, true))
@@ -3495,6 +3500,10 @@ class LivePreviewEngine(
             .setMediaSourceFactory(DefaultMediaSourceFactory(httpDataSourceFor(currentUa)))
             .setLoadControl(loadControl)
             .setAudioAttributes(OWNTV_MEDIA_AUDIO, false)
+        // A new player gets a new DRM provider, and the media-source factories are rebuilt around it on
+        // the next load (they are otherwise kept across players, keyed only on the UA and headers).
+        drmProvider = newDrmProvider()
+        cachedHttpDataSource = null
         return playerFactory(builder)
             .apply {
                 setWakeMode(if (backgroundPlayback) C.WAKE_MODE_NETWORK else C.WAKE_MODE_NONE)
@@ -3989,4 +3998,28 @@ enum class StreamRoute(
 
     /** The extractor path: raw MPEG-TS and everything else without a manifest. */
     PROGRESSIVE("progressive", StreamFormatLabels.MPEG_TS),
+}
+
+/**
+ * Closes idle pooled connections for every live engine, on one named thread of its own. A thread per
+ * stop meant one per Multiview tile when the grid closed; this one is never shared with other work, so
+ * an eviction still never queues behind anything but another eviction — the point is to free the
+ * provider's session before the next engine asks for the channel. A request for a pool whose eviction is
+ * already waiting to run is that same eviction, and is dropped.
+ */
+private object HttpEvictor {
+    private val waiting = java.util.concurrent.ConcurrentHashMap.newKeySet<tv.own.owntv.core.network.StreamingHttpClient>()
+    private val thread = java.util.concurrent.Executors.newSingleThreadExecutor { task ->
+        Thread(task, "owntv-http-evict").apply { isDaemon = true }
+    }
+
+    fun evict(pool: tv.own.owntv.core.network.StreamingHttpClient) {
+        if (!waiting.add(pool)) return
+        thread.execute {
+            // Off the list before evicting: a stop that lands during the eviction gets one of its own.
+            waiting.remove(pool)
+            runCatching { pool.evictAll() }
+                .onFailure { LiveDiagnosticsLog.event("connection pool evict failed: ${it.javaClass.simpleName}") }
+        }
+    }
 }

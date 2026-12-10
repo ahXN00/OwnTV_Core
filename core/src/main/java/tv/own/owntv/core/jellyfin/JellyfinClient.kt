@@ -1,6 +1,7 @@
 package tv.own.owntv.core.jellyfin
 
 import android.content.Context
+import androidx.core.content.edit
 import android.media.MediaCodecList
 import android.util.JsonReader
 import android.util.JsonToken
@@ -51,7 +52,7 @@ class JellyfinClient(context: Context, http: OkHttpClient) {
     private val installDeviceId by lazy {
         val settings = context.getSharedPreferences("jellyfin_device", Context.MODE_PRIVATE)
         settings.getString("id", null) ?: UUID.randomUUID().toString().also {
-            settings.edit().putString("id", it).apply()
+            settings.edit { putString("id", it) }
         }
     }
 

@@ -2,10 +2,12 @@ package tv.own.owntv.core.timeshift
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.Call
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -77,18 +79,30 @@ class TimeshiftDownloader(
     private class NotSupported(val why: String) : Exception(why)
 
     /** Runs until cancelled (the normal end) or until it has to give up. */
-    suspend fun run(): Result = withContext(Dispatchers.IO) {
+    suspend fun run(): Result = coroutineScope {
         // A blocking read ignores coroutine cancellation; cancelling the call is what frees the provider
-        // connection the moment the buffer is parked.
-        val handle = coroutineContext.job.invokeOnCompletion { current?.cancel() }
+        // connection the moment the buffer is parked. Done by a watcher that wakes when the cancel is
+        // asked for, not when the download has finished — that is after the blocking read returns, which a
+        // panel holding its reply drags out to the read timeout (15–20 s of the provider's only session).
+        val watcher = launch(Dispatchers.Unconfined) {
+            try {
+                awaitCancellation()
+            } finally {
+                cancelled = true
+                current?.cancel()
+            }
+        }
         try {
-            loop()
+            withContext(Dispatchers.IO) { loop() }
         } finally {
-            handle.dispose()
+            watcher.cancel()
         }
     }
 
     @Volatile private var current: Call? = null
+
+    /** Set the moment the download is cancelled: a call started after that is cancelled at once. */
+    @Volatile private var cancelled = false
 
     private suspend fun loop(): Result {
         var failures = 0
@@ -154,8 +168,8 @@ class TimeshiftDownloader(
             val type = response.header("Content-Type")
             val finalUrl = response.request.url.toString()
             when {
-                HlsMediaPlaylist.looksLikePlaylist(type, peek) -> hls(finalUrl, response.body.string())
-                DashManifest.looksLikeDashManifest(type, peek) -> dash(finalUrl, response.body.string())
+                HlsMediaPlaylist.looksLikePlaylist(type, peek) -> hls(finalUrl, text(response))
+                DashManifest.looksLikeDashManifest(type, peek) -> dash(finalUrl, text(response))
                 else -> transportStream(response.body.byteStream())
             }
         }
@@ -187,6 +201,8 @@ class TimeshiftDownloader(
             while (true) {
                 currentCoroutineContext().ensureActive()
                 val n = it.read(buffer)
+                // A read that returns after the park is the old channel's: it must not land in the copy.
+                currentCoroutineContext().ensureActive()
                 if (n < 0) throw Failure("end of stream")
                 cutter.feed(buffer, 0, n, sink)
                 if (!cutter.synced && cutter.discardedBytes > NOT_TS_BYTES) throw NotSupported("not an MPEG-TS stream")
@@ -281,6 +297,7 @@ class TimeshiftDownloader(
                 while (true) {
                     currentCoroutineContext().ensureActive()
                     val n = input.read(buffer)
+                    currentCoroutineContext().ensureActive() // see [transportStream]
                     if (n < 0) break
                     cutter.feed(buffer, 0, n, sink)
                     if (sink.open) {
@@ -304,6 +321,7 @@ class TimeshiftDownloader(
                 while (true) {
                     currentCoroutineContext().ensureActive()
                     val n = input.read(buffer)
+                    currentCoroutineContext().ensureActive() // see [transportStream]
                     if (n < 0) break
                     session.write(buffer, 0, n)
                     session.flush()
@@ -363,12 +381,31 @@ class TimeshiftDownloader(
     private fun call(url: String): Response {
         val builder = Request.Builder().url(url).header("User-Agent", request.userAgent)
         request.headers.forEach { (name, value) -> if (!name.equals("User-Agent", true)) builder.header(name, value) }
-        return client.newCall(builder.build()).also { current = it }.execute()
+        val call = client.newCall(builder.build())
+        current = call
+        if (cancelled) call.cancel() // parked between the watcher's cancel and this call
+        return call.execute()
     }
 
     private fun fetchText(url: String): String = call(url).use { response ->
         if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
-        response.body.string()
+        text(response)
+    }
+
+    /** A playlist or manifest body, at most [MAX_MANIFEST_BYTES]. */
+    private fun text(response: Response): String = capped(response, MAX_MANIFEST_BYTES, "playlist").toString(Charsets.UTF_8)
+
+    /**
+     * The whole body when it is at most [max] bytes; a [Failure] otherwise. These reads land in memory,
+     * and a panel answering an address with a stream instead of the small file it names would fill it.
+     */
+    private fun capped(response: Response, max: Long, what: String): ByteArray {
+        val declared = response.body.contentLength()
+        if (declared > max) throw Failure("$what too large ($declared bytes)")
+        val source = response.body.source()
+        source.request(max + 1)
+        if (source.buffer.size > max) throw Failure("$what too large")
+        return source.buffer.readByteArray()
     }
 
     /** A segment's bytes: as they arrive, or — under AES-128 — whole and decrypted (CBC needs the end). */
@@ -382,12 +419,17 @@ class TimeshiftDownloader(
 
     private fun fetchKey(url: String): ByteArray = call(url).use { response ->
         if (!response.isSuccessful) throw Failure("AES-128 key: HTTP ${response.code}")
-        response.body.bytes().takeIf { it.size == HlsAes.KEY_BYTES } ?: throw Failure("AES-128 key is not a key")
+        // Judged before reading: a declared length that is not a key's is not a key.
+        val declared = response.body.contentLength()
+        if (declared >= 0 && declared != HlsAes.KEY_BYTES.toLong()) throw Failure("AES-128 key is not a key")
+        capped(response, HlsAes.KEY_BYTES.toLong(), "AES-128 key")
+            .takeIf { it.size == HlsAes.KEY_BYTES } ?: throw Failure("AES-128 key is not a key")
     }
 
+    /** An init segment: a few kilobytes, never more than [MAX_INIT_BYTES]. */
     private fun fetchBytes(url: String): ByteArray = call(url).use { response ->
         if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
-        response.body.bytes()
+        capped(response, MAX_INIT_BYTES, "init segment")
     }
 
     private fun absolute(base: String, uri: String): String? = resolveSegmentUrl(base, uri)
@@ -399,6 +441,10 @@ class TimeshiftDownloader(
         const val NOT_TS_BYTES = 512L * 1024
         /** How far behind the HLS live edge the buffer starts, in segments — where a player would. */
         const val START_SEGMENTS = 3
+        /** A live playlist or DASH manifest is kilobytes; a long DVR window, a few megabytes at most. */
+        const val MAX_MANIFEST_BYTES = 8L * 1024 * 1024
+        /** An fMP4 init segment (`ftyp` + `moov`) is a few kilobytes. */
+        const val MAX_INIT_BYTES = 2L * 1024 * 1024
     }
 }
 

@@ -2,6 +2,7 @@ package tv.own.owntv.player
 
 import android.content.Context
 import android.view.Surface
+import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
@@ -459,7 +460,7 @@ class ExoSubtitleEngine(
 
     private fun buildMediaItem(url: String): MediaItem {
         // A raw path can contain URI delimiters in its filename. Only encode filesystem paths.
-        val uri = if (url.startsWith('/')) android.net.Uri.fromFile(java.io.File(url)) else android.net.Uri.parse(url)
+        val uri = if (url.startsWith('/')) android.net.Uri.fromFile(java.io.File(url)) else url.toUri()
         val builder = MediaItem.Builder().setUri(uri)
         // A protected item. Single-session: a film's content key does not rotate, unlike a live
         // channel's, so there is nothing to renew mid-playback.
@@ -753,7 +754,11 @@ class ExoSubtitleEngine(
                     DefaultMediaSourceFactory(dataSource, extractors),
                     androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource)
                         .setPlaylistParserFactory(SdrVariants.ParserFactory { true }),
-                ) { preferSdr }.setDrmSessionManagerProvider(tv.own.owntv.core.drm.InlineClearKeyDrmProvider),
+                ) { preferSdr }.setDrmSessionManagerProvider(
+                    tv.own.owntv.core.drm.InlineClearKeyDrmProvider(
+                        OkHttpDataSource.Factory(client).setUserAgent(HttpClient.DEFAULT_USER_AGENT),
+                    ),
+                ),
             )
             .setLoadControl(loadControl)
             .setTrackSelector(trackSelector)

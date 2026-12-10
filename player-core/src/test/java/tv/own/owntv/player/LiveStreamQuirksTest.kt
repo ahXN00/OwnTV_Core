@@ -191,6 +191,8 @@ class LiveStreamQuirksTest {
         assertFalse(LiveStreamQuirks.eofCheckWanted(live = false, opening = true, loopingTsOpen = true, alreadyChecked = false))
         // Once per channel.
         assertFalse(LiveStreamQuirks.eofCheckWanted(live = true, opening = true, loopingTsOpen = true, alreadyChecked = true))
+        // A one-use link (Stalker): asking again would spend it.
+        assertFalse(LiveStreamQuirks.eofCheckWanted(live = true, opening = true, loopingTsOpen = true, alreadyChecked = false, oneUseLink = true))
     }
 
     @Test

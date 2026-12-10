@@ -50,6 +50,18 @@
 - **🔊 Surround failsafe no longer cuts the sound on interlaced channels**
 - **🔐 Pause and rewind works on AES-128 encrypted HLS channels**
 - **📺 Continue chip and "Last channel" no longer show a channel from a deleted playlist**
+- **📺 "All channels" stays in the list while the playlist has channels with no category (ahXN00/OwnTV#404)**
+- **📅 Guides packed as .xz load (ahXN00/OwnTV#409)**
+- **🔁 LAN auto-sync works while a VPN is on (ahXN00/OwnTV#408)** (community PR #105 by @Nyx787)
+- **🔐 DRM channels: each player keeps its own licence handling, and licence requests follow the app's network settings**
+- **📡 Stalker: a channel the portal gives no link for moves to the next engine, and the previous channel goes quiet**
+- **⏱️ Live TV: a quick zap can no longer let the previous channel's give-up timer stop the new one**
+- **🧊 Live TV: a channel that freezes after playing on ExoPlayer is tried once on mpv**
+- **🖼️ Live TV: the preview pane starts nothing while a channel plays full screen, and waits for one-connection playlists and downloads**
+- **⏪ Timeshift: leaving a channel frees the provider's connection at once**
+- **⏪ Timeshift: streams with few keyframes still save, and a silent local connection no longer holds the player**
+- **🔍 Zoom and volume set on a channel playing from its saved copy are kept for that channel**
+- **🧩 Multiview: a Stalker tile the portal gives no link for says so**
 
 ## core-1.0.72 — 2026-11-22
 

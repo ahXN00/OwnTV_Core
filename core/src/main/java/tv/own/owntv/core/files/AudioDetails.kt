@@ -7,6 +7,8 @@ import android.graphics.Color
 import android.media.MediaMetadataRetriever
 import android.os.SystemClock
 import android.util.LruCache
+import androidx.core.graphics.get
+import androidx.core.graphics.scale
 import androidx.core.net.toUri
 import java.io.File
 import java.io.IOException
@@ -86,12 +88,12 @@ object AudioDetails {
 
     fun accent(bitmap: Bitmap?): Int? {
         bitmap ?: return null
-        val scale = Bitmap.createScaledBitmap(bitmap, 16, 16, true)
+        val scale = bitmap.scale(16, 16)
         val buckets = IntArray(512)
         val weights = FloatArray(512)
         val hsv = FloatArray(3)
         for (y in 0 until scale.height) for (x in 0 until scale.width) {
-            val pixel = scale.getPixel(x, y)
+            val pixel = scale[x, y]
             Color.colorToHSV(pixel, hsv)
             if (Color.alpha(pixel) < 128 || hsv[1] < 0.18f || hsv[2] < 0.26f) continue
             val key = (Color.red(pixel) / 32 * 8 + Color.green(pixel) / 32) * 8 + Color.blue(pixel) / 32
