@@ -11,9 +11,10 @@ object TitleNormalizer {
 
     data class Normalized(val query: String, val year: Int?)
 
-    // Leading provider/language tag ending in a pipe or colon, e.g. "EN|", "4K|", "AR:", "VIP:".
+    // Leading provider/language tag ending in a pipe or colon, e.g. "EN|", "4K|", "AR:", "VIP:",
+    // or hyphenated compound tags like "AR-ST:", "AR-EG:", "4K-AR:".
     // Applied repeatedly to peel stacked tags ("EN| 4K| Movie" → "Movie").
-    private val PIPE_TAG = Regex("""^\s*[A-Z0-9+]{1,8}\s*[|:]\s*""")
+    private val PIPE_TAG = Regex("""^\s*[A-Z0-9+]{1,8}(?:-[A-Z0-9+]{1,8}){0,2}\s*[|:]\s*""")
 
     // Leading provider/quality prefix that ends at a " - " separator, e.g. "4K-OSN+ - Title",
     // "VIP - 4K - Title", "OSN - Title". The captured prefix is all uppercase/digits/+/-, so a normal
