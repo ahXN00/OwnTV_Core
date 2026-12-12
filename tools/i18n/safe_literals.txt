@@ -2892,7 +2892,7 @@
 1	regex	core/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	\\s{2,}
 1	regex	core/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	^[\\s\\-–—|:._]+|[\\s\\-–—|:._]+$
 1	regex	core/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	^\\s*([0-9A-Z][0-9A-Z+\\-]*(?:\\s+[0-9A-Z+\\-]+)*)\\s+-\\s+
-1	regex	core/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	^\\s*[A-Z0-9+]{1,8}\\s*[|:]\\s*
+1	regex	core/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	^\\s*[A-Z0-9+]{1,8}(?:-[A-Z0-9+]{1,8}){0,2}\\s*[|:]\\s*
 1	technical	core/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	imax|extended|uncut|remastered|vip|
 1	technical	core/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	multi[- ]?sub|multisub|dual[- ]?audio|remux|web[- ]?dl|webrip|bluray|bdrip|dvdrip|hdrip|
 1	technical	core/src/main/java/tv/own/owntv/core/metadata/TitleNormalizer.kt	vostfr|vost|vf|subbed|dubbed|dublado|legendado|castellano|truefrench|hdlight|

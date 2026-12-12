@@ -73,4 +73,36 @@ class TitleNormalizerTest {
     fun seasonTailNeverEmptiesTheQuery() {
         assertEquals("S01E01", q("S01E01"))
     }
+
+    @Test
+    fun stripsHyphenatedColonAndPipePrefixes() {
+        assertEquals(TitleNormalizer.Normalized("ظرف طارق", null), TitleNormalizer.normalize("AR-ST: ظرف طارق"))
+        assertEquals(TitleNormalizer.Normalized("وقت اضافي", null), TitleNormalizer.normalize("AR-EG: وقت اضافي"))
+        assertEquals(
+            TitleNormalizer.Normalized("Avatar the Last Airbender", 2024),
+            TitleNormalizer.normalize("4K-AR: Avatar the Last Airbender (2024)"),
+        )
+        assertEquals(
+            TitleNormalizer.Normalized("The Movie", 2025),
+            TitleNormalizer.normalize("EN| 4K-OSN+: The Movie (2025)"),
+        )
+    }
+
+    @Test
+    fun preservesTitleCaseHyphenatedColons() {
+        assertEquals(
+            TitleNormalizer.Normalized("Spider-Man: No Way Home", 2021),
+            TitleNormalizer.normalize("Spider-Man: No Way Home (2021)"),
+        )
+        assertEquals(
+            TitleNormalizer.Normalized("X-Men: Days of Future Past", 2014),
+            TitleNormalizer.normalize("X-Men: Days of Future Past (2014)"),
+        )
+    }
+
+    @Test
+    fun doesNotStripMalformedHyphenatedPrefixes() {
+        assertEquals(TitleNormalizer.Normalized("AR: Something", null), TitleNormalizer.normalize("-AR: Something"))
+        assertEquals(TitleNormalizer.Normalized("AR-: Something", null), TitleNormalizer.normalize("AR-: Something"))
+    }
 }
