@@ -243,7 +243,7 @@
     <string name="settings_mini_player_root_description">Den dockade minispelarens storlek och position</string>
     <string name="settings_pip_on_leave">Bild-i-bild när du lämnar appen</string>
     <string name="settings_pip_on_leave_description">Videon fortsätter i ett litet fönster när du trycker på Hem</string>
-    <string name="settings_prefer_sdr_description">När en ström har både en SDR- och en HDR-bild spelas SDR upp: för en tv där HDR ser blekt eller för mörkt ut. En ström med bara HDR förblir HDR. Endast ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">När en ström har både en SDR- och en HDR-bild spelas SDR upp: för en tv där HDR ser blekt eller för mörkt ut. En ström med bara HDR förblir HDR. Fungerar med både ExoPlayer och mpv.</string>
     <string name="settings_auto_frame_rate_films">Automatisk bildfrekvens för filmer och serier</string>
     <string name="settings_auto_frame_rate_films_description">Matcha tv:ns uppdateringsfrekvens med filmen eller avsnittet (24/25/50/60 bildrutor/s) i helskärm och återställ den vid avslut.</string>
     <string name="settings_auto_frame_rate_live">Automatisk bildfrekvens för live-tv</string>
@@ -472,9 +472,9 @@
     <string name="settings_reset_saved_volume_confirm">Återställa sparad volym?</string>
     <string name="settings_reset_saved_volume_confirm_description">Alla kanaler, filmer och avsnitt återgår till standardvolymen. Sparade zoominställningar behålls. Du kan alltid ställa in en enskild titel igen från spelaren.</string>
     <string name="settings_reset_saved_audio_delay">Återställ sparad A/V-synkronisering</string>
-    <string name="settings_reset_saved_audio_delay_description">Om du väljer ”Kom ihåg den här fördröjningen” i spelaren sparas ljudsynkroniseringen för den kanalen, filmen eller det avsnittet. Återställ gör att allt följer inställningen ovan igen.</string>
+    <string name="settings_reset_saved_audio_delay_description">Delas av alla profiler. Om du väljer ”Kom ihåg den här fördröjningen” i spelaren sparas ljudsynkroniseringen för den kanalen, filmen eller det avsnittet. Återställ gör att allt följer inställningen ovan igen.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Återställa sparad A/V-synkronisering?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Varje kanal, film och avsnitt går tillbaka till ljudsynkroniseringen ovan. Sparad zoom och volym behålls. Du kan alltid ställa in en enskild igen från spelaren.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Delas av alla profiler. Varje kanal, film och avsnitt går tillbaka till ljudsynkroniseringen ovan. Sparad zoom och volym behålls. Du kan alltid ställa in en enskild igen från spelaren.</string>
     <string name="settings_seek_step">Spolsteg</string>
     <string name="settings_seek_step_description">Hur långt spola bakåt och framåt hoppar i en film eller ett avsnitt.</string>
     <string name="settings_vod_buffer">Filmbuffert</string>
@@ -1002,7 +1002,7 @@
     <string name="settings_move_category_keep">Behåll även i “<xliff:g id="name">%1$s</xliff:g>”</string>
     <string name="settings_move_category_action">Flytta</string>
     <string name="settings_dns_description">Använd en anpassad DNS-server för domänuppslagningar</string>
-    <string name="settings_dns_toggle_description">Utför alla domänuppslagningar för OwnTV via en anpassad DNS-server.</string>
+    <string name="settings_dns_toggle_description">Använd anpassad DNS för OwnTV och ExoPlayer. mpv använder systemets DNS.</string>
     <string name="settings_dns_use_custom">Använd anpassad DNS</string>
     <string name="settings_dns_server_missing">Anpassad DNS är aktiverad, men ingen server är konfigurerad. Ange en serveradress och välj Spara, eller stäng av inställningen.</string>
     <string name="settings_dns_server">DNS-server</string>
@@ -1517,7 +1517,7 @@
     <string name="settings_line_leveling">Alla kanaler lika högt</string>
     <string name="settings_line_audio_sync">Flytta ljudet tidigare eller senare</string>
     <string name="settings_line_output_audio_delay">Extra fördröjning för aktuell utgång</string>
-    <string name="settings_line_saved_audio_sync">Fördröjningar du sparat i spelaren</string>
+    <string name="settings_line_saved_audio_sync">Delas av alla profiler</string>
     <string name="settings_line_audio_lang">Spelar det här spåret när strömmen har det</string>
     <string name="settings_line_sub_lang">Slå på undertexter på det här språket</string>
     <string name="settings_line_sub_style">Storlek, färg, position, bakgrund</string>
@@ -1674,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Öppnar den här spellistan i en webbläsare på en telefon, surfplatta eller dator i samma wifi. Lösenord, MAC-adresser och adresser till M3U-spellistor visas aldrig där: lämna dem tomma för att behålla dem. Det du skickar fyller den här skärmen, och inget ändras förrän du trycker på Spara.</string>
     <string name="settings_key_stop_back">Stoppa och gå tillbaka</string>
     <string name="settings_source_type">Typ</string>
-    <string name="settings_line_source_type">Xtream, M3U, Stalker-portal eller Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portal, Jellyfin, WebDAV eller SMB</string>
     <string name="settings_choose_local_file">Välj en lokal fil…</string>
     <string name="settings_line_local_file">.m3u eller .m3u8 på den här tv:n</string>
     <string name="settings_form_optional">Valfritt</string>
@@ -1821,4 +1821,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Hoppa över intro, sammanfattning och eftertexter</string>
     <string name="settings_theintrodb_contribute">TheIntroDB har inte alla filmer och serier: tiderna läggs till av tittare. Saknas en kan du lägga till den själv – logga in på theintrodb.org och skicka in tiderna, så får alla hoppa över-knappen.</string>
+    <string name="settings_verify_mpv_certificates">Verifiera certifikat i mpv</string>
 </resources>

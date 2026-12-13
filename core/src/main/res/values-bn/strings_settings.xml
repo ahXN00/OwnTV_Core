@@ -243,7 +243,7 @@
     <string name="settings_mini_player_root_description">ডক করা মিনি-প্লেয়ারের আকার ও অবস্থান</string>
     <string name="settings_pip_on_leave">অ্যাপ ছাড়লে পিকচার-ইন-পিকচার</string>
     <string name="settings_pip_on_leave_description">হোম চাপলে ভিডিওটি একটি ছোট উইন্ডোতে চলতে থাকে</string>
-    <string name="settings_prefer_sdr_description">কোনো স্ট্রিমে SDR ও HDR দুই ধরনের ছবি থাকলে SDR ছবিটি চালানো হয়: যে টিভিতে HDR ফ্যাকাশে বা খুব অন্ধকার দেখায় তার জন্য। শুধু HDR থাকা স্ট্রিম HDR-ই থাকে। শুধু ExoPlayer-এ।</string>
+    <string name="settings_prefer_sdr_description">কোনো স্ট্রিমে SDR ও HDR দুই ধরনের ছবি থাকলে SDR ছবিটি চালানো হয়: যে টিভিতে HDR ফ্যাকাশে বা খুব অন্ধকার দেখায় তার জন্য। শুধু HDR থাকা স্ট্রিম HDR-ই থাকে। ExoPlayer ও mpv উভয়েই কাজ করে।</string>
     <string name="settings_auto_frame_rate_films">সিনেমা ও সিরিজের জন্য স্বয়ংক্রিয় ফ্রেম রেট</string>
     <string name="settings_auto_frame_rate_films_description">পূর্ণ পর্দায় সিনেমা বা পর্বের সঙ্গে TV-এর রিফ্রেশ রেট (24/25/50/60 fps) মিলিয়ে নিন এবং বের হলে আগের অবস্থায় ফিরিয়ে দিন।</string>
     <string name="settings_auto_frame_rate_live">লাইভ টিভির জন্য স্বয়ংক্রিয় ফ্রেম রেট</string>
@@ -472,9 +472,9 @@
     <string name="settings_reset_saved_volume_confirm">সংরক্ষিত ভলিউম রিসেট করবেন?</string>
     <string name="settings_reset_saved_volume_confirm_description">প্রতিটি চ্যানেল, সিনেমা ও পর্ব আবার ডিফল্ট ভলিউমে ফিরে যাবে। সংরক্ষিত জুম সেটিংগুলি অপরিবর্তিত থাকবে। প্লেয়ার থেকে যেকোনো সময় আলাদা একটি আইটেম আবার সেট করতে পারবেন।</string>
     <string name="settings_reset_saved_audio_delay">সংরক্ষিত A/V সিঙ্ক রিসেট করুন</string>
-    <string name="settings_reset_saved_audio_delay_description">প্লেয়ারে ‘এই বিলম্ব মনে রাখুন’ বেছে নিলে সেই চ্যানেল, সিনেমা বা পর্বের জন্য অডিও সিঙ্ক সংরক্ষিত হয়। রিসেট করলে সবকিছু আবার উপরের সেটিং অনুসরণ করবে।</string>
+    <string name="settings_reset_saved_audio_delay_description">সব প্রোফাইলের জন্য প্রযোজ্য। প্লেয়ারে ‘এই বিলম্ব মনে রাখুন’ বেছে নিলে সেই চ্যানেল, সিনেমা বা পর্বের জন্য অডিও সিঙ্ক সংরক্ষিত হয়। রিসেট করলে সবকিছু আবার উপরের সেটিং অনুসরণ করবে।</string>
     <string name="settings_reset_saved_audio_delay_confirm">সংরক্ষিত A/V সিঙ্ক রিসেট করবেন?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">প্রতিটি চ্যানেল, সিনেমা ও পর্ব উপরের অডিও সিঙ্কে ফিরে যাবে। সংরক্ষিত জুম ও ভলিউম সেটিং থাকবে। প্লেয়ার থেকে আবার আলাদা করে সেট করা যাবে।</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">সব প্রোফাইলের জন্য প্রযোজ্য। প্রতিটি চ্যানেল, সিনেমা ও পর্ব উপরের অডিও সিঙ্কে ফিরে যাবে। সংরক্ষিত জুম ও ভলিউম সেটিং থাকবে। প্লেয়ার থেকে আবার আলাদা করে সেট করা যাবে।</string>
     <string name="settings_seek_step">সিক ধাপ</string>
     <string name="settings_seek_step_description">সিনেমা বা পর্বে রিওয়াইন্ড ও ফরওয়ার্ড কতটা লাফ দেবে।</string>
     <string name="settings_vod_buffer">সিনেমার বাফার</string>
@@ -1002,7 +1002,7 @@
     <string name="settings_move_category_keep">“<xliff:g id="name">%1$s</xliff:g>”-এও রাখুন</string>
     <string name="settings_move_category_action">সরান</string>
     <string name="settings_dns_description">ডোমেইন লুকআপের জন্য একটি কাস্টম DNS সার্ভার ব্যবহার করুন</string>
-    <string name="settings_dns_toggle_description">OwnTV-এর সব ডোমেইন লুকআপ একটি কাস্টম DNS সার্ভারের মাধ্যমে রিজলভ করুন।</string>
+    <string name="settings_dns_toggle_description">OwnTV ও ExoPlayer-এর জন্য কাস্টম DNS ব্যবহার করুন। mpv সিস্টেমের DNS ব্যবহার করে।</string>
     <string name="settings_dns_use_custom">কাস্টম DNS ব্যবহার করুন</string>
     <string name="settings_dns_server_missing">কাস্টম DNS চালু আছে, কিন্তু কোনো সার্ভার কনফিগার করা নেই। একটি সার্ভারের ঠিকানা লিখে সংরক্ষণ করুন নির্বাচন করুন, অথবা এটি বন্ধ করুন।</string>
     <string name="settings_dns_server">DNS সার্ভার</string>
@@ -1517,7 +1517,7 @@
     <string name="settings_line_leveling">প্রতিটি চ্যানেল একই জোরে</string>
     <string name="settings_line_audio_sync">অডিও আগে বা পরে সরান</string>
     <string name="settings_line_output_audio_delay">বর্তমান আউটপুটের জন্য অতিরিক্ত বিলম্ব</string>
-    <string name="settings_line_saved_audio_sync">প্লেয়ারে মনে রাখা বিলম্বগুলো</string>
+    <string name="settings_line_saved_audio_sync">সব প্রোফাইলের জন্য প্রযোজ্য</string>
     <string name="settings_line_audio_lang">স্ট্রিমে থাকলে এই ট্র্যাকটি চালায়</string>
     <string name="settings_line_sub_lang">এই ভাষার সাবটাইটেল চালু করুন</string>
     <string name="settings_line_sub_style">আকার, রং, অবস্থান, পটভূমি</string>
@@ -1674,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">একই Wi-Fi-তে থাকা কোনো ফোন, ট্যাবলেট বা কম্পিউটারের ব্রাউজারে এই প্লেলিস্ট খোলে। পাসওয়ার্ড, MAC ঠিকানা ও M3U প্লেলিস্টের ঠিকানা সেখানে কখনো দেখানো হয় না: রাখতে চাইলে খালি রাখুন। আপনি যা পাঠান তা এই স্ক্রিন ভরে দেয়, আর সংরক্ষণ করুন চাপার আগে কিছুই বদলায় না।</string>
     <string name="settings_key_stop_back">থামান ও ফিরে যান</string>
     <string name="settings_source_type">ধরন</string>
-    <string name="settings_line_source_type">Xtream, M3U, Stalker পোর্টাল বা Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker পোর্টাল, Jellyfin, WebDAV বা SMB</string>
     <string name="settings_choose_local_file">লোকাল ফাইল বাছুন…</string>
     <string name="settings_line_local_file">এই টিভিতে .m3u বা .m3u8</string>
     <string name="settings_form_optional">ঐচ্ছিক</string>
@@ -1821,4 +1821,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">ইন্ট্রো, রিক্যাপ ও ক্রেডিট বাদ দিন</string>
     <string name="settings_theintrodb_contribute">TheIntroDB-তে সব সিনেমা ও সিরিজ নেই: সময়গুলো দর্শকেরা যোগ করেন। কোনোটি না থাকলে আপনি নিজেই যোগ করতে পারেন — theintrodb.org-এ সাইন ইন করে সময় জমা দিন, তাহলে সবাই বাদ দেওয়ার বোতাম পাবে।</string>
+    <string name="settings_verify_mpv_certificates">mpv-তে সার্টিফিকেট যাচাই করুন</string>
 </resources>

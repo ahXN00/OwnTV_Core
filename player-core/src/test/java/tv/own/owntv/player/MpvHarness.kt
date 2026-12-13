@@ -44,16 +44,29 @@ internal class FakeMpvCore : MpvCore {
     val stops: Int get() = commands.count { it.firstOrNull() == "stop" }
 
     override fun init() {}
-    override fun destroy() { destroyed = true }
+    override fun requestShutdown() { holdStop?.countDown() }
+    override fun destroy() { destroyed = true; disposed.countDown() }
     override fun attachSurface(surface: Surface) { surfaceDetached = false }
     override fun detachSurface() { surfaceDetached = true }
     /** Set to keep the next `stop` inside mpv (a core stuck in a network read) until it is counted down. */
+    val enteredStop = java.util.concurrent.CountDownLatch(1)
+    val disposed = java.util.concurrent.CountDownLatch(1)
     @Volatile var holdStop: java.util.concurrent.CountDownLatch? = null
     private val logObservers = CopyOnWriteArrayList<MPVLib.LogObserver>()
 
-    override fun command(cmd: Array<String>) {
-        if (cmd.firstOrNull() == "stop") holdStop?.await()
+    var entry = 0L
+    fun taggedLoaded(id: Long) = onEventThread {
+        observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_FILE_LOADED, id, 0, 0) }
+    }
+    fun taggedEnd(id: Long) = onEventThread {
+        observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_END_FILE, id, MPVLib.MpvEndFileReason.ERROR, -13) }
+    }
+    var rejectLoad = false
+    override fun command(cmd: Array<String>): Long {
+        if (rejectLoad && cmd.firstOrNull() == "loadfile") return -4
+        if (cmd.firstOrNull() == "stop") { enteredStop.countDown(); holdStop?.await() }
         commands += cmd.toList()
+        return if (cmd.firstOrNull() == "loadfile") ++entry else 0L
     }
     override fun setOptionString(name: String, value: String): Int { props[name] = value; return 0 }
     override fun getPropertyInt(property: String): Int? = (props[property] as? Number)?.toInt()
@@ -78,11 +91,12 @@ internal class FakeMpvCore : MpvCore {
         t.join()
     }
 
-    fun fileLoaded() = onEventThread { observers.forEach { it.event(MPVLib.MpvEvent.MPV_EVENT_FILE_LOADED) } }
+    /** The latest `loadfile`'s file opened, as the library reports it: tagged with its playlist entry. */
+    fun fileLoaded() = taggedLoaded(entry)
 
+    /** The latest `loadfile`'s file ended, for [reason]. */
     fun endFile(reason: Int, error: Int = 0) = onEventThread {
-        observers.forEach { it.endFile(reason, error) }
-        observers.forEach { it.event(MPVLib.MpvEvent.MPV_EVENT_END_FILE) }
+        observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_END_FILE, entry, reason, error) }
     }
 
     fun property(name: String, value: Long) = onEventThread { observers.forEach { it.eventProperty(name, value) } }

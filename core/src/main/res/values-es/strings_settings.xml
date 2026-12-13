@@ -244,7 +244,7 @@
     <string name="settings_mini_player_root_description">Tamaño y posición del minirreproductor acoplado</string>
     <string name="settings_pip_on_leave">Imagen en imagen al salir de la app</string>
     <string name="settings_pip_on_leave_description">El vídeo sigue en una ventana pequeña al pulsar Inicio</string>
-    <string name="settings_prefer_sdr_description">Si una emisión ofrece imagen SDR y HDR, se reproduce la SDR: para televisores en los que el HDR se ve apagado o demasiado oscuro. Una emisión solo en HDR sigue en HDR. Solo ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Si una emisión ofrece imagen SDR y HDR, se reproduce la SDR: para televisores en los que el HDR se ve apagado o demasiado oscuro. Una emisión solo en HDR sigue en HDR. Funciona con ExoPlayer y mpv.</string>
     <string name="settings_auto_frame_rate_films">Frecuencia de fotogramas automática para películas y series</string>
     <string name="settings_auto_frame_rate_films_description">Ajusta la frecuencia de refresco del televisor a la de la película o el episodio (24/25/50/60 fps) en pantalla completa, y la restaura al salir.</string>
     <string name="settings_auto_frame_rate_live">Frecuencia de fotogramas automática para TV en directo</string>
@@ -474,9 +474,9 @@
     <string name="settings_reset_saved_volume_confirm">¿Restablecer el volumen guardado?</string>
     <string name="settings_reset_saved_volume_confirm_description">Todos los canales, películas y episodios vuelven al volumen predeterminado. Los ajustes de zoom guardados se mantienen. Siempre puedes ajustar uno concreto desde el reproductor.</string>
     <string name="settings_reset_saved_audio_delay">Restablecer la sincronización A/V guardada</string>
-    <string name="settings_reset_saved_audio_delay_description">Al elegir «Recordar este desfase» en el reproductor, la sincronización de audio se guarda para ese canal, película o episodio. Restablecer hace que todo vuelva a seguir el ajuste anterior.</string>
+    <string name="settings_reset_saved_audio_delay_description">Se comparte entre todos los perfiles. Al elegir «Recordar este desfase» en el reproductor, la sincronización de audio se guarda para ese canal, película o episodio. Restablecer hace que todo vuelva a seguir el ajuste anterior.</string>
     <string name="settings_reset_saved_audio_delay_confirm">¿Restablecer la sincronización A/V guardada?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Cada canal, película y episodio vuelve a la sincronización de audio anterior. Se mantienen el zoom y el volumen guardados. Siempre puedes volver a ajustar uno concreto desde el reproductor.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Se comparte entre todos los perfiles. Cada canal, película y episodio vuelve a la sincronización de audio anterior. Se mantienen el zoom y el volumen guardados. Siempre puedes volver a ajustar uno concreto desde el reproductor.</string>
     <string name="settings_seek_step">Salto de avance</string>
     <string name="settings_seek_step_description">Cuánto saltan el retroceso y el avance en una película o un episodio.</string>
     <string name="settings_vod_buffer">Búfer de películas</string>
@@ -1020,7 +1020,7 @@
     <string name="settings_move_category_keep">Mantener también en «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">Mover</string>
     <string name="settings_dns_description">Usar un servidor DNS personalizado para las consultas de dominios</string>
-    <string name="settings_dns_toggle_description">Resolver todas las consultas de dominios de OwnTV mediante un servidor DNS personalizado.</string>
+    <string name="settings_dns_toggle_description">Usar un DNS personalizado para OwnTV y ExoPlayer. mpv usa el DNS del sistema.</string>
     <string name="settings_dns_use_custom">Usar DNS personalizado</string>
     <string name="settings_dns_server_missing">El DNS personalizado está activado, pero no hay ningún servidor configurado. Introduce la dirección de un servidor y selecciona Guardar, o desactiva esta opción.</string>
     <string name="settings_dns_server">Servidor DNS</string>
@@ -1545,7 +1545,7 @@
     <string name="settings_line_leveling">Todos los canales con el mismo volumen</string>
     <string name="settings_line_audio_sync">Adelanta o retrasa el audio</string>
     <string name="settings_line_output_audio_delay">Retraso extra para la salida actual</string>
-    <string name="settings_line_saved_audio_sync">Retrasos que guardaste en el reproductor</string>
+    <string name="settings_line_saved_audio_sync">Se comparte entre todos los perfiles</string>
     <string name="settings_line_audio_lang">Reproduce esta pista cuando la emisión la tiene</string>
     <string name="settings_line_sub_lang">Activa los subtítulos en este idioma</string>
     <string name="settings_line_sub_style">Tamaño, color, posición, fondo</string>
@@ -1708,7 +1708,7 @@
     <string name="settings_help_edit_from_phone">Abre esta lista en un navegador de un teléfono, tableta u ordenador en la misma red Wi-Fi. Las contraseñas, las direcciones MAC y las direcciones de listas M3U nunca se muestran allí: déjalas vacías para conservarlas. Lo que envíes rellena esta pantalla, y nada cambia hasta que pulses Guardar.</string>
     <string name="settings_key_stop_back">Detener y volver</string>
     <string name="settings_source_type">Tipo</string>
-    <string name="settings_line_source_type">Xtream, M3U, portal Stalker o Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, portal Stalker, Jellyfin, WebDAV o SMB</string>
     <string name="settings_choose_local_file">Elegir un archivo local…</string>
     <string name="settings_line_local_file">.m3u o .m3u8 en esta tele</string>
     <string name="settings_form_optional">Opcional</string>
@@ -1861,4 +1861,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Saltar intro, resumen y créditos</string>
     <string name="settings_theintrodb_contribute">TheIntroDB no tiene todas las películas y series: los tiempos los añaden los espectadores. Si falta alguno, puedes añadirlo tú: inicia sesión en theintrodb.org y envía los tiempos, y todos tendrán el botón Saltar.</string>
+    <string name="settings_verify_mpv_certificates">Comprobar certificados en mpv</string>
 </resources>

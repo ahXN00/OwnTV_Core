@@ -28,6 +28,56 @@ class MpvEngineTest {
         h = MpvHarness()
     }
 
+    @Test
+    fun lateEndFromPreviousEntryCannotResetReplacement() {
+        h.playFilm(F1)
+        val old = h.core.entry
+        h.playFilm(F2)
+        val reset = h.player.surfaceResetToken.value
+        repeat(2) { h.core.taggedEnd(old) }
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertEquals(reset, h.player.surfaceResetToken.value)
+    }
+
+    @Test
+    fun lateLoadedCannotOpenReplacement() {
+        h.playFilm(F1)
+        val old = h.core.entry
+        h.playFilm(F2)
+        val reset = h.player.surfaceResetToken.value
+        h.core.taggedLoaded(old)
+        h.core.taggedEnd(h.core.entry)
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertTrue(h.player.surfaceResetToken.value > reset)
+    }
+
+    @Test
+    fun releaseInterruptsBlockedStopBeforeDestroy() {
+        h.playLive(A)
+        val old = h.core
+        val gate = java.util.concurrent.CountDownLatch(1)
+        old.holdStop = gate
+        try {
+            h.player.stop()
+            assertTrue(old.enteredStop.await(2, java.util.concurrent.TimeUnit.SECONDS))
+            h.player.release()
+            assertTrue(old.disposed.await(2, java.util.concurrent.TimeUnit.SECONDS))
+            assertEquals(1, old.stops)
+        } finally {
+            gate.countDown()
+        }
+    }
+
+    @Test
+    fun rejectedReplacementLeavesNoStopCredit() {
+        h.playLive(A)
+        h.opened()
+        h.core.rejectLoad = true
+        h.playLive(B)
+        val field = OwnTVPlayer::class.java.getDeclaredField("pendingStopEndFiles").apply { isAccessible = true }
+        assertEquals(0, (field.get(h.player) as PendingStopCredits).peek())
+    }
+
     // --- END_FILE classification ------------------------------------------------------------------
 
     @Test

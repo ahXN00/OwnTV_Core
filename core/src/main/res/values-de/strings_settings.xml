@@ -243,7 +243,7 @@
     <string name="settings_mini_player_root_description">Größe und Position des angedockten Mini-Players</string>
     <string name="settings_pip_on_leave">Bild-im-Bild beim Verlassen der App</string>
     <string name="settings_pip_on_leave_description">Das Video läuft in einem kleinen Fenster weiter, wenn Sie Home drücken</string>
-    <string name="settings_prefer_sdr_description">Bietet ein Stream ein SDR- und ein HDR-Bild, wird das SDR-Bild abgespielt: für Fernseher, auf denen HDR blass oder zu dunkel aussieht. Ein Stream nur mit HDR bleibt HDR. Nur ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Bietet ein Stream ein SDR- und ein HDR-Bild, wird das SDR-Bild abgespielt: für Fernseher, auf denen HDR blass oder zu dunkel aussieht. Ein Stream nur mit HDR bleibt HDR. Funktioniert mit ExoPlayer und mpv.</string>
     <string name="settings_auto_frame_rate_films">Automatische Bildrate für Filme und Serien</string>
     <string name="settings_auto_frame_rate_films_description">Die Bildwiederholfrequenz des Fernsehers im Vollbild an den Film oder die Folge anpassen (24/25/50/60 Bilder/s) und beim Beenden wiederherstellen.</string>
     <string name="settings_auto_frame_rate_live">Automatische Bildrate für Live-TV</string>
@@ -472,9 +472,9 @@
     <string name="settings_reset_saved_volume_confirm">Gespeicherte Lautstärke zurücksetzen?</string>
     <string name="settings_reset_saved_volume_confirm_description">Jeder Kanal, jeder Film und jede Folge kehrt zur Standardlautstärke zurück. Gespeicherte Zoom-Einstellungen bleiben erhalten. Du kannst einzelne Titel jederzeit erneut im Player einstellen.</string>
     <string name="settings_reset_saved_audio_delay">Gespeicherte A/V-Synchronisierung zurücksetzen</string>
-    <string name="settings_reset_saved_audio_delay_description">Mit „Diese Verzögerung merken“ im Player wird die Audiosynchronisierung für diesen Sender, Film oder diese Folge gespeichert. Zurücksetzen lässt wieder alles der Einstellung oben folgen.</string>
+    <string name="settings_reset_saved_audio_delay_description">Für alle Profile gemeinsam. Mit „Diese Verzögerung merken“ im Player wird die Audiosynchronisierung für diesen Sender, Film oder diese Folge gespeichert. Zurücksetzen lässt wieder alles der Einstellung oben folgen.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Gespeicherte A/V-Synchronisierung zurücksetzen?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Jeder Sender, Film und jede Folge kehrt zur Audiosynchronisierung oben zurück. Gespeicherter Zoom und gespeicherte Lautstärke bleiben erhalten. Einzelne Werte lassen sich jederzeit wieder im Player setzen.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Für alle Profile gemeinsam. Jeder Sender, Film und jede Folge kehrt zur Audiosynchronisierung oben zurück. Gespeicherter Zoom und gespeicherte Lautstärke bleiben erhalten. Einzelne Werte lassen sich jederzeit wieder im Player setzen.</string>
     <string name="settings_seek_step">Sprungweite</string>
     <string name="settings_seek_step_description">Wie weit Rück- und Vorlauf in einem Film oder einer Folge springen.</string>
     <string name="settings_vod_buffer">Film-Puffer</string>
@@ -1002,7 +1002,7 @@
     <string name="settings_move_category_keep">Auch in „<xliff:g id="name">%1$s</xliff:g>“ behalten</string>
     <string name="settings_move_category_action">Verschieben</string>
     <string name="settings_dns_description">Einen benutzerdefinierten DNS-Server für Domainabfragen verwenden</string>
-    <string name="settings_dns_toggle_description">Alle Domainabfragen von OwnTV über einen benutzerdefinierten DNS-Server auflösen.</string>
+    <string name="settings_dns_toggle_description">Eigenen DNS-Server für OwnTV und ExoPlayer verwenden. mpv nutzt den DNS-Server des Systems.</string>
     <string name="settings_dns_use_custom">Benutzerdefiniertes DNS verwenden</string>
     <string name="settings_dns_server_missing">Benutzerdefiniertes DNS ist aktiviert, aber es wurde kein Server konfiguriert. Geben Sie eine Serveradresse ein und wählen Sie „Speichern“ oder deaktivieren Sie diese Option.</string>
     <string name="settings_dns_server">DNS-Server</string>
@@ -1517,7 +1517,7 @@
     <string name="settings_line_leveling">Jeder Sender gleich laut</string>
     <string name="settings_line_audio_sync">Ton früher oder später verschieben</string>
     <string name="settings_line_output_audio_delay">Zusätzliche Verzögerung für den aktuellen Ausgang</string>
-    <string name="settings_line_saved_audio_sync">Im Player gemerkte Verzögerungen</string>
+    <string name="settings_line_saved_audio_sync">Für alle Profile gemeinsam</string>
     <string name="settings_line_audio_lang">Spielt diese Spur, wenn der Stream sie hat</string>
     <string name="settings_line_sub_lang">Untertitel in dieser Sprache einschalten</string>
     <string name="settings_line_sub_style">Größe, Farbe, Position, Hintergrund</string>
@@ -1674,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Öffnet diese Playlist in einem Browser auf einem Handy, Tablet oder Computer im selben WLAN. Passwörter, MAC-Adressen und M3U-Playlist-Adressen werden dort nie angezeigt: Leer lassen behält sie. Was du sendest, füllt diesen Bildschirm, und nichts ändert sich, bevor du Speichern drückst.</string>
     <string name="settings_key_stop_back">Stoppen und zurück</string>
     <string name="settings_source_type">Typ</string>
-    <string name="settings_line_source_type">Xtream, M3U, Stalker-Portal oder Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-Portal, Jellyfin, WebDAV oder SMB</string>
     <string name="settings_choose_local_file">Lokale Datei wählen…</string>
     <string name="settings_line_local_file">.m3u oder .m3u8 auf diesem Fernseher</string>
     <string name="settings_form_optional">Optional</string>
@@ -1821,4 +1821,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Intro, Rückblick und Abspann überspringen</string>
     <string name="settings_theintrodb_contribute">TheIntroDB hat nicht jeden Film und jede Serie: Die Zeiten tragen Zuschauer ein. Fehlt einer, kannst du ihn selbst ergänzen – melde dich auf theintrodb.org an und trage die Zeiten ein, dann bekommt jeder die Überspringen-Schaltfläche.</string>
+    <string name="settings_verify_mpv_certificates">Zertifikate in mpv prüfen</string>
 </resources>

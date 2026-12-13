@@ -124,6 +124,14 @@ class BackupManager(
                 // come first out of the id map, so a two-profile household could land on the kids
                 // profile after a restore. Only recorded when that profile is actually in the file.
                 settings.activeProfileId.first().takeIf { it in pids }?.let { put("activeProfileId", it) }
+                // Include shared storage with password-protected playlist backups, too.
+                // Keep local sync scoped to the sections explicitly selected for sync.
+                val withStorage = recordAsBackup && seal != null && Section.SOURCES in sections
+                val storage = if (withStorage || Section.SETTINGS in sections) downloadServerProfile?.export(seal) else null
+                if (withStorage) {
+                    if (Section.SETTINGS !in sections) put("download_server", storage)
+                    put("download_root", settings.downloadRoot.first())
+                }
                 if (Section.SOURCES in sections) {
                     // Only sources at least one ticked profile uses, and only ticked profiles' links.
                     put("sources", JSONArray().apply { sourceDao.getAllOnce().filter { it.id in linkedSourceIds }.forEach { put(sourceJson(it, seal)) } })
@@ -190,7 +198,7 @@ class BackupManager(
                     if (seal != null && openSubtitlesKey.isNotEmpty()) s.put("opensub_api_key_enc", seal(openSubtitlesKey))
                     val theIntroDbKey = settings.currentTheIntroDbApiKey()
                     if (seal != null && theIntroDbKey.isNotEmpty()) s.put("theintrodb_key_enc", seal(theIntroDbKey))
-                    downloadServerProfile?.export(seal)?.let { s.put("download_server", it) }
+                    storage?.let { s.put("download_server", it) }
                     put("settings", s)
                     // Which device wrote this, so a restore can hold back the hardware settings when
                     // it lands somewhere else (see DeviceIdentity).
@@ -1257,6 +1265,14 @@ class BackupManager(
                 val permittedSources = profileIdMap.values.flatMap { sourceDao.sourceIdsForProfile(it) }.toSet()
                 jellyfinProgress?.restoreBackup(activity, sourceIdMap, permittedSources,
                     Section.RESUME in sections, Section.HISTORY in sections)
+            }
+            if (applySources && intoProfile == null && key != null && root.has("download_root")) {
+                if (Section.SETTINGS !in sections || !root.has("settings")) {
+                    val storage = root.optJSONObject("download_server")
+                        ?: root.optJSONObject("settings")?.optJSONObject("download_server")
+                    storage?.let { downloadServerProfile?.restore(it, unseal) }
+                }
+                settings.setDownloadRoot(root.getString("download_root"))
             }
             if (Section.SETTINGS in sections) {
                 // Decision 9: another device's hardware settings — the global ones below and the

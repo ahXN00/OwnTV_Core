@@ -44,4 +44,12 @@
     <string name="settings_sources_home">Servidores domésticos</string>
     <string name="settings_sources_add_webdav">Añadir servidor WebDAV</string>
     <string name="settings_sources_webdav_use">Descargas y Archivos</string>
+    <string name="server_read_only">Solo lectura</string>
+    <string name="server_protection_failed">Protección SMB no disponible</string>
+    <string name="recording_staging">Las grabaciones ocupan espacio en el dispositivo antes de subirlas.</string>
+    <string name="server_protocols">WebDAV · SMB · SMB3 🔒</string>
+    <string name="server_protocol_examples">https://server/dav · smb://host/share · smb3://host/share</string>
+    <string name="setup_smb">SMB</string>
+    <string name="setup_smb_help">Dirección: smb://host/share, opcionalmente seguida de una carpeta. smb:// firma la conexión; smb3:// además la cifra. Para una cuenta de dominio, escribe DOMAIN\\user.</string>
+    <string name="server_read_only_help">Los servidores de solo lectura sirven para explorar y reproducir. Desactívalo en un servidor que deba recibir descargas y grabaciones.</string>
 </resources>

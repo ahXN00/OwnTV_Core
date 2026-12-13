@@ -234,6 +234,7 @@ dependencies {
 
     // Networking
     implementation(libs.okhttp)
+    implementation(libs.smbj)
     implementation(libs.zxing.core) // QR generation for the Remote (companion) add-source flow
     implementation(libs.juniversalchardet) // local subtitle charset detection
     implementation(libs.xz) // XZ-compressed XMLTV guides

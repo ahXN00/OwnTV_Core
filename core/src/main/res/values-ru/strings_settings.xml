@@ -245,7 +245,7 @@
     <string name="settings_mini_player_root_description">Размер и положение закреплённого мини-плеера</string>
     <string name="settings_pip_on_leave">Картинка в картинке при выходе из приложения</string>
     <string name="settings_pip_on_leave_description">Видео продолжает играть в маленьком окне, когда вы нажимаете «Главная»</string>
-    <string name="settings_prefer_sdr_description">Если поток предлагает и SDR, и HDR изображение, воспроизводится SDR: для телевизора, на котором HDR выглядит блёклым или слишком тёмным. Поток только с HDR остаётся в HDR. Только ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Если поток предлагает и SDR, и HDR изображение, воспроизводится SDR: для телевизора, на котором HDR выглядит блёклым или слишком тёмным. Поток только с HDR остаётся в HDR. Работает в ExoPlayer и mpv.</string>
     <string name="settings_auto_frame_rate_films">Автоматическая частота кадров для фильмов и сериалов</string>
     <string name="settings_auto_frame_rate_films_description">Согласовывать частоту обновления телевизора с фильмом или серией (24/25/50/60 кадров/с) в полноэкранном режиме и восстанавливать её при выходе.</string>
     <string name="settings_auto_frame_rate_live">Автоматическая частота кадров для прямого эфира</string>
@@ -476,9 +476,9 @@
     <string name="settings_reset_saved_volume_confirm">Сбросить сохранённую громкость?</string>
     <string name="settings_reset_saved_volume_confirm_description">Все каналы, фильмы и серии вернутся к громкости по умолчанию. Сохранённые настройки масштаба останутся. Отдельный элемент всегда можно настроить заново прямо в плеере.</string>
     <string name="settings_reset_saved_audio_delay">Сбросить сохранённую синхронизацию звука</string>
-    <string name="settings_reset_saved_audio_delay_description">Выбор «Запомнить эту задержку» в плеере сохраняет синхронизацию звука для этого канала, фильма или серии. Сброс возвращает всё к настройке выше.</string>
+    <string name="settings_reset_saved_audio_delay_description">Общее для всех профилей. Выбор «Запомнить эту задержку» в плеере сохраняет синхронизацию звука для этого канала, фильма или серии. Сброс возвращает всё к настройке выше.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Сбросить сохранённую синхронизацию звука?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Каждый канал, фильм и серия вернутся к синхронизации звука выше. Сохранённые масштаб и громкость останутся. Отдельное значение всегда можно задать заново из плеера.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Общее для всех профилей. Каждый канал, фильм и серия вернутся к синхронизации звука выше. Сохранённые масштаб и громкость останутся. Отдельное значение всегда можно задать заново из плеера.</string>
     <string name="settings_seek_step">Шаг перемотки</string>
     <string name="settings_seek_step_description">На сколько перематывают назад и вперёд в фильме или серии.</string>
     <string name="settings_vod_buffer">Буфер фильмов</string>
@@ -1038,7 +1038,7 @@
     <string name="settings_move_category_keep">Также оставить в категории «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">Переместить</string>
     <string name="settings_dns_description">Использовать пользовательский DNS-сервер для разрешения доменных имён</string>
-    <string name="settings_dns_toggle_description">Обрабатывать все запросы OwnTV на разрешение доменных имён через пользовательский DNS-сервер.</string>
+    <string name="settings_dns_toggle_description">Использовать свой DNS для OwnTV и ExoPlayer. mpv использует системный DNS.</string>
     <string name="settings_dns_use_custom">Использовать пользовательский DNS</string>
     <string name="settings_dns_server_missing">Пользовательский DNS включён, но сервер не настроен. Введите адрес сервера и выберите «Сохранить» либо отключите эту функцию.</string>
     <string name="settings_dns_server">DNS-сервер</string>
@@ -1573,7 +1573,7 @@
     <string name="settings_line_leveling">Все каналы одинаково громко</string>
     <string name="settings_line_audio_sync">Сдвинуть звук раньше или позже</string>
     <string name="settings_line_output_audio_delay">Доп. задержка для текущего выхода</string>
-    <string name="settings_line_saved_audio_sync">Задержки, запомненные в плеере</string>
+    <string name="settings_line_saved_audio_sync">Общее для всех профилей</string>
     <string name="settings_line_audio_lang">Включает эту дорожку, если она есть</string>
     <string name="settings_line_sub_lang">Включать субтитры на этом языке</string>
     <string name="settings_line_sub_style">Размер, цвет, положение, фон</string>
@@ -1742,7 +1742,7 @@
     <string name="settings_help_edit_from_phone">Открывает этот плейлист в браузере на телефоне, планшете или компьютере в той же сети Wi-Fi. Пароли, MAC-адреса и адреса плейлистов M3U там никогда не показываются: оставьте их пустыми, чтобы сохранить. То, что вы отправите, заполнит этот экран, и ничего не изменится, пока вы не нажмёте «Сохранить».</string>
     <string name="settings_key_stop_back">Остановить и назад</string>
     <string name="settings_source_type">Тип</string>
-    <string name="settings_line_source_type">Xtream, M3U, портал Stalker или Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, портал Stalker, Jellyfin, WebDAV или SMB</string>
     <string name="settings_choose_local_file">Выбрать локальный файл…</string>
     <string name="settings_line_local_file">.m3u или .m3u8 на этом телевизоре</string>
     <string name="settings_form_optional">Необязательно</string>
@@ -1901,4 +1901,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Пропуск заставки, пересказа и титров</string>
     <string name="settings_theintrodb_contribute">В TheIntroDB есть не все фильмы и сериалы: время добавляют зрители. Если чего-то не хватает, вы можете добавить сами — войдите на theintrodb.org и отправьте время, и кнопка пропуска появится у всех.</string>
+    <string name="settings_verify_mpv_certificates">Проверять сертификаты в mpv</string>
 </resources>

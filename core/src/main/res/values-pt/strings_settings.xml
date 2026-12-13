@@ -244,7 +244,7 @@
     <string name="settings_mini_player_root_description">Tamanho e posição do minirreprodutor encaixado</string>
     <string name="settings_pip_on_leave">Picture-in-picture ao sair do app</string>
     <string name="settings_pip_on_leave_description">O vídeo continua em uma janela pequena quando você pressiona Início</string>
-    <string name="settings_prefer_sdr_description">Quando um stream oferece imagem SDR e HDR, a SDR é reproduzida: para TVs em que o HDR parece desbotado ou escuro demais. Um stream só com HDR continua em HDR. Só ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Quando um stream oferece imagem SDR e HDR, a SDR é reproduzida: para TVs em que o HDR parece desbotado ou escuro demais. Um stream só com HDR continua em HDR. Funciona com ExoPlayer e mpv.</string>
     <string name="settings_auto_frame_rate_films">Taxa de quadros automática para filmes e séries</string>
     <string name="settings_auto_frame_rate_films_description">Ajuste a taxa de atualização da TV ao filme ou episódio (24/25/50/60 fps) em tela cheia e restaure-a ao sair.</string>
     <string name="settings_auto_frame_rate_live">Taxa de quadros automática para TV ao vivo</string>
@@ -474,9 +474,9 @@
     <string name="settings_reset_saved_volume_confirm">Redefinir o volume salvo?</string>
     <string name="settings_reset_saved_volume_confirm_description">Todos os canais, filmes e episódios voltam ao volume padrão. As configurações de zoom salvas são mantidas. Você sempre pode ajustar um item específico pelo reprodutor.</string>
     <string name="settings_reset_saved_audio_delay">Redefinir a sincronização A/V salva</string>
-    <string name="settings_reset_saved_audio_delay_description">Escolher “Lembrar este atraso” no reprodutor salva a sincronização de áudio para aquele canal, filme ou episódio. Redefinir faz tudo voltar a seguir a configuração acima.</string>
+    <string name="settings_reset_saved_audio_delay_description">Compartilhado por todos os perfis. Escolher “Lembrar este atraso” no reprodutor salva a sincronização de áudio para aquele canal, filme ou episódio. Redefinir faz tudo voltar a seguir a configuração acima.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Redefinir a sincronização A/V salva?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Cada canal, filme e episódio volta à sincronização de áudio acima. O zoom e o volume salvos são mantidos. Você sempre pode definir um individual novamente pelo reprodutor.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Compartilhado por todos os perfis. Cada canal, filme e episódio volta à sincronização de áudio acima. O zoom e o volume salvos são mantidos. Você sempre pode definir um individual novamente pelo reprodutor.</string>
     <string name="settings_seek_step">Salto de avanço</string>
     <string name="settings_seek_step_description">O quanto o retrocesso e o avanço saltam em um filme ou episódio.</string>
     <string name="settings_vod_buffer">Buffer de filmes</string>
@@ -1020,7 +1020,7 @@
     <string name="settings_move_category_keep">Manter também em “<xliff:g id="name">%1$s</xliff:g>”</string>
     <string name="settings_move_category_action">Mover</string>
     <string name="settings_dns_description">Usar um servidor DNS personalizado para consultas de domínio</string>
-    <string name="settings_dns_toggle_description">Resolver todas as consultas de domínio do OwnTV por meio de um servidor DNS personalizado.</string>
+    <string name="settings_dns_toggle_description">Use DNS personalizado no OwnTV e no ExoPlayer. O mpv usa o DNS do sistema.</string>
     <string name="settings_dns_use_custom">Usar DNS personalizado</string>
     <string name="settings_dns_server_missing">O DNS personalizado está ativado, mas nenhum servidor foi configurado. Insira o endereço de um servidor e selecione Salvar ou desative esta opção.</string>
     <string name="settings_dns_server">Servidor DNS</string>
@@ -1545,7 +1545,7 @@
     <string name="settings_line_leveling">Todos os canais com o mesmo volume</string>
     <string name="settings_line_audio_sync">Adianta ou atrasa o áudio</string>
     <string name="settings_line_output_audio_delay">Atraso extra para a saída atual</string>
-    <string name="settings_line_saved_audio_sync">Atrasos que você salvou no player</string>
+    <string name="settings_line_saved_audio_sync">Compartilhado por todos os perfis</string>
     <string name="settings_line_audio_lang">Toca esta faixa quando o stream a tem</string>
     <string name="settings_line_sub_lang">Ativa legendas neste idioma</string>
     <string name="settings_line_sub_style">Tamanho, cor, posição, fundo</string>
@@ -1708,7 +1708,7 @@
     <string name="settings_help_edit_from_phone">Abre esta playlist em um navegador de um celular, tablet ou computador na mesma rede Wi-Fi. Senhas, endereços MAC e endereços de playlists M3U nunca aparecem lá: deixe-os vazios para mantê-los. O que você enviar preenche esta tela, e nada muda até você pressionar Salvar.</string>
     <string name="settings_key_stop_back">Parar e voltar</string>
     <string name="settings_source_type">Tipo</string>
-    <string name="settings_line_source_type">Xtream, M3U, portal Stalker ou Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, portal Stalker, Jellyfin, WebDAV ou SMB</string>
     <string name="settings_choose_local_file">Escolher um arquivo local…</string>
     <string name="settings_line_local_file">.m3u ou .m3u8 nesta TV</string>
     <string name="settings_form_optional">Opcional</string>
@@ -1861,4 +1861,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Pular abertura, resumo e créditos</string>
     <string name="settings_theintrodb_contribute">O TheIntroDB não tem todos os filmes e séries: os tempos são enviados por espectadores. Se faltar algum, você mesmo pode adicionar: entre em theintrodb.org e envie os tempos, e todos terão o botão Pular.</string>
+    <string name="settings_verify_mpv_certificates">Verificar certificados no mpv</string>
 </resources>

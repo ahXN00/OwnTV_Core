@@ -296,7 +296,7 @@
     <string name="settings_preview_on_ok_description">OK відтворює канал у перегляді, повторне OK відкриває його на весь екран</string>
     <string name="settings_mini_player_root">Мініплеєр</string>
     <string name="settings_mini_player_root_description">Розмір і позиція закріпленого мініплеєра</string>
-    <string name="settings_prefer_sdr_description">Коли потік пропонує і SDR, і HDR, відтворювати SDR: для телевізора, де HDR виглядає вицвілим або надто темним. Потік лише з HDR залишається HDR. Лише ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Коли потік пропонує і SDR, і HDR, відтворювати SDR: для телевізора, де HDR виглядає вицвілим або надто темним. Потік лише з HDR залишається HDR. Працює в ExoPlayer та mpv.</string>
     <string name="settings_pip_on_leave">Картинка в картинці при виході із застосунку</string>
     <string name="settings_pip_on_leave_description">Продовжувати відео в невеликому вікні, коли ви натискаєте «Додому»</string>
     <string name="settings_auto_frame_rate_films">Автоматична частота кадрів для фільмів і серіалів</string>
@@ -535,9 +535,9 @@
     <string name="settings_reset_saved_volume_confirm">Скинути збережену гучність?</string>
     <string name="settings_reset_saved_volume_confirm_description">Кожен канал, фільм і епізод повернеться до типової гучності. Збережений масштаб зберігається. Окремий масштаб завжди можна задати знову з плеєра.</string>
     <string name="settings_reset_saved_audio_delay">Скинути збережену синхронізацію звуку</string>
-    <string name="settings_reset_saved_audio_delay_description">Вибір «Запам’ятати цю затримку» в плеєрі зберігає синхронізацію звуку для цього каналу, фільму чи епізоду. Скидання змушує все знову дотримуватися налаштування вище.</string>
+    <string name="settings_reset_saved_audio_delay_description">Спільне для всіх профілів. Вибір «Запам’ятати цю затримку» в плеєрі зберігає синхронізацію звуку для цього каналу, фільму чи епізоду. Скидання змушує все знову дотримуватися налаштування вище.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Скинути збережену синхронізацію звуку?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Кожен канал, фільм і епізод повернеться до синхронізації звуку вище. Збережені масштаб і гучність зберігаються. Окремі значення завжди можна задати знову з плеєра.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Спільне для всіх профілів. Кожен канал, фільм і епізод повернеться до синхронізації звуку вище. Збережені масштаб і гучність зберігаються. Окремі значення завжди можна задати знову з плеєра.</string>
     <string name="settings_seek_step">Крок перемотки</string>
     <string name="settings_seek_step_description">На скільки перемотка вперед і назад стрибає у фільмі чи епізоді.</string>
     <string name="settings_vod_buffer">Буфер фільмів</string>
@@ -1082,7 +1082,7 @@
     <string name="settings_move_category_keep">Залишити також у «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">Перемістити</string>
     <string name="settings_dns_description">Використовувати власний DNS-сервер для пошуку доменів</string>
-    <string name="settings_dns_toggle_description">Розв’язувати всі запити доменів OwnTV через власний DNS-сервер.</string>
+    <string name="settings_dns_toggle_description">Використовувати власний DNS для OwnTV і ExoPlayer. mpv використовує системний DNS.</string>
     <string name="settings_dns_use_custom">Використовувати власний DNS</string>
     <string name="settings_dns_server_missing">Власний DNS увімкнено, але сервер не налаштовано. Введіть адресу сервера й виберіть «Зберегти» або вимкніть цю опцію.</string>
     <string name="settings_dns_server">DNS-сервер</string>
@@ -1573,7 +1573,7 @@
     <string name="settings_line_leveling">Кожен канал з однаковою гучністю</string>
     <string name="settings_line_audio_sync">Зсув звуку раніше чи пізніше</string>
     <string name="settings_line_output_audio_delay">Додаткова затримка для виходу, що відтворює зараз</string>
-    <string name="settings_line_saved_audio_sync">Затримки, які ви запам’ятали в плеєрі</string>
+    <string name="settings_line_saved_audio_sync">Спільне для всіх профілів</string>
     <string name="settings_line_audio_lang">Відтворює цю доріжку, коли вона є в потоці</string>
     <string name="settings_line_sub_lang">Вмикати субтитри цією мовою</string>
     <string name="settings_line_sub_style">Розмір, колір, позиція, фон</string>
@@ -1742,7 +1742,7 @@
     <string name="settings_help_edit_from_phone">Відкриває цей плейлист у браузері на телефоні, планшеті чи комп’ютері в тій самій мережі Wi-Fi. Паролі, MAC-адреси й адреси плейлистів M3U там ніколи не показуються: залиште їх порожніми, щоб зберегти. Те, що ви надсилаєте, заповнює цей екран, і нічого не змінюється, доки ви не натиснете «Зберегти».</string>
     <string name="settings_key_stop_back">Зупинити й повернутися</string>
     <string name="settings_source_type">Тип</string>
-    <string name="settings_line_source_type">Xtream, M3U, портал Stalker або Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, портал Stalker, Jellyfin, WebDAV або SMB</string>
     <string name="settings_choose_local_file">Вибрати локальний файл…</string>
     <string name="settings_line_local_file">.m3u або .m3u8 на цьому телевізорі</string>
     <string name="settings_form_optional">Необов’язково</string>
@@ -1901,4 +1901,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Пропуск заставки, переказу й титрів</string>
     <string name="settings_theintrodb_contribute">У TheIntroDB є не всі фільми й серіали: час додають глядачі. Якщо чогось бракує, ви можете додати самі — увійдіть на theintrodb.org і надішліть час, і кнопка пропуску з’явиться в усіх.</string>
+    <string name="settings_verify_mpv_certificates">Перевіряти сертифікати в mpv</string>
 </resources>

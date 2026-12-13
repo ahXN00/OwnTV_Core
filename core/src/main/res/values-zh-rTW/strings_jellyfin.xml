@@ -44,4 +44,12 @@
     <string name="settings_sources_home">家用伺服器</string>
     <string name="settings_sources_add_webdav">新增 WebDAV 伺服器</string>
     <string name="settings_sources_webdav_use">下載內容和檔案</string>
+    <string name="server_read_only">唯讀</string>
+    <string name="server_protection_failed">無法使用 SMB 保護</string>
+    <string name="recording_staging">錄影檔在上傳前會占用裝置空間。</string>
+    <string name="server_protocols">WebDAV · SMB · SMB3 🔒</string>
+    <string name="server_protocol_examples">https://server/dav · smb://host/share · smb3://host/share</string>
+    <string name="setup_smb">SMB</string>
+    <string name="setup_smb_help">位址：smb://host/share，後面可以加上資料夾。smb:// 會為連線簽署；smb3:// 還會加密。網域帳戶請輸入 DOMAIN\\user。</string>
+    <string name="server_read_only_help">唯讀伺服器用於瀏覽和播放。若伺服器要接收下載和錄製內容，請關閉此選項。</string>
 </resources>

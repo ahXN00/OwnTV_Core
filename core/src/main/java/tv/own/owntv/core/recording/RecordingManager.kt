@@ -97,6 +97,7 @@ class RecordingManager(
 
     /** Free/total space of the volume the recordings land on — the same volume downloads use. */
     suspend fun storageInfo(): RecordingStorageInfo = withContext(Dispatchers.IO) {
+        if (engine.server.destination() != null) return@withContext RecordingStorageInfo(-1, -1, 0)
         val space = recordingsRoot().space()
         RecordingStorageInfo(
             freeBytes = space.freeBytes,
@@ -143,11 +144,13 @@ class RecordingManager(
         ) {
             return@withContext existing
         }
-        val target = recordingsRoot()
-            .child(MediaFolders.TV, RecordingRules.fileName(recording.channelName, recording.title, recording.startMs))
+        val name = RecordingRules.fileName(recording.channelName, recording.title, recording.startMs)
+        val remote = engine.server.destination()
+        val target = if (remote == null) recordingsRoot().child(MediaFolders.TV, name)?.stored
+            else engine.server.store(remote.copy(fileName = name, id = java.util.UUID.randomUUID()))
         val row = recording.copy(
             id = existing?.id ?: 0,
-            filePath = target?.stored,
+            filePath = target,
             status = RecordingStatus.SCHEDULED,
             failure = RecordingFailure.NONE,
             bytes = 0,
@@ -395,6 +398,8 @@ class RecordingManager(
             engine.stop(recording.id)
             try {
                 val row = recordingDao.getById(recording.id) ?: return@launch
+                if (tv.own.owntv.core.download.RemoteFileRelay.isRemote(row.filePath) ||
+                    tv.own.owntv.core.download.isServerDownload(row.filePath)) return@launch
                 val bytes = MediaTarget.of(context, row.filePath)?.length() ?: 0L
                 val (status, failure) = RecordingRules.outcomeOf(bytes, RecordingFailure.NONE)
                 recordingDao.updateProgress(
@@ -430,14 +435,53 @@ class RecordingManager(
         }
     }
 
+    private suspend fun notify(message: Int) = withContext(Dispatchers.Main) {
+        android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_LONG).show()
+    }
+
     /** Remove the row **and** the file. The only thing in the app that deletes a recording. */
     fun delete(recording: RecordingEntity) {
         scope.launch {
             scheduler.cancel(recording.id)
             engine.stop(recording.id)
             try {
-                MediaTarget.of(context, recording.filePath)?.delete()
-                recordingDao.delete(recording)
+                val current = recordingDao.getById(recording.id) ?: return@launch
+                val path = current.filePath
+                if (path != null && tv.own.owntv.core.download.RemoteFileRelay.isRemote(path)) {
+                    // A server that was removed, or whose address or account changed, can no longer be
+                    // reached for this file: the row goes and the file stays where it is. A server that
+                    // is offline or refuses keeps the row, so a second try can still remove the file.
+                    if (engine.server.resolvable(path)) {
+                        try {
+                            engine.server.deleteRecording(path, current.bytes)
+                        } catch (e: tv.own.owntv.core.download.DownloadServer.Failure) {
+                            notify(tv.own.owntv.core.download.DownloadDestination.messageOf(e))
+                            return@launch
+                        } catch (_: java.io.IOException) {
+                            notify(tv.own.owntv.core.R.string.sync_error_unreachable)
+                            return@launch
+                        }
+                    }
+                } else {
+                    engine.server.target(path)?.let { remote ->
+                        if (current.status == RecordingStatus.FAILED && engine.server.canWrite(remote)) {
+                            try {
+                                engine.server.discard(remote)
+                            } catch (e: tv.own.owntv.core.download.DownloadServer.Failure) {
+                                notify(tv.own.owntv.core.download.DownloadDestination.messageOf(e))
+                                return@launch
+                            } catch (_: java.io.IOException) {
+                                notify(tv.own.owntv.core.R.string.sync_error_unreachable)
+                                return@launch
+                            }
+                        }
+                        val file = engine.stage(remote).file
+                        file.delete()
+                        java.io.File(file.parentFile, RecordingRules.muxedNameOf(file.name)).delete()
+                    }
+                    MediaTarget.of(context, path)?.delete()
+                }
+                recordingDao.delete(current)
             } finally {
                 engine.release(recording.id)
             }

@@ -87,7 +87,13 @@ internal object CompanionHttpProtocol {
     }
 
     /** Parse a submitted form/JSON body, or null when its required fields are missing. */
-    fun parsePayload(contentType: String?, bodyText: String, fallbackType: SourceType, requireFields: Boolean = true): CompanionPayload? {
+    fun parsePayload(
+        contentType: String?,
+        bodyText: String,
+        fallbackType: SourceType,
+        requireFields: Boolean = true,
+        fallbackStorage: CompanionPayload.Storage? = null,
+    ): CompanionPayload? {
         val isJson = contentType?.contains("application/json", ignoreCase = true) == true ||
             bodyText.trimStart().startsWith("{")
         val fields = if (isJson) {
@@ -98,9 +104,28 @@ internal object CompanionHttpProtocol {
         }
 
         val rawType = pick(fields, "type", "sourceType", "source_type")
-            .ifBlank { fallbackType.name }
+            .ifBlank { fallbackStorage?.name ?: fallbackType.name }
             .trim()
             .lowercase()
+        val storage = when (rawType) {
+            "webdav" -> CompanionPayload.Storage.WEBDAV
+            "smb" -> CompanionPayload.Storage.SMB
+            else -> null
+        }
+        if (storage != null) {
+            val address = pick(fields, "server", "url").trim()
+            if (requireFields && address.isBlank()) return null
+            return CompanionPayload(
+                type = fallbackType,
+                name = pick(fields, "name").trim(),
+                server = address,
+                user = pick(fields, "user", "username").trim(),
+                // Sent to the server as typed: spaces at its ends can be part of a password.
+                pass = pick(fields, "pass", "password"),
+                storage = storage,
+                readOnly = bool(fields, "readOnly", "read_only", default = true),
+            )
+        }
         val type = when (rawType) {
             "m3u", "m3u8" -> SourceType.M3U
             "stalker" -> SourceType.STALKER

@@ -400,7 +400,7 @@ class CompanionHttpServer(
             }
 
             // Source submissions — PIN required (query or header), else 401.
-            if (method == "POST" && (path == "/xtream" || path == "/m3u" || path == "/stalker" || path == "/jellyfin")) {
+            if (method == "POST" && path in SOURCE_PATHS) {
                 val headerPin = headers["x-companion-pin"].orEmpty()
                 if (!requirePin(queryPin.ifBlank { headerPin })) return sendText(socket, 401, localized(R.string.companion_error_unauthorized))
                 val fallback = when (path) {
@@ -409,13 +409,18 @@ class CompanionHttpServer(
                     "/m3u" -> SourceType.M3U
                     else -> SourceType.XTREAM
                 }
+                val fallbackStorage = when (path) {
+                    "/webdav" -> CompanionPayload.Storage.WEBDAV
+                    "/smb" -> CompanionPayload.Storage.SMB
+                    else -> null
+                }
                 val body = CompanionHttpProtocol.readBody(input, headers, CompanionHttpProtocol.maxBodyBytes(path))
                     ?: return sendText(socket, 413, localized(R.string.companion_error_body_too_large))
                 // Editing: any field may be empty (it keeps the current value), and only the edited
-                // playlist's own type is accepted — a playlist cannot change its type.
+                // playlist's own type is accepted — a playlist cannot change its type or become a server.
                 val edit = editPrefill.takeIf { mode == CompanionMode.EDIT_SOURCE }
-                val payload = CompanionHttpProtocol.parsePayload(headers["content-type"], body, fallback, requireFields = edit == null)
-                    ?.takeIf { edit == null || it.type == edit.type }
+                val payload = CompanionHttpProtocol.parsePayload(headers["content-type"], body, fallback, requireFields = edit == null, fallbackStorage = fallbackStorage)
+                    ?.takeIf { edit == null || (it.storage == null && it.type == edit.type) }
                     ?: return sendText(socket, 400, localized(R.string.companion_error_missing_fields))
                 onPayload(payload)
                 return sendHtml(socket, 200, if (edit != null) CompanionHtml.editSavedPage(pageContext, edit, pin) else CompanionHtml.savedPage(pageContext, payload, pin))
@@ -598,6 +603,9 @@ class CompanionHttpServer(
 
     companion object {
         private const val TAG = "CompanionServer"
+
+        /** Where the add-source page posts: the four playlist kinds and the two home servers. */
+        private val SOURCE_PATHS = setOf("/xtream", "/m3u", "/stalker", "/jellyfin", "/webdav", "/smb")
 
         /** Kept as compatibility aliases; protocol-only tests use [CompanionHttpProtocol] directly. */
         internal const val UPLOAD_BODY_LIMIT = CompanionHttpProtocol.UPLOAD_BODY_LIMIT

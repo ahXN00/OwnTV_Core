@@ -6,16 +6,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.getAndUpdate
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import tv.own.owntv.core.database.dao.DownloadDao
 import tv.own.owntv.core.database.entity.DownloadEntity
@@ -55,12 +54,14 @@ class DownloadManager(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private data class Request(val row: DownloadEntity, val relativeDir: String, val fileName: String)
+    private data class Request(val row: DownloadEntity, val fileName: String)
 
-    private val requests = MutableStateFlow<List<Request>>(emptyList())
+    private val queueLock = Mutex()
 
-    /** How many downloads are waiting for the user to say where they go ([DownloadDestination] asks). */
-    val destinationPending: StateFlow<Int> = requests.map { it.size }.stateIn(scope, SharingStarted.Eagerly, 0)
+    suspend fun setDeviceRoot(path: String) {
+        settings.setDownloadRoot(path)
+        downloadServer.useDevice()
+    }
 
     private val _serverFallback = MutableStateFlow<List<DownloadEntity>>(emptyList())
 
@@ -132,45 +133,20 @@ class DownloadManager(
         profileId: Long, mediaType: MediaType, itemId: Long, title: String, posterUrl: String?,
         streamUrl: String, relativeDir: String, fileName: String,
     ) {
-        scope.launch(Dispatchers.Main.immediate) {
-            if (!settings.downloadsAllowed(profileId).first()) return@launch
-            requests.update {
-                it + Request(DownloadEntity(profileId = profileId, mediaType = mediaType, itemId = itemId, title = title,
-                    posterUrl = posterUrl, streamUrl = streamUrl), relativeDir, fileName)
-            }
-        }
-    }
-
-    /** Drops the downloads waiting for a destination; nothing is queued. */
-    fun cancelDestination() {
-        requests.value = emptyList()
-    }
-
-    /**
-     * Queues every waiting download: on this device when [server] is null, otherwise into [folders]
-     * on that server, with an episode under its show's and season's folders as `S01E03 - Name.ext`.
-     *
-     * Something already queued, running, paused or finished is left alone. A failed one is queued
-     * again in place, its old partial file removed. A device file is only made for what is queued.
-     */
-    fun chooseDestination(server: DownloadServerProfile? = null, folders: List<String> = emptyList()) {
-        val selected = requests.value
-        cancelDestination()
+        val remote = downloadServer.destination()
+        val request = Request(DownloadEntity(profileId = profileId, mediaType = mediaType, itemId = itemId,
+            title = title, posterUrl = posterUrl, streamUrl = streamUrl), fileName)
         scope.launch {
-            val root = MediaRoot.of(context, settings.downloadRoot.first())
-            for (request in selected.distinctBy { Triple(it.row.profileId, it.row.mediaType, it.row.itemId) }) {
-                if (!settings.downloadsAllowed(request.row.profileId).first()) continue
-                val existing = downloadDao.find(request.row.profileId, request.row.mediaType, request.row.itemId)
-                if (existing != null && existing.status != DownloadStatus.FAILED) continue
+            queueLock.withLock {
+                if (!settings.downloadsAllowed(profileId).first()) return@launch
+                val existing = downloadDao.find(profileId, mediaType, itemId)
+                if (existing != null && existing.status != DownloadStatus.FAILED) return@launch
                 existing?.let { discardPartial(it) }
-                val target = if (server == null) {
-                    root.child(request.relativeDir, request.fileName).also {
-                        if (it == null) android.util.Log.w(TAG, "cannot create download target in ${root.stored}")
-                    }?.stored
+                val target = if (remote == null) {
+                    MediaRoot.of(context, settings.downloadRoot.first()).child(relativeDir, fileName)?.stored
                 } else {
-                    val name = episodeFileName(request) ?: request.fileName
-                    ServerDownloadTarget(server.id, folders + request.relativeDir.split('/').filter { it.isNotBlank() }.drop(1),
-                        name, request.relativeDir).store()
+                    val name = episodeFileName(request) ?: fileName
+                    downloadServer.store(remote.forDownload(relativeDir, name))
                 }
                 downloadDao.upsert(request.row.copy(id = existing?.id ?: 0, filePath = target, status = DownloadStatus.QUEUED))
             }
@@ -197,7 +173,7 @@ class DownloadManager(
         scope.launch {
             val root = MediaRoot.of(context, settings.downloadRoot.first())
             for (download in offline) {
-                val server = ServerDownloadTarget.read(download.filePath) ?: continue
+                val server = downloadServer.target(download.filePath) ?: continue
                 engine.suspendTransfer(download.id)
                 try {
                     val dir = server.localDir.ifBlank {
@@ -218,7 +194,7 @@ class DownloadManager(
     fun serverRemoved(id: String) {
         scope.launch {
             for (status in listOf(DownloadStatus.QUEUED, DownloadStatus.RUNNING, DownloadStatus.PAUSED)) {
-                downloadDao.byStatus(status).filter { ServerDownloadTarget.read(it.filePath)?.serverId == id }.forEach { d ->
+                downloadDao.byStatus(status).filter { downloadServer.target(it.filePath)?.serverId == id }.forEach { d ->
                     engine.suspendTransfer(d.id)
                     try {
                         downloadDao.updateProgress(d.id, DownloadStatus.FAILED, 0, d.totalBytes, System.currentTimeMillis(),
@@ -228,13 +204,13 @@ class DownloadManager(
                     }
                 }
             }
-            _serverFallback.update { list -> list.filterNot { ServerDownloadTarget.read(it.filePath)?.serverId == id } }
+            _serverFallback.update { list -> list.filterNot { downloadServer.target(it.filePath)?.serverId == id } }
         }
     }
 
     /** Removes what a failed or deleted download left behind: its device file, or its partial file on the server. */
     private suspend fun discardPartial(download: DownloadEntity) {
-        val server = ServerDownloadTarget.read(download.filePath)
+        val server = downloadServer.target(download.filePath)
         if (server == null) MediaTarget.of(context, download.filePath)?.delete()
         else try { downloadServer.discard(server) } catch (_: java.io.IOException) { /* nothing to clean while it is offline */ }
     }
@@ -242,7 +218,7 @@ class DownloadManager(
     fun retry(download: DownloadEntity) {
         if (isServerDownload(download.filePath)) {
             scope.launch {
-                val target = ServerDownloadTarget.read(download.filePath) ?: return@launch
+                val target = downloadServer.target(download.filePath) ?: return@launch
                 try {
                     downloadServer.available(target)
                 } catch (e: DownloadServer.Failure) {

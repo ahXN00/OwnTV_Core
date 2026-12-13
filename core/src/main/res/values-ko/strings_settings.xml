@@ -242,7 +242,7 @@
     <string name="settings_mini_player_root_description">고정된 미니 플레이어의 크기와 위치</string>
     <string name="settings_pip_on_leave">앱을 나갈 때 화면 속 화면</string>
     <string name="settings_pip_on_leave_description">홈을 누르면 동영상이 작은 창에서 계속 재생됩니다</string>
-    <string name="settings_prefer_sdr_description">스트림에 SDR과 HDR 화면이 모두 있으면 SDR을 재생합니다. HDR이 바래 보이거나 너무 어둡게 보이는 TV를 위한 설정입니다. HDR만 있는 스트림은 HDR로 유지됩니다. ExoPlayer 전용.</string>
+    <string name="settings_prefer_sdr_description">스트림에 SDR과 HDR 화면이 모두 있으면 SDR을 재생합니다. HDR이 바래 보이거나 너무 어둡게 보이는 TV를 위한 설정입니다. HDR만 있는 스트림은 HDR로 유지됩니다. ExoPlayer와 mpv 모두에서 작동합니다.</string>
     <string name="settings_auto_frame_rate_films">영화 및 시리즈 자동 프레임 레이트</string>
     <string name="settings_auto_frame_rate_films_description">전체 화면에서 영화나 에피소드에 맞게 TV 화면 주사율(24/25/50/60fps)을 조정하고 종료할 때 복원합니다.</string>
     <string name="settings_auto_frame_rate_live">실시간 TV 자동 프레임 레이트</string>
@@ -470,9 +470,9 @@
     <string name="settings_reset_saved_volume_confirm">저장된 음량을 초기화할까요?</string>
     <string name="settings_reset_saved_volume_confirm_description">모든 채널, 영화, 에피소드가 기본 음량으로 돌아갑니다. 저장된 화면 확대 설정은 유지됩니다. 개별 항목은 언제든지 플레이어에서 다시 설정할 수 있습니다.</string>
     <string name="settings_reset_saved_audio_delay">저장된 A/V 동기화 초기화</string>
-    <string name="settings_reset_saved_audio_delay_description">플레이어에서 ‘이 지연 시간 기억’을 선택하면 해당 채널, 영화 또는 에피소드의 음성 동기화가 저장됩니다. 초기화하면 모두 위 설정을 다시 따릅니다.</string>
+    <string name="settings_reset_saved_audio_delay_description">모든 프로필에서 공유. 플레이어에서 ‘이 지연 시간 기억’을 선택하면 해당 채널, 영화 또는 에피소드의 음성 동기화가 저장됩니다. 초기화하면 모두 위 설정을 다시 따릅니다.</string>
     <string name="settings_reset_saved_audio_delay_confirm">저장된 A/V 동기화를 초기화할까요?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">모든 채널, 영화, 에피소드가 위의 음성 동기화로 돌아갑니다. 저장된 확대/축소와 음량은 유지됩니다. 개별 값은 언제든 플레이어에서 다시 설정할 수 있습니다.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">모든 프로필에서 공유. 모든 채널, 영화, 에피소드가 위의 음성 동기화로 돌아갑니다. 저장된 확대/축소와 음량은 유지됩니다. 개별 값은 언제든 플레이어에서 다시 설정할 수 있습니다.</string>
     <string name="settings_seek_step">탐색 간격</string>
     <string name="settings_seek_step_description">영화나 에피소드에서 되감기와 빨리 감기가 이동하는 거리입니다.</string>
     <string name="settings_vod_buffer">영화 버퍼</string>
@@ -984,7 +984,7 @@
     <string name="settings_move_category_keep">“<xliff:g id="name">%1$s</xliff:g>”에도 유지</string>
     <string name="settings_move_category_action">이동</string>
     <string name="settings_dns_description">도메인 조회에 사용자 지정 DNS 서버 사용</string>
-    <string name="settings_dns_toggle_description">모든 OwnTV 도메인 조회에 사용자 지정 DNS 서버를 사용합니다.</string>
+    <string name="settings_dns_toggle_description">OwnTV와 ExoPlayer에 맞춤 DNS를 사용합니다. mpv는 시스템 DNS를 사용합니다.</string>
     <string name="settings_dns_use_custom">사용자 지정 DNS 사용</string>
     <string name="settings_dns_server_missing">사용자 지정 DNS가 활성화되어 있지만 서버가 설정되지 않았습니다. 서버 주소를 입력하고 저장을 선택하거나 이 기능을 끄세요.</string>
     <string name="settings_dns_server">DNS 서버</string>
@@ -1489,7 +1489,7 @@
     <string name="settings_line_leveling">모든 채널을 같은 음량으로</string>
     <string name="settings_line_audio_sync">오디오를 앞당기거나 늦춤</string>
     <string name="settings_line_output_audio_delay">현재 출력의 추가 지연</string>
-    <string name="settings_line_saved_audio_sync">플레이어에서 기억한 지연</string>
+    <string name="settings_line_saved_audio_sync">모든 프로필에서 공유</string>
     <string name="settings_line_audio_lang">스트림에 있으면 이 트랙 재생</string>
     <string name="settings_line_sub_lang">이 언어의 자막 켜기</string>
     <string name="settings_line_sub_style">크기, 색상, 위치, 배경</string>
@@ -1640,7 +1640,7 @@
     <string name="settings_help_edit_from_phone">같은 Wi-Fi에 있는 휴대전화, 태블릿 또는 컴퓨터의 브라우저에서 이 재생목록을 엽니다. 비밀번호, MAC 주소, M3U 재생목록 주소는 그곳에 표시되지 않습니다. 비워 두면 유지됩니다. 보낸 내용이 이 화면에 채워지며, 저장을 누르기 전에는 아무것도 바뀌지 않습니다.</string>
     <string name="settings_key_stop_back">중지하고 돌아가기</string>
     <string name="settings_source_type">유형</string>
-    <string name="settings_line_source_type">Xtream, M3U, Stalker 포털 또는 Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker 포털, Jellyfin, WebDAV 또는 SMB</string>
     <string name="settings_choose_local_file">로컬 파일 선택…</string>
     <string name="settings_line_local_file">이 TV의 .m3u 또는 .m3u8</string>
     <string name="settings_form_optional">선택 사항</string>
@@ -1781,4 +1781,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">인트로, 요약, 크레딧 건너뛰기</string>
     <string name="settings_theintrodb_contribute">TheIntroDB에 모든 영화와 시리즈가 있는 것은 아닙니다. 시간은 시청자가 추가합니다. 빠진 작품은 직접 추가할 수 있습니다. theintrodb.org에 로그인해 시간을 제출하면 모두가 건너뛰기 버튼을 쓸 수 있습니다.</string>
+    <string name="settings_verify_mpv_certificates">mpv에서 인증서 확인</string>
 </resources>

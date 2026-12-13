@@ -78,6 +78,7 @@ data class PlaybackSettings(
     /** Keep CPU and Wi-Fi awake while ExoPlayer plays. */
     val backgroundPlayback: Boolean,
     val autoFrameRateLive: Boolean,
+    val verifyMpvCertificates: Boolean = false,
 ) {
     companion object {
         @Volatile private var shared: Pair<SettingsRepository, StateFlow<PlaybackSettings?>>? = null
@@ -105,7 +106,7 @@ data class PlaybackSettings(
                 s.vodBufferSecs, s.vodNetworkTimeoutSecs, s.vodReconnects,
                 s.audioPassthrough, s.nightMode, s.volumeLevelling,
                 s.maxVideoHeight, s.mobileDataMaxVideoHeight, s.tunneledPlayback, s.backgroundPlayback,
-                s.softwareDecodeAbove1080p, s.outputAudioDelays, s.autoFrameRateLive,
+                s.softwareDecodeAbove1080p, s.outputAudioDelays, s.autoFrameRateLive, s.verifyMpvCertificates,
             )
             return combine(sources) { v -> fromValues(v) }
                 .stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.Eagerly, null)
@@ -151,6 +152,7 @@ data class PlaybackSettings(
                 softwareDecodeAbove1080p = v[33] as Boolean,
                 outputAudioDelays = v[34] as OutputAudioDelays,
                 autoFrameRateLive = v[35] as Boolean,
+                verifyMpvCertificates = v[36] as Boolean,
             )
     }
 }

@@ -208,6 +208,8 @@ class LivePreviewEngine(
     private var outputAudioDelayMs = 0 // extra for the current output (HDMI, Bluetooth, …); never shown in the HUD
     private val _audioDelayMs = MutableStateFlow(0)
     override val audioDelayMs: StateFlow<Int> = _audioDelayMs.asStateFlow()
+    private val _audioDelayTunneled = MutableStateFlow(false)
+    override val audioDelayTunneled = _audioDelayTunneled.asStateFlow()
     private val _audioDelayRemembered = MutableStateFlow(false)
     override val audioDelayRemembered: StateFlow<Boolean> = _audioDelayRemembered.asStateFlow()
     private val _zoomMode = MutableStateFlow(ZoomMode.FIT)
@@ -1260,6 +1262,10 @@ class LivePreviewEngine(
     }
 
     private val listener = object : Player.Listener {
+        override fun onEvents(player: Player, events: Player.Events) {
+            _audioDelayTunneled.value = tunneledNow
+        }
+
         override fun onPlaybackStateChanged(playbackState: Int) {
             logStateChange(playbackState)
             when (playbackState) {
@@ -1996,6 +2002,7 @@ class LivePreviewEngine(
     /** Stop playback and free the decoder/connection (e.g. before mpv takes over for fullscreen). Keeps the
      *  ExoPlayer instance alive for the next preview. */
     fun stop() {
+        _audioDelayTunneled.value = false
         LiveDiagnosticsLog.event("stop() — intentional")
         tune.stoppingIntentionally = true
         currentUrl = null
@@ -2042,6 +2049,7 @@ class LivePreviewEngine(
     private fun releaseHttpConnections() = HttpEvictor.evict(streamingHttp)
 
     fun release() {
+        _audioDelayTunneled.value = false
         LiveDiagnosticsLog.event("release() — intentional")
         releaseLoudness()
         tune.stoppingIntentionally = true
