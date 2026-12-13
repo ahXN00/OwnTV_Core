@@ -45,7 +45,7 @@
     <string name="common_resume_position">You stopped at <xliff:g id="position">%1$s</xliff:g>.</string>
     <string name="common_resume_prompt">پخش را از ادامه ببینید؟</string>
     <string name="sync_error_offline">به نظر می‌رسد آفلاین هستید. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
-    <string name="sync_error_generic">Something went wrong. Please try again.</string>
+    <string name="sync_error_generic">خطایی رخ داد. لطفاً دوباره تلاش کنید.</string>
     <string name="sync_error_timeout">سرور دیر پاسخ داد. لطفاً دوباره تلاش کنید.</string>
     <string name="sync_error_unreachable">اتصال به سرور برقرار نشد. نشانی و اتصال اینترنت خود را بررسی کنید.</string>
     <string name="sync_error_connection">اتصال به سرور ممکن نشد. ممکن است سرور از کار افتاده باشد یا نشانی اشتباه باشد</string>
@@ -95,4 +95,91 @@
     <string name="sync_status_trending_preparing">آماده‌سازی عنوان ارائه‌دهندگان برای تطبیق سریع</string>
     <string name="sync_status_trending_matching_movies">تطبیق فیلم‌های پرطرفدار با ارائه‌دهنده شما</string>
     <string name="sync_status_trending_matching_series">تطبیق سریال‌های پرطرفدار با ارائه‌دهنده شما</string>
+    <string name="sync_status_trending_loading_seasons">در حال بارگذاری فصل‌های ارائه‌دهنده</string>
+    <string name="sync_status_trending_detail_loading_seasons">سریال‌های بررسی‌شده: <xliff:g id="processed">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g></string>
+    <string name="sync_status_trending_preserved">به‌روزرسانی ترند در دسترس نیست · نتایج قبلی حفظ شد</string>
+    <plurals name="sync_status_trending_received">
+        <item quantity="one">آخرین <xliff:g id="count">%1$d</xliff:g> مورد ترند دریافت شد</item>
+        <item quantity="other">آخرین <xliff:g id="count">%1$d</xliff:g> مورد ترند دریافت شد</item>
+    </plurals>
+    <plurals name="sync_status_trending_building">
+        <item quantity="one">در حال ساخت ترند فعلی · <xliff:g id="count">%1$d</xliff:g> مورد منطبق</item>
+        <item quantity="other">در حال ساخت ترند فعلی · <xliff:g id="count">%1$d</xliff:g> موارد منطبق</item>
+    </plurals>
+    <plurals name="sync_status_trending_publishing">
+        <item quantity="one">در حال انتشار ترند فعلی · <xliff:g id="count">%1$d</xliff:g> مورد</item>
+        <item quantity="other">در حال انتشار ترند فعلی · <xliff:g id="count">%1$d</xliff:g> موارد</item>
+    </plurals>
+    <plurals name="sync_status_trending_ready">
+        <item quantity="one">ترند فعلی آماده است · <xliff:g id="count">%1$d</xliff:g> مورد منطبق</item>
+        <item quantity="other">ترند فعلی آماده است · <xliff:g id="count">%1$d</xliff:g> موارد منطبق</item>
+    </plurals>
+    <plurals name="sync_status_trending_below_minimum">
+        <item quantity="one">ترند فعلی مخفی شد · فقط <xliff:g id="count">%1$d</xliff:g> مورد منطبق</item>
+        <item quantity="other">ترند فعلی مخفی شد · فقط <xliff:g id="count">%1$d</xliff:g> موارد منطبق</item>
+    </plurals>
+    <string name="sync_phase_live">تلویزیون زنده</string>
+    <string name="sync_phase_movies">فیلم‌ها</string>
+    <string name="sync_phase_series">سریال ها</string>
+    <plurals name="sync_count_channels">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> کانال</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> کانال‌ها</item>
+    </plurals>
+    <plurals name="sync_count_movies">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> فیلم</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> فیلم‌ها</item>
+    </plurals>
+    <plurals name="sync_count_series">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> سریال</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> سریال‌ها</item>
+    </plurals>
+    <plurals name="sync_count_epg">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> برنامه</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> برنامه‌ها</item>
+    </plurals>
+    <plurals name="sync_status_more">
+        <item quantity="one">+<xliff:g id="count">%1$d</xliff:g> همگام‌سازی دیگر</item>
+        <item quantity="other">+<xliff:g id="count">%1$d</xliff:g> مورد دیگر در حال همگام‌سازی</item>
+    </plurals>
+    <plurals name="sync_categories_added">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> دسته اضافه شد</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> دسته جدید اضافه شد</item>
+    </plurals>
+    <plurals name="sync_categories_removed">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> دسته حذف شد</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> دسته از سیستم حذف شد</item>
+    </plurals>
+    <string name="sync_error_portal">امکان اتصال به پورتال وجود ندارد. آدرس (URL) پورتال را بررسی کنید — معمولاً به /c/ ختم می‌شود.</string>
+    <string name="sync_error_session">زمان اتصال به پورتال به پایان رسیده است. لطفاً دوباره تلاش کنید.</string>
+    <string name="sync_error_auth">سرور ورود شما را نپذیرفت. لطفاً نام کاربری و رمز عبور خود را بررسی کنید.</string>
+    <string name="sync_error_server">مشکلی برای سرور پیش آمده است. لطفاً بعداً دوباره تلاش کنید.</string>
+    <string name="sync_error_secure">اتصال امن برقرار نشد — ممکن است گواهی‌نامه سرور نامعتبر باشد.</string>
+    <string name="sync_error_malformed_guide">قالب داده‌های EPG سرور اشتباه بود. ممکن است بخشی از آن بارگذاری شده باشد — لطفاً دوباره تلاش کنید یا آدرس EPG را بررسی کنید.</string>
+    <string name="sync_error_guide_empty">این راهنما در حال حاضر خالی است. احتمالاً ارائه‌دهنده هنوز آن را منتشر نکرده است — لطفاً بعداً دوباره تلاش کنید.</string>
+    <string name="sync_error_guide_no_matching_channels">هنوز هیچ‌یک از کانال‌های این راهنما با لیست پخش شما هماهنگ نشده‌اند. برای جفت کردن آن‌ها بر اساس نام، راهنمای تلویزیون را باز کرده و از «تطبیق خودکار EPG» استفاده کنید.</string>
+    <string name="common_minutes">دقیقه</string>
+    <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> مگابایت</string>
+    <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> گیگابایت</string>
+    <string name="common_plus">+</string>
+    <string name="common_minus">-</string>
+    <string name="common_hide">پنهان کردن</string>
+    <string name="common_show">نمایش دادن</string>
+    <string name="common_qr_code_companion_url">کد QR برای آدرس (URL) همراه</string>
+    <string name="shell_rail_profile_line"><xliff:g id="playlist">%1$s</xliff:g> · تغییر پلی‌لیست</string>
+    <string name="shell_rail_detail_last">آخرین مورد: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="shell_rail_detail_resume">ادامه پخش: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="shell_rail_detail_next">قسمت بعدی: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="shell_rail_detail_episode"><xliff:g id="series">%1$s</xliff:g> <xliff:g id="episode">%2$s</xliff:g></string>
+    <string name="shell_rail_detail_more">تنظیمات، علاقه‌مندی‌ها، پشتیبان‌گیری</string>
+    <plurals name="shell_rail_detail_downloads">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> در حال دانلود · <xliff:g id="progress">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> مورد در حال دانلود · <xliff:g id="progress">%2$s</xliff:g></item>
+    </plurals>
+    <string name="shell_now_playing_audio">صدا</string>
+    <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
+    <string name="common_dismiss">رد کردن</string>
+    <string name="database_migration_title">در حال تبدیل ساختار داده‌های برنامه</string>
+    <string name="database_migration_body">این نسخه کانال‌ها، فیلم‌ها و سریال‌های شما را با ساختار جدیدی از پایگاه داده ذخیره می‌کند. این کار تنها یک بار انجام شده و در لیست‌های پخش بزرگ ممکن است تا ۲ دقیقه زمان ببرد.</string>
+    <string name="database_migration_keep">لیست‌های پخش، موارد دلخواه و سابقه شما حفظ می‌شوند. هیچ داده‌ای دوباره دانلود نخواهد شد. لطفاً دستگاه را خاموش نکنید یا برنامه را نبندید.</string>
+    <string name="database_migration_keep_mobile">پلی‌لیست‌ها، علاقه‌مندی‌ها و تاریخچه شما حفظ می‌شوند. هیچ اطلاعاتی مجدداً دانلود نمی‌شود. لطفاً برنامه را باز نگه دارید.</string>
 </resources>

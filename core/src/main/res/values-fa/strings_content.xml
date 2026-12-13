@@ -1,3 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="content_downloading_items">
+        <item quantity="one">در حال دانلود <xliff:g id="count">%1$d</xliff:g> مورد</item>
+        <item quantity="other">در حال دانلود <xliff:g id="count">%1$d</xliff:g> مورد دیگر</item>
+    </plurals>
+    <plurals name="content_queued_items">
+        <item quantity="one">در صف <xliff:g id="count">%1$d</xliff:g> مورد</item>
+        <item quantity="other">در صف <xliff:g id="count">%1$d</xliff:g> مورد دیگر</item>
+    </plurals>
+    <plurals name="content_paused_items">
+        <item quantity="one">متوقف شده <xliff:g id="count">%1$d</xliff:g> مورد</item>
+        <item quantity="other">متوقف شده <xliff:g id="count">%1$d</xliff:g> مورد دیگر</item>
+    </plurals>
+    <string name="content_genre_action">اکشن</string>
+    <string name="content_genre_adult">بزرگسال</string>
+    <string name="content_genre_anime">انیمه</string>
+    <string name="content_genre_comedy">کمدی</string>
+    <string name="content_genre_documentary">مستند</string>
+    <string name="content_genre_drama">درام</string>
+    <string name="content_genre_entertainment">سرگرمی</string>
+    <string name="content_genre_horror">ترسناک</string>
+    <string name="content_genre_kids">کودکان</string>
+    <string name="content_genre_movies">فیلم‌ها</string>
+    <string name="content_genre_music">موسیقی</string>
+    <string name="content_genre_news">اخبار</string>
+    <string name="content_genre_other">سایر</string>
+    <string name="content_genre_religious">مذهبی</string>
+    <string name="content_genre_romance">عاشقانه</string>
+    <string name="content_genre_scifi">علمی-تخیلی</string>
+    <string name="content_genre_series">سریال‌ها</string>
+    <string name="content_genre_sport">ورزشی</string>
+    <string name="content_exit_owntv">آیا می‌خواهید از OwnTV خارج شوید؟</string>
+    <string name="content_exit_confirmation">آیا مطمئن هستید که می‌خواهید برنامه را ببندید؟</string>
+    <string name="content_restore_incomplete_title">فرآیند بازیابی ناتمام ماند</string>
+    <string name="content_restore_incomplete_message">برنامه در حین بازیابی <xliff:g id="description">%1$s</xliff:g> بسته شد، بنابراین ممکن است بخشی از آن از دست رفته باشد. هیچ چیزی حذف نشده است — برای تکمیل، همان فرآیند بازیابی را دوباره از مسیر تنظیمات ← پشتیبان‌گیری و بازیابی اجرا کنید.</string>
+    <string name="content_playlist_picker_title">نمایش لیست پخش</string>
 </resources>
