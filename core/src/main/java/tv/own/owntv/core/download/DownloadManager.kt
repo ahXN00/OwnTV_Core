@@ -169,8 +169,18 @@ class DownloadManager(
      */
     fun chooseFallback(local: Boolean) {
         val offline = _serverFallback.getAndUpdate { emptyList() }
-        if (!local) return
+        if (local) relocate(offline, toDestination = false)
+    }
+
+    /**
+     * Every download in [serverFallback] goes to the folder the user has just chosen as the download
+     * folder — this device or another server — under the same name, and starts again from the beginning.
+     */
+    fun moveFallback() = relocate(_serverFallback.getAndUpdate { emptyList() }, toDestination = true)
+
+    private fun relocate(offline: List<DownloadEntity>, toDestination: Boolean) {
         scope.launch {
+            val remote = if (toDestination) downloadServer.destination() else null
             val root = MediaRoot.of(context, settings.downloadRoot.first())
             for (download in offline) {
                 val server = downloadServer.target(download.filePath) ?: continue
@@ -180,7 +190,9 @@ class DownloadManager(
                         if (download.mediaType == MediaType.EPISODE) tv.own.owntv.core.storage.MediaFolders.SERIES
                         else tv.own.owntv.core.storage.MediaFolders.MOVIES
                     }
-                    downloadDao.upsert(download.copy(filePath = root.child(dir, server.fileName)?.stored, downloadedBytes = 0,
+                    val path = if (remote == null) root.child(dir, server.fileName)?.stored
+                        else downloadServer.store(remote.forDownload(dir, server.fileName))
+                    downloadDao.upsert(download.copy(filePath = path, downloadedBytes = 0,
                         status = DownloadStatus.QUEUED, updatedAt = System.currentTimeMillis(), reason = null, httpCode = null))
                 } finally {
                     engine.release(download.id)

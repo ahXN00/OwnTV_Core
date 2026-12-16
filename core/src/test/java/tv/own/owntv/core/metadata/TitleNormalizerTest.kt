@@ -122,4 +122,12 @@ class TitleNormalizerTest {
         assertEquals("Dune", q("FR\u00A0-\u00A0Dune"))
         assertEquals("Dune Part Two", q("4K\u202F–\u202FDune Part Two"))
     }
+
+    @Test
+    fun `a translation in another script after the title is dropped`() {
+        assertEquals("Red Sonja", q("Red Sonja سونیای سرخ"))
+        assertEquals("Red Sonja 2", q("Red Sonja 2 سونیای سرخ"))
+        assertEquals("Pokémon", q("Pokémon ポケモン"))
+        assertEquals("سونیای سرخ", q("سونیای سرخ"))
+    }
 }

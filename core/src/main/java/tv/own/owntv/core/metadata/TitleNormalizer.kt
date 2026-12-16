@@ -94,6 +94,11 @@ object TitleNormalizer {
         } while (s != prev)
         if (s.isBlank()) s = beforeTails
 
+        // 3c. A translation after a Latin-script title ("Red Sonja سونیای سرخ") is not part of the
+        //     title TMDB knows, and sent along it matches nothing. A title with no Latin letter at all
+        //     is left whole.
+        s = stripTrailingOtherScript(s)
+
         // 4. Collapse separators/whitespace and trim edge junk.
         s = s.replace('_', ' ').replace('.', ' ')
             .replace(MULTI_SPACE, " ")
@@ -112,6 +117,16 @@ object TitleNormalizer {
         if (s.indexOfAny(DASHES) < 0) s else s.replace(TRAILING_RELEASE_TAG, "")
 
     private val DASHES = charArrayOf('-', '–', '—')
+
+    /** Cuts what follows the last Latin-script word when that tail holds letters of another script. */
+    private fun stripTrailingOtherScript(s: String): String {
+        val last = s.indexOfLast { it.isLetter() && Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }
+        if (last < 0) return s
+        var end = last + 1
+        while (end < s.length && !s[end].isWhitespace()) end++
+        val other = s.substring(end).indexOfFirst { it.isLetter() }
+        return if (other < 0) s else s.substring(0, end + other).trimEnd()
+    }
 
     private val ODD_SPACES = charArrayOf('\u00A0', '\u2007', '\u202F')
 
