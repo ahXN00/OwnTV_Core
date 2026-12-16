@@ -775,6 +775,9 @@ class RecordingEngine(
      * **A recording whose window is still open is left alone** and simply restarts, losing what it
      * captured before the crash. Resuming into the same temp files would need certainty that this run
      * picks the same Representations as the last one, and nothing on disk records what those were.
+     *
+     * Any other recording the process died in the middle of is written down here too, exactly as one
+     * whose connection dropped: what it captured is kept, and published to its server when it has one.
      */
     private suspend fun recoverInterruptedDashRecordings() {
         for (row in recordingDao.running()) {
@@ -783,11 +786,11 @@ class RecordingEngine(
             val target = localTarget(row) ?: continue
             val temps = orphanedDashTemps(row.id, target)
             if (temps.isEmpty()) {
-                // A stopped process cannot prove that the entire programme reached the share.
-                // Keep its partial and destination for inspection instead of marking it complete.
-                if (server.target(row.filePath) != null) {
-                    finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock())
-                }
+                // Left alone, a device recording claimed to be recording for ever, and a server
+                // recording's capture stayed a hidden partial file nobody could open or play.
+                val remote = server.target(row.filePath)
+                val direct = remote != null && runCatching { server.directStorage(remote) != null }.getOrDefault(false)
+                finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock(), target.stored, direct)
                 continue
             }
             android.util.Log.i(TAG, "recovering interrupted dash recording id=${row.id} parts=${temps.size}")

@@ -565,6 +565,8 @@
     <string name="player_pip_expand">Expand</string>
     <!-- Translators: Player error shown when a Chromecast-style receiver refuses the stream. The receiver decodes the stream itself, so a format it does not support cannot be cast at all. -->
     <string name="player_error_cast_unsupported">The device you\'re casting to can\'t play this stream. Many live channels use a format it doesn\'t support \u2014 play it on your phone instead.</string>
+    <!-- Translators: Player error shown when the connection to a Chromecast-style receiver is lost while a stream is being sent to it. The stream itself may be fine. -->
+    <string name="player_error_cast_connection_lost">Lost the connection to the device you\'re casting to. Check that it\'s on and on the same Wi-Fi, then try again.</string>
     <!-- Translators: Player status while the stream plays on a Chromecast-style receiver instead of the phone. The placeholder is the receiver's own name, for example "Living Room TV". -->
     <string name="player_cast_playing_on">Playing on <xliff:g id="device">%1$s</xliff:g></string>
     <!-- Translators: Player button that turns the fullscreen channel into a Multiview grid. -->
