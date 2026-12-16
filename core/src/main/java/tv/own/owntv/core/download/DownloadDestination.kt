@@ -66,6 +66,18 @@ class DownloadDestination(
     /** Saves the stopped server downloads on this device ([local]), or leaves them failed for a later Retry. */
     fun answerFallback(local: Boolean) = manager.chooseFallback(local)
 
+    /** Set while the picker is open for the stopped server downloads: the folder chosen in it is where they go. */
+    private var moving = false
+
+    /**
+     * The third answer: the download folder picker, and the stopped downloads go to the folder chosen
+     * there. Closed without a choice, the question is asked again.
+     */
+    fun answerFallbackElsewhere() {
+        chooseLocation()
+        moving = true
+    }
+
     fun chooseLocation(onDevice: (() -> Unit)? = null) {
         devicePicker = onDevice
         go(Step.Choose)
@@ -94,13 +106,16 @@ class DownloadDestination(
 
     fun close() {
         devicePicker = null
+        moving = false
         go(null)
     }
 
     fun chooseDevice() {
         val pick = devicePicker
+        val move = moving
         close()
         if (pick != null) pick() else profiles.setDestination(null, emptyList())
+        if (move) manager.moveFallback()
     }
 
     fun chooseServer(profile: DownloadServerProfile) {
@@ -172,6 +187,7 @@ class DownloadDestination(
             server.test(step.server, profiles.password(step.server), step.path)
             profiles.rememberFolder(step.server.id, step.path)
             profiles.setDestination(step.server, step.path)
+            if (moving) manager.moveFallback()
             close()
         }
     }

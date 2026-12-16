@@ -115,6 +115,7 @@ val dataModule = module {
     single { tv.own.owntv.core.epg.EpgMigration(get(), get(), get()) }
     single { M3uParser() }
     single { XtreamClient(get()) }
+    single { tv.own.owntv.core.metadata.ProviderMovieDetails(get(), get(), get()) }
     single { tv.own.owntv.core.jellyfin.JellyfinClient(androidContext(), get()) }
     single { tv.own.owntv.core.jellyfin.JellyfinProgress(androidContext(), get(), get(), get(), get()) }
     single { tv.own.owntv.core.jellyfin.JellyfinEpisodes(get(), get(), get()) }

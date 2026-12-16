@@ -46,6 +46,26 @@ internal class SmbAddress private constructor(val host: String, val share: Strin
 internal class SmbStorage(private val profile: DownloadServerProfile, private val password: String?) {
     private val address = SmbAddress.parse(profile.root)
 
+    companion object {
+        /**
+         * Throws [DownloadServer.Failure] unless [profile]'s host takes a connection within [seconds].
+         * The SMB library opens its socket with no connect timeout, so a host that is off waits for the
+         * system's own, minutes on some networks.
+         */
+        suspend fun reach(profile: DownloadServerProfile, seconds: Long) = kotlinx.coroutines.withContext(Dispatchers.IO) {
+            val host = SmbAddress.parse(profile.root).host
+            try {
+                runInterruptible {
+                    java.net.Socket().use { it.connect(java.net.InetSocketAddress(host, SMB_PORT), (seconds * 1000).toInt()) }
+                }
+            } catch (_: IOException) {
+                throw DownloadServer.Failure(DownloadReason.CONNECTION_LOST)
+            }
+        }
+
+        private const val SMB_PORT = 445
+    }
+
     suspend fun <T> access(block: SmbFolder.() -> T): T = connected {
         runInterruptible { block() }
     }

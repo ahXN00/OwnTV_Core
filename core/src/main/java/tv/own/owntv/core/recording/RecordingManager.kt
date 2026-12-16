@@ -138,9 +138,10 @@ class RecordingManager(
             recording.programmeStartMs,
         )
         // Already recording or already recorded: leave it alone. Re-scheduling a finished recording
-        // from the guide would otherwise wipe the row pointing at the file on disk.
+        // from the guide would otherwise wipe the row pointing at the file on disk. A failed one is
+        // tried again — that is what Retry on it asks for.
         if (existing != null && existing.status != RecordingStatus.MISSED &&
-            existing.status != RecordingStatus.CANCELLED
+            existing.status != RecordingStatus.CANCELLED && existing.status != RecordingStatus.FAILED
         ) {
             return@withContext existing
         }
