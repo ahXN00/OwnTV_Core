@@ -105,4 +105,21 @@ class TitleNormalizerTest {
         assertEquals(TitleNormalizer.Normalized("AR: Something", null), TitleNormalizer.normalize("-AR: Something"))
         assertEquals(TitleNormalizer.Normalized("AR-: Something", null), TitleNormalizer.normalize("AR-: Something"))
     }
+
+    @Test
+    fun `an upper-case title with a hyphen before a colon is a title, not a tag`() {
+        assertEquals("X-MEN: Apocalypse", q("X-MEN: Apocalypse"))
+        assertEquals("X-MEN: Apocalypse", q("EN| X-MEN: Apocalypse (2016)"))
+        assertEquals("Apocalypse", q("AR-ST: Apocalypse"))
+        assertEquals("Movie", q("4K-OSN+: Movie"))
+        assertEquals("Movie", q("FR-FHD| Movie"))
+    }
+
+    @Test
+    fun `a dash prefix is stripped whichever dash and space the panel used`() {
+        assertEquals("Dune", q("FR – Dune"))
+        assertEquals("Dune", q("FR — Dune"))
+        assertEquals("Dune", q("FR\u00A0-\u00A0Dune"))
+        assertEquals("Dune Part Two", q("4K\u202F–\u202FDune Part Two"))
+    }
 }
