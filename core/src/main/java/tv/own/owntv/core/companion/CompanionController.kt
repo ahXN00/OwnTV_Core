@@ -234,7 +234,7 @@ class CompanionController(context: Context, localeStore: LocaleStore) {
                     // further, so what the Add Source form receives is an ordinary local path.
                     val saved = savePlaylistUpload(raw)
                     val payload = editing?.let { CompanionSourceEdit.merge(it, saved) } ?: saved
-                    Log.d(TAG, "Received ${payload.type} payload '${payload.name.ifBlank { "(unnamed)" }}' — forwarding to UI")
+                    Log.d(TAG, "Received ${payload.storage ?: payload.type} payload '${payload.name.ifBlank { "(unnamed)" }}' — forwarding to UI")
                     _lastPayload.value = payload
                     _payloads.tryEmit(payload)
                 },

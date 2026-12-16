@@ -453,6 +453,15 @@ class LiveTuneController(
         stopExo()
     }
 
+    /** Stop before a remote player opens the same account. Both release waits are bounded. */
+    suspend fun stopForHandoff() {
+        cancelTune()
+        releaseForArchive()
+        host.timeshift?.watching(null)
+        engines.mpvStopAndAwaitRelease()
+        awaitExoRelease()
+    }
+
     /** Stop everything: both engines, every watcher. */
     fun stop() {
         cancelTune()

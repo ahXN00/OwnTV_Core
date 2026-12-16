@@ -243,7 +243,7 @@
     <string name="settings_mini_player_root_description">Størrelse og plassering for den forankrede miniavspilleren</string>
     <string name="settings_pip_on_leave">Bilde-i-bilde når du forlater appen</string>
     <string name="settings_pip_on_leave_description">Videoen fortsetter i et lite vindu når du trykker på Hjem</string>
-    <string name="settings_prefer_sdr_description">Når en strøm har både et SDR- og et HDR-bilde, spilles SDR av: for en TV der HDR ser blek eller for mørk ut. En strøm med bare HDR forblir HDR. Bare ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Når en strøm har både et SDR- og et HDR-bilde, spilles SDR av: for en TV der HDR ser blek eller for mørk ut. En strøm med bare HDR forblir HDR. Fungerer med både ExoPlayer og mpv.</string>
     <string name="settings_auto_frame_rate_films">Automatisk bildefrekvens for filmer og serier</string>
     <string name="settings_auto_frame_rate_films_description">Tilpass TV-ens oppdateringsfrekvens til filmen eller episoden (24/25/50/60 bilder/s) i fullskjerm, og gjenopprett den når du avslutter.</string>
     <string name="settings_auto_frame_rate_live">Automatisk bildefrekvens for Direkte-TV</string>
@@ -472,9 +472,9 @@
     <string name="settings_reset_saved_volume_confirm">Tilbakestille lagret lydstyrke?</string>
     <string name="settings_reset_saved_volume_confirm_description">Alle kanaler, filmer og episoder går tilbake til standardlydstyrken. Lagrede zoominnstillinger beholdes. Du kan når som helst stille inn en enkelt av dem igjen fra avspilleren.</string>
     <string name="settings_reset_saved_audio_delay">Tilbakestill lagret A/V-synkronisering</string>
-    <string name="settings_reset_saved_audio_delay_description">Når du velger «Husk denne forsinkelsen» i avspilleren, lagres lydsynkroniseringen for den kanalen, filmen eller episoden. Tilbakestilling gjør at alt følger innstillingen ovenfor igjen.</string>
+    <string name="settings_reset_saved_audio_delay_description">Delt av alle profiler. Når du velger «Husk denne forsinkelsen» i avspilleren, lagres lydsynkroniseringen for den kanalen, filmen eller episoden. Tilbakestilling gjør at alt følger innstillingen ovenfor igjen.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Tilbakestille lagret A/V-synkronisering?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Hver kanal, film og episode går tilbake til lydsynkroniseringen ovenfor. Lagret zoom og lydstyrke beholdes. Du kan alltid stille inn en enkelt på nytt fra avspilleren.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Delt av alle profiler. Hver kanal, film og episode går tilbake til lydsynkroniseringen ovenfor. Lagret zoom og lydstyrke beholdes. Du kan alltid stille inn en enkelt på nytt fra avspilleren.</string>
     <string name="settings_seek_step">Spolesteg</string>
     <string name="settings_seek_step_description">Hvor langt spol bakover og fremover hopper i en film eller episode.</string>
     <string name="settings_vod_buffer">Filmbuffer</string>
@@ -1002,7 +1002,7 @@
     <string name="settings_move_category_keep">Behold også i «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">Flytt</string>
     <string name="settings_dns_description">Bruk en egendefinert DNS-server for domeneoppslag</string>
-    <string name="settings_dns_toggle_description">Utfør alle domeneoppslag for OwnTV via en egendefinert DNS-server.</string>
+    <string name="settings_dns_toggle_description">Bruk egendefinert DNS for OwnTV og ExoPlayer. mpv bruker systemets DNS.</string>
     <string name="settings_dns_use_custom">Bruk egendefinert DNS</string>
     <string name="settings_dns_server_missing">Egendefinert DNS er aktivert, men ingen server er konfigurert. Angi en serveradresse og velg Lagre, eller slå av dette.</string>
     <string name="settings_dns_server">DNS-server</string>
@@ -1517,7 +1517,7 @@
     <string name="settings_line_leveling">Alle kanaler like høyt</string>
     <string name="settings_line_audio_sync">Flytt lyden tidligere eller senere</string>
     <string name="settings_line_output_audio_delay">Ekstra forsinkelse for gjeldende utgang</string>
-    <string name="settings_line_saved_audio_sync">Forsinkelser du har lagret i spilleren</string>
+    <string name="settings_line_saved_audio_sync">Delt av alle profiler</string>
     <string name="settings_line_audio_lang">Spiller dette sporet når strømmen har det</string>
     <string name="settings_line_sub_lang">Slå på undertekster på dette språket</string>
     <string name="settings_line_sub_style">Størrelse, farge, plassering, bakgrunn</string>
@@ -1674,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Åpner denne spillelisten i en nettleser på en telefon, et nettbrett eller en datamaskin på samme wifi. Passord, MAC-adresser og adresser til M3U-spillelister vises aldri der: la dem stå tomme for å beholde dem. Det du sender, fyller denne skjermen, og ingenting endres før du trykker på Lagre.</string>
     <string name="settings_key_stop_back">Stopp og gå tilbake</string>
     <string name="settings_source_type">Type</string>
-    <string name="settings_line_source_type">Xtream, M3U, Stalker-portal eller Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portal, Jellyfin, WebDAV eller SMB</string>
     <string name="settings_choose_local_file">Velg en lokal fil…</string>
     <string name="settings_line_local_file">.m3u eller .m3u8 på denne TV-en</string>
     <string name="settings_form_optional">Valgfritt</string>
@@ -1821,4 +1821,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Hopp over intro, sammendrag og rulletekst</string>
     <string name="settings_theintrodb_contribute">TheIntroDB har ikke alle filmer og serier: tidene legges inn av seere. Mangler en, kan du legge den inn selv – logg inn på theintrodb.org og send inn tidene, så får alle hopp over-knappen.</string>
+    <string name="settings_verify_mpv_certificates">Kontroller sertifikater i mpv</string>
 </resources>

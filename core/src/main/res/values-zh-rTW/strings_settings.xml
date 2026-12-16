@@ -242,7 +242,7 @@
     <string name="settings_mini_player_root_description">已停駐迷你播放器的大小和位置</string>
     <string name="settings_pip_on_leave">離開應用程式時使用子母畫面</string>
     <string name="settings_pip_on_leave_description">按首頁鍵時，影片會在小視窗中繼續播放</string>
-    <string name="settings_prefer_sdr_description">當串流同時提供 SDR 和 HDR 畫面時，播放 SDR 畫面：適合 HDR 看起來泛白或過暗的電視。僅有 HDR 的串流仍為 HDR。僅限 ExoPlayer。</string>
+    <string name="settings_prefer_sdr_description">當串流同時提供 SDR 和 HDR 畫面時，播放 SDR 畫面：適合 HDR 看起來泛白或過暗的電視。僅有 HDR 的串流仍為 HDR。適用於 ExoPlayer 和 mpv。</string>
     <string name="settings_auto_frame_rate_films">電影和影集自動影格率</string>
     <string name="settings_auto_frame_rate_films_description">在全螢幕播放電影或影集時，將電視更新率配合影片調整為 24/25/50/60 fps，並在結束時還原。</string>
     <string name="settings_auto_frame_rate_live">電視直播自動影格率</string>
@@ -470,9 +470,9 @@
     <string name="settings_reset_saved_volume_confirm">要重設已儲存的音量嗎？</string>
     <string name="settings_reset_saved_volume_confirm_description">所有頻道、電影與影集會恢復為預設音量。已儲存的縮放設定會保留。你隨時可以在播放器中再次個別設定某一項。</string>
     <string name="settings_reset_saved_audio_delay">重設已儲存的音訊／視訊同步</string>
-    <string name="settings_reset_saved_audio_delay_description">在播放器中選擇「記住此延遲」會為該頻道、電影或集數儲存音訊同步。重設後所有內容將重新依照上方的設定。</string>
+    <string name="settings_reset_saved_audio_delay_description">所有個人檔案共用。在播放器中選擇「記住此延遲」會為該頻道、電影或集數儲存音訊同步。重設後所有內容將重新依照上方的設定。</string>
     <string name="settings_reset_saved_audio_delay_confirm">要重設已儲存的音訊／視訊同步嗎？</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">每個頻道、電影與集數都會回到上方的音訊同步。已儲存的縮放與音量會保留。你隨時可以在播放器中重新單獨設定。</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">所有個人檔案共用。每個頻道、電影與集數都會回到上方的音訊同步。已儲存的縮放與音量會保留。你隨時可以在播放器中重新單獨設定。</string>
     <string name="settings_seek_step">快轉間隔</string>
     <string name="settings_seek_step_description">在電影或影集中，倒轉與快轉一次移動的時間長度。</string>
     <string name="settings_vod_buffer">電影緩衝</string>
@@ -984,7 +984,7 @@
     <string name="settings_move_category_keep">也保留在「<xliff:g id="name">%1$s</xliff:g>」中</string>
     <string name="settings_move_category_action">移動</string>
     <string name="settings_dns_description">使用自訂 DNS 伺服器進行網域查詢</string>
-    <string name="settings_dns_toggle_description">透過自訂 DNS 伺服器解析 OwnTV 的所有網域查詢。</string>
+    <string name="settings_dns_toggle_description">OwnTV 和 ExoPlayer 使用自訂 DNS。mpv 使用系統 DNS。</string>
     <string name="settings_dns_use_custom">使用自訂 DNS</string>
     <string name="settings_dns_server_missing">自訂 DNS 已啟用，但尚未設定伺服器。請輸入伺服器位址並選取「儲存」，或關閉此功能。</string>
     <string name="settings_dns_server">DNS 伺服器</string>
@@ -1489,7 +1489,7 @@
     <string name="settings_line_leveling">所有頻道音量一致</string>
     <string name="settings_line_audio_sync">讓音訊提前或延後</string>
     <string name="settings_line_output_audio_delay">目前輸出的額外延遲</string>
-    <string name="settings_line_saved_audio_sync">你在播放器裡記住的延遲</string>
+    <string name="settings_line_saved_audio_sync">所有個人檔案共用</string>
     <string name="settings_line_audio_lang">串流裡有這條音軌時就播放它</string>
     <string name="settings_line_sub_lang">開啟此語言的字幕</string>
     <string name="settings_line_sub_style">大小、顏色、位置、背景</string>
@@ -1640,7 +1640,7 @@
     <string name="settings_help_edit_from_phone">在同一 Wi-Fi 下的手機、平板或電腦瀏覽器中開啟此播放清單。密碼、MAC 位址和 M3U 播放清單位址絕不會顯示在那裡：留空即可保留。你傳送的內容會填入此畫面，在你按「儲存」之前不會有任何變更。</string>
     <string name="settings_key_stop_back">停止並返回</string>
     <string name="settings_source_type">類型</string>
-    <string name="settings_line_source_type">Xtream、M3U、Stalker 入口網站或 Jellyfin</string>
+    <string name="settings_line_source_type">Xtream、M3U、Stalker 入口網站、Jellyfin、WebDAV 或 SMB</string>
     <string name="settings_choose_local_file">選擇本機檔案…</string>
     <string name="settings_line_local_file">這台電視上的 .m3u 或 .m3u8</string>
     <string name="settings_form_optional">選填</string>
@@ -1781,4 +1781,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">略過片頭、前情提要和片尾</string>
     <string name="settings_theintrodb_contribute">TheIntroDB 並未收錄所有電影和劇集：時間由觀眾新增。如有缺漏，你也可以自己新增——登入 theintrodb.org 並提交時間，所有人都能使用略過按鈕。</string>
+    <string name="settings_verify_mpv_certificates">在 mpv 中驗證憑證</string>
 </resources>

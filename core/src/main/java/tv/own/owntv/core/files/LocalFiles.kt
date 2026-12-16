@@ -33,7 +33,7 @@ data class LocalFile(
     val extension: String get() = if (isJellyfin) "" else name.substringAfterLast('.', "").lowercase()
 
     /** On a server, not on this device: no thumbnails, tags or deleting here. */
-    val remote: Boolean get() = isJellyfin || location.startsWith("http://") || location.startsWith("https://")
+    val remote: Boolean get() = isJellyfin || location.startsWith("remote-file:") || location.startsWith("http://") || location.startsWith("https://")
 
     val isJellyfin: Boolean get() = tv.own.owntv.core.jellyfin.jellyfinItemId(location) != null
 }

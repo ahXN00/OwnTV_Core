@@ -138,6 +138,23 @@ class LiveTuneControllerTest {
         LiveTuneController(backgroundScope, engines, host)
 
     @Test
+    fun `remote takeover stops both engines and waits for the remaining Exo release time`() = runTest {
+        val engines = FakeEngines().apply { exoUrl = "live"; mpvHasStream = true }
+        val controller = controller(engines, FakeHost(this))
+        controller.stopForHandoff()
+        assertEquals(null, engines.exoUrl)
+        assertEquals(listOf("mpv-released"), engines.order)
+        assertEquals(OwnTVPlayer.SURFACE_HANDOFF_MS, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `remote takeover does not wait forever for a stuck mpv stop`() = runTest {
+        val engines = FakeEngines().apply { mpvReleaseTimesOut = true; mpvHasStream = true }
+        controller(engines, FakeHost(this)).stopForHandoff()
+        assertEquals(1_500L, testScheduler.currentTime)
+    }
+
+    @Test
     fun `a newer tune supersedes one still waiting out the decoder release`() = runTest {
         val engines = FakeEngines().apply { exoUrl = "http://preview.invalid/x" }
         val host = FakeHost(this).apply { preference = EnginePreference.MPV_FIRST }

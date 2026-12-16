@@ -11,10 +11,13 @@
 
 ## core-1.0.73 — unreleased
 
-**Database v58 · Backup v29**
+**Database v58 · Backup v30**
 
 ### ✨ New features
-
+- **SMB shares in Files and Downloads**
+- **One device, WebDAV or SMB folder for downloads and recordings**
+- **Optional HTTPS certificate checks for mpv**
+- **WebDAV and SMB servers in Add Source, and on the phone page of the QR remote**
 - **📁 Local video and audio browsing, folder playback queues and matching subtitle files**
 - **🎵 Audio shuffle, repeat, lyrics, album covers and waveform seeking**
 - **Local file resume for each profile**
@@ -22,7 +25,6 @@
 - **Jellyfin movie and episode playback with synced resume and watched status**
 - **Jellyfin music, server lyrics, and intro and credits markers**
 - **Local or WebDAV server destinations for movie and episode downloads**
-
 - **⏭️ Skip intro, recap, end credits and preview, from TheIntroDB**
 - **🎬 End credits start the next-episode countdown and count as watched**
 - **🔑 TheIntroDB settings: per-part choice, skip button timing, optional API key with daily quota, key from the phone**
@@ -34,7 +36,15 @@
 - **👆 Phone player swipes: left/right to change channel in Live TV, swipe down for the channel list, brightness and volume swipes can be turned off** (community PR #101 by @Zokii0)
 
 ### 🐛 Fixes
-
+- **Playback recovery after a stuck stream or quick file switch**
+- **Video surface cleanup during player handovers**
+- **Recordings to a server are kept when the stream dropped and reconnected**
+- **🎚️ Saved zoom and volume counts and resets follow the active profile**
+- **🔊 The audio menu explains when tunneling prevents a saved delay from taking effect**
+- **⏸️ A manual pause or title change cancels automatic resume after an interruption**
+- **📡 Live playback waits briefly for the local player to stop before casting**
+- **📺 Correct Prefer SDR and custom DNS help for both players**
+- **⏩ Previous and Next on the phone's media panel seek in a film or episode played on its own**
 - **🎬 Stalker films: the film's file is linked first, as a MAG box does (ahXN00/OwnTV#390)**
 - **🎞️ Stalker films and episodes: a file listed with its storage URL is linked by its file id (ahXN00/OwnTV#397)** (rebuilt from community PR #98 by @imom39a)
 - **📺 Stalker episodes of a film-catalogue show: the episode number is sent with its file, so they no longer play HTTP 404 (ahXN00/OwnTV#403)** (rebuilt from community PR #102 by @imom39a)

@@ -244,7 +244,7 @@
     <string name="settings_mini_player_root_description">Tamanho e posição do minileitor encaixado</string>
     <string name="settings_pip_on_leave">Picture-in-picture ao sair da app</string>
     <string name="settings_pip_on_leave_description">O vídeo continua numa janela pequena quando prime Início</string>
-    <string name="settings_prefer_sdr_description">Quando uma emissão oferece imagem SDR e HDR, é reproduzida a SDR: para televisores em que o HDR parece desbotado ou demasiado escuro. Uma emissão só com HDR mantém-se em HDR. Apenas ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Quando uma emissão oferece imagem SDR e HDR, é reproduzida a SDR: para televisores em que o HDR parece desbotado ou demasiado escuro. Uma emissão só com HDR mantém-se em HDR. Funciona com o ExoPlayer e o mpv.</string>
     <string name="settings_auto_frame_rate_films">Taxa de fotogramas automática para filmes e séries</string>
     <string name="settings_auto_frame_rate_films_description">Ajustar a frequência de atualização da TV ao filme ou episódio (24/25/50/60 fps) em ecrã inteiro e restaurá-la ao sair.</string>
     <string name="settings_auto_frame_rate_live">Taxa de fotogramas automática para TV em direto</string>
@@ -474,9 +474,9 @@
     <string name="settings_reset_saved_volume_confirm">Repor o volume guardado?</string>
     <string name="settings_reset_saved_volume_confirm_description">Todos os canais, filmes e episódios voltam ao volume predefinido. As definições de zoom guardadas são mantidas. Pode sempre definir um item específico no leitor.</string>
     <string name="settings_reset_saved_audio_delay">Repor a sincronização A/V guardada</string>
-    <string name="settings_reset_saved_audio_delay_description">Escolher “Memorizar este atraso” no leitor guarda a sincronização de áudio para esse canal, filme ou episódio. Repor faz com que tudo volte a seguir a definição acima.</string>
+    <string name="settings_reset_saved_audio_delay_description">Partilhado por todos os perfis. Escolher “Memorizar este atraso” no leitor guarda a sincronização de áudio para esse canal, filme ou episódio. Repor faz com que tudo volte a seguir a definição acima.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Repor a sincronização A/V guardada?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Cada canal, filme e episódio volta à sincronização de áudio acima. O zoom e o volume guardados são mantidos. Pode sempre definir um individual novamente a partir do leitor.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Partilhado por todos os perfis. Cada canal, filme e episódio volta à sincronização de áudio acima. O zoom e o volume guardados são mantidos. Pode sempre definir um individual novamente a partir do leitor.</string>
     <string name="settings_seek_step">Salto de avanço</string>
     <string name="settings_seek_step_description">Quanto avançam e recuam os comandos num filme ou episódio.</string>
     <string name="settings_vod_buffer">Memória intermédia de filmes</string>
@@ -1020,7 +1020,7 @@
     <string name="settings_move_category_keep">Manter também em “<xliff:g id="name">%1$s</xliff:g>”</string>
     <string name="settings_move_category_action">Mover</string>
     <string name="settings_dns_description">Utilizar um servidor DNS personalizado para resolver domínios</string>
-    <string name="settings_dns_toggle_description">Resolver todos os domínios do OwnTV através de um servidor DNS personalizado.</string>
+    <string name="settings_dns_toggle_description">Usar DNS personalizado no OwnTV e no ExoPlayer. O mpv usa o DNS do sistema.</string>
     <string name="settings_dns_use_custom">Utilizar DNS personalizado</string>
     <string name="settings_dns_server_missing">O DNS personalizado está ativado, mas não está configurado nenhum servidor. Introduza o endereço de um servidor e selecione Guardar, ou desative esta opção.</string>
     <string name="settings_dns_server">Servidor DNS</string>
@@ -1545,7 +1545,7 @@
     <string name="settings_line_leveling">Todos os canais com o mesmo volume</string>
     <string name="settings_line_audio_sync">Adianta ou atrasa o áudio</string>
     <string name="settings_line_output_audio_delay">Atraso extra para a saída atual</string>
-    <string name="settings_line_saved_audio_sync">Atrasos que memorizou no leitor</string>
+    <string name="settings_line_saved_audio_sync">Partilhado por todos os perfis</string>
     <string name="settings_line_audio_lang">Reproduz esta faixa quando a emissão a tem</string>
     <string name="settings_line_sub_lang">Ativa legendas neste idioma</string>
     <string name="settings_line_sub_style">Tamanho, cor, posição, fundo</string>
@@ -1708,7 +1708,7 @@
     <string name="settings_help_edit_from_phone">Abre esta playlist num navegador de um telemóvel, tablet ou computador na mesma rede Wi-Fi. Palavras-passe, endereços MAC e endereços de playlists M3U nunca são mostrados aí: deixe-os vazios para os manter. O que enviar preenche este ecrã, e nada muda até premir Guardar.</string>
     <string name="settings_key_stop_back">Parar e voltar</string>
     <string name="settings_source_type">Tipo</string>
-    <string name="settings_line_source_type">Xtream, M3U, portal Stalker ou Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, portal Stalker, Jellyfin, WebDAV ou SMB</string>
     <string name="settings_choose_local_file">Escolher um ficheiro local…</string>
     <string name="settings_line_local_file">.m3u ou .m3u8 nesta TV</string>
     <string name="settings_form_optional">Opcional</string>
@@ -1861,4 +1861,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Saltar genérico, resumo e créditos</string>
     <string name="settings_theintrodb_contribute">O TheIntroDB não tem todos os filmes e séries: os tempos são adicionados por espectadores. Se faltar algum, pode adicioná-lo: inicie sessão em theintrodb.org e envie os tempos, e todos terão o botão Saltar.</string>
+    <string name="settings_verify_mpv_certificates">Verificar certificados no mpv</string>
 </resources>

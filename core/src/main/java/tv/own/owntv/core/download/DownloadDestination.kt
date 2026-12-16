@@ -8,15 +8,13 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import tv.own.owntv.core.R
 import tv.own.owntv.core.model.DownloadReason
 
 /**
- * The "Download to" panel's state, one copy for both apps: where waiting downloads go (this device
- * or a saved server and folder), adding, editing and removing servers, and the offline choice. Each
- * app only draws [step] and calls these actions; Back is [back] everywhere and never cancels more
- * than one step.
+ * Shared destination picker for future downloads and recordings. Browsing alone changes nothing.
  */
 class DownloadDestination(
     private val manager: DownloadManager,
@@ -36,8 +34,6 @@ class DownloadDestination(
         /** Folders inside [path] on [server]. */
         data class Browse(val server: DownloadServerProfile, val path: List<String>, val folders: List<String>) : Step
 
-        /** [server] did not answer when the user chose it. */
-        data class Offline(val server: DownloadServerProfile) : Step
     }
 
     /** A line under the panel; [error] is drawn in the error colour. */
@@ -53,7 +49,16 @@ class DownloadDestination(
     private var work: Job? = null
 
     val servers = profiles.profiles
-    val lastServer = profiles.selected
+    val selectedServer = profiles.destinationFlow.map { it?.serverId }
+    private var devicePicker: (() -> Unit)? = null
+    /** Null selects device storage. An empty label means the configured share is unavailable. */
+    val locationLabel = kotlinx.coroutines.flow.combine(profiles.destinationFlow, servers) { target, available ->
+        target?.let {
+            val profile = available.firstOrNull { it.id == target.serverId }
+            if (profile == null || !profiles.matches(target)) ""
+            else (listOf(profile.title) + target.folders).joinToString(" / ")
+        }
+    }
 
     /** Server downloads stopped by an offline server, waiting for [answerFallback]. */
     val fallback = manager.serverFallback
@@ -61,24 +66,15 @@ class DownloadDestination(
     /** Saves the stopped server downloads on this device ([local]), or leaves them failed for a later Retry. */
     fun answerFallback(local: Boolean) = manager.chooseFallback(local)
 
-    init {
-        scope.launch {
-            manager.destinationPending.collect { waiting ->
-                if (waiting > 0 && _step.value == null) go(Step.Choose)
-                if (waiting == 0 && _step.value != null && _step.value !is Step.Manage && fromDownload()) close()
-            }
-        }
+    fun chooseLocation(onDevice: (() -> Unit)? = null) {
+        devicePicker = onDevice
+        go(Step.Choose)
     }
 
-    /** Whether the panel was opened by a download, not from Settings. */
-    private fun fromDownload(): Boolean = when (val step = _step.value) {
-        is Step.Edit -> step.from != null && step.from != Step.Manage
-        Step.Manage, null -> false
-        else -> true
+    fun manage() {
+        devicePicker = null
+        go(Step.Manage)
     }
-
-    /** Opens the list of saved servers. */
-    fun manage() = go(Step.Manage)
 
     private fun go(step: Step?) {
         work?.cancel()
@@ -92,24 +88,24 @@ class DownloadDestination(
         when (val step = _step.value) {
             is Step.Browse -> if (step.path.isEmpty()) go(Step.Choose) else open(step.server, step.path.dropLast(1))
             is Step.Edit -> go(step.from)
-            is Step.Offline -> go(Step.Choose)
             Step.Choose, Step.Manage, null -> close()
         }
     }
 
-    /** Closes the panel; downloads still waiting for a destination are not queued. */
     fun close() {
+        devicePicker = null
         go(null)
-        manager.cancelDestination()
     }
 
     fun chooseDevice() {
-        manager.chooseDestination()
-        go(null)
+        val pick = devicePicker
+        close()
+        if (pick != null) pick() else profiles.setDestination(null, emptyList())
     }
 
     fun chooseServer(profile: DownloadServerProfile) {
-        open(profile, profiles.lastFolder(profile.id), fallbackToRoot = true)
+        val active = profiles.destination()?.takeIf { it.serverId == profile.id }
+        open(profile, active?.folders ?: profiles.lastFolder(profile.id), fallbackToRoot = true)
     }
 
     fun addServer() = edit(null)
@@ -124,24 +120,22 @@ class DownloadDestination(
         root.trim().startsWith("http://", ignoreCase = true) && username.isNotBlank()
 
     /** Checks the form against the server: it answers, the account may write, a test file can be renamed. */
-    fun test(name: String, root: String, username: String, password: String) {
+    fun test(name: String, root: String, username: String, password: String, readOnly: Boolean = false) {
         val editing = (_step.value as? Step.Edit)?.original
         run {
-            server.test(profileOf(editing, name, root, username), passwordFor(editing, root, username, password))
+            checked(editing, name, root, username, password, readOnly)
             _message.value = Message(R.string.settings_sources_test_ok, error = false)
         }
     }
 
-    /** Tests and saves the form; a new server then opens its folders when a download is waiting. */
-    fun save(name: String, root: String, username: String, password: String) {
+    /** Tests and saves the form; open a new writable server when choosing a folder. */
+    fun save(name: String, root: String, username: String, password: String, readOnly: Boolean = false) {
         val step = _step.value as? Step.Edit ?: return
         run {
-            val profile = profileOf(step.original, name, root, username)
-            val pass = passwordFor(step.original, root, username, password)
-            server.test(profile, pass)
-            val saved = profiles.save(profile, if (password.isNotEmpty() || step.original == null) pass else null)
+            val saved = store(step.original, password, checked(step.original, name, root, username, password, readOnly))
             if (step.from == null) go(null)
-            else if (step.from == Step.Manage || manager.destinationPending.value == 0) go(Step.Manage)
+            else if (step.from == Step.Manage) go(Step.Manage)
+            else if (saved.readOnly) go(Step.Choose)
             else openNow(saved, emptyList(), fallbackToRoot = false)
         }
     }
@@ -170,13 +164,15 @@ class DownloadDestination(
         }
     }
 
-    /** Sends the waiting downloads into the folder shown, and remembers it for next time. */
+    /** Validate the folder before making it the shared destination. */
     fun useFolder() {
         val step = _step.value as? Step.Browse ?: return
         run {
+            if (step.server.readOnly) throw DownloadServer.Failure(DownloadReason.REFUSED, 403)
+            server.test(step.server, profiles.password(step.server), step.path)
             profiles.rememberFolder(step.server.id, step.path)
-            manager.chooseDestination(step.server, step.path)
-            go(null)
+            profiles.setDestination(step.server, step.path)
+            close()
         }
     }
 
@@ -185,7 +181,6 @@ class DownloadDestination(
     }
 
     private suspend fun openNow(profile: DownloadServerProfile, path: List<String>, fallbackToRoot: Boolean) {
-        profiles.select(profile.id)
         try {
             load(profile, path)
         } catch (e: DownloadServer.Failure) {
@@ -196,16 +191,45 @@ class DownloadDestination(
     }
 
     private suspend fun load(profile: DownloadServerProfile, path: List<String>) {
+        val folders = server.folders(profile, path)
+        _step.value = Step.Browse(profile, path, folders)
+    }
+
+    /**
+     * The same test, and with [save] the same save, for a form outside this panel (Add source). A new
+     * server is saved without becoming the download folder. Returns the line to show under the form,
+     * or null once saved.
+     */
+    suspend fun submit(name: String, root: String, username: String, password: String, readOnly: Boolean, save: Boolean): Message? =
         try {
-            val folders = server.folders(profile, path)
-            _step.value = Step.Browse(profile, path, folders)
-        } catch (e: DownloadServer.Failure) {
-            if (e.reason == DownloadReason.CONNECTION_LOST && manager.destinationPending.value > 0) {
-                _step.value = Step.Offline(profile)
-                return
+            val tested = checked(null, name, root, username, password, readOnly)
+            if (save) {
+                store(null, password, tested)
+                null
+            } else {
+                Message(R.string.settings_sources_test_ok, error = false)
             }
-            throw e
+        } catch (e: DownloadServer.Failure) {
+            Message(messageOf(e), error = true)
+        } catch (_: IllegalArgumentException) {
+            Message(R.string.download_server_bad_address, error = true)
         }
+
+    /** The form's profile and password once the server has accepted them. */
+    private suspend fun checked(
+        original: DownloadServerProfile?, name: String, root: String, username: String, password: String, readOnly: Boolean,
+    ): Pair<DownloadServerProfile, String?> {
+        val profile = profileOf(original, name, root, username).copy(readOnly = readOnly)
+        val pass = passwordFor(original, root, username, password)
+        server.test(profile, pass)
+        return profile to pass
+    }
+
+    /** An empty password field on an edit keeps the saved one. */
+    private suspend fun store(original: DownloadServerProfile?, typed: String, tested: Pair<DownloadServerProfile, String?>): DownloadServerProfile {
+        val (profile, pass) = tested
+        return profiles.save(profile, if (typed.isNotEmpty() || original == null || pass == null) pass.orEmpty() else null,
+            selectForDownloads = false)
     }
 
     private fun profileOf(original: DownloadServerProfile?, name: String, root: String, username: String) =
@@ -238,6 +262,7 @@ class DownloadDestination(
 
     internal companion object {
         fun messageOf(e: DownloadServer.Failure): Int = when {
+            e.status == 426 -> R.string.server_protection_failed
             e.status == 401 -> R.string.download_server_auth_failed
             e.status == 403 -> R.string.download_server_no_permission
             e.reason == DownloadReason.NO_SPACE -> R.string.download_server_full

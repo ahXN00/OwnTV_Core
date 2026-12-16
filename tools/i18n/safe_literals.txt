@@ -99,7 +99,8 @@
 5	technical	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	d
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	defaultSourceId
 4	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	device
-4	technical	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	download_server
+3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	download_root
+7	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	download_server
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	downloadsAllowed
 1	log	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	encrypted=${crypto != null} key=${key != null} profiles=${fileProfiles.length()} sources=${fileSources.length()}
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	epgAutoRefresh
@@ -176,7 +177,7 @@
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	selections
 1	technical	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	servers
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	session
-11	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	settings
+13	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	settings
 2	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	settingsLockMenus
 3	json	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	settingsPins
 3	technical	core/src/main/java/tv/own/owntv/core/backup/BackupManager.kt	sl
@@ -342,7 +343,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	Failed to persist uploaded backup
 1	log	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	Failed to persist uploaded image
 1	log	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	Failed to start companion listener
-1	log	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	Received ${payload.type} payload '${payload.name.ifBlank { "(unnamed)" }}' — forwarding to UI
+1	log	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	Received ${payload.storage ?: payload.type} payload '${payload.name.ifBlank { "(unnamed)" }}' — forwarding to UI
 1	log	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	Received remote background image (${bytes.size} bytes) → ${file.name}
 1	log	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	Received remote backup (${file.length()} bytes) → ${file.name}
 1	compiler	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	ResourceType
@@ -352,7 +353,7 @@
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	owntv-remote-restore
 1	file-path	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	remote-backup-export
 1	json	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	{}
-14	empty	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	\0
+15	empty	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	\0
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	"
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	${field(c.name, "name", prefill.name, c.defaultIptv)} ${field(c.serverUrl, "server", prefill.server, c.serverExample)} <div class="grid"> ${field(c.username, "user", prefill.user, attrs = noFill)} ${field(c.passwordKeep, "pass", placeholder = c.keepCurrent, attrs = secret)} </div> ${field(c.userAgent, "userAgent", prefill.userAgent, c.optional)} ${field(c.epgUrl, "epgUrl", prefill.epgUrl, c.optional)}
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	${field(c.name, "name", prefill.name, c.defaultPlaylist)} <label>${c.playlistUrl.h()} <input id="m3uUrl" name="server" placeholder="${c.keepCurrent.h()}"></label> <label>${c.playlistFile.h()} <input id="m3uFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"></label> ${field(c.userAgent, "userAgent", prefill.userAgent, c.optional)} ${field(c.epgUrl, "epgUrl", prefill.epgUrl, c.optional)}
@@ -363,13 +364,14 @@
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	&gt;
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	&lt;
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	&quot;
+1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	,username:(document.getElementById('user').value||''),password:(document.getElementById('pass').value||'')
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	.own,.json,application/json,application/octet-stream
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	/background
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	/backup
-1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	:root{ color-scheme: dark; --bg:#040E0B; --panel:#12191700; --card:#1B211F; --card-2:#252B29; --line:#3F4945; --text:#DEE4E1; --muted:#BFC9C4; --accent:#8CEE2B; --accent-ink:#123A06; --danger:#FFB4AB; } @font-face{ font-family:'Lora'; font-style:normal; font-weight:400 700; src:url('/lora.ttf') format('truetype'); font-display:swap; } *{box-sizing:border-box} body{ margin:0; color:var(--text); font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; background: radial-gradient(1200px 520px at 12% -12%, rgba(140,238,43,0.10) 0%, transparent 60%), radial-gradient(900px 460px at 100% 0%, rgba(140,238,43,0.06) 0%, transparent 62%), var(--bg); min-height:100vh; } h1,h2,.brand{font-family:'Lora',Georgia,'Noto Sans',system-ui,sans-serif; font-weight:700; letter-spacing:.2px} main{max-width:760px; margin:0 auto; padding:28px 20px 56px} .brandrow{display:flex; align-items:center; gap:12px; margin-bottom:22px} .dot{width:34px; height:34px; border-radius:10px; background:#52DBC8; display:grid; place-items:center; color:#003730} .dot svg{width:18px; height:18px} .brand{font-size:20px; color:var(--text)} .card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 22px; box-shadow:0 24px 60px rgba(0,0,0,.45)} h1{margin:0 0 8px; font-size:24px} p{line-height:1.55; color:var(--muted); margin:0 0 16px} form{display:grid; gap:14px} label{display:grid; gap:6px; font-size:14px; color:var(--text)} input,select{border:1px solid var(--line); border-radius:12px; padding:13px 14px; background:#0C1311; color:var(--text); font-size:16px; width:100%} input:focus,select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(140,238,43,.20)} .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px} .checks{display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:2px} .check{display:flex; align-items:center; gap:9px; color:var(--muted)} .check input{width:18px; height:18px} .tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:18px} .tab{border:1px solid var(--line); border-radius:12px; padding:12px 10px; background:var(--card-2); color:var(--muted); font-weight:600; font-size:15px; cursor:pointer; font-family:inherit} .tab.active{border-color:var(--accent); background:#1E2E0C; color:#EAFFD0} .panel{display:none} .panel.active{display:grid; gap:14px} button.go{border:0; border-radius:12px; padding:15px 16px; background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:16px; cursor:pointer; margin-top:4px} .pin{font-family:'Lora',Georgia,'Noto Sans',system-ui,sans-serif; font-size:34px; letter-spacing:12px; text-align:center; padding:16px; caret-color:var(--accent)} .err{color:var(--danger); font-size:14px; margin:0 0 12px} .hint{font-size:13px; color:var(--muted); margin-top:6px} a{color:var(--accent)} @media (max-width:640px){.grid,.checks{grid-template-columns:1fr} .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	:root{ color-scheme: dark; --bg:#040E0B; --panel:#12191700; --card:#1B211F; --card-2:#252B29; --line:#3F4945; --text:#DEE4E1; --muted:#BFC9C4; --accent:#8CEE2B; --accent-ink:#123A06; --danger:#FFB4AB; } @font-face{ font-family:'Lora'; font-style:normal; font-weight:400 700; src:url('/lora.ttf') format('truetype'); font-display:swap; } *{box-sizing:border-box} body{ margin:0; color:var(--text); font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; background: radial-gradient(1200px 520px at 12% -12%, rgba(140,238,43,0.10) 0%, transparent 60%), radial-gradient(900px 460px at 100% 0%, rgba(140,238,43,0.06) 0%, transparent 62%), var(--bg); min-height:100vh; } h1,h2,.brand{font-family:'Lora',Georgia,'Noto Sans',system-ui,sans-serif; font-weight:700; letter-spacing:.2px} main{max-width:760px; margin:0 auto; padding:28px 20px 56px} .brandrow{display:flex; align-items:center; gap:12px; margin-bottom:22px} .dot{width:34px; height:34px; border-radius:10px; background:#52DBC8; display:grid; place-items:center; color:#003730} .dot svg{width:18px; height:18px} .brand{font-size:20px; color:var(--text)} .card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 22px; box-shadow:0 24px 60px rgba(0,0,0,.45)} h1{margin:0 0 8px; font-size:24px} p{line-height:1.55; color:var(--muted); margin:0 0 16px} form{display:grid; gap:14px} label{display:grid; gap:6px; font-size:14px; color:var(--text)} input,select{border:1px solid var(--line); border-radius:12px; padding:13px 14px; background:#0C1311; color:var(--text); font-size:16px; width:100%} input:focus,select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(140,238,43,.20)} .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px} .checks{display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:2px} .check{display:flex; align-items:center; gap:9px; color:var(--muted)} .check input{width:18px; height:18px} .tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:18px} .tab{border:1px solid var(--line); border-radius:12px; padding:12px 10px; background:var(--card-2); color:var(--muted); font-weight:600; font-size:15px; cursor:pointer; font-family:inherit} .tab.active{border-color:var(--accent); background:#1E2E0C; color:#EAFFD0} .panel{display:none} .panel.active{display:grid; gap:14px} button.go{border:0; border-radius:12px; padding:15px 16px; background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:16px; cursor:pointer; margin-top:4px} .pin{font-family:'Lora',Georgia,'Noto Sans',system-ui,sans-serif; font-size:34px; letter-spacing:12px; text-align:center; padding:16px; caret-color:var(--accent)} .err{color:var(--danger); font-size:14px; margin:0 0 12px} .hint{font-size:13px; color:var(--muted); margin-top:6px} a{color:var(--accent)} @media (max-width:640px){.grid,.checks{grid-template-columns:1fr} .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<!doctype html><html lang="${lang.h()}" dir="$dir"><head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>${title.h()}</title><style>$CSS</style> </head><body><main> <div class="brandrow"><span class="dot">$LOGO_SVG</span><span class="brand">${c.app.h()}</span></div> $inner </main></body></html>
-1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"> <h1>${c.addHeading.h()}</h1> <p>${c.addDescription.h()}</p> <div class="tabs"> <button type="button" class="tab active" data-k="xtream">${c.xtream.h()}</button> <button type="button" class="tab" data-k="m3u">${c.m3u.h()}</button> <button type="button" class="tab" data-k="stalker">${c.stalker.h()}</button> <button type="button" class="tab" data-k="jellyfin">${context.getString(R.string.setup_jellyfin).h()}</button> </div> <form class="panel active" data-k="xtream" method="post" action="/xtream?pin=$pin"> <input type="hidden" name="type" value="xtream"> <div class="grid"> <label>${c.name.h()} <input name="name" placeholder="${c.defaultIptv.h()}"></label> ${autoRefreshSelect(c)} </div> <label>${c.serverUrl.h()} <input name="server" placeholder="${c.serverExample.h()}" required></label> <div class="grid"> <label>${c.username.h()} <input name="user" autocomplete="username" required></label> <label>${c.password.h()} <input name="pass" type="password" autocomplete="current-password" required></label> </div> <label>${c.userAgent.h()} <input name="userAgent" placeholder="${c.optional.h()}"></label> <label>${c.epgUrl.h()} <input name="epgUrl" placeholder="${c.optional.h()}"></label> <p class="hint">${c.syncXtreamHint.h()}</p> <div class="grid"> ${scopeSelect(c, "syncLive", c.live)} ${scopeSelect(c, "syncMovies", c.movies)} ${scopeSelect(c, "syncSeries", c.series)} </div> <input type="hidden" name="isDefault" value="false"> <label class="check"><input type="checkbox" name="isDefault" value="true"> ${c.defaultPlaylistLabel.h()}</label> <button class="go" type="submit">${c.sendToTv.h()}</button> </form> <form class="panel" id="m3uForm" data-k="m3u" method="post" action="/m3u?pin=$pin"> <input type="hidden" name="type" value="m3u"> <div class="grid"> <label>${c.name.h()} <input name="name" placeholder="${c.defaultPlaylist.h()}"></label> ${autoRefreshSelect(c)} </div> <label>${c.playlistUrl.h()} <input id="m3uUrl" name="server" placeholder="${c.playlistExample.h()}"></label> <label>${c.playlistFile.h()} <input id="m3uFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"></label> <label>${c.userAgent.h()} <input name="userAgent" placeholder="${c.optional.h()}"></label> <label>${c.epgUrl.h()} <input name="epgUrl" placeholder="${c.optional.h()}"></label> <input type="hidden" name="isDefault" value="false"> <label class="check"><input type="checkbox" name="isDefault" value="true"> ${c.defaultPlaylistLabel.h()}</label> <button class="go" id="m3uSend" type="submit">${c.sendToTv.h()}</button> <p id="m3uStatus" class="hint"></p> </form> <form class="panel" data-k="stalker" method="post" action="/stalker?pin=$pin"> <input type="hidden" name="type" value="stalker"> <div class="grid"> <label>${c.name.h()} <input name="name" placeholder="${c.defaultPortal.h()}"></label> ${autoRefreshSelect(c)} </div> <label>${c.portalUrl.h()} <input name="portalUrl" placeholder="${c.portalExample.h()}" required></label> <label>${context.getString(R.string.setup_mac_address).h()} <input name="mac" placeholder="${context.getString(R.string.setup_mac_example).h()}" required></label> <div class="grid"> <label>${context.getString(R.string.settings_username_optional).h()} <input name="user" autocomplete="username"></label> <label>${context.getString(R.string.settings_password_optional).h()} <input name="pass" type="password" autocomplete="current-password"></label> </div> <h3>${context.getString(R.string.setup_stalker_advanced_identity).h()}</h3> <div class="grid"> <label>${context.getString(R.string.setup_stalker_serial_number_optional).h()} <input name="serialNumber"></label> <label>${context.getString(R.string.setup_stalker_device_id_optional).h()} <input name="deviceId"></label> <label>${context.getString(R.string.setup_stalker_device_id2_optional).h()} <input name="deviceId2"></label> <label>${context.getString(R.string.setup_stalker_signature_optional).h()} <input name="signature"></label> </div> <label>${c.userAgent.h()} <input name="userAgent" placeholder="${c.optional.h()}"></label> <p class="hint">${c.syncStalkerHint.h()}</p> <div class="grid"> ${scopeSelect(c, "syncLive", c.live, "now")} ${scopeSelect(c, "syncMovies", c.movies, "later")} ${scopeSelect(c, "syncSeries", c.series, "later")} </div> <input type="hidden" name="isDefault" value="false"> <label class="check"><input type="checkbox" name="isDefault" value="true"> ${c.defaultPlaylistLabel.h()}</label> <button class="go" type="submit">${c.sendToTv.h()}</button> </form> <form class="panel" data-k="jellyfin" method="post" action="/jellyfin?pin=$pin"> <input type="hidden" name="type" value="jellyfin"> <label>${c.name.h()} <input name="name"></label> <label>${c.serverUrl.h()} <input name="server" required></label> <div class="grid"> <label>${c.username.h()} <input name="user" autocomplete="username"></label> <label>${c.password.h()} <input name="pass" type="password" autocomplete="current-password"></label> </div> <p class="hint">${context.getString(R.string.companion_jellyfin_quick_connect_hint).h()}</p> <button class="go" type="submit">${c.sendToTv.h()}</button> </form> </div> <script> var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel'); tabs.forEach(function(t){t.addEventListener('click',function(){ var k=t.getAttribute('data-k'); tabs.forEach(function(x){x.classList.toggle('active',x===t)}); panels.forEach(function(p){p.classList.toggle('active',p.getAttribute('data-k')===k)}); });}); ${m3uUploadScript(c, pin, urlRequired = true)} </script>
+1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"> <h1>${c.addHeading.h()}</h1> <p>${c.addDescription.h()}</p> <div class="tabs"> <button type="button" class="tab active" data-k="xtream">${c.xtream.h()}</button> <button type="button" class="tab" data-k="m3u">${c.m3u.h()}</button> <button type="button" class="tab" data-k="stalker">${c.stalker.h()}</button> <button type="button" class="tab" data-k="jellyfin">${context.getString(R.string.setup_jellyfin).h()}</button> <button type="button" class="tab" data-k="webdav">${context.getString(R.string.setup_webdav).h()}</button> <button type="button" class="tab" data-k="smb">${context.getString(R.string.setup_smb).h()}</button> </div> <form class="panel active" data-k="xtream" method="post" action="/xtream?pin=$pin"> <input type="hidden" name="type" value="xtream"> <div class="grid"> <label>${c.name.h()} <input name="name" placeholder="${c.defaultIptv.h()}"></label> ${autoRefreshSelect(c)} </div> <label>${c.serverUrl.h()} <input name="server" placeholder="${c.serverExample.h()}" required></label> <div class="grid"> <label>${c.username.h()} <input name="user" autocomplete="username" required></label> <label>${c.password.h()} <input name="pass" type="password" autocomplete="current-password" required></label> </div> <label>${c.userAgent.h()} <input name="userAgent" placeholder="${c.optional.h()}"></label> <label>${c.epgUrl.h()} <input name="epgUrl" placeholder="${c.optional.h()}"></label> <p class="hint">${c.syncXtreamHint.h()}</p> <div class="grid"> ${scopeSelect(c, "syncLive", c.live)} ${scopeSelect(c, "syncMovies", c.movies)} ${scopeSelect(c, "syncSeries", c.series)} </div> <input type="hidden" name="isDefault" value="false"> <label class="check"><input type="checkbox" name="isDefault" value="true"> ${c.defaultPlaylistLabel.h()}</label> <button class="go" type="submit">${c.sendToTv.h()}</button> </form> <form class="panel" id="m3uForm" data-k="m3u" method="post" action="/m3u?pin=$pin"> <input type="hidden" name="type" value="m3u"> <div class="grid"> <label>${c.name.h()} <input name="name" placeholder="${c.defaultPlaylist.h()}"></label> ${autoRefreshSelect(c)} </div> <label>${c.playlistUrl.h()} <input id="m3uUrl" name="server" placeholder="${c.playlistExample.h()}"></label> <label>${c.playlistFile.h()} <input id="m3uFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"></label> <label>${c.userAgent.h()} <input name="userAgent" placeholder="${c.optional.h()}"></label> <label>${c.epgUrl.h()} <input name="epgUrl" placeholder="${c.optional.h()}"></label> <input type="hidden" name="isDefault" value="false"> <label class="check"><input type="checkbox" name="isDefault" value="true"> ${c.defaultPlaylistLabel.h()}</label> <button class="go" id="m3uSend" type="submit">${c.sendToTv.h()}</button> <p id="m3uStatus" class="hint"></p> </form> <form class="panel" data-k="stalker" method="post" action="/stalker?pin=$pin"> <input type="hidden" name="type" value="stalker"> <div class="grid"> <label>${c.name.h()} <input name="name" placeholder="${c.defaultPortal.h()}"></label> ${autoRefreshSelect(c)} </div> <label>${c.portalUrl.h()} <input name="portalUrl" placeholder="${c.portalExample.h()}" required></label> <label>${context.getString(R.string.setup_mac_address).h()} <input name="mac" placeholder="${context.getString(R.string.setup_mac_example).h()}" required></label> <div class="grid"> <label>${context.getString(R.string.settings_username_optional).h()} <input name="user" autocomplete="username"></label> <label>${context.getString(R.string.settings_password_optional).h()} <input name="pass" type="password" autocomplete="current-password"></label> </div> <h3>${context.getString(R.string.setup_stalker_advanced_identity).h()}</h3> <div class="grid"> <label>${context.getString(R.string.setup_stalker_serial_number_optional).h()} <input name="serialNumber"></label> <label>${context.getString(R.string.setup_stalker_device_id_optional).h()} <input name="deviceId"></label> <label>${context.getString(R.string.setup_stalker_device_id2_optional).h()} <input name="deviceId2"></label> <label>${context.getString(R.string.setup_stalker_signature_optional).h()} <input name="signature"></label> </div> <label>${c.userAgent.h()} <input name="userAgent" placeholder="${c.optional.h()}"></label> <p class="hint">${c.syncStalkerHint.h()}</p> <div class="grid"> ${scopeSelect(c, "syncLive", c.live, "now")} ${scopeSelect(c, "syncMovies", c.movies, "later")} ${scopeSelect(c, "syncSeries", c.series, "later")} </div> <input type="hidden" name="isDefault" value="false"> <label class="check"><input type="checkbox" name="isDefault" value="true"> ${c.defaultPlaylistLabel.h()}</label> <button class="go" type="submit">${c.sendToTv.h()}</button> </form> <form class="panel" data-k="jellyfin" method="post" action="/jellyfin?pin=$pin"> <input type="hidden" name="type" value="jellyfin"> <label>${c.name.h()} <input name="name"></label> <label>${c.serverUrl.h()} <input name="server" required></label> <div class="grid"> <label>${c.username.h()} <input name="user" autocomplete="username"></label> <label>${c.password.h()} <input name="pass" type="password" autocomplete="current-password"></label> </div> <p class="hint">${context.getString(R.string.companion_jellyfin_quick_connect_hint).h()}</p> <button class="go" type="submit">${c.sendToTv.h()}</button> </form> ${serverForm(context, c, pin, "webdav", WEBDAV_EXAMPLE, null)} ${serverForm(context, c, pin, "smb", SMB_EXAMPLE, context.getString(R.string.setup_smb_help))} </div> <script> var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel'); tabs.forEach(function(t){t.addEventListener('click',function(){ var k=t.getAttribute('data-k'); tabs.forEach(function(x){x.classList.toggle('active',x===t)}); panels.forEach(function(p){p.classList.toggle('active',p.getAttribute('data-k')===k)}); });}); ${m3uUploadScript(c, pin, urlRequired = true)} </script>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"> <h1>${c.pinHeading.h()}</h1> <p>${c.pinDescription.h()}</p> ${if (error != null) "<p class=\\"err\\">${error.h()}</p>" else ""} <form method="post" action="/"> <input class="pin" name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autofocus placeholder="${c.pinPlaceholder.h()}" aria-label="${c.pinAria.h()}" required> <button class="go" type="submit">${c.continueLabel.h()}</button> </form> </div>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"> <h1>${c.savedHeading.h()}</h1> <p>${body.h()}</p> <p><a href="/?pin=$pin">${c.savedEditAgain.h()}</a></p> </div>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"> <h1>${c.savedHeading.h()}</h1> <p>${body.h()}</p> <p><a href="/?pin=$pin">${c.savedSendAnother.h()}</a></p> </div>
@@ -379,13 +381,17 @@
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"><h1>${c.downloadHeading.h()}</h1> <p>${c.downloadDescription.h()}</p> <a class="go" href="/backup.own?pin=$pin" download="owntv-backup.own" style="display:block;text-align:center;text-decoration:none">${c.downloadBackup.h()}</a> </div>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"><h1>${c.savedHeading.h()}</h1> <p>${c.savedBackupBody.h()}</p><p><a href="/?pin=$pin">${c.savedBackupLink.h()}</a></p> </div>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"><h1>${c.savedHeading.h()}</h1> <p>${c.savedImageBody.h()}</p><p><a href="/?pin=$pin">${c.savedImageLink.h()}</a></p> </div>
+1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"><h1>${c.savedHeading.h()}</h1> <p>${context.getString(R.string.companion_service_config_sent).h()}</p> <p><a href="/?pin=$pin">${context.getString(R.string.companion_service_config_again).h()}</a></p> </div>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"><h1>${context.getString(R.string.local_sync_browser_title).h()}</h1> <p>${context.getString(R.string.local_sync_browser_body).h()}</p> </div>
+1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<form class="panel" data-k="$kind" method="post" action="/$kind?pin=$pin"> <input type="hidden" name="type" value="$kind"> <label>${c.name.h()} <input name="name"></label> <label>${c.serverUrl.h()} <input name="server" placeholder="${example.h()}" autocapitalize="off" required></label> ${if (help != null) "<p class=\\"hint\\">${help.h()}</p>" else ""} <div class="grid"> <label>${c.username.h()} <input name="user" autocomplete="username" autocapitalize="off"></label> <label>${c.password.h()} <input name="pass" type="password" autocomplete="current-password"></label> </div> <input type="hidden" name="readOnly" value="false"> <label class="check"><input type="checkbox" name="readOnly" value="true" checked> ${context.getString(R.string.server_read_only).h()}</label> <p class="hint">${context.getString(R.string.server_read_only_help).h()}</p> <button class="go" type="submit">${c.sendToTv.h()}</button> </form>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<label>${c.autoRefresh.h()} <select name="autoRefresh"> <option value="OFF" selected>${c.off.h()}</option> <option value="STARTUP">${c.refreshStartup.h()}</option> <option value="HOURS_6">${c.refresh6.h()}</option> <option value="HOURS_12">${c.refresh12.h()}</option> ${c.refreshDays.entries.joinToString("\\n ") { (days, label) ->
+1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<label>${context.getString(R.string.player_subtitles_username).h()} <input id="user" type="text" autocomplete="username" autocapitalize="off" spellcheck="false"></label> <label>${context.getString(R.string.player_subtitles_password).h()} <input id="pass" type="password" autocomplete="current-password"></label>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<label>${label.h()} <input name="$name" value="${value.h()}" placeholder="${placeholder.h()}"$attrs></label>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<label>${label.h()} <select name="$name"> ${option("now", c.now)}${option("later", c.later)}${option("off", c.off)} </select></label>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<label>${urlLabel.h()} <input id="url" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></label>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<option value="$value"${if (value == selected) " selected" else ""}>${text.h()}</option>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<p class="err">${error.h()}</p>
+1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<p class="hint">${help.h()}</p>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<p id="m3uStatus" class="hint"></p>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<script> ${m3uUploadScript(c, pin, urlRequired = false)} </script>
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<svg viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
@@ -398,6 +404,7 @@
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	deviceId2
 1	locale	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	en
 2	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	epgUrl
+1	url	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	https://server/dav
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	id="m3uForm"
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	id="m3uSend"
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	if(file.size>25*1024*1024){s.textContent=${c.imageTooLarge.js()};return false;}
@@ -417,6 +424,8 @@
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	serialNumber
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	server
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	signature
+1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	smb
+1	url	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	smb://192.168.1.10/share
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	stalker
 2	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	syncLive
 2	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	syncMovies
@@ -426,6 +435,7 @@
 2	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	user
 3	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	userAgent
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	var mf=document.getElementById('m3uFile'), mu=document.getElementById('m3uUrl'), mb=document.getElementById('m3uSend'), ms=document.getElementById('m3uStatus'); document.getElementById('m3uForm').addEventListener('submit',function(ev){ var file=mf.files&&mf.files[0]; if(!file){ if($urlRequired&&!(mu.value||'').trim()){ms.textContent=${c.playlistUrlOrFile.js()};ev.preventDefault();return false;} return true; // URL only — let the browser submit the form the old way. } ev.preventDefault(); mb.disabled=true; ms.textContent=${c.sending.js()}; var body={}; new FormData(document.getElementById('m3uForm')).forEach(function(v,k){body[k]=v;}); var r=new FileReader(); r.onload=function(){ body.playlistFile=r.result; body.playlistFileName=file.name; fetch('/m3u?pin=$pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}) .then(function(res){ if(res.ok){document.open();res.text().then(function(t){document.write(t);document.close();});} else{mb.disabled=false;ms.textContent=${c.uploadFailed.js()}.replace('__STATUS__',String(res.status));} }) .catch(function(){mb.disabled=false;ms.textContent=${c.couldNotReach.js()};}); }; r.onerror=function(){mb.disabled=false;ms.textContent=${c.couldNotRead.js()};}; r.readAsText(file); return false; });
+1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	webdav
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	xtream
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	}} </select></label>
 1	empty	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	\0
@@ -453,16 +463,19 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	mac
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	macAddress
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	mac_address
-1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	name
+2	json	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	name
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	on
-1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	pass
-1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	password
+2	json	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	pass
+2	json	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	password
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	portalUrl
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	portal_url
+1	json	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	readOnly
+1	json	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	read_only
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	serialNumber
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	serial_number
-1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	server
+2	json	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	server
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	signature
+1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	smb
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	sn
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	sourceType
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	source_type
@@ -475,11 +488,12 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	sync_series
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	true
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	type
-1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	url
-1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	user
+2	json	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	url
+2	json	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	user
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	userAgent
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	user_agent
-1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	username
+2	json	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	username
+1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	webdav
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	yes
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	{
 10	empty	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	\0
@@ -493,10 +507,12 @@
 2	uri	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/jellyfin
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/lora.ttf
 2	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/m3u
+2	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/smb
 2	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/stalker
 1	technical	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/sync/auto-sync
 1	uri	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/sync/hello
 1	uri	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/sync/pair
+2	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/webdav
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/xtream
 1	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	Bad Request
 2	protocol	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	Cache-Control: no-store
@@ -1482,14 +1498,14 @@
 2	sql	core/src/main/java/tv/own/owntv/core/database/dao/MovieDao.kt	slots AS (SELECT id, pos - (ROW_NUMBER() OVER (ORDER BY pos, id) - 1) AS slot, 0 AS grp, pos AS tie FROM base WHERE pos IS NOT NULL
 2	sql	core/src/main/java/tv/own/owntv/core/database/dao/MovieDao.kt	titleSignature, parsedYear, providerLanguage, qualityRank, advertisedCapabilities FROM movies
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	AND audioLang IS NULL AND subtitleLang IS NULL
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	DELETE FROM playback_prefs WHERE profileId = :profileId AND zoomMode IS NULL AND volumeBoost IS NULL
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	DELETE FROM playback_prefs WHERE sourceId = :sourceId
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	DELETE FROM playback_prefs WHERE zoomMode IS NULL AND volumeBoost IS NULL
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	SELECT * FROM playback_prefs
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	SELECT * FROM playback_prefs WHERE profileId = :profileId AND contentKey = :contentKey LIMIT 1
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	SELECT COUNT(*) FROM playback_prefs WHERE volumeBoost IS NOT NULL
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	SELECT COUNT(*) FROM playback_prefs WHERE zoomMode IS NOT NULL
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	UPDATE playback_prefs SET volumeBoost = NULL
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	UPDATE playback_prefs SET zoomMode = NULL
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	SELECT COUNT(*) FROM playback_prefs WHERE profileId = :profileId AND volumeBoost IS NOT NULL
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	SELECT COUNT(*) FROM playback_prefs WHERE profileId = :profileId AND zoomMode IS NOT NULL
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	UPDATE playback_prefs SET volumeBoost = NULL WHERE profileId = :profileId
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackPrefsDao.kt	UPDATE playback_prefs SET zoomMode = NULL WHERE profileId = :profileId
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackQuirkDao.kt	DELETE FROM playback_quirks WHERE enginePin IS NULL AND audioOnly IS NULL AND audioDelayMs IS NULL
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackQuirkDao.kt	DELETE FROM playback_quirks WHERE sourceId = :sourceId
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/PlaybackQuirkDao.kt	SELECT * FROM playback_quirks
@@ -1903,6 +1919,8 @@
 1	log	core/src/main/java/tv/own/owntv/core/di/DatabaseModule.kt	forced-wal
 1	log	core/src/main/java/tv/own/owntv/core/di/DatabaseModule.kt	repaired
 1	technical	core/src/main/java/tv/own/owntv/core/di/DatabaseModule.kt	wal
+1	empty	core/src/main/java/tv/own/owntv/core/download/DownloadDestination.kt	\0
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadDestination.kt	/
 1	url	core/src/main/java/tv/own/owntv/core/download/DownloadDestination.kt	http://
 2	empty	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	\0
 2	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	Content-Range
@@ -1919,7 +1937,6 @@
 1	file-path	core/src/main/java/tv/own/owntv/core/download/DownloadManager.kt	$code - ${request.fileName}
 1	log	core/src/main/java/tv/own/owntv/core/download/DownloadManager.kt	DownloadManager
 1	file-path	core/src/main/java/tv/own/owntv/core/download/DownloadManager.kt	S%02dE%02d
-1	log	core/src/main/java/tv/own/owntv/core/download/DownloadManager.kt	cannot create download target in ${root.stored}
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadNotifications.kt	$effectiveLocale:${localized.getString(R.string.common_nav_downloads)}
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadNotifications.kt	owntv_downloads
 2	empty	core/src/main/java/tv/own/owntv/core/download/DownloadReasons.kt	\0
@@ -1934,7 +1951,7 @@
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	$name.test
 1	file-path	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	${wanted.take(dot)} ($n)${wanted.drop(dot)}
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	*
-1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	.
+2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	.
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	..
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	.owntv-${UUID.randomUUID()}
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	/
@@ -1942,34 +1959,45 @@
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	0
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	1
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	<?xml version="1.0"?><propfind xmlns="DAV:"><prop><resourcetype/><getcontentlength/><getlastmodified/><quota-available-bytes/></prop></propfind>
-2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Authorization
-2	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Content-Length
+3	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Authorization
+3	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Content-Length
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Content-Range
 5	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	DELETE
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Depth
 2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Destination
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Download server request failed
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	ETag
 2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	F
 1	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	GET
-2	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	HEAD
+3	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	HEAD
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	If-Match
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	If-None-Match
 2	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	MKCOL
 2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	MOVE
 2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Overwrite
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	PROPFIND
 2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	PUT
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	Range
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	W/
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	application/octet-stream
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	application/xml
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	bytes $offset-
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	bytes=$offset-
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	collection
 1	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	getcontentlength
 1	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	getlastmodified
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	href
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	quota-available-bytes
 2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServer.kt	response
+3	empty	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	\0
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	$root $user
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	://
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	AES
 2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	AES/GCM/NoPadding
 2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	AndroidKeyStore
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	DownloadServerProfile($id)
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	[]
+2	json	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	deviceDestination
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	download_server
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	folder
 1	url	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	http://
@@ -1977,18 +2005,60 @@
 1	json	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	name
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	owntv_download_server_auth
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	password
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	readOnly
+2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	recording.ts
+4	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	recordingFolder
+2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	remote-file:
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	root
 1	json	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	selected
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	servers
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	smb3://
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	smb://
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	username
+1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt	{
 1	log	core/src/main/java/tv/own/owntv/core/download/DownloadWorker.kt	owntv-downloads
+1	empty	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	\0
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	/
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	127.0.0.1
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	200 OK
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	206 Partial Content
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	416 Range Not Satisfiable
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	Connection: close
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	Content-Range: bytes ${bounds.first}-${bounds.last}/$size
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	Content-Range: bytes */$size
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	GET
+2	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	HEAD
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	HTTP/1.1 $status Accept-Ranges: bytes Content-Length: $count
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	HTTP/1.1 404 Not Found Content-Length: 0 Connection: close
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	HTTP/1.1 503 Service Unavailable Content-Length: 0 Connection: close
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	HTTP/1.1 503 Service Unavailable Retry-After: 1 Content-Length: 0 Connection: close
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	Range
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	bytes=([0-9]*)-([0-9]*)
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	file-listener
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	file-read
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	http://127.0.0.1:
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	invalid
+1	technical	core/src/main/java/tv/own/owntv/core/download/RemoteFileRelay.kt	remote-file:
 1	file-path	core/src/main/java/tv/own/owntv/core/download/ServerDownloadTarget.kt	.owntv-$id.part
+2	technical	core/src/main/java/tv/own/owntv/core/download/ServerDownloadTarget.kt	endpoint
 2	technical	core/src/main/java/tv/own/owntv/core/download/ServerDownloadTarget.kt	folders
 2	technical	core/src/main/java/tv/own/owntv/core/download/ServerDownloadTarget.kt	id
 2	json	core/src/main/java/tv/own/owntv/core/download/ServerDownloadTarget.kt	local
 2	technical	core/src/main/java/tv/own/owntv/core/download/ServerDownloadTarget.kt	name
 2	json	core/src/main/java/tv/own/owntv/core/download/ServerDownloadTarget.kt	server
 1	technical	core/src/main/java/tv/own/owntv/core/download/ServerDownloadTarget.kt	server-download:
+1	empty	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	\0
+2	technical	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	$name.test
+1	technical	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	($n)
+1	technical	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	.owntv-
+1	technical	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	:*?"<>|
+2	technical	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	://
+1	log	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	SMB request failed: status=0x
+1	log	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	SmbStorage
+1	technical	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	\\
+1	technical	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	https://
+1	technical	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	smb
+2	technical	core/src/main/java/tv/own/owntv/core/download/SmbStorage.kt	smb3
 11	empty	core/src/main/java/tv/own/owntv/core/drm/DrmConfig.kt	\0
 1	protocol	core/src/main/java/tv/own/owntv/core/drm/DrmConfig.kt	$kid:${k.optString(kid)}
 1	technical	core/src/main/java/tv/own/owntv/core/drm/DrmConfig.kt	%02x
@@ -2330,7 +2400,7 @@
 2	json	core/src/main/java/tv/own/owntv/core/files/FilePlaces.kt	s
 2	json	core/src/main/java/tv/own/owntv/core/files/FilePlaces.kt	u
 1	json	core/src/main/java/tv/own/owntv/core/files/FilePlaces.kt	webdav
-1	empty	core/src/main/java/tv/own/owntv/core/files/FilesDownload.kt	\0
+2	empty	core/src/main/java/tv/own/owntv/core/files/FilesDownload.kt	\0
 1	technical	core/src/main/java/tv/own/owntv/core/files/FilesDownload.kt	$WORK_PREFIX${file.location.hashCode()}
 1	technical	core/src/main/java/tv/own/owntv/core/files/FilesDownload.kt	${StorageAccess.sanitize(episode.name.ifBlank { file.title })}.${episode.containerExt ?: StorageAccess.extOf(episode.streamUrl)}
 1	technical	core/src/main/java/tv/own/owntv/core/files/FilesDownload.kt	${StorageAccess.sanitize(movie.name)}.${movie.containerExt ?: StorageAccess.extOf(movie.streamUrl)}
@@ -2401,6 +2471,7 @@
 1	technical	core/src/main/java/tv/own/owntv/core/files/LocalFiles.kt	ogg
 1	technical	core/src/main/java/tv/own/owntv/core/files/LocalFiles.kt	ogv
 1	technical	core/src/main/java/tv/own/owntv/core/files/LocalFiles.kt	opus
+1	technical	core/src/main/java/tv/own/owntv/core/files/LocalFiles.kt	remote-file:
 1	technical	core/src/main/java/tv/own/owntv/core/files/LocalFiles.kt	srt
 1	technical	core/src/main/java/tv/own/owntv/core/files/LocalFiles.kt	ssa
 1	technical	core/src/main/java/tv/own/owntv/core/files/LocalFiles.kt	sub
@@ -3047,6 +3118,8 @@
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	deltaBytes=$bytesDelta deltaMs=$timeDelta kbps=$kbps
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	elapsedMs=${now - startedAt}
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	headersMs=${headersAt - startedAt}
+1	technical	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	http://127[.]0[.]0[.]1:[0-9]+/[a-f0-9-]{36}
+1	technical	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	loopback
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	message=${e.message}${if (retrying) " retrying" else ""}
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	readCalls=$readCalls readBlockedMs=$readBlockedMs maxReadMs=$maxReadMs
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	retrying
@@ -3536,10 +3609,12 @@
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX$id$MUXED_SUFFIX
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX$id-
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX${row.id}-$index$TEMP_SUFFIX
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${e.reason} ${e.status}
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${it.kind}:${it.id}
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	,
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.mp4
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.part
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.ts
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	Content-Type
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	RecordingEngine
 2	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	User-Agent
@@ -3549,7 +3624,9 @@
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash recording muxed id=$id bytes=${muxed.length()}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash recording muxed id=$id bytes=${scratch.length()}
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	owntv-dash-
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording attempt $attempt failed id=$id: ${e.message}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	publish to server failed id=${row.id} attempt=$attempt:
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording attempt $attempt ended early id=$id: $reason
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording attempt $attempt failed id=$id: ${e.javaClass.simpleName}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording cannot schedule manifest id=${row.id} rep=${track.id}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording lost its representation id=${row.id} rep=${track.id}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording missed id=${row.id} reason=$failure
@@ -4024,6 +4101,7 @@
 1	technical	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	ui_language
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	ui_zoom_percent
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	update_check_on_start
+1	technical	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	verify_mpv_certificates
 1	technical	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	vod_buffer_secs
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	vod_engine
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	vod_grid_columns
@@ -7234,6 +7312,11 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvAudioChannels.kt	InlinedApi
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvAudioChannels.kt	auto-safe
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvAudioChannels.kt	stereo
+1	technical	player-core/src/main/java/tv/own/owntv/player/MpvCertificates.kt	-----BEGIN CERTIFICATE-----
+1	technical	player-core/src/main/java/tv/own/owntv/player/MpvCertificates.kt	-----END CERTIFICATE-----
+1	technical	player-core/src/main/java/tv/own/owntv/player/MpvCertificates.kt	.pem
+1	technical	player-core/src/main/java/tv/own/owntv/player/MpvCertificates.kt	mpv-roots.pem
+1	technical	player-core/src/main/java/tv/own/owntv/player/MpvCertificates.kt	roots
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvLoadCommand.kt	%.3f
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvLoadCommand.kt	absolute
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvLoadCommand.kt	none
@@ -7325,11 +7408,10 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	Could not prepare subtitle fonts: ${it.message}
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	DEPRECATION
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	Decode guard TRIPPED: ${h}px on software decoder
-1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	END_FILE STOP with no credit left — app-caused, not a failure
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	END_FILE before FILE_LOADED — account session in use, showing the error
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	END_FILE before FILE_LOADED — demuxer rejected file, hard-resetting
+1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	END_FILE entry=$entry reason=${endFileReasonName(reason)} error=$error live=$isLiveContent
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	END_FILE for generation $gen, now $loadGeneration — ignored
-1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	END_FILE reason=${endFileReasonName(reason)} error=$error live=$isLiveContent
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	EXO
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	Emulator
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	Exo codec gate: audio codec='$codec' → $verdict
@@ -7493,7 +7575,6 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	h265
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	handoff to exo
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	hardReset thrash guard — $consecutiveHardResets consecutive resets, aborting
-1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	hardReset: old mpv instance destroyed — core unblocked
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	hardware can't decode ${load.currentVideoCodec} at ${load.currentWidthPx}x${load.currentHeightPx}
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	hardware decoder produced no usable video on ExoPlayer
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	hdmv_pgs_subtitle
@@ -7581,7 +7662,6 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	on
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	on2 vp8
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	output audio delay: $ms ms, engine total ${_audioDelayMs.value + ms} ms
-1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	owntv-mpv-destroy
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	panel answered HTTP 458; this panel is now opened one stream at a time
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	panscan
 3	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	path:$path
@@ -7647,6 +7727,7 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	surround failsafe: $reason (est-vf-fps=$vfps container-fps=$cfps) — falling back to stereo
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	target-colorspace-hint
 4	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	time-pos
+1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	tls-ca-file
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	tls-verify
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	tone-mapping
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	track-list/$i/codec
@@ -7719,7 +7800,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	watchdog: archive loaded but produced no video
 5	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	width
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	xsub
-26	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	yes
+27	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	yes
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	ytdl
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackEngines.kt	DEPRECATION
 1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackEngines.kt	OwnTV-Memory

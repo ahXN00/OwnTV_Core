@@ -1,6 +1,7 @@
 package tv.own.owntv.core.files
 
 import android.content.Context
+import tv.own.owntv.core.download.RemoteFileRelay
 import androidx.core.content.edit
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
@@ -10,6 +11,7 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -98,7 +100,7 @@ class FilesDownload(
 
     private fun copy(kind: String, server: String, file: LocalFile) {
         val work = OneTimeWorkRequestBuilder<FileCopyWorker>()
-            .setInputData(workDataOf(KIND to kind, SERVER to server, LOCATION to file.location, NAME to file.name,
+            .setInputData(workDataOf(KIND to kind, SERVER to server, LOCATION to file.location, NAME to if (RemoteFileRelay.isRemote(file.location)) "" else file.name,
                 AUDIO to (file.kind == LocalFileKind.AUDIO)))
             .setConstraints(tv.own.owntv.core.network.ConnectivityObserver.anyNetwork())
             .build()
@@ -111,6 +113,18 @@ class FilesDownload(
      * A copy that fails leaves nothing behind.
      */
     internal suspend fun run(kind: String, server: String, location: String, name: String, audio: Boolean, progress: (Long, Long) -> Unit) {
+        val remote = RemoteFileRelay.isRemote(location)
+        val actualName = if (remote) servers.resolve(location).second.last() else name
+        val relay = if (remote) RemoteFileRelay.open(location) else null
+        try {
+            transfer(kind, server, location, actualName, audio, progress, relay)
+        } finally {
+            relay?.close()
+        }
+    }
+
+    private suspend fun transfer(kind: String, server: String, location: String, name: String, audio: Boolean,
+        progress: (Long, Long) -> Unit, relay: RemoteFileRelay?) {
         val request = Request.Builder()
         when (kind) {
             KIND_JELLYFIN -> {
@@ -120,8 +134,8 @@ class FilesDownload(
             }
             KIND_WEBDAV -> {
                 val profile = servers.byId(server) ?: throw IOException("WebDAV server is gone")
-                request.url(location)
-                StreamHeaders.decode(webdav.readHeaders(profile)).forEach { (key, value) -> request.header(key, value) }
+                request.url(relay?.url ?: location)
+                if (relay == null) StreamHeaders.decode(webdav.readHeaders(profile)).forEach { (key, value) -> request.header(key, value) }
             }
             else -> throw IOException("Unknown copy")
         }
@@ -149,6 +163,7 @@ class FilesDownload(
                         val buffer = ByteArray(BUFFER)
                         var done = 0L
                         while (true) {
+                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
                             val count = input.read(buffer)
                             if (count < 0) break
                             output.write(buffer, 0, count)
@@ -156,7 +171,7 @@ class FilesDownload(
                             progress(done, length ?: 0L)
                         }
                     }
-                } catch (e: IOException) {
+                } catch (e: Exception) {
                     target.delete()
                     throw e
                 } finally {

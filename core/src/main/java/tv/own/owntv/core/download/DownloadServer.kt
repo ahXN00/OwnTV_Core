@@ -17,6 +17,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import org.xmlpull.v1.XmlPullParser
@@ -37,20 +38,104 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
 
     class Failure(val reason: DownloadReason, val status: Int? = null) : IOException("Download server request failed")
 
-    suspend fun test(profile: DownloadServerProfile, password: String?) {
-        val root = address(profile)
+    internal fun store(target: ServerDownloadTarget) = profiles.encodeTarget(target)
+    internal fun target(value: String?) = profiles.decodeTarget(value)
+
+    internal fun canWrite(target: ServerDownloadTarget) = profiles.matches(target)
+
+    internal fun destination() = profiles.destination()
+    internal fun useDevice() = profiles.setDestination(null, emptyList())
+
+    internal suspend fun directStorage(target: ServerDownloadTarget): SmbStorage? {
+        if (!profiles.matches(target)) throw Failure(DownloadReason.FOLDER_UNAVAILABLE)
+        val profile = configured(target)
+        return if (profile.smb) smb(profile) else null
+    }
+
+    internal suspend fun publishDirect(target: ServerDownloadTarget): Pair<String, Long> {
+        val storage = directStorage(target) ?: throw Failure(DownloadReason.FOLDER_UNAVAILABLE)
+        val (name, bytes) = storage.access { publish(target) }
+        return profiles.reference(configured(target), target.folders + name) to bytes
+    }
+
+    internal suspend fun publishRecording(target: ServerDownloadTarget, file: java.io.File): String {
+        if (!profiles.matches(target)) throw Failure(DownloadReason.FOLDER_UNAVAILABLE)
+        val profile = configured(target)
+        val destination = target.copy(fileName = target.fileName.substringBeforeLast('.') + "." + file.extension)
+        val name = upload(destination, file.length(), file.asRequestBody(OCTETS))
+        return profiles.reference(profile, target.folders + name)
+    }
+
+    /** False once the server behind [reference] is gone or no longer has the address and account it was saved under. */
+    internal fun resolvable(reference: String) = runCatching { profiles.resolve(reference) }.isSuccess
+
+    internal suspend fun deleteRecording(reference: String, bytes: Long) {
+        val (profile, parts) = profiles.resolve(reference)
+        if (profile.readOnly) throw Failure(DownloadReason.REFUSED, 403)
+        if (profile.smb) return smb(profile).access { deleteRecording(parts, bytes) }
+        val url = requireNotNull(fileUrl(profile, parts.dropLast(1), parts.last()).toHttpUrlOrNull())
+        val auth = authorization(profile, profiles.password(profile))
+        try {
+            val tag = call(url, auth, "HEAD") {
+                if (it.header("Content-Length")?.toLongOrNull() != bytes) throw Failure(DownloadReason.REFUSED, 412)
+                it.header("ETag")?.takeUnless { value -> value.startsWith("W/") }
+            }
+            val headers = if (tag == null) emptyMap() else mapOf("If-Match" to tag)
+            call(url, auth, "DELETE", headers = headers) { Unit }
+        } catch (e: Failure) {
+            if (e.status != 404) throw e
+        }
+    }
+
+    internal suspend fun relay(profile: DownloadServerProfile, parts: List<String>, request: RemoteFileRelay.Request) {
+        val url = requireNotNull(fileUrl(profile, parts.dropLast(1), parts.last()).toHttpUrlOrNull())
+        val auth = authorization(profile, profiles.password(profile))
+        val size = sizeOf(url, auth)?.takeIf { it >= 0 } ?: throw IOException()
+        val builder = Request.Builder().url(url)
+        if (auth != null) builder.header("Authorization", auth)
+        var response: okhttp3.Response? = null
+        try {
+            request.respond(size) { bytes, offset, count ->
+                if (response == null) {
+                    if (offset > 0) builder.header("Range", "bytes=$offset-")
+                    response = transfers.newCall(builder.build()).execute()
+                    val opened = requireNotNull(response)
+                    if (!opened.isSuccessful || (offset > 0 && (opened.code != 206 ||
+                        opened.header("Content-Range")?.startsWith("bytes $offset-") != true))) throw IOException()
+                }
+                requireNotNull(response).body.byteStream().read(bytes, 0, count)
+            }
+        } finally {
+            response?.close()
+        }
+    }
+
+    private suspend fun smb(profile: DownloadServerProfile) = SmbStorage(profile, profiles.password(profile))
+
+    suspend fun test(profile: DownloadServerProfile, password: String?, path: List<String> = emptyList()) {
+        if (profile.smb) {
+            require(profile.username.isNotBlank())
+            SmbStorage(profile, password).access {
+                entries(path)
+                if (!profile.readOnly) probe(path)
+            }
+            return
+        }
+        val root = address(profile, path)
         val auth = authorization(profile, password)
         val name = ".owntv-${UUID.randomUUID()}"
         val probe = root.newBuilder().addPathSegment("$name.part").build()
         val moved = root.newBuilder().addPathSegment("$name.test").build()
         inspect(root, auth)
+        if (profile.readOnly) return
         call(probe, auth, "PUT", EMPTY, mapOf("If-None-Match" to "*")) { Unit }
+        var owned = probe
         try {
             call(probe, auth, "MOVE", headers = mapOf("Destination" to moved.toString(), "Overwrite" to "F")) { Unit }
+            owned = moved
             call(moved, auth, "DELETE") { Unit }
         } catch (e: Failure) {
-            runCatching { call(probe, auth, "DELETE") { Unit } }
-            runCatching { call(moved, auth, "DELETE") { Unit } }
+            runCatching { call(owned, auth, "DELETE") { Unit } }
             throw e
         }
     }
@@ -63,6 +148,7 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
 
     /** The folders and files directly inside [segments]; anything pointing outside that folder is left out. */
     suspend fun entries(profile: DownloadServerProfile, segments: List<String>): List<Entry> {
+        if (profile.smb) return smb(profile).access { entries(segments) }
         val folder = address(profile, segments)
         val auth = authorization(profile, profiles.password(profile))
         return inspect(folder, auth).entries.mapNotNull { entry ->
@@ -79,6 +165,7 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
     /** The address of the file [name] inside [segments], without any sign-in in it. */
     fun fileUrl(profile: DownloadServerProfile, segments: List<String>, name: String): String {
         require(validSegment(name))
+        if (profile.smb) return profiles.reference(profile, segments + name, listed = true)
         val folder = address(profile, segments)
         return folder.newBuilder().removePathSegment(folder.pathSize - 1).addPathSegment(name).build().toString()
     }
@@ -88,6 +175,24 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
      * Only an address on the server's own host is asked, so its sign-in never goes anywhere else.
      */
     suspend fun read(profile: DownloadServerProfile, url: String, limit: Long): ByteArray? {
+        if (profile.smb) {
+            val (owner, parts) = profiles.resolve(url)
+            require(owner.id == profile.id)
+            return smb(owner).access {
+                open(parts).use { file ->
+                    val size = file.fileInformation.standardInformation.endOfFile
+                    if (size !in 0..limit || size > Int.MAX_VALUE) return@use null
+                    val bytes = ByteArray(size.toInt())
+                    var offset = 0
+                    while (offset < bytes.size) {
+                        val count = file.read(bytes, offset.toLong(), offset, bytes.size - offset)
+                        if (count <= 0) throw IOException()
+                        offset += count
+                    }
+                    bytes
+                }
+            }
+        }
         val root = address(profile)
         val target = url.toHttpUrlOrNull() ?: throw Failure(DownloadReason.FOLDER_UNAVAILABLE)
         if (target.scheme != root.scheme || target.host != root.host || target.port != root.port) throw Failure(DownloadReason.FOLDER_UNAVAILABLE)
@@ -99,41 +204,47 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
 
     /** The sign-in header for reading [profile]'s files, in the player's header form; null without a username. */
     suspend fun readHeaders(profile: DownloadServerProfile): String? =
-        authorization(profile, profiles.password(profile))?.let { tv.own.owntv.core.network.StreamHeaders.encode(mapOf("Authorization" to it)) }
+        if (profile.smb) null else authorization(profile, profiles.password(profile))?.let { tv.own.owntv.core.network.StreamHeaders.encode(mapOf("Authorization" to it)) }
 
     suspend fun createFolder(profile: DownloadServerProfile, segments: List<String>, name: String) {
         require(validSegment(name))
+        if (profile.readOnly) throw Failure(DownloadReason.REFUSED, 403)
+        if (profile.smb) return smb(profile).access { mkdir(segments + name) }
         call(address(profile, segments + name), authorization(profile, profiles.password(profile)), "MKCOL") { Unit }
     }
 
     /** Throws [Failure] unless the server answers and its root is there. */
     internal suspend fun available(target: ServerDownloadTarget) {
         val profile = configured(target)
+        if (profile.smb) {
+            smb(profile).access { entries(emptyList()) }
+            return
+        }
         inspect(address(profile), authorization(profile, profiles.password(profile)))
     }
 
     /**
      * Streams [body] onto the share as [target]. The show and season folders are made when missing.
-     * A file of the same name and [length] already there is this download finished on an earlier
-     * try, so nothing is sent again; a different file of that name is kept, and this one is saved
+     * An occupied name is kept even when the sizes match. This one is saved
      * beside it as `Name (2).ext`. Returns the name the file was saved under.
      */
     internal suspend fun upload(target: ServerDownloadTarget, length: Long?, body: RequestBody): String {
         val profile = configured(target)
+        if (profile.smb) return smb(profile).access { upload(target, length, body) }
         val auth = authorization(profile, profiles.password(profile))
         val folder = ensureFolder(profile, target.folders, auth)
         val free = inspect(folder, auth).available
         if (length != null && free != null && free < length) throw Failure(DownloadReason.NO_SPACE, 507)
-        val name = freeName(folder, target.fileName, length, auth) ?: return target.fileName
+        val name = freeName(folder, target.fileName, auth)
         val partial = folder.newBuilder().addPathSegment(target.partialName).build()
         val final = folder.newBuilder().addPathSegment(name).build()
-        call(partial, auth, "PUT", body, client = transfers) { Unit }
         try {
+            call(partial, auth, "PUT", body, client = transfers) { Unit }
             call(partial, auth, "MOVE", headers = mapOf("Destination" to final.toString(), "Overwrite" to "F"), client = transfers) { Unit }
         } catch (e: Failure) {
-            // Another try finished the same file first.
-            if (e.status != 412 || sizeOf(final, auth) != length) throw e
+            // A failed transfer leaves no hidden partial behind on the server; a retry sends it again.
             runCatching { call(partial, auth, "DELETE") { Unit } }
+            throw e
         }
         return name
     }
@@ -141,6 +252,7 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
     /** Removes the partial file of a cancelled or deleted download. */
     internal suspend fun discard(target: ServerDownloadTarget) {
         val profile = configured(target)
+        if (profile.smb) return smb(profile).access { remove(target.folders + target.partialName) }
         val partial = address(profile, target.folders).newBuilder().addPathSegment(target.partialName).build()
         try { call(partial, authorization(profile, profiles.password(profile)), "DELETE") { Unit } }
         catch (e: Failure) { if (e.status != 404 && e.status != 409) throw e }
@@ -160,13 +272,12 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
         return folder
     }
 
-    /** [wanted], or the first `Name (n).ext` not taken; null when [wanted] is already this very file. */
-    private suspend fun freeName(folder: HttpUrl, wanted: String, length: Long?, auth: String?): String? {
+    /** [wanted], or the first `Name (n).ext` not taken. */
+    private suspend fun freeName(folder: HttpUrl, wanted: String, auth: String?): String {
         val dot = wanted.lastIndexOf('.').takeIf { it > 0 } ?: wanted.length
         for (n in 1..MAX_NAME_TRIES) {
             val name = if (n == 1) wanted else "${wanted.take(dot)} ($n)${wanted.drop(dot)}"
-            val size = sizeOf(folder.newBuilder().addPathSegment(name).build(), auth) ?: return name
-            if (n == 1 && length != null && size == length) return null
+            if (sizeOf(folder.newBuilder().addPathSegment(name).build(), auth) == null) return name
         }
         throw Failure(DownloadReason.FOLDER_UNAVAILABLE, 412)
     }
@@ -179,7 +290,7 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
     }
 
     private fun configured(target: ServerDownloadTarget): DownloadServerProfile =
-        profiles.byId(target.serverId) ?: throw Failure(DownloadReason.FOLDER_UNAVAILABLE)
+        profiles.byId(target.serverId)?.takeIf { profiles.matches(target) } ?: throw Failure(DownloadReason.FOLDER_UNAVAILABLE)
 
     private fun authorization(profile: DownloadServerProfile, password: String?): String? =
         profile.username.takeIf { it.isNotBlank() }?.let { Credentials.basic(it, password.orEmpty(), Charsets.UTF_8) }

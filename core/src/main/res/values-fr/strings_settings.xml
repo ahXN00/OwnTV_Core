@@ -244,7 +244,7 @@
     <string name="settings_mini_player_root_description">Taille et position du mini-lecteur ancré</string>
     <string name="settings_pip_on_leave">Picture-in-picture en quittant l’app</string>
     <string name="settings_pip_on_leave_description">La vidéo continue dans une petite fenêtre quand vous appuyez sur Accueil</string>
-    <string name="settings_prefer_sdr_description">Quand un flux propose une image SDR et une image HDR, l’image SDR est lue : pour un téléviseur où le HDR paraît délavé ou trop sombre. Un flux uniquement HDR reste en HDR. ExoPlayer uniquement.</string>
+    <string name="settings_prefer_sdr_description">Quand un flux propose une image SDR et une image HDR, l’image SDR est lue : pour un téléviseur où le HDR paraît délavé ou trop sombre. Un flux uniquement HDR reste en HDR. Fonctionne avec ExoPlayer et mpv.</string>
     <string name="settings_auto_frame_rate_films">Fréquence d’images automatique pour les films et séries</string>
     <string name="settings_auto_frame_rate_films_description">Adapter la fréquence de rafraîchissement du téléviseur au film ou à l’épisode (24/25/50/60 ips) en plein écran, puis la rétablir en quittant la lecture.</string>
     <string name="settings_auto_frame_rate_live">Fréquence d’images automatique pour la TV en direct</string>
@@ -474,9 +474,9 @@
     <string name="settings_reset_saved_volume_confirm">Réinitialiser le volume enregistré ?</string>
     <string name="settings_reset_saved_volume_confirm_description">Chaque chaîne, film et épisode revient au volume par défaut. Les réglages de zoom enregistrés sont conservés. Vous pouvez à tout moment régler un élément précis depuis le lecteur.</string>
     <string name="settings_reset_saved_audio_delay">Réinitialiser la synchronisation A/V enregistrée</string>
-    <string name="settings_reset_saved_audio_delay_description">Choisir « Mémoriser ce décalage » dans le lecteur enregistre la synchronisation audio pour cette chaîne, ce film ou cet épisode. La réinitialisation fait de nouveau suivre le paramètre ci-dessus à tout le monde.</string>
+    <string name="settings_reset_saved_audio_delay_description">Commun à tous les profils. Choisir « Mémoriser ce décalage » dans le lecteur enregistre la synchronisation audio pour cette chaîne, ce film ou cet épisode. La réinitialisation fait de nouveau suivre le paramètre ci-dessus à tout le monde.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Réinitialiser la synchronisation A/V enregistrée ?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Chaque chaîne, film et épisode revient à la synchronisation audio ci-dessus. Le zoom et le volume enregistrés sont conservés. Vous pouvez toujours en régler un individuellement depuis le lecteur.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Commun à tous les profils. Chaque chaîne, film et épisode revient à la synchronisation audio ci-dessus. Le zoom et le volume enregistrés sont conservés. Vous pouvez toujours en régler un individuellement depuis le lecteur.</string>
     <string name="settings_seek_step">Pas d’avance</string>
     <string name="settings_seek_step_description">De combien le retour et l’avance sautent dans un film ou un épisode.</string>
     <string name="settings_vod_buffer">Mémoire tampon des films</string>
@@ -1020,7 +1020,7 @@
     <string name="settings_move_category_keep">Conserver aussi dans « <xliff:g id="name">%1$s</xliff:g> »</string>
     <string name="settings_move_category_action">Déplacer</string>
     <string name="settings_dns_description">Utiliser un serveur DNS personnalisé pour la résolution des noms de domaine</string>
-    <string name="settings_dns_toggle_description">Résoudre tous les noms de domaine consultés par OwnTV au moyen d’un serveur DNS personnalisé.</string>
+    <string name="settings_dns_toggle_description">Utiliser un DNS personnalisé pour OwnTV et ExoPlayer. mpv utilise le DNS du système.</string>
     <string name="settings_dns_use_custom">Utiliser un DNS personnalisé</string>
     <string name="settings_dns_server_missing">Le DNS personnalisé est activé, mais aucun serveur n’est configuré. Saisissez une adresse de serveur et sélectionnez Enregistrer, ou désactivez cette option.</string>
     <string name="settings_dns_server">Serveur DNS</string>
@@ -1545,7 +1545,7 @@
     <string name="settings_line_leveling">Toutes les chaînes au même volume</string>
     <string name="settings_line_audio_sync">Avancer ou retarder le son</string>
     <string name="settings_line_output_audio_delay">Délai en plus pour la sortie actuelle</string>
-    <string name="settings_line_saved_audio_sync">Les décalages mémorisés dans le lecteur</string>
+    <string name="settings_line_saved_audio_sync">Commun à tous les profils</string>
     <string name="settings_line_audio_lang">Lit cette piste quand le flux la propose</string>
     <string name="settings_line_sub_lang">Activer les sous-titres dans cette langue</string>
     <string name="settings_line_sub_style">Taille, couleur, position, fond</string>
@@ -1708,7 +1708,7 @@
     <string name="settings_help_edit_from_phone">Ouvre cette playlist dans un navigateur sur un téléphone, une tablette ou un ordinateur du même réseau Wi-Fi. Les mots de passe, adresses MAC et adresses de playlist M3U n’y sont jamais affichés : laissez-les vides pour les garder. Ce que vous envoyez remplit cet écran, et rien ne change avant que vous appuyiez sur Enregistrer.</string>
     <string name="settings_key_stop_back">Arrêter et revenir</string>
     <string name="settings_source_type">Type</string>
-    <string name="settings_line_source_type">Xtream, M3U, portail Stalker ou Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, portail Stalker, Jellyfin, WebDAV ou SMB</string>
     <string name="settings_choose_local_file">Choisir un fichier local…</string>
     <string name="settings_line_local_file">.m3u ou .m3u8 sur ce téléviseur</string>
     <string name="settings_form_optional">Facultatif</string>
@@ -1861,4 +1861,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Passer l’intro, le récap et le générique</string>
     <string name="settings_theintrodb_contribute">TheIntroDB n’a pas tous les films et séries : les temps sont ajoutés par les spectateurs. S’il en manque un, vous pouvez l’ajouter vous-même : connectez-vous sur theintrodb.org et envoyez les temps, et tout le monde aura le bouton Passer.</string>
+    <string name="settings_verify_mpv_certificates">Vérifier les certificats dans mpv</string>
 </resources>

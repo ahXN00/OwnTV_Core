@@ -242,7 +242,7 @@
     <string name="settings_mini_player_root_description">已停靠迷你播放器的大小和位置</string>
     <string name="settings_pip_on_leave">离开应用时使用画中画</string>
     <string name="settings_pip_on_leave_description">按主页键时，视频会在小窗口中继续播放</string>
-    <string name="settings_prefer_sdr_description">当流同时提供 SDR 和 HDR 画面时，播放 SDR 画面：适合 HDR 显得发灰或过暗的电视。仅有 HDR 的流仍为 HDR。仅限 ExoPlayer。</string>
+    <string name="settings_prefer_sdr_description">当流同时提供 SDR 和 HDR 画面时，播放 SDR 画面：适合 HDR 显得发灰或过暗的电视。仅有 HDR 的流仍为 HDR。适用于 ExoPlayer 和 mpv。</string>
     <string name="settings_auto_frame_rate_films">电影和剧集自动匹配帧率</string>
     <string name="settings_auto_frame_rate_films_description">在全屏播放电影或剧集时，使电视刷新率与视频匹配（24/25/50/60 fps），并在退出时恢复。</string>
     <string name="settings_auto_frame_rate_live">直播电视自动匹配帧率</string>
@@ -470,9 +470,9 @@
     <string name="settings_reset_saved_volume_confirm">要重置已保存的音量吗？</string>
     <string name="settings_reset_saved_volume_confirm_description">所有频道、电影和剧集将恢复为默认音量。已保存的缩放设置会保留。你随时可以在播放器中再次单独设置某一项。</string>
     <string name="settings_reset_saved_audio_delay">重置已保存的音视频同步</string>
-    <string name="settings_reset_saved_audio_delay_description">在播放器中选择“记住此延迟”会为该频道、电影或剧集保存音频同步。重置后所有内容将重新遵循上面的设置。</string>
+    <string name="settings_reset_saved_audio_delay_description">所有个人资料共用。在播放器中选择“记住此延迟”会为该频道、电影或剧集保存音频同步。重置后所有内容将重新遵循上面的设置。</string>
     <string name="settings_reset_saved_audio_delay_confirm">要重置已保存的音视频同步吗？</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">每个频道、电影和剧集都会回到上面的音频同步。已保存的缩放和音量会保留。你随时可以在播放器中重新单独设置。</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">所有个人资料共用。每个频道、电影和剧集都会回到上面的音频同步。已保存的缩放和音量会保留。你随时可以在播放器中重新单独设置。</string>
     <string name="settings_seek_step">快进步长</string>
     <string name="settings_seek_step_description">在电影或剧集中，快退和快进一次移动的时长。</string>
     <string name="settings_vod_buffer">电影缓冲</string>
@@ -984,7 +984,7 @@
     <string name="settings_move_category_keep">同时保留在“<xliff:g id="name">%1$s</xliff:g>”中</string>
     <string name="settings_move_category_action">移动</string>
     <string name="settings_dns_description">使用自定义 DNS 服务器进行域名查询</string>
-    <string name="settings_dns_toggle_description">通过自定义 DNS 服务器解析 OwnTV 的所有域名查询。</string>
+    <string name="settings_dns_toggle_description">OwnTV 和 ExoPlayer 使用自定义 DNS。mpv 使用系统 DNS。</string>
     <string name="settings_dns_use_custom">使用自定义 DNS</string>
     <string name="settings_dns_server_missing">自定义 DNS 已启用，但尚未配置服务器。请输入服务器地址并选择“保存”，或关闭此选项。</string>
     <string name="settings_dns_server">DNS 服务器</string>
@@ -1489,7 +1489,7 @@
     <string name="settings_line_leveling">所有频道音量一致</string>
     <string name="settings_line_audio_sync">让音频提前或延后</string>
     <string name="settings_line_output_audio_delay">当前输出的额外延迟</string>
-    <string name="settings_line_saved_audio_sync">你在播放器里记住的延迟</string>
+    <string name="settings_line_saved_audio_sync">所有个人资料共用</string>
     <string name="settings_line_audio_lang">流里有这条音轨时就播放它</string>
     <string name="settings_line_sub_lang">开启此语言的字幕</string>
     <string name="settings_line_sub_style">大小、颜色、位置、背景</string>
@@ -1640,7 +1640,7 @@
     <string name="settings_help_edit_from_phone">在同一 Wi-Fi 下的手机、平板或电脑浏览器中打开此播放列表。密码、MAC 地址和 M3U 播放列表地址绝不会显示在那里：留空即可保留。你发送的内容会填入此界面，在你按“保存”之前不会有任何更改。</string>
     <string name="settings_key_stop_back">停止并返回</string>
     <string name="settings_source_type">类型</string>
-    <string name="settings_line_source_type">Xtream、M3U、Stalker 门户或 Jellyfin</string>
+    <string name="settings_line_source_type">Xtream、M3U、Stalker 门户、Jellyfin、WebDAV 或 SMB</string>
     <string name="settings_choose_local_file">选择本地文件…</string>
     <string name="settings_line_local_file">此电视上的 .m3u 或 .m3u8</string>
     <string name="settings_form_optional">可选</string>
@@ -1781,4 +1781,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">跳过片头、前情提要和片尾</string>
     <string name="settings_theintrodb_contribute">TheIntroDB 并未收录所有电影和剧集：时间由观众添加。如有缺失，你也可以自己添加——登录 theintrodb.org 并提交时间，所有人都能用上跳过按钮。</string>
+    <string name="settings_verify_mpv_certificates">在 mpv 中验证证书</string>
 </resources>

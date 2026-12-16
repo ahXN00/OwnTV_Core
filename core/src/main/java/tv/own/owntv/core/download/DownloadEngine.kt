@@ -254,7 +254,7 @@ class DownloadEngine(
      * an unreachable server asks the user whether to save on this device instead.
      */
     private suspend fun runServerDownload(id: Long, d: DownloadEntity, onProgress: (DownloadProgress) -> Unit) {
-        val target = ServerDownloadTarget.read(d.filePath) ?: return markFailed(id, 0, d.totalBytes, DownloadFailure(DownloadReason.FOLDER_UNAVAILABLE))
+        val target = downloadServer.target(d.filePath) ?: return markFailed(id, 0, d.totalBytes, DownloadFailure(DownloadReason.FOLDER_UNAVAILABLE))
         var attempt = 0
         while (currentCoroutineContext().isActive) {
             attempt++

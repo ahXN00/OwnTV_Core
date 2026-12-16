@@ -57,7 +57,7 @@ internal object CompanionHtml {
       .checks{display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:2px}
       .check{display:flex; align-items:center; gap:9px; color:var(--muted)}
       .check input{width:18px; height:18px}
-      .tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:18px}
+      .tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:18px}
       .tab{border:1px solid var(--line); border-radius:12px; padding:12px 10px; background:var(--card-2);
         color:var(--muted); font-weight:600; font-size:15px; cursor:pointer; font-family:inherit}
       .tab.active{border-color:var(--accent); background:#1E2E0C; color:#EAFFD0}
@@ -72,6 +72,10 @@ internal object CompanionHtml {
       a{color:var(--accent)}
       @media (max-width:640px){.grid,.checks{grid-template-columns:1fr} .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
     """
+
+    /** Address placeholders: examples of a format, the same in every language. */
+    private const val WEBDAV_EXAMPLE = "https://server/dav"
+    private const val SMB_EXAMPLE = "smb://192.168.1.10/share"
 
     private const val LOGO_SVG =
         """<svg viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>"""
@@ -219,6 +223,8 @@ internal object CompanionHtml {
                 <button type="button" class="tab" data-k="m3u">${c.m3u.h()}</button>
                 <button type="button" class="tab" data-k="stalker">${c.stalker.h()}</button>
                 <button type="button" class="tab" data-k="jellyfin">${context.getString(R.string.setup_jellyfin).h()}</button>
+                <button type="button" class="tab" data-k="webdav">${context.getString(R.string.setup_webdav).h()}</button>
+                <button type="button" class="tab" data-k="smb">${context.getString(R.string.setup_smb).h()}</button>
               </div>
 
               <form class="panel active" data-k="xtream" method="post" action="/xtream?pin=$pin">
@@ -302,6 +308,8 @@ internal object CompanionHtml {
                 <p class="hint">${context.getString(R.string.companion_jellyfin_quick_connect_hint).h()}</p>
                 <button class="go" type="submit">${c.sendToTv.h()}</button>
               </form>
+              ${serverForm(context, c, pin, "webdav", WEBDAV_EXAMPLE, null)}
+              ${serverForm(context, c, pin, "smb", SMB_EXAMPLE, context.getString(R.string.setup_smb_help))}
             </div>
             <script>
               var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
@@ -314,6 +322,27 @@ internal object CompanionHtml {
             </script>
         """.trimIndent())
     }
+
+    /**
+     * A WebDAV or SMB server ([kind] is the posted path and the `type` field). The password is sent as
+     * typed. Read only starts on, as on the TV: a server receives downloads only when asked to.
+     */
+    private fun serverForm(context: Context, c: Copy, pin: String, kind: String, example: String, help: String?): String = """
+              <form class="panel" data-k="$kind" method="post" action="/$kind?pin=$pin">
+                <input type="hidden" name="type" value="$kind">
+                <label>${c.name.h()} <input name="name"></label>
+                <label>${c.serverUrl.h()} <input name="server" placeholder="${example.h()}" autocapitalize="off" required></label>
+                ${if (help != null) "<p class=\"hint\">${help.h()}</p>" else ""}
+                <div class="grid">
+                  <label>${c.username.h()} <input name="user" autocomplete="username" autocapitalize="off"></label>
+                  <label>${c.password.h()} <input name="pass" type="password" autocomplete="current-password"></label>
+                </div>
+                <input type="hidden" name="readOnly" value="false">
+                <label class="check"><input type="checkbox" name="readOnly" value="true" checked> ${context.getString(R.string.server_read_only).h()}</label>
+                <p class="hint">${context.getString(R.string.server_read_only_help).h()}</p>
+                <button class="go" type="submit">${c.sendToTv.h()}</button>
+              </form>
+    """.trimIndent()
 
     /**
      * The M3U form's submit handler (`m3uForm`, `m3uUrl`, `m3uFile`, `m3uSend`, `m3uStatus`). With no
@@ -449,14 +478,19 @@ internal object CompanionHtml {
     fun savedPage(context: Context, payload: CompanionPayload, pin: String): String {
         val c = Copy(context)
         val name = payload.name.ifBlank {
-            when (payload.type) {
-                SourceType.STALKER -> c.defaultPortal
-                SourceType.JELLYFIN -> context.getString(R.string.setup_jellyfin)
-                SourceType.M3U -> c.defaultPlaylist
+            when {
+                payload.storage == CompanionPayload.Storage.WEBDAV -> context.getString(R.string.setup_webdav)
+                payload.storage == CompanionPayload.Storage.SMB -> context.getString(R.string.setup_smb)
+                payload.type == SourceType.STALKER -> c.defaultPortal
+                payload.type == SourceType.JELLYFIN -> context.getString(R.string.setup_jellyfin)
+                payload.type == SourceType.M3U -> c.defaultPlaylist
                 else -> c.defaultIptv
             }
         }
-        val body = context.getString(R.string.companion_saved_source_body, name)
+        // A server is saved, not imported, so the TV's button there says Save.
+        val body = context.getString(
+            if (payload.storage != null) R.string.companion_saved_server_body else R.string.companion_saved_source_body, name,
+        )
         return page(context, c.savedTitle, """
             <div class="card">
               <h1>${c.savedHeading.h()}</h1>

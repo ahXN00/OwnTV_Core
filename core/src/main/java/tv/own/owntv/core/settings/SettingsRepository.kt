@@ -449,6 +449,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val LIST_ORDERS_RESET = booleanPreferencesKey("list_orders_reset")
         // Stage (2026-10-02): the TV app's new-UI defaults written once (applyStageDefaults). Device-local.
         val STAGE_DEFAULTS_APPLIED = booleanPreferencesKey("stage_defaults_applied")
+        val VERIFY_MPV_CERTIFICATES = booleanPreferencesKey("verify_mpv_certificates")
         val PREFER_SDR = booleanPreferencesKey("prefer_sdr")
         // Films and series. Live TV has its own switch below, which reads this one until it is set.
         val AUTO_FRAME_RATE = booleanPreferencesKey("auto_frame_rate")
@@ -2724,10 +2725,16 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         context.dataStore.edit { it[Keys.LIVE_PREVIEW_ON_OK] = enabled }
     }
 
+    /** mpv checks HTTPS certificates against the device's trusted roots. Off keeps mpv's old behaviour. */
+    val verifyMpvCertificates: Flow<Boolean> = prefsFlow { it[Keys.VERIFY_MPV_CERTIFICATES] ?: false }
+
+    suspend fun setVerifyMpvCertificates(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.VERIFY_MPV_CERTIFICATES] = enabled }
+    }
+
     /**
-     * An HLS stream offering both an SDR and an HDR picture plays the SDR one, for a TV whose HDR looks
-     * washed out. Streams with one kind only are untouched. ExoPlayer only: mpv's HLS reader does not see
-     * which variant is which.
+     * An HLS stream offering both an SDR and an HDR picture plays the SDR one, on ExoPlayer and mpv, for a
+     * TV whose HDR looks washed out. Streams with one kind only are untouched.
      */
     val preferSdr: Flow<Boolean> = prefsFlow { it[Keys.PREFER_SDR] ?: false }
 
@@ -3397,7 +3404,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     }
 
     // --- Backup / restore of pure UI/player preferences (device-agnostic) ---
-    // Deliberately EXCLUDES the download folder (a device-specific path) and the profile/source-coupled
+    // Includes the local download folder. Excludes the profile/source-coupled
     // keys (active profile, default source, refresh-on-startup) — those ride with the sources backup.
 
     // A new key belongs in one of these lists, or in SettingsBackupCoverageTest's exclusions with a reason.
@@ -3489,7 +3496,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val bools = listOf(
             Keys.ONLINE_LYRICS, Keys.ONLINE_COVERS, Keys.AUDIO_BACK_KEEPS_PLAYING,
             Keys.GUIDE_SHOW_EMPTY, Keys.GUIDE_PREVIEW,
-            Keys.LIVE_PREVIEW, Keys.LIVE_PREVIEW_AUDIO, Keys.GUIDE_PREVIEW_ON_OK, Keys.LIVE_PREVIEW_ON_OK, Keys.HERO_PREVIEW, Keys.PREFER_SDR, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE, Keys.AFR_MATCH_RESOLUTION, Keys.AUTO_FRAME_RATE_PROMPTED, Keys.ANDROID_TV_HOME, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P,
+            Keys.LIVE_PREVIEW, Keys.LIVE_PREVIEW_AUDIO, Keys.GUIDE_PREVIEW_ON_OK, Keys.LIVE_PREVIEW_ON_OK, Keys.HERO_PREVIEW, Keys.VERIFY_MPV_CERTIFICATES, Keys.PREFER_SDR, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE, Keys.AFR_MATCH_RESOLUTION, Keys.AUTO_FRAME_RATE_PROMPTED, Keys.ANDROID_TV_HOME, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P,
             Keys.VOD_PREFER_EXO, Keys.MEASURED_STREAM_STATS, Keys.DETAILED_DIAGNOSTICS, Keys.DIRECT_TUNE, Keys.LIVE_LEFT_RIGHT_REWINDS, Keys.EXTERNAL_PLAYER,
             Keys.EXTERNAL_PLAYER_LIVE, Keys.EXTERNAL_PLAYER_MOVIES, Keys.EXTERNAL_PLAYER_SERIES, Keys.UPDATE_CHECK_ON_START, Keys.SURROUND_SOUND, Keys.AUTO_PLAY_NEXT, Keys.PROXY_ENABLED,
             Keys.WEATHER_ENABLED, Keys.WEATHER_FAHRENHEIT, Keys.RESUME_LAST_CHANNEL, Keys.METADATA_ENABLED, Keys.CH_NAV_ENABLED, Keys.PLAYER_SWAP_CHANNEL_KEYS, Keys.PLAYER_NUMBER_KEYS_TUNE,
@@ -3603,7 +3610,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         Keys.LIVE_ENGINE, Keys.VOD_ENGINE, Keys.VOD_PREFER_EXO, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE,
         Keys.AFR_PAUSE_SECS, Keys.AFR_MATCH_RESOLUTION,
         Keys.PREFER_SDR, Keys.SURROUND_MODE, Keys.SURROUND_SOUND, Keys.AUDIO_PASSTHROUGH,
-        Keys.TUNNELED_PLAYBACK,
+        Keys.TUNNELED_PLAYBACK, Keys.AUDIO_DELAY_BY_OUTPUT,
     ).map { it.name }.toSet()
 
     /** Whether a backup's settings block holds any of the [deviceSpecificSettings]. */

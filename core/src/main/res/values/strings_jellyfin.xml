@@ -88,4 +88,20 @@
     <string name="settings_sources_add_webdav">Add WebDAV server</string>
     <!-- Translators: Line under a WebDAV server in Settings › Sources: what it is used for. -->
     <string name="settings_sources_webdav_use">Downloads and Files</string>
+    <!-- Translators: Switch on a WebDAV or SMB server: it is only browsed and played, never written to. -->
+    <string name="server_read_only">Read only</string>
+    <!-- Translators: Error when an SMB server cannot sign or encrypt the connection as its address (smb:// or smb3://) requires. -->
+    <string name="server_protection_failed">SMB protection unavailable</string>
+    <!-- Translators: Note in the download folder picker: a recording to a server is first written on the device, then uploaded. -->
+    <string name="recording_staging">Recordings use device space before upload.</string>
+    <!-- Translators: Row in the server form that switches the address between WebDAV, SMB and encrypted SMB (the lock). Protocol names; keep them as is. -->
+    <string name="server_protocols">WebDAV · SMB · SMB3 🔒</string>
+    <!-- Translators: Example addresses under the protocol row. Keep them exactly as written. -->
+    <string name="server_protocol_examples">https://server/dav · smb://host/share · smb3://host/share</string>
+    <!-- Translators: Name of the SMB server type in Add source (Windows file sharing). SMB is a protocol name; keep it as is. -->
+    <string name="setup_smb">SMB</string>
+    <!-- Translators: Help under the address of an SMB server in Add source. Keep smb://host/share, smb://, smb3:// and DOMAIN\\user exactly as written. -->
+    <string name="setup_smb_help">Address: smb://host/share, optionally followed by a folder. smb:// signs the connection; smb3:// also encrypts it. For a domain account, type DOMAIN\\user.</string>
+    <!-- Translators: Help under the Read only switch of a WebDAV or SMB server in Add source. -->
+    <string name="server_read_only_help">Read-only servers are for browsing and playing. Switch it off for a server that should receive downloads and recordings.</string>
 </resources>

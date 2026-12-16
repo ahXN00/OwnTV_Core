@@ -15,9 +15,18 @@ internal data class ServerDownloadTarget(
     val fileName: String,
     val localDir: String,
     val id: UUID = UUID.randomUUID(),
+    val endpoint: String? = null,
 ) {
+    /** Keep the chosen base and account snapshot, but never share partial files between jobs. */
+    fun forDownload(directory: String, name: String) = copy(
+        folders = folders + directory.split('/').filter { it.isNotBlank() }.drop(1),
+        fileName = name,
+        localDir = directory,
+        id = UUID.randomUUID(),
+    )
+
     fun store(): String = PREFIX + JSONObject().put("server", serverId).put("folders", JSONArray(folders))
-        .put("name", fileName).put("local", localDir).put("id", id.toString()).toString()
+        .put("name", fileName).put("local", localDir).put("id", id.toString()).put("endpoint", endpoint).toString()
 
     /** The partial upload's name: hidden, and with an extension no media library scans. */
     val partialName: String get() = ".owntv-$id.part"
@@ -31,7 +40,8 @@ internal data class ServerDownloadTarget(
                 val json = JSONObject(requireNotNull(stored).removePrefix(PREFIX))
                 val array = json.getJSONArray("folders")
                 ServerDownloadTarget(json.getString("server"), (0 until array.length()).map(array::getString),
-                    json.getString("name"), json.optString("local"), UUID.fromString(json.getString("id")))
+                    json.getString("name"), json.optString("local"), UUID.fromString(json.getString("id")),
+                    json.optString("endpoint").takeIf { it.isNotBlank() })
                     .takeIf { DownloadServer.validSegment(it.fileName) && it.folders.all(DownloadServer::validSegment) }
             }.getOrNull()
         }

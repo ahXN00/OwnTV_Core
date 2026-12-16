@@ -288,7 +288,7 @@
     <string name="settings_mini_player_root_description">A dokkolt mini lejátszó mérete és pozíciója</string>
     <string name="settings_pip_on_leave">Kép a képben az alkalmazás elhagyásakor</string>
     <string name="settings_pip_on_leave_description">A videó egy kis ablakban folytatódik, ha megnyomod a Kezdőlap gombot</string>
-    <string name="settings_prefer_sdr_description">Ha egy stream SDR és HDR képet is kínál, az SDR kép játszódik le: olyan tévéhez, amelyen a HDR fakónak vagy túl sötétnek tűnik. A csak HDR-es stream HDR marad. Csak ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Ha egy stream SDR és HDR képet is kínál, az SDR kép játszódik le: olyan tévéhez, amelyen a HDR fakónak vagy túl sötétnek tűnik. A csak HDR-es stream HDR marad. Az ExoPlayer és az mpv is támogatja.</string>
     <string name="settings_auto_frame_rate_films">Automatikus képkockasebesség filmekhez és sorozatokhoz</string>
     <string name="settings_auto_frame_rate_films_description">Teljes képernyőn a TV frissítési frekvenciáját a filmhez vagy epizódhoz igazítja (24/25/50/60 fps), kilépéskor pedig visszaállítja.</string>
     <string name="settings_auto_frame_rate_live">Automatikus képkockasebesség élő TV-hez</string>
@@ -524,9 +524,9 @@
     <string name="settings_reset_saved_volume_confirm">Visszaállítod a mentett hangerőt?</string>
     <string name="settings_reset_saved_volume_confirm_description">Minden csatorna, film és epizód visszatér az alapértelmezett hangerőhöz. A mentett nagyítási beállítások megmaradnak. Bármikor beállíthatsz újra egyedit a lejátszóból.</string>
     <string name="settings_reset_saved_audio_delay">Mentett hangszinkron visszaállítása</string>
-    <string name="settings_reset_saved_audio_delay_description">Ha a lejátszóban a „Jegyezze meg ezt a késleltetést” lehetőséget választod, a hangszinkron elmentődik az adott csatornához, filmhez vagy epizódhoz. A visszaállítás után minden újra a fenti beállítást követi.</string>
+    <string name="settings_reset_saved_audio_delay_description">Minden profilra érvényes. Ha a lejátszóban a „Jegyezze meg ezt a késleltetést” lehetőséget választod, a hangszinkron elmentődik az adott csatornához, filmhez vagy epizódhoz. A visszaállítás után minden újra a fenti beállítást követi.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Visszaállítod a mentett hangszinkront?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Minden csatorna, film és epizód visszatér a fenti hangszinkronhoz. A mentett nagyítási és hangerő-beállítások megmaradnak. Bármikor beállíthatsz újra egyedit a lejátszóból.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Minden profilra érvényes. Minden csatorna, film és epizód visszatér a fenti hangszinkronhoz. A mentett nagyítási és hangerő-beállítások megmaradnak. Bármikor beállíthatsz újra egyedit a lejátszóból.</string>
     <string name="settings_seek_step">Tekerés lépésköze</string>
     <string name="settings_seek_step_description">Mennyit ugrik a vissza- és az előretekerés egy filmben vagy epizódban.</string>
     <string name="settings_vod_buffer">Filmpuffer</string>
@@ -1041,7 +1041,7 @@
     <string name="settings_move_category_keep">Maradjon a(z) „<xliff:g id="name">%1$s</xliff:g>” kategóriában is</string>
     <string name="settings_move_category_action">Áthelyezés</string>
     <string name="settings_dns_description">Egyéni DNS-kiszolgáló használata a domainek feloldásához</string>
-    <string name="settings_dns_toggle_description">Az OwnTV összes domainfeloldása egyéni DNS-kiszolgálón keresztül történjen.</string>
+    <string name="settings_dns_toggle_description">Egyéni DNS használata az OwnTV és az ExoPlayer számára. Az mpv a rendszer DNS-ét használja.</string>
     <string name="settings_dns_use_custom">Egyéni DNS használata</string>
     <string name="settings_dns_server_missing">Az egyéni DNS be van kapcsolva, de nincs beállítva kiszolgáló. Adj meg egy kiszolgálócímet és válaszd a Mentést, vagy kapcsold ki ezt.</string>
     <string name="settings_dns_server">DNS-kiszolgáló</string>
@@ -1517,7 +1517,7 @@
     <string name="settings_line_leveling">Minden csatorna ugyanolyan hangos</string>
     <string name="settings_line_audio_sync">A hang előbbre vagy későbbre tolása</string>
     <string name="settings_line_output_audio_delay">Extra késleltetés az aktuális kimenethez</string>
-    <string name="settings_line_saved_audio_sync">A lejátszóban megjegyzett késleltetések</string>
+    <string name="settings_line_saved_audio_sync">Minden profilra érvényes</string>
     <string name="settings_line_audio_lang">Ezt a sávot játssza, ha az adásban van</string>
     <string name="settings_line_sub_lang">Feliratok bekapcsolása ezen a nyelven</string>
     <string name="settings_line_sub_style">Méret, szín, pozíció, háttér</string>
@@ -1674,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Megnyitja ezt a lejátszási listát egy böngészőben egy telefonon, táblagépen vagy számítógépen ugyanazon a Wi-Fi-n. A jelszavak, MAC-címek és M3U-listacímek ott soha nem jelennek meg: hagyd őket üresen a megtartásukhoz. Amit elküldesz, kitölti ezt a képernyőt, és semmi sem változik, amíg meg nem nyomod a Mentés gombot.</string>
     <string name="settings_key_stop_back">Leállítás és vissza</string>
     <string name="settings_source_type">Típus</string>
-    <string name="settings_line_source_type">Xtream, M3U, Stalker-portál vagy Jellyfin</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portál, Jellyfin, WebDAV vagy SMB</string>
     <string name="settings_choose_local_file">Helyi fájl kiválasztása…</string>
     <string name="settings_line_local_file">.m3u vagy .m3u8 ezen a tévén</string>
     <string name="settings_form_optional">Nem kötelező</string>
@@ -1821,4 +1821,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">Intró, összefoglaló és stáblista kihagyása</string>
     <string name="settings_theintrodb_contribute">A TheIntroDB nem tartalmaz minden filmet és sorozatot: az időpontokat nézők adják hozzá. Ha valami hiányzik, te is hozzáadhatod – jelentkezz be a theintrodb.org oldalon és küldd be az időpontokat, így mindenki megkapja a kihagyás gombot.</string>
+    <string name="settings_verify_mpv_certificates">Tanúsítványok ellenőrzése az mpv-ben</string>
 </resources>

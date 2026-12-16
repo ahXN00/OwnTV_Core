@@ -286,7 +286,7 @@
     <string name="settings_preview_on_ok_description">OK کەناڵەکە لە پێشبینیندا پەخش دەکات، دووبارە OK بە شاشەی تەواو دەیکاتەوە</string>
     <string name="settings_mini_player_root">مینی-لێدەر</string>
     <string name="settings_mini_player_root_description">قەبارە و شوێنی مینی-لێدەری چەسپاو</string>
-    <string name="settings_prefer_sdr_description">کاتێک پەخشێک هەم وێنەی SDR و هەم HDR دابین دەکات، SDR پەخش بکە: بۆ ئەو تیڤییەی HDRـەکەی ڕەنگ پەڕیو یان زۆر تاریک دەردەکەوێت. پەخشێکی تەنها-HDR هەر HDR دەمێنێتەوە. تەنها ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">کاتێک پەخشێک هەم وێنەی SDR و هەم HDR دابین دەکات، SDR پەخش بکە: بۆ ئەو تیڤییەی HDRـەکەی ڕەنگ پەڕیو یان زۆر تاریک دەردەکەوێت. پەخشێکی تەنها-HDR هەر HDR دەمێنێتەوە. لەگەڵ ExoPlayer و mpv کار دەکات.</string>
     <string name="settings_pip_on_leave">وێنە-لە-وێنە (Picture-in-picture) لە کاتی جێهێشتنی ئەپ</string>
     <string name="settings_pip_on_leave_description">کاتێک Home دادەگریت ڤیدیۆکە لە پەنجەرەیەکی بچووکدا بەردەوام بێت</string>
     <string name="settings_auto_frame_rate_films">ڕێژەی فرەیمی خۆکار بۆ فیلم و زنجیرەکان</string>
@@ -524,9 +524,9 @@
     <string name="settings_reset_saved_volume_confirm">دەنگی پاشەکەوتکراو ڕێک بخرێتەوە؟</string>
     <string name="settings_reset_saved_volume_confirm_description">هەموو کەناڵ، فیلم و ئەڵقەیەک دەگەڕێتەوە بۆ دەنگی بنەڕەتی. ڕێکخستنە پاشەکەوتکراوەکانی زووم دەمێننەوە. هەر کاتێک دەتوانیت یەکێکیان لە لێدەرەوە دووبارە دابنێیت.</string>
     <string name="settings_reset_saved_audio_delay">ڕێکخستنەوەی هاوکاتیی دەنگی پاشەکەوتکراو</string>
-    <string name="settings_reset_saved_audio_delay_description">هەڵبژاردنی ‘Remember this delay’ لە لێدەردا هاوکاتیی دەنگ بۆ ئەو کەناڵ، فیلم یان ئەڵقەیە پاشەکەوت دەکات. ڕێکخستنەوە وا دەکات هەموو شتێک دووبارە شوێن ڕێکخستنی سەرەوە بکەوێت.</string>
+    <string name="settings_reset_saved_audio_delay_description">هاوبەشە بۆ هەموو پرۆفایلەکان. هەڵبژاردنی ‘Remember this delay’ لە لێدەردا هاوکاتیی دەنگ بۆ ئەو کەناڵ، فیلم یان ئەڵقەیە پاشەکەوت دەکات. ڕێکخستنەوە وا دەکات هەموو شتێک دووبارە شوێن ڕێکخستنی سەرەوە بکەوێت.</string>
     <string name="settings_reset_saved_audio_delay_confirm">هاوکاتیی دەنگی پاشەکەوتکراو ڕێک بخرێتەوە؟</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">هەموو کەناڵ، فیلم و ئەڵقەیەک دەگەڕێتەوە بۆ هاوکاتیی دەنگی سەرەوە. ڕێکخستنە پاشەکەوتکراوەکانی زووم و دەنگ دەمێننەوە. هەر کاتێک دەتوانیت یەکێکیان لە لێدەرەوە دووبارە دابنێیت.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">هاوبەشە بۆ هەموو پرۆفایلەکان. هەموو کەناڵ، فیلم و ئەڵقەیەک دەگەڕێتەوە بۆ هاوکاتیی دەنگی سەرەوە. ڕێکخستنە پاشەکەوتکراوەکانی زووم و دەنگ دەمێننەوە. هەر کاتێک دەتوانیت یەکێکیان لە لێدەرەوە دووبارە دابنێیت.</string>
     <string name="settings_seek_step">هەنگاوی بازدان</string>
     <string name="settings_seek_step_description">گەڕانەوە و پێشخستن لە فیلم یان ئەڵقەیەکدا چەند دەبەزێت.</string>
     <string name="settings_vod_buffer">بەفەری فیلم</string>
@@ -1040,15 +1040,15 @@
     <string name="settings_move_category_new">＋ New category…</string>
     <string name="settings_move_category_keep">Keep in “<xliff:g id="name">%1$s</xliff:g>” as well</string>
     <string name="settings_move_category_action">Move</string>
-    <string name="settings_dns_description">Use a custom DNS server for domain lookups</string>
-    <string name="settings_dns_toggle_description">Resolve all OwnTV domain lookups through a custom DNS server.</string>
+    <string name="settings_dns_description">بۆ دۆزینەوەی ناونیشانی دۆمەینەکان سێرڤەری DNSی تایبەت بەکاربهێنە</string>
+    <string name="settings_dns_toggle_description">DNSی تایبەت بۆ OwnTV و ExoPlayer بەکاربهێنە. mpv DNSی سیستەم بەکاردەهێنێت.</string>
     <string name="settings_dns_use_custom">Use custom DNS</string>
     <string name="settings_dns_server_missing">Custom DNS is enabled but no server is configured. Enter a server address and select Save, or turn this off.</string>
     <string name="settings_dns_server">DNS server</string>
     <string name="settings_dns_server_hint">8.8.8.8 or https://dns.google/dns-query</string>
     <string name="settings_dns_test">Test DNS</string>
-    <string name="settings_dns_explanation">Custom DNS can help bypass ISP-level domain blocking or enable geo-unblocking via SmartDNS services. DNS-over-HTTPS (DoH) is recommended — it encrypts your lookups.</string>
-    <string name="settings_dns_limitations">This setting only affects OkHttp-based traffic (playlist sync, EPG, API calls, images, ExoPlayer streams). mpv uses the system resolver and is not affected.</string>
+    <string name="settings_dns_explanation">DNSی تایبەت دەتوانێت یارمەتیت بدات لە تێپەڕاندنی بەربەستی دۆمەین لەلایەن دابینکەری ئینتەرنێتەوە یان بە SmartDNS سنووری جوگرافی تێپەڕێنیت. DNS-over-HTTPS (DoH) پێشنیار دەکرێت چونکە داواکارییەکانت کۆد دەکات.</string>
+    <string name="settings_dns_limitations">ئەم ڕێکخستنە تەنها کاریگەری لەسەر هاتوچۆی OkHttp هەیە (هاوکاتکردنی لیستی پەخش، EPG، بانگکردنی API، وێنەکان و پەخشەکانی ExoPlayer). mpv DNSی سیستەم بەکاردەهێنێت و ئەم ڕێکخستنە کاریگەری لەسەری نییە.</string>
     <string name="settings_dns_resolved">Test passed ✓ (<xliff:g id="millis">%1$d</xliff:g> ms)</string>
     <string name="settings_dns_enter_server">Enter a DNS server host or a DoH URL.</string>
     <string name="settings_dns_not_reachable">DNS server not reachable.</string>
@@ -1517,7 +1517,7 @@
     <string name="settings_line_leveling">Every channel at the same loudness</string>
     <string name="settings_line_audio_sync">Shift audio earlier or later</string>
     <string name="settings_line_output_audio_delay">Extra delay for the output playing now</string>
-    <string name="settings_line_saved_audio_sync">Delays you remembered in the player</string>
+    <string name="settings_line_saved_audio_sync">هاوبەشە بۆ هەموو پرۆفایلەکان</string>
     <string name="settings_line_audio_lang">Plays this track when the stream has it</string>
     <string name="settings_line_sub_lang">Turn on subtitles in this language</string>
     <string name="settings_line_sub_style">Size, color, position, background</string>
@@ -1674,7 +1674,7 @@
     <string name="settings_help_edit_from_phone">Opens this playlist in a browser on a phone, tablet or computer on the same Wi-Fi. Passwords, MAC addresses and M3U playlist addresses are never shown there: leave them empty to keep them. What you send fills this screen, and nothing changes until you press Save.</string>
     <string name="settings_key_stop_back">Stop and go back</string>
     <string name="settings_source_type">Type</string>
-    <string name="settings_line_source_type">Xtream، M3U، دەروازەی Stalker یان Jellyfin</string>
+    <string name="settings_line_source_type">Xtream، M3U، دەروازەی Stalker، Jellyfin، WebDAV یان SMB</string>
     <string name="settings_choose_local_file">Choose a local file…</string>
     <string name="settings_line_local_file">.m3u or .m3u8 on this TV</string>
     <string name="settings_form_optional">Optional</string>
@@ -1821,4 +1821,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">تێپەڕاندنی پێشەکی، کورتە و ناوی بەشداران</string>
     <string name="settings_theintrodb_contribute">TheIntroDB هەموو فیلم و زنجیرەیەکی تێدا نییە: کاتەکان بینەران زیادیان دەکەن. ئەگەر یەکێک نەبوو، دەتوانیت خۆت زیادی بکەیت — لە theintrodb.org بچۆ ژوورەوە و کاتەکان بنێرە، ئیتر هەمووان دوگمەی تێپەڕاندن وەردەگرن.</string>
+    <string name="settings_verify_mpv_certificates">پشکنینی بڕوانامەکان لە mpv</string>
 </resources>

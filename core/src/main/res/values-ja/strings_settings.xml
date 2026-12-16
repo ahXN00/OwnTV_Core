@@ -242,7 +242,7 @@
     <string name="settings_mini_player_root_description">ドッキングしたミニプレーヤーのサイズと位置</string>
     <string name="settings_pip_on_leave">アプリを離れたときのピクチャー イン ピクチャー</string>
     <string name="settings_pip_on_leave_description">ホームを押すと、動画が小さなウィンドウで再生され続けます</string>
-    <string name="settings_prefer_sdr_description">ストリームに SDR と HDR の両方の映像がある場合、SDR を再生します。HDR が白っぽく、または暗すぎて見えるテレビ向けです。HDR のみのストリームは HDR のままです。ExoPlayer のみ。</string>
+    <string name="settings_prefer_sdr_description">ストリームに SDR と HDR の両方の映像がある場合、SDR を再生します。HDR が白っぽく、または暗すぎて見えるテレビ向けです。HDR のみのストリームは HDR のままです。ExoPlayer と mpv の両方で使えます。</string>
     <string name="settings_auto_frame_rate_films">映画・シリーズの自動フレームレート</string>
     <string name="settings_auto_frame_rate_films_description">全画面表示で映画やエピソードの再生時にTVのリフレッシュレートを動画（24/25/50/60 fps）に合わせ、終了時に元に戻します。</string>
     <string name="settings_auto_frame_rate_live">ライブTVの自動フレームレート</string>
@@ -470,9 +470,9 @@
     <string name="settings_reset_saved_volume_confirm">保存した音量をリセットしますか？</string>
     <string name="settings_reset_saved_volume_confirm_description">すべてのチャンネル、映画、エピソードがデフォルトの音量に戻ります。保存済みのズーム設定はそのまま残ります。個別の設定は、いつでもプレーヤーから行えます。</string>
     <string name="settings_reset_saved_audio_delay">保存したA/V同期をリセット</string>
-    <string name="settings_reset_saved_audio_delay_description">プレーヤーで「この遅延を記憶する」を選ぶと、そのチャンネル・映画・エピソードの音声同期が保存されます。リセットするとすべてが上記の設定に戻ります。</string>
+    <string name="settings_reset_saved_audio_delay_description">すべてのプロフィールで共有。プレーヤーで「この遅延を記憶する」を選ぶと、そのチャンネル・映画・エピソードの音声同期が保存されます。リセットするとすべてが上記の設定に戻ります。</string>
     <string name="settings_reset_saved_audio_delay_confirm">保存したA/V同期をリセットしますか？</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">すべてのチャンネル・映画・エピソードが上記の音声同期に戻ります。保存したズームと音量はそのままです。個別の値はいつでもプレーヤーから設定し直せます。</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">すべてのプロフィールで共有。すべてのチャンネル・映画・エピソードが上記の音声同期に戻ります。保存したズームと音量はそのままです。個別の値はいつでもプレーヤーから設定し直せます。</string>
     <string name="settings_seek_step">シークの幅</string>
     <string name="settings_seek_step_description">映画やエピソードで巻き戻し・早送りが動く長さです。</string>
     <string name="settings_vod_buffer">映画のバッファ</string>
@@ -984,7 +984,7 @@
     <string name="settings_move_category_keep">「<xliff:g id="name">%1$s</xliff:g>」にも残す</string>
     <string name="settings_move_category_action">移動</string>
     <string name="settings_dns_description">ドメイン名の名前解決にカスタムDNSサーバーを使用します</string>
-    <string name="settings_dns_toggle_description">OwnTVのすべてのドメイン名をカスタムDNSサーバー経由で名前解決します。</string>
+    <string name="settings_dns_toggle_description">OwnTV と ExoPlayer でカスタム DNS を使います。mpv はシステムの DNS を使います。</string>
     <string name="settings_dns_use_custom">カスタムDNSを使用</string>
     <string name="settings_dns_server_missing">カスタムDNSは有効ですが、サーバーが設定されていません。サーバーアドレスを入力して［保存］を選択するか、この設定をオフにしてください。</string>
     <string name="settings_dns_server">DNSサーバー</string>
@@ -1489,7 +1489,7 @@
     <string name="settings_line_leveling">どのチャンネルも同じ音量に</string>
     <string name="settings_line_audio_sync">音声を早めたり遅らせたりする</string>
     <string name="settings_line_output_audio_delay">現在の出力の追加遅延</string>
-    <string name="settings_line_saved_audio_sync">プレーヤーで記憶した遅延</string>
+    <string name="settings_line_saved_audio_sync">すべてのプロフィールで共有</string>
     <string name="settings_line_audio_lang">ストリームにあればこの音声を再生</string>
     <string name="settings_line_sub_lang">この言語の字幕をオンにする</string>
     <string name="settings_line_sub_style">サイズ、色、位置、背景</string>
@@ -1640,7 +1640,7 @@
     <string name="settings_help_edit_from_phone">同じ Wi-Fi にあるスマートフォン、タブレット、パソコンのブラウザでこのプレイリストを開きます。パスワード、MAC アドレス、M3U プレイリストのアドレスはそこには表示されません。空欄のままにすると保持されます。送信した内容はこの画面に入力され、「保存」を押すまで何も変わりません。</string>
     <string name="settings_key_stop_back">停止して戻る</string>
     <string name="settings_source_type">種類</string>
-    <string name="settings_line_source_type">Xtream、M3U、Stalker ポータル、Jellyfin</string>
+    <string name="settings_line_source_type">Xtream、M3U、Stalker ポータル、Jellyfin、WebDAV、SMB</string>
     <string name="settings_choose_local_file">ローカルファイルを選ぶ…</string>
     <string name="settings_line_local_file">このテレビ上の .m3u または .m3u8</string>
     <string name="settings_form_optional">任意</string>
@@ -1781,4 +1781,5 @@
     <string name="settings_theintrodb">TheIntroDB</string>
     <string name="settings_theintrodb_root_description">イントロ、あらすじ、クレジットをスキップ</string>
     <string name="settings_theintrodb_contribute">TheIntroDB にはすべての映画やシリーズがあるわけではありません。時間は視聴者が追加しています。足りない作品は自分で追加できます。theintrodb.org にサインインして時間を送信すると、みんながスキップボタンを使えるようになります。</string>
+    <string name="settings_verify_mpv_certificates">mpv で証明書を検証</string>
 </resources>
