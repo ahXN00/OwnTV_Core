@@ -1,77 +1,60 @@
 # OwnTV Core — Changelog
 
-> Release notes: two parts per version — New features (by name) and Fixes. This file feeds the GitHub
-> release body. Tags are prefixed `core-`; a core version never lines up with a TV or mobile app version.
+> Release notes: two parts per version — New features and Fixes. This file feeds the GitHub release body.
 >
-> **Rule: bullet points only — no descriptions.** Each line is a short bolded feature/fix title and
-> nothing more. The only extra detail ever allowed is a contribution credit for community work. A
-> release that changes the database, backup format or anything a consuming app must adapt to says so
-> in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
-> why, files and verification — belongs in the commit message, never here.
+> **Rule: one line per commit — its subject as a bolded title and its hash, no descriptions.** Only
+> commits users notice are listed (no library updates, lint, docs or changelog commits). Each version
+> ends with **Closed:** (this repository's own issues and pull requests) and **Thanks:** (community
+> contributors), each left out when empty. The detail is in the commit itself. Sections before
+> core-1.0.72 keep their old form.
 
 ## core-1.0.73 — unreleased
 
 **Database v58 · Backup v30**
 
 ### ✨ New features
-- **SMB shares in Files and Downloads**
-- **One device, WebDAV or SMB folder for downloads and recordings**
-- **Optional HTTPS certificate checks for mpv**
-- **WebDAV and SMB servers in Add Source, and on the phone page of the QR remote**
-- **📁 Local video and audio browsing, folder playback queues and matching subtitle files**
-- **🎵 Audio shuffle, repeat, lyrics, album covers and waveform seeking**
-- **Local file resume for each profile**
-- **Jellyfin sign-in and movie and series library sync**
-- **Jellyfin movie and episode playback with synced resume and watched status**
-- **Jellyfin music, server lyrics, and intro and credits markers**
-- **Local or WebDAV server destinations for movie and episode downloads**
-- **⏭️ Skip intro, recap, end credits and preview, from TheIntroDB**
-- **🎬 End credits start the next-episode countdown and count as watched**
-- **🔑 TheIntroDB settings: per-part choice, skip button timing, optional API key with daily quota, key from the phone**
-- **🔍 "Check TheIntroDB" in the film, series and episode long-press menus**
-- **⏱️ Skip button: "First 30 seconds" choice**
-- **❤️ Remote shortcuts "Add or remove favorite" and "Record or download"** (rebuilt from community PR #95 by @Pax24fr)
-- **🔐 DRM: the newer Kodi `drm` and `drm_legacy` playlist lines (ahXN00/OwnTV#393)**
-- **🕐 "Save watch history" for Live TV, Movies and Series, and "Allow downloads", in Settings › Watching & recording (ahXN00/OwnTV#401)** (community PR #100 by @Zokii0)
-- **👆 Phone player swipes: left/right to change channel in Live TV, swipe down for the channel list, brightness and volume swipes can be turned off** (community PR #101 by @Zokii0)
+
+- **SMB and WebDAV servers for Files, downloads and recordings; mpv engine hardening** `8f34186f`
+- **Local files, Jellyfin and WebDAV: Files section, music player, server downloads** `8ddf95c3`
+- **Watch history per section: Live TV, Movies and Series switches** `390a01d2`
+- **Phone player swipes: translations, Translators notes, changelog place** `c0c9c223`
+- **Save watch history: one check, Continue watching follows it, translations** `efee4b6b`
+- **Skip button "First 30 seconds"; "Rotate screen" string for the phone player** `6a8b828b`
+- **Add player swipe settings: sideways zap in Live TV, swipe-down action, brightness/volume swipe toggle** `f984f69b`
+- **Add a per-profile Save watch history setting** `437df4b8`
+- **Skip intro, recap, end credits and preview from TheIntroDB (core-1.0.73)** `283e783b`
 
 ### 🐛 Fixes
-- **Playback recovery after a stuck stream or quick file switch**
-- **Video surface cleanup during player handovers**
-- **Recordings to a server are kept when the stream dropped and reconnected**
-- **🎚️ Saved zoom and volume counts and resets follow the active profile**
-- **🔊 The audio menu explains when tunneling prevents a saved delay from taking effect**
-- **⏸️ A manual pause or title change cancels automatic resume after an interruption**
-- **📡 Live playback waits briefly for the local player to stop before casting**
-- **📺 Correct Prefer SDR and custom DNS help for both players**
-- **⏩ Previous and Next on the phone's media panel seek in a film or episode played on its own**
-- **🎬 Stalker films: the film's file is linked first, as a MAG box does (ahXN00/OwnTV#390)**
-- **🎞️ Stalker films and episodes: a file listed with its storage URL is linked by its file id (ahXN00/OwnTV#397)** (rebuilt from community PR #98 by @imom39a)
-- **📺 Stalker episodes of a film-catalogue show: the episode number is sent with its file, so they no longer play HTTP 404 (ahXN00/OwnTV#403)** (rebuilt from community PR #102 by @imom39a)
-- **📺 Live TV rows and the now/next card move on when a programme ends (ahXN00/OwnTV#400)**
-- **🎯 Stalker films no longer play another title on portals that answer the file lookup with their newest films, and open without that lookup's wait**
-- **🔄 Local sync: an episode watched on the other device reaches Continue Watching without opening the show (ahXN00/OwnTV#394)**
-- **🛟 "Restore did not finish" no longer flashes during a local sync (ahXN00/OwnTV#394)**
-- **🌐 Update check asks again when GitHub briefly fails**
-- **⏳ Stalker: Play asks the portal again when a running sync gets it refused (HTTP 429) (ahXN00/OwnTV#398)** (from community PR #99 by @imom39a)
-- **🐢 Stalker sync waits before asking again when a portal says "retry after 0 seconds"**
-- **⏪ Catch-up of interlaced channels plays smoothly on mpv, on the hardware decoder**
-- **📏 Catch-up scrub bar shows the programme's real length**
-- **🔊 Surround failsafe no longer cuts the sound on interlaced channels**
-- **🔐 Pause and rewind works on AES-128 encrypted HLS channels**
-- **📺 Continue chip and "Last channel" no longer show a channel from a deleted playlist**
-- **📺 "All channels" stays in the list while the playlist has channels with no category (ahXN00/OwnTV#404)**
-- **📅 Guides packed as .xz load (ahXN00/OwnTV#409)**
-- **🔁 LAN auto-sync works while a VPN is on (ahXN00/OwnTV#408)** (community PR #105 by @Nyx787)
-- **🔐 DRM channels: each player keeps its own licence handling, and licence requests follow the app's network settings**
-- **📡 Stalker: a channel the portal gives no link for moves to the next engine, and the previous channel goes quiet**
-- **⏱️ Live TV: a quick zap can no longer let the previous channel's give-up timer stop the new one**
-- **🧊 Live TV: a channel that freezes after playing on ExoPlayer is tried once on mpv**
-- **🖼️ Live TV: the preview pane starts nothing while a channel plays full screen, and waits for one-connection playlists and downloads**
-- **⏪ Timeshift: leaving a channel frees the provider's connection at once**
-- **⏪ Timeshift: streams with few keyframes still save, and a silent local connection no longer holds the player**
-- **🔍 Zoom and volume set on a channel playing from its saved copy are kept for that channel**
-- **🧩 Multiview: a Stalker tile the portal gives no link for says so**
+
+- **Phase 1: servers, recordings, film details, guide ids, Sports and setup fixes** `2a814502`
+- **Metadata: keep hyphenated upper-case titles, strip en-dash and no-break-space prefixes** `5eaaf42d`
+- **Support phone media panels that send track skips for standalone playback** `4ff07a9a`
+- **Expose active Media3 tunneling to the audio menus** `0ec0bc1e`
+- **Wait for local engine release before handing live playback to another device** `a88d8493`
+- **Cancel interruption resume on a new title, user playback or an explicit pause** `5e8a9277`
+- **Explain SDR, custom DNS and tunneled audio timing in every packaged language** `0ae273d6`
+- **Classify per-output audio latency as device-specific** `7ef352ec`
+- **Scope saved zoom and volume resets to the active profile and clarify shared audio sync** `3702a6fc`
+- **Metadata: fall back to English overview from TMDB translations** `2fb81d12`
+- **Metadata: strip hyphenated colon/pipe prefixes in TitleNormalizer** `a766073f`
+- **Live TV, timeshift and DRM fixes; All channels rule; XZ guides** `b251de18`
+- **Open the LAN auto-sync listener while a VPN is the default network** `43145ff9`
+- **Pin libmpv 2026.12.0** `f2d114f8`
+- **Continue chip: skip history of deleted items; i18n literal records** `2afea28f`
+- **Pause and rewind: decrypt AES-128 HLS as it is saved** `bef4f93c`
+- **Catch-up keeps its programme's length on the scrub bar** `0453d0aa`
+- **Catch-up opens on the direct hardware path; software is learned per channel** `e4a4f456`
+- **Surround failsafe: a deinterlaced stream is not a runaway** `0e20420b`
+- **Live TV: a cached now/next is not used once its programme has ended** `fdd73589`
+- **Stalker: send the episode number with a film-catalogue episode's file** `24fff114`
+- **Stalker: link only a film's own file, by its file id; ask again on 429; sync waits on Retry-After 0** `c5d761e5`
+- **Stalker: ask again when the portal throttles the request that starts playback** `28159eab`
+- **Stalker: link a film or episode by its file id, not the file's storage URL** `31cd80f5`
+- **Stalker film files, Kodi drm lines, shortcut actions, sync and update fixes** `59307b71`
+- **Translations from Weblate (sv)** `79eed658`
+
+**Closed:** issues #94 · PRs #95, #98, #99, #100, #101, #102, #104, #105, #107, #108
+**Thanks:** @Pax24fr, @Zokii0, @imom39a, @Nyx787, @usameje
 
 ## core-1.0.72 — 2026-11-22
 
@@ -79,62 +62,36 @@
 
 ### ✨ New features
 
-- **📅 TV Guide remembers its own category, per profile** (community PR #86 by @Quad-Plex)
-- **🗂️ Favorites and History show their sort as "Newest first" in both apps** (rebuilt from community PR #85 by @Quad-Plex)
-- **🔒 Phone player: screen lock strings in every language**
-- **🌍 Central Kurdish added to the translation catalogue (#82)**
-- **🌍 Ukrainian and Central Kurdish ship in both apps (#90, #91)**
-- **📼 "Prefer HLS for catch-up", per playlist**
-- **🎓 Sports: every college team and game, and team search across all leagues of a sport**
-- **📊 Sports: standings columns that fit each sport**
-- **🔤 Search and A–Z ignore letter case in every alphabet, guide titles included** (A–Z idea from community PR #85 by @Quad-Plex)
-- **👤 Zoom, text size and recent searches per profile**
-- **📂 Subtitles: "Find in folder" and "Load matching subtitle automatically"**
-- **⏳ "Performing database migration" screen while an update converts the database**
-- **🎮 Player buttons: choose what D-pad Up/Down do in the live player** (community PR ahXN00/OwnTV#382 by @Pax24fr)
-- **🖼️ Episodes keep the provider's own picture (ahXN00/OwnTV#367)**
-- **🖥️ Player zoom: Force 20:9** (ahXN00/OwnTV#378)
+- **Episodes keep the provider's own picture (database v57)** `5a131a04`
+- **Player buttons: what D-pad Up/Down do in the live player** `ed06cbac`
+- **"Archive" in every language; "Prefer HLS for catch-up" on M3U imports** `854bdb14`
+- **Unicode search and A-Z, per-profile sizes and searches, subtitles from a folder, migration screen** `0d6d95ef`
+- **Catch-up decoding, Prefer HLS for catch-up, college sports, standings per sport, full Central Kurdish** `66296747`
+- **Add Ukrainian (99.9% translated)** `4045bcd1`
+- **Add Central Kurdish (99.9% translated)** `f9726310`
+- **TV Guide category memory, Central Kurdish catalogue, phone lock strings, fixed sort on Favorites/History** `9c5f55e7`
+- **Remember the TV Guide's own category per profile** `7275cd1b`
 
 ### 🐛 Fixes
 
-- **🔒 A Merge restore or a local sync no longer removes a category lock**
-- **📼 Catch-up: no more frame drops after a programme that failed to open**
-- **📅 Guide: the "ids don't match" notice says to use Auto-match EPG, then Match EPG**
-- **📼 Catch-up: HEVC programmes decode in hardware**
-- **🗂️ Xtream: items a category request returns without a category land in that category**
-- **🔤 Local subtitles: UTF-8 files no longer read as Chinese**
-- **⏺️ App update: the recordings re-arm no longer gets the app killed during a database migration**
-- **📼 Catch-up: a programme that keeps dropping frames switches to a faster decoding path by itself**
-- **🧾 Playback report: says which decoder mpv used**
-- **🏒 Sports: "Starting soon" shows today's games, not yesterday's, after midnight**
-- **🏈 Sports: NFL, NBA, NHL, MLB and college team pages list their games again**
-- **🏈 Sports: college tables show each team's real record**
-- **🏈 Sports: a followed college team opens its own league, not the NFL**
-- **📊 Sports: a team page's table no longer disappears after a refresh**
-- **🌍 Central Kurdish: the rest of the app translated**
-- **📺 Catch-up on Flussonic with "Prefer HLS for catch-up": a past programme shows its full length and can be sought** (community PR #93 by @Sekator778)
-- **📅 Guide: a channel matched by hand gets its programmes and past days even when the downloaded guide is old** (reported in PR #380 by @Sekator778)
-- **📼 Catch-up: a channel's past days fill in from the provider's archive when the downloaded guide stopped early**
-- **📼 Catch-up: a programme ExoPlayer could not start no longer puts later catch-up on mpv into software decoding**
-- **📼 Catch-up: switching a programme from mpv to ExoPlayer starts it at once, in hardware, instead of after 12 seconds in software**
-- **⏪ Timeshift: leaving a channel while it is still opening no longer leaves its download running**
-- **⏱️ Timeshift: "Give up after" now counts the wait for the saved copy**
-- **▶️ Timeshift: "Resume" on a channel you came back to no longer freezes after half a minute**
-- **🔀 Live TV: the engine button during an automatic switch no longer starts both engines**
-- **🔁 Live TV: the switch back to ExoPlayer after mpv fails is no longer lost on one-connection providers**
-- **🎬 Films: picking another film during a switch to ExoPlayer no longer starts the previous one over it**
-- **🧩 Multiview: a tile with no decoder left shows its message at once**
-- **📡 Live TV on ExoPlayer: a late retry or answer from the previous tune no longer touches the new one**
-- **🔊 mpv: the stereo fallback reloads safely, and a stopped stream can no longer clear its error message**
-- **🏠 Live TV: pressing Home while a channel opens no longer plays it behind the home screen; it comes back on return**
-- **🌐 mpv: a live channel stopped by a network drop resumes by itself when the network returns**
-- **🔁 Live TV: a channel mpv loses mid-play is tried once on ExoPlayer before the error shows**
-- **🧠 Live TV: what the app learns about a provider is kept for a week, so the first channel after a restart opens the right way**
-- **🔒 Live TV: a provider whose certificate ExoPlayer refuses opens on mpv straight away**
-- **⏪ Timeshift: a channel whose provider still counts the previous connection is saved after a short wait instead of dropped**
-- **📶 Live TV on ExoPlayer: after a network drop, a provider still holding the old connection is waited out instead of giving up**
-- **🎬 Films: a film mpv cannot open now switches to ExoPlayer instead of loading forever**
-- **🌈 "Prefer SDR" now also works on mpv**
+- **Category locks survive a Merge restore and local sync; Force 20:9 zoom** `2f5ff536`
+- **Guide: the "ids don't match" notice says how to fix it** `df645a0f`
+- **Catch-up: mpv → ExoPlayer switch restarts the archive at its beginning** `d3f4cf68`
+- **Catch-up guide fill for stale feeds; ExoPlayer's no-frame rescue no longer moves mpv to software** `f90a3104`
+- **Guide matches: one core entry point; re-sync the feed when the cache cannot fill the match** `03fe4221`
+- **Flussonic catch-up: VOD playlist only with "Prefer HLS for catch-up", MPEG-TS fallback** `5434369c`
+- **Catch-up on Flussonic: play a finished programme from its VOD playlist** `7d7dedb1`
+- **Translations from Weblate (fr)** `eafa4216`
+- **Translations from Weblate (uk)** `ccbecbd6`
+- **Catch-up: reopen a frame-dropping programme on the direct path; decoder in the report** `8d3dea0f`
+- **Translations from Weblate (ckb,uk)** `5e46d014`
+- **Prefer SDR on mpv; HEVC and catch-up timing measured** `47555fe6`
+- **Playback engine tests, mpv events on the main thread, stuck-film hand-over fix** `239b0634`
+- **Live TV: app hidden on the TV, network back, mpv hand-back, provider lessons kept** `9b9b4e02`
+- **Playback edge fixes: tune races, timeshift cancel and replay, stale engine callbacks** `458e286f`
+
+**Closed:** issues #82 · PRs #85, #86, #90, #91, #93
+**Thanks:** @Quad-Plex, @Pax24fr, @Sekator778
 
 ## core-1.0.71 — 2026-11-09
 
