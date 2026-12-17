@@ -252,6 +252,8 @@
     <string name="settings_afr_pause_description">Endast filmer. När tv:n måste synka om till ett nytt skärmläge väntar filmen så länge, så att början inte går förlorad i den svarta bilden. Ett sömlöst byte pausar aldrig.</string>
     <string name="settings_afr_resolution">Anpassa upplösning</string>
     <string name="settings_afr_resolution_description">Endast filmer. När skärmläget byts för en film byter tv:n även till filmens upplösning — 1080p för en HD-film på en 4K-tv —, aldrig över upplösningen den startade med. Av låter upplösningen vara och låter tv:n skala upp, oftast den bättre bilden.</string>
+    <string name="settings_free_frame_timing">Fri bildtiming</string>
+    <string name="settings_free_frame_timing_description">För bild som hackar i ExoPlayer men går mjukt i mpv. ExoPlayer lägger normalt varje bildruta efter den uppdateringsfrekvens Android anger för skärmen. Vissa tv-apparater visar video med en annan frekvens — 50 Hz medan Android anger 60 Hz — och där står bildrutorna kvar olika länge, så rörelser hackar. På: ExoPlayer visar i stället varje bildruta vid sin egen tid. Ändras inget, låt den vara av. Gäller från nästa kanal eller film.</string>
     <string name="settings_surround_sound">Surroundljud</string>
     <string name="settings_surround_description_mobile">Avkoda Dolby/DTS till surroundljud (5.1/7.1) för en riktig 5.1/7.1-mottagare som är ansluten till den här enheten. Låt vara AV för den inbyggda högtalaren, hörlurar eller en soundbar med stereo — flerkanalsljud kan göra att ljudet hamnar efter bilden. Om synkroniseringen glider justerar du Spelarens ljudmeny → A/V-synkronisering.</string>
     <string name="settings_audio_passthrough">Dolby- och DTS-passthrough</string>
@@ -1509,6 +1511,7 @@
     <string name="settings_line_zoom">Bildformat och zoom när uppspelningen startar</string>
     <string name="settings_line_saved_zoom">Zoom du har ändrat i spelaren</string>
     <string name="settings_line_films_only">Endast filmer</string>
+    <string name="settings_line_free_frame_timing">Om ExoPlayer hackar men inte mpv</string>
     <string name="settings_line_volume">Över 100 %% förstärks tysta strömmar</string>
     <string name="settings_line_saved_volume">Volym du har ändrat i spelaren</string>
     <string name="settings_line_surround">5.1 och 7.1 som tv:n får dem</string>

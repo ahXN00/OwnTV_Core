@@ -29,6 +29,7 @@ class PlaybackSettingsTest {
         false, false, false,
         129, 130, false, false,
         false, delays, false, false,
+        false,
     )
 
     @Test
@@ -76,8 +77,9 @@ class PlaybackSettingsTest {
             33 to { it.softwareDecodeAbove1080p },
             35 to { it.autoFrameRateLive },
             36 to { it.verifyMpvCertificates },
+            37 to { it.exoFreeFrameTiming },
         )
-        assertEquals("every position is covered", 37, switches.size + 23)
+        assertEquals("every position is covered", 38, switches.size + 23)
         for ((index, _) in switches) {
             val s = PlaybackSettings.fromValues(values().also { it[index] = true })
             assertEquals("position $index", switches.map { it.first == index }, switches.map { it.second(s) })

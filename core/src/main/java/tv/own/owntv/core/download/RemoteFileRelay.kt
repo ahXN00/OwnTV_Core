@@ -17,6 +17,8 @@ import kotlinx.coroutines.runBlocking
 /** One listener and one revocable capability for exactly one open file. */
 class RemoteFileRelay internal constructor(
     private val onUnavailable: (RemoteFileRelay) -> Unit = {},
+    private val onGone: (RemoteFileRelay) -> Unit = {},
+    private val onClose: () -> Unit = {},
     private val serve: (Request) -> Unit,
 ) : Closeable {
     private val unavailable = java.util.concurrent.atomic.AtomicBoolean()
@@ -64,6 +66,7 @@ class RemoteFileRelay internal constructor(
         listener.close()
         pool.shutdownNow()
         clients.forEach { runCatching { it.close() } }
+        onClose()
     }
 
     private fun handle(socket: Socket) {
@@ -98,6 +101,13 @@ class RemoteFileRelay internal constructor(
         try {
             serve(request)
             unavailable.set(false)
+        } catch (_: Gone) {
+            // The server answered, and the file is not there: moved or deleted. Not an outage, so the
+            // player is told so instead of retrying a file that will not come back by waiting.
+            if (!request.sent) {
+                if (!listener.isClosed) onGone(this)
+                out.write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+            }
         } catch (_: Exception) {
             // Players routinely abort a successful range while seeking. Only signal failed opens.
             if (!request.sent && !listener.isClosed && unavailable.compareAndSet(false, true)) onUnavailable(this)
@@ -139,6 +149,9 @@ class RemoteFileRelay internal constructor(
         }
     }
 
+    /** The server is reachable and the file is not on it any more. */
+    internal class Gone : IOException()
+
     companion object {
         fun isRemote(value: String?) = value?.startsWith("remote-file:") == true
 
@@ -160,18 +173,33 @@ class RemoteFileRelay internal constructor(
         fun open(
             reference: String,
             onUnavailable: (RemoteFileRelay) -> Unit = {},
-        ): RemoteFileRelay = RemoteFileRelay(onUnavailable) { request ->
-            runBlocking {
-                // The app's one store: it also knows files just listed in Files, before they are saved.
-                val koin = org.koin.core.context.GlobalContext.get()
-                val store = koin.get<DownloadServerProfileStore>()
-                val (profile, parts) = store.resolve(reference)
-                if (!profile.smb) {
-                    koin.get<DownloadServer>().relay(profile, parts, request)
-                    return@runBlocking
-                }
-                SmbStorage(profile, store.password(profile)).access {
-                    open(parts).use { file ->
+            onGone: (RemoteFileRelay) -> Unit = {},
+        ): RemoteFileRelay {
+            val smb = KeptConnection<Pair<DownloadServerProfile, String?>, SmbStorage.Opened>(
+                open = { (profile, password) -> SmbStorage(profile, password).open() },
+                alive = { it.connected },
+            )
+            return RemoteFileRelay(onUnavailable, onGone, onClose = smb::close) { request ->
+                val (profile, parts, password) = runBlocking {
+                    // The app's one store: it also knows files just listed in Files, before they are saved.
+                    val koin = org.koin.core.context.GlobalContext.get()
+                    val store = koin.get<DownloadServerProfileStore>()
+                    val (profile, parts) = store.resolve(reference)
+                    if (!profile.smb) {
+                        koin.get<DownloadServer>().relay(profile, parts, request)
+                        return@runBlocking null
+                    }
+                    Triple(profile, parts, store.password(profile))
+                } ?: return@RemoteFileRelay
+                smb.use(profile to password, sent = { request.sent }) { share ->
+                    val opened = try {
+                        share.folder.open(parts)
+                    } catch (e: com.hierynomus.mssmb2.SMBApiException) {
+                        // Object name or path not found.
+                        if (e.statusCode == 0xc0000034L || e.statusCode == 0xc000003aL) throw Gone()
+                        throw e
+                    }
+                    opened.use { file ->
                         request.respond(file.fileInformation.standardInformation.endOfFile) { bytes, offset, count ->
                             file.read(bytes, offset, 0, count)
                         }
@@ -179,5 +207,81 @@ class RemoteFileRelay internal constructor(
                 }
             }
         }
+    }
+}
+
+/**
+ * One connection kept for the life of a relay. Each player request — every seek is a new one — reuses it
+ * instead of paying a fresh connect, negotiate and sign-in on the server. Requests that arrive together
+ * wait for one connect rather than opening one each. A connection found dead is replaced; a request that
+ * failed on a reused connection which died under it, before anything was answered, gets one fresh try, so
+ * a server that closed an idle session (a film left paused) does not read as the file being unavailable.
+ */
+internal class KeptConnection<K, C : Closeable>(
+    private val open: (K) -> C,
+    private val alive: (C) -> Boolean,
+) : Closeable {
+    private var key: K? = null
+    private var held: C? = null
+    private var closed = false
+
+    fun <T> use(key: K, sent: () -> Boolean, block: (C) -> T): T {
+        val (connection, reused) = take(key)
+        try {
+            return block(connection)
+        } catch (e: Exception) {
+            if (alive(connection)) throw e
+            drop(connection)
+            if (!reused || sent() || Thread.currentThread().isInterrupted) throw e
+        }
+        val fresh = take(key).first
+        try {
+            return block(fresh)
+        } catch (e: Exception) {
+            if (!alive(fresh)) drop(fresh)
+            throw e
+        }
+    }
+
+    // Opens one at a time, so requests that arrive together share one connect. [close] does not take this
+    // lock: the player closes the relay on its main thread, which must never wait for a slow connect.
+    private val opening = Any()
+
+    private fun take(key: K): Pair<C, Boolean> {
+        synchronized(opening) { return openedOrReused(key) }
+    }
+
+    private fun openedOrReused(key: K): Pair<C, Boolean> {
+        val stale = synchronized(this) {
+            if (closed) throw IOException("closed")
+            val current = held
+            if (current != null && this.key == key && alive(current)) return current to true
+            held = null
+            current
+        }
+        stale?.let { runCatching { it.close() } }
+        val opened = open(key)
+        synchronized(this) {
+            if (!closed) {
+                this.key = key
+                held = opened
+                return opened to false
+            }
+        }
+        runCatching { opened.close() }
+        throw IOException("closed")
+    }
+
+    private fun drop(connection: C) {
+        synchronized(this) { if (held === connection) held = null }
+        runCatching { connection.close() }
+    }
+
+    override fun close() {
+        val current = synchronized(this) {
+            closed = true
+            held.also { held = null }
+        }
+        current?.let { runCatching { it.close() } }
     }
 }

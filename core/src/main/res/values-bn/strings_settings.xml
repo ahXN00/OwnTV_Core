@@ -252,6 +252,8 @@
     <string name="settings_afr_pause_description">শুধু সিনেমা। টিভিকে নতুন ডিসপ্লে মোডে আবার সিঙ্ক করতে হলে, সিনেমা এতক্ষণ অপেক্ষা করে যাতে শুরুটা কালো পর্দায় হারিয়ে না যায়। মসৃণ বদলে কখনও বিরতি হয় না।</string>
     <string name="settings_afr_resolution">রেজোলিউশন মেলান</string>
     <string name="settings_afr_resolution_description">শুধু সিনেমা। কোনো সিনেমার জন্য ডিসপ্লে মোড বদলালে, টিভি সেটির রেজোলিউশনেও চলে যায় — 4K টিভিতে HD সিনেমার জন্য 1080p — তবে শুরুর রেজোলিউশনের উপরে কখনও নয়। বন্ধ থাকলে রেজোলিউশন একই থাকে এবং টিভি ছবি বড় করে, যা সাধারণত ভালো দেখায়।</string>
+    <string name="settings_free_frame_timing">ফ্রেমের স্বাধীন টাইমিং</string>
+    <string name="settings_free_frame_timing_description">যে ছবি ExoPlayer-এ ঝাঁকুনি দিয়ে চলে কিন্তু mpv-তে মসৃণ, তার জন্য। ExoPlayer সাধারণত প্রতিটি ফ্রেমকে সেই রিফ্রেশ রেটের সাথে মেলায়, যা Android স্ক্রিনের জন্য জানায়। কিছু টিভি অন্য রেটে ভিডিও দেখায় — Android 60 Hz জানালেও 50 Hz — এবং সেখানে ফ্রেমগুলো স্ক্রিনে অসমান সময় থাকে, ফলে নড়াচড়া আটকে যায়। চালু: ExoPlayer এর বদলে প্রতিটি ফ্রেম তার নিজের সময়ে দেখায়। কিছু না বদলালে বন্ধ রাখুন। পরের চ্যানেল বা সিনেমা থেকে কার্যকর হয়।</string>
     <string name="settings_surround_sound">সারাউন্ড সাউন্ড</string>
     <string name="settings_surround_description_mobile">এই ডিভাইসে সংযুক্ত প্রকৃত 5.1/7.1 রিসিভারের জন্য Dolby/DTS অডিও সারাউন্ডে (5.1/7.1) ডিকোড করুন। বিল্ট-ইন স্পিকার, হেডফোন বা স্টেরিও সাউন্ডবারের জন্য বন্ধ রাখুন — মাল্টিচ্যানেল অডিও ভিডিওর চেয়ে পিছিয়ে যেতে পারে। তাল হারালে প্লেয়ারের অডিও মেনু → A/V সিঙ্ক সামান্য সমন্বয় করুন।</string>
     <string name="settings_audio_passthrough">Dolby ও DTS পাসথ্রু</string>
@@ -1509,6 +1511,7 @@
     <string name="settings_line_zoom">প্লেব্যাক শুরুতে অনুপাত ও জুম</string>
     <string name="settings_line_saved_zoom">প্লেয়ারে আপনি যে জুম বদলেছেন</string>
     <string name="settings_line_films_only">শুধু মুভি</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer আটকালে কিন্তু mpv মসৃণ হলে</string>
     <string name="settings_line_volume">১০০%%-এর বেশি হলে মৃদু স্ট্রিম জোরালো হয়</string>
     <string name="settings_line_saved_volume">প্লেয়ারে আপনি যে ভলিউম বদলেছেন</string>
     <string name="settings_line_surround">টিভি যেভাবে পায় সেভাবে 5.1 ও 7.1</string>

@@ -297,6 +297,8 @@
     <string name="settings_afr_pause_description">Csak filmeknél. Ha a tévének újra kell szinkronizálnia egy új kijelzőmódra, a film ennyit vár, hogy az eleje ne vesszen el a fekete képben. Zökkenőmentes váltásnál sosem áll meg.</string>
     <string name="settings_afr_resolution">Felbontás igazítása</string>
     <string name="settings_afr_resolution_description">Csak filmeknél. Ha egy filmhez változik a kijelzőmód, a tévé a film felbontására is átvált – HD filmnél 1080p-re egy 4K-s tévén –, de sosem a kezdeti felbontás fölé. Kikapcsolva a felbontás marad, és a tévé skáláz fel, ami általában jobb képet ad.</string>
+    <string name="settings_free_frame_timing">Szabad képkocka-időzítés</string>
+    <string name="settings_free_frame_timing_description">Olyan képhez, amely ExoPlayerrel akadozik, mpv-vel viszont folyamatos. Az ExoPlayer általában minden képkockát ahhoz a frissítési frekvenciához igazít, amelyet az Android a képernyőhöz jelez. Egyes tévék más frekvencián jelenítik meg a videót – 50 Hz-en, miközben az Android 60 Hz-et jelez –, és ott a képkockák egyenlőtlen ideig maradnak a képernyőn, így a mozgás akadozik. Be: az ExoPlayer ehelyett minden képkockát a saját idejében jelenít meg. Ha semmi sem változik, hagyja kikapcsolva. A következő csatornától vagy filmtől érvényes.</string>
     <string name="settings_auto_frame_rate_warning_suffix">Ezen a TV-n nem ajánlott: Android 12 alatt a frekvencia nem váltható zökkenőmentesen.</string>
     <string name="settings_auto_frame_rate_warning_title">Ezen a TV-n nem ajánlott</string>
     <string name="settings_auto_frame_rate_warning_title_mobile">Ezen az eszközön nem ajánlott</string>
@@ -1509,6 +1511,7 @@
     <string name="settings_line_zoom">Képarány és nagyítás lejátszás indításakor</string>
     <string name="settings_line_saved_zoom">A lejátszóban módosított nagyítás</string>
     <string name="settings_line_films_only">Csak filmek</string>
+    <string name="settings_line_free_frame_timing">Ha az ExoPlayer akad, de az mpv nem</string>
     <string name="settings_line_volume">100%% fölött a halk adások felerősödnek</string>
     <string name="settings_line_saved_volume">A lejátszóban módosított hangerő</string>
     <string name="settings_line_surround">5.1 és 7.1, ahogy a tévé kapja</string>
