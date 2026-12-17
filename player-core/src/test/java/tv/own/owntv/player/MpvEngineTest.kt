@@ -469,6 +469,53 @@ class MpvEngineTest {
         assertFalse("the core is kept — it was not stuck", h.core.destroyed)
     }
 
+    @Test
+    fun aRefusedSurfaceRebuildsTheCoreAndReopensTheChannel() {
+        h.playLive(A)
+        val first = h.core
+        first.refuseSurface = true
+        val resets = h.player.surfaceResetToken.value
+        h.recreateSurface()
+        assertTrue("the core that refused is destroyed", first.disposed.await(2, java.util.concurrent.TimeUnit.SECONDS))
+        assertEquals(resets + 1, h.player.surfaceResetToken.value)
+        h.recreateSurface()
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertEquals(2, h.cores.size)
+        assertEquals("the fresh core opens the same channel", listOf(A), h.core.loads)
+    }
+
+    @Test
+    fun aSecondRefusalAfterTheRebuildDoesNotRebuildAgain() {
+        h.playLive(A)
+        h.core.refuseSurface = true
+        h.player.mpvFactory = { FakeMpvCore().also { it.refuseSurface = true; h.cores += it } }
+        h.recreateSurface()
+        h.recreateSurface()
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        val resets = h.player.surfaceResetToken.value
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertEquals("one rebuild only", 2, h.cores.size)
+        assertEquals(resets, h.player.surfaceResetToken.value)
+        assertFalse(h.core.destroyed)
+    }
+
+    @Test
+    fun aFilmRefusedAgainAfterTheRebuildGoesToExoPlayer() {
+        h.playFilm(F1)
+        h.core.refuseSurface = true
+        h.player.mpvFactory = { FakeMpvCore().also { it.refuseSurface = true; h.cores += it } }
+        h.recreateSurface() // refused: the core is rebuilt
+        val resets = h.player.surfaceResetToken.value
+        h.recreateSurface() // the fresh core refuses too
+        val second = h.core
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertEquals(2, h.cores.size)
+        assertTrue("the second core is retired for ExoPlayer", second.destroyed)
+        // The reset's recreate plus the one that arms the ExoPlayer start.
+        assertEquals(resets + 2, h.player.surfaceResetToken.value)
+        assertNull(h.player.error.value)
+    }
+
     private companion object {
         /** Past the EOF grace and the live reconnect delay, short of the frozen-picture watchdog. */
         const val QUIET_MS = 6_000L

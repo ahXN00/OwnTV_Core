@@ -252,6 +252,8 @@
     <string name="settings_afr_pause_description">Alleen films. Als de tv opnieuw moet synchroniseren op een nieuwe beeldmodus, wacht de film zo lang, zodat het begin niet in het zwarte beeld verloren gaat. Een naadloze wissel pauzeert nooit.</string>
     <string name="settings_afr_resolution">Resolutie aanpassen</string>
     <string name="settings_afr_resolution_description">Alleen films. Als de beeldmodus voor een film wisselt, schakelt de tv ook naar de resolutie van de film — 1080p voor een HD-film op een 4K-tv —, nooit hoger dan de resolutie bij de start. Uit laat de resolutie ongemoeid en laat de tv opschalen, meestal het betere beeld.</string>
+    <string name="settings_free_frame_timing">Vrije beeldtiming</string>
+    <string name="settings_free_frame_timing_description">Voor beeld dat op ExoPlayer schokt maar op mpv vloeiend is. ExoPlayer stemt elk beeld normaal af op de verversingsfrequentie die Android voor het scherm meldt. Sommige tv\'s tonen video met een andere frequentie — 50 Hz terwijl Android 60 Hz meldt — en daar blijven beelden ongelijk lang staan, zodat beweging hapert. Aan: ExoPlayer toont elk beeld in plaats daarvan op zijn eigen moment. Verandert er niets, laat het dan uit. Geldt vanaf het volgende kanaal of de volgende film.</string>
     <string name="settings_surround_sound">Surroundsound</string>
     <string name="settings_surround_description_mobile">Decodeer Dolby/DTS naar surround (5.1/7.1) voor een echte 5.1/7.1-ontvanger die op dit apparaat is aangesloten. Laat dit UIT voor de ingebouwde luidspreker, een koptelefoon of een stereosoundbar — meerkanaalsaudio kan achterlopen op het beeld. Als het geluid wegdrijft, pas je dit licht aan via het menu Audio van de speler → A/V-synchronisatie.</string>
     <string name="settings_audio_passthrough">Dolby- en DTS-passthrough</string>
@@ -1509,6 +1511,7 @@
     <string name="settings_line_zoom">Beeldverhouding en zoom bij het starten</string>
     <string name="settings_line_saved_zoom">Zoom die je in de speler hebt gewijzigd</string>
     <string name="settings_line_films_only">Alleen films</string>
+    <string name="settings_line_free_frame_timing">Als ExoPlayer hapert maar mpv niet</string>
     <string name="settings_line_volume">Boven 100%% worden zachte streams versterkt</string>
     <string name="settings_line_saved_volume">Volume die je in de speler hebt gewijzigd</string>
     <string name="settings_line_surround">5.1 en 7.1 zoals de tv ze krijgt</string>

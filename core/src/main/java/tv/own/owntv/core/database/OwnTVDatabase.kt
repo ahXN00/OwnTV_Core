@@ -277,9 +277,10 @@ abstract class OwnTVDatabase : RoomDatabase() {
          * v7 → v8: incremental sync — `contentHash` on channels/movies/series plus the
          * browse composite indexes and the unique `(sourceId, remoteId)` movie/series indexes.
          * Everything is guarded so both v3.2.0-lineage and main-dev DBs (which already have the
-         * indexes) migrate cleanly.
+         * indexes) migrate cleanly. The A–Z indexes stay on `name`, as at v8: `nameKey` only exists
+         * from v56, which drops these and creates its own, so writing it here fails every upgrade from v7.
          */
-        val MIGRATION_7_8 = object : androidx.room.migration.Migration(7, 8) {
+        val MIGRATION_7_8 =object : androidx.room.migration.Migration(7, 8) {
             override fun migrate(connection: SQLiteConnection) {
                 if (!hasColumn(connection, "channels", "contentHash")) {
                     connection.execSQL("ALTER TABLE `channels` ADD COLUMN `contentHash` INTEGER NOT NULL DEFAULT 0")
@@ -290,17 +291,17 @@ abstract class OwnTVDatabase : RoomDatabase() {
                 if (!hasColumn(connection, "series", "contentHash")) {
                     connection.execSQL("ALTER TABLE `series` ADD COLUMN `contentHash` INTEGER NOT NULL DEFAULT 0")
                 }
-                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_channels_sourceId_nameKey` ON `channels` (`sourceId`, `nameKey`)")
-                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_channels_categoryId_nameKey` ON `channels` (`categoryId`, `nameKey`)")
+                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_channels_sourceId_name` ON `channels` (`sourceId`, `name`)")
+                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_channels_categoryId_name` ON `channels` (`categoryId`, `name`)")
                 connection.execSQL("CREATE INDEX IF NOT EXISTS `index_channels_sourceId_sortOrder_name` ON `channels` (`sourceId`, `sortOrder`, `name`)")
                 connection.execSQL("CREATE INDEX IF NOT EXISTS `index_channels_categoryId_sortOrder_name` ON `channels` (`categoryId`, `sortOrder`, `name`)")
-                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_movies_sourceId_nameKey` ON `movies` (`sourceId`, `nameKey`)")
-                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_movies_categoryId_nameKey` ON `movies` (`categoryId`, `nameKey`)")
+                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_movies_sourceId_name` ON `movies` (`sourceId`, `name`)")
+                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_movies_categoryId_name` ON `movies` (`categoryId`, `name`)")
                 connection.execSQL("CREATE INDEX IF NOT EXISTS `index_movies_sourceId_sortOrder_name` ON `movies` (`sourceId`, `sortOrder`, `name`)")
                 connection.execSQL("CREATE INDEX IF NOT EXISTS `index_movies_categoryId_sortOrder_name` ON `movies` (`categoryId`, `sortOrder`, `name`)")
                 connection.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_movies_sourceId_remoteId` ON `movies` (`sourceId`, `remoteId`)")
-                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_series_sourceId_nameKey` ON `series` (`sourceId`, `nameKey`)")
-                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_series_categoryId_nameKey` ON `series` (`categoryId`, `nameKey`)")
+                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_series_sourceId_name` ON `series` (`sourceId`, `name`)")
+                connection.execSQL("CREATE INDEX IF NOT EXISTS `index_series_categoryId_name` ON `series` (`categoryId`, `name`)")
                 connection.execSQL("CREATE INDEX IF NOT EXISTS `index_series_sourceId_sortOrder_name` ON `series` (`sourceId`, `sortOrder`, `name`)")
                 connection.execSQL("CREATE INDEX IF NOT EXISTS `index_series_categoryId_sortOrder_name` ON `series` (`categoryId`, `sortOrder`, `name`)")
                 connection.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_series_sourceId_remoteId` ON `series` (`sourceId`, `remoteId`)")

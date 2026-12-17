@@ -466,6 +466,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val MOBILE_DATA_MAX_VIDEO_HEIGHT = intPreferencesKey("mobile_data_max_video_height")
         val TUNNELED_PLAYBACK = booleanPreferencesKey("tunneled_playback")
         val TUNNELING_FAILED = booleanPreferencesKey("tunneling_failed")
+        val EXO_FREE_FRAME_TIMING = booleanPreferencesKey("exo_free_frame_timing")
         // v4.1.6 one-shot: AFR caused visible HDMI re-handshakes on some TVs. Existing installs are
         // forced Off once; subsequent user changes are preserved across every later update.
         val AUTO_FRAME_RATE_RESET_416 = booleanPreferencesKey("auto_frame_rate_reset_416")
@@ -2053,6 +2054,17 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         }
     }
 
+    /**
+     * ExoPlayer shows each frame at its own time instead of lining it up with the refresh rate Android
+     * reports. For a television whose video plane runs at another rate than Android says (50 Hz under a
+     * reported 60 Hz), where lining up leaves frames on screen unevenly. Off by default.
+     */
+    val exoFreeFrameTiming: Flow<Boolean> = prefsFlow { it[Keys.EXO_FREE_FRAME_TIMING] ?: false }
+
+    suspend fun setExoFreeFrameTiming(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.EXO_FREE_FRAME_TIMING] = enabled }
+    }
+
     /** Auto-play the next episode (and roll into the next season) when one finishes. On by default. */
     val autoPlayNext: Flow<Boolean> = prefsFlow { it[Keys.AUTO_PLAY_NEXT] ?: true }
 
@@ -3517,7 +3529,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.MULTIVIEW_ENABLED, Keys.MULTIVIEW_WARNING_ACCEPTED,
             Keys.RECORDING_RESERVE_CONNECTION, Keys.RECORD_WHAT_IM_WATCHING, Keys.RECORDING_OVER_MOBILE_DATA,
             Keys.AUDIO_PASSTHROUGH, Keys.NIGHT_MODE, Keys.VOLUME_LEVELLING, Keys.TUNNELED_PLAYBACK,
-            Keys.TIMESHIFT_ENABLED,
+            Keys.EXO_FREE_FRAME_TIMING, Keys.TIMESHIFT_ENABLED,
         )
         val floats = listOf(Keys.SUB_SCALE, Keys.SUB_SCALE_MPV, Keys.SUB_SCALE_EXO)
 
@@ -3610,7 +3622,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         Keys.LIVE_ENGINE, Keys.VOD_ENGINE, Keys.VOD_PREFER_EXO, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE,
         Keys.AFR_PAUSE_SECS, Keys.AFR_MATCH_RESOLUTION,
         Keys.PREFER_SDR, Keys.SURROUND_MODE, Keys.SURROUND_SOUND, Keys.AUDIO_PASSTHROUGH,
-        Keys.TUNNELED_PLAYBACK, Keys.AUDIO_DELAY_BY_OUTPUT,
+        Keys.TUNNELED_PLAYBACK, Keys.EXO_FREE_FRAME_TIMING, Keys.AUDIO_DELAY_BY_OUTPUT,
     ).map { it.name }.toSet()
 
     /** Whether a backup's settings block holds any of the [deviceSpecificSettings]. */

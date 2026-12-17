@@ -13,7 +13,8 @@ internal interface MpvCore {
     fun init()
     fun requestShutdown()
     fun destroy()
-    fun attachSurface(surface: Surface)
+    /** True when mpv now renders to [surface]; false when it kept its old one or refused this one. */
+    fun attachSurface(surface: Surface): Boolean
     fun detachSurface()
     val eventSource: Any get() = this
     fun command(cmd: Array<String>): Long
@@ -38,7 +39,7 @@ internal class LibMpvCore private constructor(private val lib: MPVLib) : MpvCore
     override fun init() = lib.init()
     override fun requestShutdown() = lib.requestShutdown()
     override fun destroy() = lib.destroy()
-    override fun attachSurface(surface: Surface) = lib.attachSurface(surface)
+    override fun attachSurface(surface: Surface): Boolean = lib.attachSurface(surface)
     override fun detachSurface() = lib.detachSurface()
     override val eventSource: Any get() = lib
     override fun command(cmd: Array<String>) = lib.command(cmd)

@@ -251,6 +251,8 @@
     <string name="settings_afr_pause_description">仅限电影。电视需要重新同步到新的显示模式时，电影会等待这段时间，以免开头在黑屏中错过。无缝切换不会暂停。</string>
     <string name="settings_afr_resolution">匹配分辨率</string>
     <string name="settings_afr_resolution_description">仅限电影。为电影切换显示模式时，电视也会切换到电影的分辨率（在 4K 电视上播放高清电影时为 1080p），但不会高于开始时的分辨率。关闭时保持分辨率不变，由电视放大画面，通常画质更好。</string>
+    <string name="settings_free_frame_timing">自由帧时序</string>
+    <string name="settings_free_frame_timing_description">适用于在 ExoPlayer 中卡顿、在 mpv 中流畅的画面。ExoPlayer 通常会让每一帧对齐 Android 为屏幕报告的刷新率。有些电视以另一种刷新率显示视频（Android 报告 60 Hz，实际为 50 Hz），这时各帧在屏幕上停留的时间不均匀，动作就会卡顿。开启：ExoPlayer 改为按每一帧自己的时间显示。如果没有变化，请保持关闭。从下一个频道或电影起生效。</string>
     <string name="settings_surround_sound">环绕声</string>
     <string name="settings_surround_description_mobile">为连接到此设备的真正 5.1/7.1 接收器将 Dolby/DTS 解码为环绕声（5.1/7.1）。使用内置扬声器、耳机或立体声音箱时请保持关闭 — 多声道可能导致音频滞后于视频。如果出现不同步，请在播放器的“音频”菜单 →“音视频同步”中进行微调。</string>
     <string name="settings_audio_passthrough">Dolby/DTS 直通</string>
@@ -1481,6 +1483,7 @@
     <string name="settings_line_zoom">开始播放时的画面比例和缩放</string>
     <string name="settings_line_saved_zoom">你在播放器里改过的缩放</string>
     <string name="settings_line_films_only">仅电影</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer 卡顿而 mpv 流畅时使用</string>
     <string name="settings_line_volume">超过 100%% 时放大音量小的流</string>
     <string name="settings_line_saved_volume">你在播放器里改过的音量</string>
     <string name="settings_line_surround">按电视收到的样子输出 5.1 和 7.1</string>

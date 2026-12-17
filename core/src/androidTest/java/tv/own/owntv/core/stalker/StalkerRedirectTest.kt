@@ -28,7 +28,7 @@ class StalkerRedirectTest {
 
     /** A tiny HTTP/1.1 server answering every request with whatever [answer] returns for its line. */
     private class Server(private val answer: (String) -> String) {
-        val socket = ServerSocket(0, 8, InetAddress.getLoopbackAddress())
+        val socket = ServerSocket(0, 8, InetAddress.getByName("127.0.0.1")) // Android's loopback address is ::1
         val seen = CopyOnWriteArrayList<Seen>()
         val base = "http://127.0.0.1:${socket.localPort}"
 

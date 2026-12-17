@@ -57,6 +57,8 @@ class RecordingPipelineTest {
                 byteArrayOf()
             }
             "MOVE" -> { assertEquals("F", req.header("Overwrite")); byteArrayOf() }
+            "DELETE" -> byteArrayOf() // a failed upload removes its partial file before the retry
+
             "GET" -> when (val name = req.url.pathSegments.last()) {
                 "test.m3u8" -> """
                     #EXTM3U
@@ -103,9 +105,9 @@ class RecordingPipelineTest {
         assertEquals(0, attempts)
     }
 
-    @Test(timeout = 35000) fun interruptedRemoteRecordingKeepsPartialAndFails() {
+    @Test(timeout = 35000) fun interruptedRemoteRecordingPublishesWhatItCaptured() {
         record("m3u8", interrupted = true)
-        assertEquals(0, attempts)
+        assertArrayEquals(clear, upload)
     }
 
     private fun record(ext: String, interrupted: Boolean = false) = runBlocking(Dispatchers.IO) {
@@ -132,9 +134,9 @@ class RecordingPipelineTest {
             withTimeout(30000) { engine.drainQueue {} }
             val row = requireNotNull(db.recordingDao().getById(id))
             if (interrupted) {
-                assertEquals(RecordingStatus.FAILED, row.status)
-                assertEquals(target, row.filePath)
-                assertArrayEquals(clear, staged.readBytes())
+                // Finished like a dropped connection: a playable capture is kept and sent to its server.
+                assertEquals(row.failure.name, RecordingStatus.COMPLETED, row.status)
+                assertEquals(clear.size.toLong(), row.bytes)
             } else if (full) {
                 assertEquals(RecordingStatus.FAILED, row.status)
                 assertEquals(tv.own.owntv.core.model.RecordingFailure.NO_SPACE, row.failure)

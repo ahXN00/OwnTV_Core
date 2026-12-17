@@ -79,6 +79,8 @@ data class PlaybackSettings(
     val backgroundPlayback: Boolean,
     val autoFrameRateLive: Boolean,
     val verifyMpvCertificates: Boolean = false,
+    /** ExoPlayer times frames without lining them up with the reported refresh rate; see [ownTVRenderers]. */
+    val exoFreeFrameTiming: Boolean = false,
 ) {
     companion object {
         @Volatile private var shared: Pair<SettingsRepository, StateFlow<PlaybackSettings?>>? = null
@@ -107,6 +109,7 @@ data class PlaybackSettings(
                 s.audioPassthrough, s.nightMode, s.volumeLevelling,
                 s.maxVideoHeight, s.mobileDataMaxVideoHeight, s.tunneledPlayback, s.backgroundPlayback,
                 s.softwareDecodeAbove1080p, s.outputAudioDelays, s.autoFrameRateLive, s.verifyMpvCertificates,
+                s.exoFreeFrameTiming,
             )
             return combine(sources) { v -> fromValues(v) }
                 .stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.Eagerly, null)
@@ -153,6 +156,7 @@ data class PlaybackSettings(
                 outputAudioDelays = v[34] as OutputAudioDelays,
                 autoFrameRateLive = v[35] as Boolean,
                 verifyMpvCertificates = v[36] as Boolean,
+                exoFreeFrameTiming = v[37] as Boolean,
             )
     }
 }

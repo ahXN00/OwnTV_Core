@@ -256,6 +256,8 @@
     <string name="settings_afr_pause_description">للأفلام فقط. عندما يحتاج التلفاز إلى إعادة المزامنة مع وضع شاشة جديد، ينتظر الفيلم هذه المدة حتى لا تضيع بدايته في الشاشة السوداء. التبديل السلس لا يوقف التشغيل أبدًا.</string>
     <string name="settings_afr_resolution">مطابقة الدقة</string>
     <string name="settings_afr_resolution_description">للأفلام فقط. عندما يتغير وضع الشاشة لفيلم، ينتقل التلفاز أيضًا إلى دقة الفيلم — 1080p لفيلم HD على تلفاز 4K — دون أن يتجاوز الدقة التي بدأ بها. عند الإيقاف تبقى الدقة كما هي ويتولى التلفاز تكبير الصورة، وهو غالبًا الأفضل.</string>
+    <string name="settings_free_frame_timing">توقيت حر للإطارات</string>
+    <string name="settings_free_frame_timing_description">للصورة التي تبدو متقطعة في ExoPlayer وسلسة في mpv. يضبط ExoPlayer عادةً كل إطار على معدل التحديث الذي يعلنه Android للشاشة. بعض أجهزة التلفاز تعرض الفيديو بمعدل مختلف — 50 هرتز بينما يعلن Android عن 60 هرتز — وفيها تبقى الإطارات على الشاشة لمدد غير متساوية فتتقطع الحركة. عند التشغيل: يعرض ExoPlayer كل إطار في وقته الخاص بدلًا من ذلك. إذا لم يتغير شيء فاتركه متوقفًا. يسري من القناة أو الفيلم التالي.</string>
     <string name="settings_surround_sound">الصوت المحيطي</string>
     <string name="settings_surround_description_mobile">فك ترميز Dolby/DTS إلى صوت محيطي (5.1/7.1) لجهاز استقبال حقيقي يدعم 5.1/7.1 متصل بهذا الجهاز. اتركه متوقفًا للسماعة المدمجة أو سماعات الرأس أو مكبّر صوت استريو — قد يتأخر الصوت متعدد القنوات عن الفيديو. إذا انحرفت المزامنة، فاضبط قليلًا قائمة الصوت في المشغّل ← مزامنة A/V.</string>
     <string name="settings_audio_passthrough">تمرير Dolby وDTS</string>
@@ -1621,6 +1623,7 @@
     <string name="settings_line_zoom">الأبعاد والتكبير عند بدء التشغيل</string>
     <string name="settings_line_saved_zoom">التكبير الذي غيّرته في المشغّل</string>
     <string name="settings_line_films_only">للأفلام فقط</string>
+    <string name="settings_line_free_frame_timing">إذا تقطّع ExoPlayer وكان mpv سلسًا</string>
     <string name="settings_line_volume">فوق ‎100%%‎ تُضخَّم البثوث الهادئة</string>
     <string name="settings_line_saved_volume">مستوى الصوت الذي غيّرته في المشغّل</string>
     <string name="settings_line_surround">‏5.1 و7.1 كما يستقبلها التلفاز</string>

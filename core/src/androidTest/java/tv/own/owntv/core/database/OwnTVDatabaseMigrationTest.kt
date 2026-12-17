@@ -128,7 +128,9 @@ class OwnTVDatabaseMigrationTest {
                 assertIndexMissing(sqlite, "index_${table}_categoryId")
             }
             assertIndexMissing(sqlite, "index_channels_name")
-            assertIndexExists(sqlite, "index_movies_name")
+            // v56: the A–Z indexes moved from name to nameKey.
+            assertIndexMissing(sqlite, "index_movies_name")
+            assertIndexExists(sqlite, "index_movies_nameKey")
             assertTableExists(sqlite, "metadata_cache")
             assertColumnExists(sqlite, "metadata_cache", "logoPath")
             assertColumnExists(sqlite, "sources", "mac")
@@ -1393,6 +1395,9 @@ class OwnTVDatabaseMigrationTest {
         // child rows still present — which is how the port first failed, reporting a trending
         // snapshot count of 2 where 1 was expected.
         connection.execSQL("PRAGMA foreign_keys=ON")
+        // Room's own connection can still hold the write lock for a moment after opening; a bare
+        // connection would answer "database is locked" at once instead of waiting for it.
+        connection.execSQL("PRAGMA busy_timeout=5000")
         return connection
     }
 
