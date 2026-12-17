@@ -141,6 +141,8 @@ sealed interface PlaybackFailure {
     data object CastUnsupported : PlaybackFailure
     /** The link to the Cast receiver dropped before it could take the stream; the stream may be fine. */
     data object CastConnectionLost : PlaybackFailure
+    /** A file played from the user's own server is no longer there: moved or deleted on the server. */
+    data object FileGone : PlaybackFailure
     /** Fixed mpv diagnostics produced by OwnTV, not provider text; resolve at the UI boundary. */
     data object MpvOpenDecode : PlaybackFailure
     /** HTTP 458: the account is already streaming elsewhere — said plainly, so nobody blames the stream. */
@@ -196,6 +198,7 @@ fun PlaybackFailure.describe(resolve: (Int, List<Any>) -> String): String {
         )
         PlaybackFailure.CastUnsupported -> str(R.string.player_error_cast_unsupported)
         PlaybackFailure.CastConnectionLost -> str(R.string.player_error_cast_connection_lost)
+        PlaybackFailure.FileGone -> str(R.string.player_error_file_gone)
         PlaybackFailure.MpvOpenDecode -> str(R.string.player_error_mpv_open_decode)
         PlaybackFailure.AccountInUse -> str(R.string.player_error_account_in_use)
         PlaybackFailure.MpvStreamNeverStarted -> str(R.string.player_error_mpv_stream_never_started)

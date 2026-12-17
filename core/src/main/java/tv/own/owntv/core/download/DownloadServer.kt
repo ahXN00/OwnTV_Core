@@ -97,7 +97,8 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
     internal suspend fun relay(profile: DownloadServerProfile, parts: List<String>, request: RemoteFileRelay.Request) {
         val url = requireNotNull(fileUrl(profile, parts.dropLast(1), parts.last()).toHttpUrlOrNull())
         val auth = authorization(profile, profiles.password(profile))
-        val size = sizeOf(url, auth)?.takeIf { it >= 0 } ?: throw IOException()
+        val size = sizeOf(url, auth) ?: throw RemoteFileRelay.Gone()
+        if (size < 0) throw IOException()
         val builder = Request.Builder().url(url)
         if (auth != null) builder.header("Authorization", auth)
         var response: okhttp3.Response? = null
@@ -107,6 +108,7 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
                     if (offset > 0) builder.header("Range", "bytes=$offset-")
                     response = transfers.newCall(builder.build()).execute()
                     val opened = requireNotNull(response)
+                    if (opened.code == 404) throw RemoteFileRelay.Gone()
                     if (!opened.isSuccessful || (offset > 0 && (opened.code != 206 ||
                         opened.header("Content-Range")?.startsWith("bytes $offset-") != true))) throw IOException()
                 }

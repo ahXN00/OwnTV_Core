@@ -254,6 +254,8 @@
     <string name="settings_afr_pause_description">Только фильмы. Когда телевизору нужно заново синхронизироваться с новым режимом экрана, фильм ждёт столько, чтобы начало не потерялось в чёрном экране. При плавном переключении пауза не делается.</string>
     <string name="settings_afr_resolution">Подбирать разрешение</string>
     <string name="settings_afr_resolution_description">Только фильмы. Когда для фильма меняется режим экрана, телевизор переключается и на его разрешение — 1080p для HD-фильма на 4K-телевизоре, — но не выше исходного. Выключено: разрешение не меняется, и телевизор масштабирует изображение сам — обычно так картинка лучше.</string>
+    <string name="settings_free_frame_timing">Свободная подача кадров</string>
+    <string name="settings_free_frame_timing_description">Для изображения, которое дёргается в ExoPlayer, но плавное в mpv. Обычно ExoPlayer подстраивает каждый кадр под частоту обновления, которую Android сообщает для экрана. Некоторые телевизоры показывают видео с другой частотой — 50 Гц, когда Android сообщает 60 Гц, — и там кадры держатся на экране неравное время, поэтому движение дёргается. Включено: ExoPlayer показывает каждый кадр в его собственное время. Если ничего не меняется, оставьте выключенным. Действует со следующего канала или фильма.</string>
     <string name="settings_surround_sound">Объёмный звук</string>
     <string name="settings_surround_description_mobile">Декодировать Dolby/DTS в объёмный звук (5.1/7.1) для настоящего ресивера 5.1/7.1, подключённого к этому устройству. Оставьте ВЫКЛ. для встроенного динамика, наушников или стереофонического саундбара — многоканальный звук может отставать от видео. Если синхронизация сбивается, скорректируйте её в меню плеера «Звук → Синхронизация аудио и видео».</string>
     <string name="settings_audio_passthrough">Прямая передача Dolby и DTS</string>
@@ -1565,6 +1567,7 @@
     <string name="settings_line_zoom">Формат и масштаб при запуске</string>
     <string name="settings_line_saved_zoom">Масштаб, изменённый в плеере</string>
     <string name="settings_line_films_only">Только фильмы</string>
+    <string name="settings_line_free_frame_timing">Если ExoPlayer дёргается, а mpv нет</string>
     <string name="settings_line_volume">Выше 100 %% тихие потоки усиливаются</string>
     <string name="settings_line_saved_volume">Громкость, изменённая в плеере</string>
     <string name="settings_line_surround">5.1 и 7.1 в том виде, как их получает ТВ</string>

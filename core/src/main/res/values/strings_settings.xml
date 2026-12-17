@@ -560,6 +560,10 @@
     <string name="settings_afr_resolution">Match resolution</string>
     <!-- Translators: Description of settings_afr_resolution. "Upscale" = the TV enlarging a lower-resolution picture itself. -->
     <string name="settings_afr_resolution_description">Films only. When the display mode changes for a film, the TV also switches to its resolution — 1080p for an HD film on a 4K TV — never above the resolution it started on. Off leaves the resolution alone and lets the TV upscale, usually the better picture.</string>
+    <!-- Translators: Settings › Frame rate. Toggle that stops ExoPlayer (one of the two players) lining frames up with the screen refresh rate Android reports. -->
+    <string name="settings_free_frame_timing">Free frame timing</string>
+    <!-- Translators: Description of settings_free_frame_timing. mpv is the other player; Hz = refresh rate. -->
+    <string name="settings_free_frame_timing_description">For pictures that look jerky on ExoPlayer but smooth on mpv. ExoPlayer normally lines each frame up with the refresh rate Android reports for the screen. Some TVs show video at another rate — 50 Hz while Android reports 60 Hz — and there frames stay on screen for uneven times, so motion stutters. On: ExoPlayer shows each frame at its own time instead. If nothing changes, leave it off. Applies from the next channel or film.</string>
     <!-- Translators: Extra warning appended to Auto frame rate on devices older than Android 12. -->
     <string name="settings_auto_frame_rate_warning_suffix">Not recommended on this TV: below Android 12 the rate can\'t be changed smoothly.</string>
     <!-- Translators: Title warning that Auto frame rate may blank the display on this older TV. -->
@@ -2859,6 +2863,8 @@
     <string name="settings_line_saved_zoom">Zoom you changed in the player</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_films_only">Films only</string>
+    <!-- Translators: One-line description under settings_free_frame_timing on a Settings page; keep it short, it is cut to one line. -->
+    <string name="settings_line_free_frame_timing">If ExoPlayer stutters but mpv is smooth</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_volume">Above 100%% quiet streams are amplified</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->

@@ -252,6 +252,8 @@
     <string name="settings_afr_pause_description">Yalnızca filmler. Televizyonun yeni bir ekran moduna yeniden eşitlenmesi gerektiğinde, film bu süre kadar bekler; böylece başlangıcı siyah ekranda kaybolmaz. Kesintisiz bir geçiş hiç duraklatmaz.</string>
     <string name="settings_afr_resolution">Çözünürlüğü eşleştir</string>
     <string name="settings_afr_resolution_description">Yalnızca filmler. Bir film için ekran modu değiştiğinde televizyon filmin çözünürlüğüne de geçer — 4K televizyonda HD bir film için 1080p —, ama başlangıçtaki çözünürlüğün üstüne asla çıkmaz. Kapalıyken çözünürlük değişmez ve görüntüyü televizyon büyütür; bu genellikle daha iyi görüntü verir.</string>
+    <string name="settings_free_frame_timing">Serbest kare zamanlaması</string>
+    <string name="settings_free_frame_timing_description">ExoPlayer ile takılan ama mpv ile akıcı oynayan görüntüler için. ExoPlayer normalde her kareyi Android\'in ekran için bildirdiği yenileme hızına göre hizalar. Bazı televizyonlar videoyu başka bir hızda gösterir — Android 60 Hz bildirirken 50 Hz — ve orada kareler ekranda eşit olmayan sürelerde kalır, bu yüzden hareket takılır. Açık: ExoPlayer bunun yerine her kareyi kendi zamanında gösterir. Hiçbir şey değişmezse kapalı bırakın. Bir sonraki kanaldan veya filmden itibaren geçerlidir.</string>
     <string name="settings_surround_sound">Çevresel ses</string>
     <string name="settings_surround_description_mobile">Bu cihaza bağlı gerçek bir 5.1/7.1 alıcı için Dolby/DTS sesini çevresel sese (5.1/7.1) dönüştürün. Dahili hoparlör, kulaklık veya stereo soundbar kullanıyorsanız KAPALI bırakın — çok kanallı ses, sesin görüntünün gerisinde kalmasına yol açabilir. Eşitleme kayarsa oynatıcının Ses menüsü → A/V eşitleme ayarını hafifçe değiştirin.</string>
     <string name="settings_audio_passthrough">Dolby ve DTS doğrudan aktarım</string>
@@ -1509,6 +1511,7 @@
     <string name="settings_line_zoom">Oynatma başladığında en-boy oranı ve yakınlaştırma</string>
     <string name="settings_line_saved_zoom">Oynatıcıda değiştirdiğiniz yakınlaştırma</string>
     <string name="settings_line_films_only">Yalnızca filmler</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer takılıyor ama mpv akıcıysa</string>
     <string name="settings_line_volume">%%100’ün üzerinde sessiz yayınlar yükseltilir</string>
     <string name="settings_line_saved_volume">Oynatıcıda değiştirdiğiniz ses düzeyi</string>
     <string name="settings_line_surround">TV’ye geldiği gibi 5.1 ve 7.1</string>

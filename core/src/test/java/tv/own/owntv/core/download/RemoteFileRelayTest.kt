@@ -75,6 +75,18 @@ class RemoteFileRelayTest {
         }
     }
 
+    @Test fun aFileGoneFromTheServerAnswers404AndIsNotAnOutage() {
+        val gone = AtomicInteger()
+        val notices = AtomicInteger()
+        RemoteFileRelay(onUnavailable = { notices.incrementAndGet() }, onGone = { gone.incrementAndGet() }) {
+            throw RemoteFileRelay.Gone()
+        }.use { relay ->
+            assertTrue(get(relay).startsWith("HTTP/1.1 404"))
+            assertEquals(1, gone.get())
+            assertEquals(0, notices.get())
+        }
+    }
+
     @Test fun emptyFileAndLargeOffsets() {
         assertNull(RemoteFileRelay.bounds("bytes=0-", 0))
         assertEquals(5_000_000_000L..5_000_000_099L, RemoteFileRelay.bounds("bytes=-100", 5_000_000_100L))

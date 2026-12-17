@@ -307,6 +307,8 @@
     <string name="settings_afr_pause_description">Лише для фільмів. Коли телевізор має повторно синхронізуватися з новим режимом екрана, фільм чекає цей час, щоб початок не загубився за чорним екраном. Плавне перемикання ніколи не робить паузи.</string>
     <string name="settings_afr_resolution">Підлаштовувати роздільну здатність</string>
     <string name="settings_afr_resolution_description">Лише для фільмів. Коли режим екрана змінюється для фільму, телевізор також перемикається на його роздільну здатність — 1080p для HD-фільму на 4K-телевізорі — але ніколи не вище за ту, з якої почав. Вимкнено: роздільна здатність не змінюється, а телевізор її масштабує, що зазвичай дає кращу картинку.</string>
+    <string name="settings_free_frame_timing">Вільна подача кадрів</string>
+    <string name="settings_free_frame_timing_description">Для зображення, яке смикається в ExoPlayer, але плавне в mpv. Зазвичай ExoPlayer підлаштовує кожен кадр під частоту оновлення, яку Android повідомляє для екрана. Деякі телевізори показують відео з іншою частотою — 50 Гц, коли Android повідомляє 60 Гц, — і там кадри тримаються на екрані нерівний час, тож рух смикається. Увімкнено: ExoPlayer показує кожен кадр у його власний час. Якщо нічого не змінюється, залиште вимкненим. Діє з наступного каналу чи фільму.</string>
     <string name="settings_auto_frame_rate_warning_suffix">Не рекомендується на цьому телевізорі: до Android 12 частоту не можна змінити плавно.</string>
     <string name="settings_auto_frame_rate_warning_title">Не рекомендується на цьому телевізорі</string>
     <string name="settings_auto_frame_rate_warning_title_mobile">Не рекомендується на цьому пристрої</string>
@@ -1565,6 +1567,7 @@
     <string name="settings_line_zoom">Формат і масштаб на початку відтворення</string>
     <string name="settings_line_saved_zoom">Масштаб, який ви змінили в плеєрі</string>
     <string name="settings_line_films_only">Лише фільми</string>
+    <string name="settings_line_free_frame_timing">Якщо ExoPlayer смикається, а mpv ні</string>
     <string name="settings_line_volume">Понад 100%% тихі потоки підсилюються</string>
     <string name="settings_line_saved_volume">Гучність, яку ви змінили в плеєрі</string>
     <string name="settings_line_surround">5.1 і 7.1 так, як їх отримує телевізор</string>

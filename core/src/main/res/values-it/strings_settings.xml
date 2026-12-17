@@ -253,6 +253,8 @@
     <string name="settings_afr_pause_description">Solo film. Quando il televisore deve risincronizzarsi su una nuova modalità dello schermo, il film attende questo tempo perché l’inizio non vada perso nello schermo nero. Un cambio senza interruzioni non mette mai in pausa.</string>
     <string name="settings_afr_resolution">Adatta la risoluzione</string>
     <string name="settings_afr_resolution_description">Solo film. Quando la modalità dello schermo cambia per un film, il televisore passa anche alla sua risoluzione — 1080p per un film HD su un televisore 4K —, mai oltre quella iniziale. Disattivato lascia la risoluzione invariata e il televisore scala l’immagine, di solito con un risultato migliore.</string>
+    <string name="settings_free_frame_timing">Tempi dei fotogrammi liberi</string>
+    <string name="settings_free_frame_timing_description">Per immagini che scattano con ExoPlayer ma sono fluide con mpv. ExoPlayer di solito allinea ogni fotogramma alla frequenza di aggiornamento che Android indica per lo schermo. Alcuni televisori mostrano il video a un’altra frequenza — 50 Hz mentre Android indica 60 Hz — e lì i fotogrammi restano sullo schermo per tempi diversi, così il movimento scatta. Attivo: ExoPlayer mostra invece ogni fotogramma al suo momento. Se non cambia nulla, lascialo disattivato. Vale dal prossimo canale o film.</string>
     <string name="settings_surround_sound">Audio surround</string>
     <string name="settings_surround_description_mobile">Decodifica Dolby/DTS in surround (5.1/7.1) per un vero ricevitore 5.1/7.1 collegato a questo dispositivo. Lascia l\'opzione DISATTIVATA per l\'altoparlante integrato, le cuffie o una soundbar stereo — l\'audio multicanale può risultare in ritardo rispetto al video. Se perde la sincronizzazione, regola leggermente Menu Audio del player → Sincronizzazione A/V.</string>
     <string name="settings_audio_passthrough">Passthrough Dolby e DTS</string>
@@ -1537,6 +1539,7 @@
     <string name="settings_line_zoom">Formato e zoom all’avvio della riproduzione</string>
     <string name="settings_line_saved_zoom">Lo zoom cambiato nel lettore</string>
     <string name="settings_line_films_only">Solo film</string>
+    <string name="settings_line_free_frame_timing">Se ExoPlayer scatta ma mpv no</string>
     <string name="settings_line_volume">Oltre il 100%% i flussi bassi vengono amplificati</string>
     <string name="settings_line_saved_volume">Il volume cambiato nel lettore</string>
     <string name="settings_line_surround">5.1 e 7.1 così come li riceve il TV</string>

@@ -254,6 +254,8 @@
     <string name="settings_afr_pause_description">Jen filmy. Když se televizor musí znovu synchronizovat na nový režim obrazu, film tak dlouho počká, aby se jeho začátek neztratil v černé obrazovce. Plynulé přepnutí nikdy nepozastaví.</string>
     <string name="settings_afr_resolution">Přizpůsobit rozlišení</string>
     <string name="settings_afr_resolution_description">Jen filmy. Když se pro film mění režim obrazu, televizor přepne i na jeho rozlišení — 1080p pro HD film na 4K televizoru —, nikdy nad rozlišení, se kterým začínal. Vypnuto ponechá rozlišení beze změny a televizor obraz převzorkuje, obvykle s lepším výsledkem.</string>
+    <string name="settings_free_frame_timing">Volné časování snímků</string>
+    <string name="settings_free_frame_timing_description">Pro obraz, který v ExoPlayeru trhá, ale v mpv je plynulý. ExoPlayer obvykle zarovná každý snímek na obnovovací frekvenci, kterou Android pro obrazovku hlásí. Některé televizory zobrazují video s jinou frekvencí — 50 Hz, zatímco Android hlásí 60 Hz — a tam snímky zůstávají na obrazovce nestejně dlouho, takže pohyb trhá. Zapnuto: ExoPlayer místo toho zobrazí každý snímek v jeho vlastním čase. Pokud se nic nezmění, nechte vypnuté. Platí od dalšího kanálu nebo filmu.</string>
     <string name="settings_surround_sound">Prostorový zvuk</string>
     <string name="settings_surround_description_mobile">Dekódovat Dolby/DTS do prostorového zvuku (5.1/7.1) pro skutečný přijímač 5.1/7.1 připojený k tomuto zařízení. U vestavěného reproduktoru, sluchátek nebo stereofonního soundbaru ponechte VYPNUTO — vícekanálový zvuk může zaostávat za obrazem. Pokud se rozchází, upravte v nabídce Zvuk přehrávače → Synchronizace A/V.</string>
     <string name="settings_audio_passthrough">Passthrough Dolby a DTS</string>
@@ -1565,6 +1567,7 @@
     <string name="settings_line_zoom">Poměr stran a přiblížení při spuštění</string>
     <string name="settings_line_saved_zoom">Přiblížení změněné v přehrávači</string>
     <string name="settings_line_films_only">Jen filmy</string>
+    <string name="settings_line_free_frame_timing">Když ExoPlayer trhá a mpv ne</string>
     <string name="settings_line_volume">Nad 100 %% se tiché streamy zesílí</string>
     <string name="settings_line_saved_volume">Hlasitost změněná v přehrávači</string>
     <string name="settings_line_surround">5.1 a 7.1 tak, jak je televize dostane</string>
