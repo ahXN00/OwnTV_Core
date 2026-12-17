@@ -2759,6 +2759,7 @@ class OwnTVPlayer(
     private fun failExoOnly(exoError: PlaybackFailure) {
         android.util.Log.w(TAG, "VOD failed on ExoPlayer ($exoError) and the engine setting is ExoPlayer-only")
         deactivateExo()
+        _engineChip.value = "EXO" // the error screen names the engine that failed, not the one handed the surface
         _isPlaying.value = false
         _buffering.value = false
         _error.value = exoError
@@ -2775,7 +2776,9 @@ class OwnTVPlayer(
         loadGeneration++ // the engines' own failure reports for this item, still on their way, are stale
         errorCheckJob?.cancel(); videoCheckJob?.cancel()
         load.expectingPlayback = false
+        val failedOnExo = exoActive
         deactivateExo()
+        if (failedOnExo) _engineChip.value = "EXO" // the error screen names the engine that was playing
         if (initialized) mpvAsync { stopWithStopClassification("file gone") }
         _isPlaying.value = false
         _buffering.value = false
@@ -2823,6 +2826,7 @@ class OwnTVPlayer(
         if (tryJellyfinTranscode { failBothEngines(exoError) }) return
         android.util.Log.w(TAG, "VOD failed on BOTH engines — mpv: '$mpvFailureBeforeFallback' / exo: '$exoError'")
         deactivateExo()
+        _engineChip.value = "EXO" // ExoPlayer was the last to fail
         _isPlaying.value = false
         _buffering.value = false
         _error.value = PlaybackFailure.BothEnginesMpvFirst(exoError)
@@ -3872,6 +3876,10 @@ class OwnTVPlayer(
                 tv.own.owntv.core.player.EnginePreference.firstOn(onMpv = !startOnExo)
             else -> vodEngine
         }
+        // A failure leaves the label on the engine that failed; a new load names the one it opens on,
+        // so a Retry that reopens on the other engine does not keep the failed one's name.
+        if (!isLive && startOnExo && resetRetries && !isArchive) _engineChip.value = "EXO"
+        else if (!exoActive) _engineChip.value = "MPV"
         if (!isLive && startOnExo && resetRetries && !isArchive) {
             item.exoPrimaryThisItem = true
             item.exoVodFallback = true // Exo owns VOD playback as an ENGINE — same HUD interception as fallback
