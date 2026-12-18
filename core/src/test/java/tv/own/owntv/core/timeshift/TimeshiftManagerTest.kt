@@ -6,6 +6,7 @@ import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
@@ -31,6 +32,7 @@ class TimeshiftManagerTest {
     private val provider = ServerSocket(0)
     private val connections = AtomicInteger(0)
     @Volatile private var providerOpen = true
+    @Volatile private var providerRai = true
 
     init {
         // Endless TS: PAT, PMT, then a keyframe every 10 video packets, 100 ms of PCR per packet.
@@ -49,7 +51,7 @@ class TimeshiftManagerTest {
                             out.write(TsCutterTest.packet(TsCutterTest.PMT_PID, true, payload = TsCutterTest.pmtPayload()))
                             var i = 0L
                             while (providerOpen) {
-                                out.write(TsCutterTest.packet(TsCutterTest.VIDEO_PID, true, rai = i % 10 == 0L, pcrMs = i * 100))
+                                out.write(TsCutterTest.packet(TsCutterTest.VIDEO_PID, true, rai = providerRai && i % 10 == 0L, pcrMs = i * 100))
                                 out.flush()
                                 i++
                                 Thread.sleep(2)
@@ -98,6 +100,7 @@ class TimeshiftManagerTest {
             assertNotNull(opened)
             val session = opened!!.session
             assertTrue("several pieces", eventually { (session.livePieceIndex() ?: 0) >= 2 })
+            assertTrue("saved copy records keyframe flags", session.savedStreamFlaggedRandomAccess)
             val conn = readSome(session, 0, 188 * 20)
             assertEquals(1, session.readerCount)
             conn.disconnect()
@@ -119,6 +122,27 @@ class TimeshiftManagerTest {
         assertNotNull(back.resumeAtWallMs)
         Thread.sleep(300)
         assertTrue("reconnected once", connections.get() == before + 1)
+    }
+
+    @Test
+    fun `a parked buffer from a stream without random-access flags wakes and serves new pieces`() = runBlocking {
+        providerRai = false
+        val manager = TimeshiftManager(OkHttpClient(), { dir }, idleParkMs = 300)
+        try {
+            val session = manager.open("no-rai", target(), 15, 5_000)!!.session
+            assertTrue("saved something", eventually { !session.isEmpty && session.livePieceIndex() != null })
+            assertFalse("no keyframe flags remembered", session.savedStreamFlaggedRandomAccess)
+            assertTrue("parked", eventually { !manager.isSaving(-1) })
+
+            val back = manager.open("no-rai", target(), 15, 5_000)!!
+            assertSame(session, back.session)
+            // Without the picture-start fallback this blocks on a flag the stream never sets.
+            val conn = readSome(session, null, 188 * 20)
+            conn.disconnect()
+            assertFalse(session.savedStreamFlaggedRandomAccess)
+        } finally {
+            manager.closeAll()
+        }
     }
 
     /**

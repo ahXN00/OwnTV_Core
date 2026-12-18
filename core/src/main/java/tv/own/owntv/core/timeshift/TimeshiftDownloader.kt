@@ -193,7 +193,11 @@ class TimeshiftDownloader(
     private suspend fun transportStream(input: InputStream) {
         session.setContainer(TimeshiftSession.Container.TS)
         val resumeAfter = session.savedPcrMs
-        val cutter = TsCutter(wallClock = clock, resumeAfterPcrMs = resumeAfter)
+        val cutter = TsCutter(
+            resumeAfterPcrMs = resumeAfter,
+            savedStreamFlaggedRandomAccess = session.savedStreamFlaggedRandomAccess,
+            wallClock = clock,
+        )
         val sink = PieceSink()
         val buffer = ByteArray(READ_BYTES)
         var joinLogged = false
@@ -213,6 +217,7 @@ class TimeshiftDownloader(
                     }
                     session.flush()
                     cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
+                    session.savedStreamFlaggedRandomAccess = cutter.flaggedRandomAccess
                     started = true
                 }
             }
@@ -230,7 +235,11 @@ class TimeshiftDownloader(
             playlistUrl = absolute(url, variant.uri) ?: throw NotSupported("unreadable HLS variant address")
             text = fetchText(playlistUrl)
         }
-        val cutter = TsCutter(wallClock = clock, resumeAfterPcrMs = session.savedPcrMs)
+        val cutter = TsCutter(
+            resumeAfterPcrMs = session.savedPcrMs,
+            savedStreamFlaggedRandomAccess = session.savedStreamFlaggedRandomAccess,
+            wallClock = clock,
+        )
         val sink = PieceSink()
         var lastSequence = -1L
         var mapKey: String? = null
@@ -303,6 +312,7 @@ class TimeshiftDownloader(
                     if (sink.open) {
                         session.flush()
                         cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
+                        session.savedStreamFlaggedRandomAccess = cutter.flaggedRandomAccess
                         started = true
                     }
                 }
