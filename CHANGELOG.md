@@ -26,6 +26,7 @@
 
 ### 🐛 Fixes
 
+- **The error screen names the player that failed** `297c64e0`
 - **Fix the upgrade from database v7 or older ("no such column: nameKey")** `4a95cbec`
 - **Phase 2: one SMB connection per file, "file no longer on the server", Free frame timing, mpv surface checks** `eeb4f6d0`
 - **Phase 1: servers, recordings, film details, guide ids, Sports and setup fixes** `2a814502`
