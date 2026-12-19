@@ -8,7 +8,7 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
-## core-1.0.73 — unreleased
+## core-1.0.73 — 2026-12-18
 
 **Database v58 · Backup v30**
 
@@ -26,6 +26,8 @@
 
 ### 🐛 Fixes
 
+- **Pin libmpv 2026.12.1** `8a4d1fc4`
+- **The error screen names the player that failed** `297c64e0`
 - **Fix the upgrade from database v7 or older ("no such column: nameKey")** `4a95cbec`
 - **Phase 2: one SMB connection per file, "file no longer on the server", Free frame timing, mpv surface checks** `eeb4f6d0`
 - **Phase 1: servers, recordings, film details, guide ids, Sports and setup fixes** `2a814502`
@@ -55,7 +57,7 @@
 - **Stalker film files, Kodi drm lines, shortcut actions, sync and update fixes** `59307b71`
 - **Translations from Weblate (sv)** `79eed658`
 
-**Closed:** issues #94 · PRs #95, #98, #99, #100, #101, #102, #104, #105, #107, #108
+**Closed:** issues #94 · PRs #95, #98, #99, #100, #101, #102, #104, #105, #107, #108, #110
 **Thanks:** @Pax24fr, @Zokii0, @imom39a, @Nyx787, @usameje
 
 ## core-1.0.72 — 2026-11-22

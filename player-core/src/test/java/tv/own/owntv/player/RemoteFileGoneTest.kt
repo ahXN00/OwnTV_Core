@@ -57,6 +57,7 @@ class RemoteFileGoneTest {
         answered()
         assertEquals(PlaybackFailure.FileGone, h.player.error.value)
         assertTrue("mpv is stopped", h.core.stops > 0)
+        assertEquals("the error names the engine that was playing", "MPV", h.player.engineChip.value)
         h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 1_000)
         assertEquals("no reload of a file that is not there", loads, h.core.loads.size)
 
@@ -65,6 +66,7 @@ class RemoteFileGoneTest {
         h.settle()
         assertEquals(loads + 1, h.core.loads.size)
         assertNull(h.player.error.value)
+        assertEquals("a retry on mpv is labelled mpv", "MPV", h.player.engineChip.value)
     }
 
     @Test fun aFileMovedAwayShowsNoUnrelatedEngineLine() {
