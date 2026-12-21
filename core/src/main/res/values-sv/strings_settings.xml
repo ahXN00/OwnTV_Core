@@ -120,12 +120,12 @@
     <string name="settings_show_weather">Visa väder</string>
     <string name="settings_show_weather_description">Visa aktuellt väder i det övre fältet.</string>
     <string name="settings_custom_location">Anpassad plats</string>
-    <string name="settings_custom_location_description">Åsidosätt staden som används för vädret. Lämna tomt för automatisk identifiering eller ange en stad (t.ex. London) eller ”lat,lon” (t.ex. 51.5,-0.12). Användbart med VPN, där automatisk identifiering anger serverns stad.</string>
+    <string name="settings_custom_location_description">Ange en annan stad för väderprognosen. Lämna tomt för automatisk identifiering eller ange en stad (t.ex. London) eller \"lat,lon\" (t.ex. 51.5,-0.12). Användbart med VPN, där den automatiska identifieringen ger serverns stad.</string>
     <string name="settings_temperature_unit">Temperaturenhet</string>
     <string name="settings_temperature_description">Visa temperaturen i Celsius eller Fahrenheit.</string>
     <string name="settings_auto">Automatisk</string>
     <string name="settings_city_latlon">Stad eller lat,lon</string>
-    <string name="settings_location_hint">Lämna tomt för automatisk identifiering utifrån din offentliga IP-adress. Ange en stad (t.ex. London) eller ”lat,lon” (t.ex. 51.5,-0.12).</string>
+    <string name="settings_location_hint">Lämna tomt för att identifiera platsen automatiskt utifrån din offentliga IP-adress. Ange en stad (t.ex. London) eller \"lat,lon\" (t.ex. 51.5,-0.12).</string>
     <string name="settings_metadata">Metadata (TMDB)</string>
     <string name="settings_metadata_source">Metadatakälla</string>
     <string name="settings_metadata_source_description">Välj varifrån information om filmer och serier ska hämtas.</string>
@@ -165,7 +165,7 @@
     <string name="settings_tmdb_api_key">TMDB API-nyckel (v3)</string>
     <string name="settings_metadata_empty_title">Ange en titel att söka efter.</string>
     <string name="settings_metadata_server_unavailable">Det gick inte att nå metadataservern — kontrollera nätverket / nyckeln / webbadressen.</string>
-    <string name="settings_metadata_no_match">Ingen TMDB-träff för ”<xliff:g id="query">%1$s</xliff:g>”.</string>
+    <string name="settings_metadata_no_match">Ingen TMDB-träff för \"<xliff:g id="query">%1$s</xliff:g>\".</string>
     <string name="settings_metadata_lookup_failed">Sökningen misslyckades.</string>
     <string name="settings_metadata_match_result"><xliff:g id="title">%1$s</xliff:g><xliff:g id="year">%2$s</xliff:g> · tmdb #<xliff:g id="id">%3$d</xliff:g></string>
     <string name="settings_metadata_year">(<xliff:g id="year">%1$d</xliff:g>)</string>
@@ -228,7 +228,7 @@
     <string name="settings_focus_width_thick">Tjock</string>
     <string name="settings_focus_width_extra">Extra tjock</string>
     <string name="settings_focus_highlight_sample">Fokuserad</string>
-    <string name="settings_ui_zoom">Gränssnittszoom</string>
+    <string name="settings_ui_zoom">Gränssnittets zoomnivå</string>
     <string name="settings_ui_zoom_description">Skala hela gränssnittet</string>
     <string name="settings_animations">Animationer</string>
     <string name="settings_animations_description">Slå på eller av rörelser i gränssnittet — avstängt känns snabbare på enklare tv-boxar</string>
@@ -549,7 +549,7 @@
     <string name="settings_live_latency_stable">Stabil</string>
     <string name="settings_live_latency_custom">Anpassad</string>
     <string name="settings_low_latency_warning">⚠️ Låg fördröjning</string>
-    <string name="settings_low_latency_warning_description">Uppspelning närmare livesändningen ger en mindre buffert. På långsammare anslutningar eller med instabila strömmar kan det leda till mer buffring, hack eller återanslutningar.\n\nVälj Balanserad om en kanal blir instabil.</string>
+    <string name="settings_low_latency_warning_description">Uppspelning närmare livesändningen ger en mindre buffert. På långsammare anslutningar eller med instabila strömmar kan det leda till mer buffring, hack och återanslutningar.\n\nVälj Balanserad om en kanal blir instabil.</string>
     <string name="settings_low_latency_understand">Jag förstår</string>
     <string name="settings_custom_live_buffer">Anpassad livebuffert</string>
     <string name="settings_live_buffer_seconds"><xliff:g id="seconds">%1$d</xliff:g> s</string>
@@ -771,7 +771,7 @@
     <string name="settings_sources_resync_title_full">Omsynkronisera ”<xliff:g id="name">%1$s</xliff:g>”</string>
     <string name="settings_sources_resync_now_full">Omsynkronisera nu</string>
     <string name="settings_sources_resync_remove_full">Omsynkronisera och ta bort titlar som saknas</string>
-    <string name="settings_sources_resync_description">Omsynkronisera nu hämtar den senaste katalogen och behåller allt som redan har sparats.\n\nOmsynkronisera och ta bort titlar som saknas tillåter även att titlar som leverantören inte längre listar tas bort. Dina favoriter, din historik och dina sparade uppspelningspositioner för titlar som fortfarande listas behålls.</string>
+    <string name="settings_sources_resync_description">Synkronisera nu hämtar den senaste katalogen och behåller allt som redan har sparats.\n\nSynkronisera och ta bort saknade titlar gör det också möjligt att ta bort titlar som leverantören inte längre listar. Dina favoriter, din historik och dina uppspelningspositioner för titlar som finns kvar behålls.</string>
     <string name="settings_sources_refresh_off">Av</string>
     <string name="settings_sources_refresh_startup">Uppdatera vid start</string>
     <string name="settings_sources_refresh_6h">6 timmar</string>
@@ -1073,7 +1073,7 @@
     <string name="settings_surround_stereo_description">Endast stereo – avkoda alltid i appen och skicka vanligt 2.0-ljud. Använd detta på TV-högtalare eller en stereo-soundbar, eller om ljudet ligger efter bilden.</string>
     <string name="settings_surround_stereo_description_mobile">Endast stereo – avkoda alltid i appen och skicka vanligt 2.0-ljud. Använd detta för den inbyggda högtalaren, hörlurar eller en stereo-soundbar, eller om ljudet ligger efter bilden.</string>
     <string name="settings_surround_forced_description">Surround – skicka Dolby/DTS till en riktig 5.1/7.1-mottagare. Om det blir tyst eller hackar faller OwnTV ändå tillbaka till stereo och meddelar dig.</string>
-    <string name="settings_panel_width">Panelbreddsjustering</string>
+    <string name="settings_panel_width">Panelbredder</string>
     <string name="settings_panel_width_description">Ändra storlek på panelerna för kategori, lista och förhandsvisning i Live-TV, Filmer och Serier.</string>
     <string name="settings_vod_layout">Layout för Filmer och Serier</string>
     <string name="settings_vod_layout_description">Separata paneler, eller en filmisk vy med bilden bakom</string>
@@ -1171,7 +1171,7 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> träff</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> träffar</item>
     </plurals>
-    <string name="settings_guide_width">Kolumnbredder i guiden</string>
+    <string name="settings_guide_width">Kolumnbredder i programguiden</string>
     <string name="settings_guide_width_description">Ändra bredden på kanallistan och EPG-tidslinjen i TV-guiden.</string>
     <string name="settings_search_keywords_guide_width">guide epg kanal lista tidslinje kolumn panel bredd storlek layout</string>
     <string name="settings_guide_width_summary">Kanallista %1$d%% · EPG-tidslinje %2$d%%</string>
