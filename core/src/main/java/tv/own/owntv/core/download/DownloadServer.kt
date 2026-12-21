@@ -36,6 +36,13 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
     private val transfers = client.newBuilder().callTimeout(0, TimeUnit.MILLISECONDS)
         .writeTimeout(2, TimeUnit.MINUTES).readTimeout(15, TimeUnit.MINUTES).build()
 
+    /**
+     * Whether a server is there at all is known within seconds. A server switched off on a network
+     * that drops rather than refuses the connection otherwise held the offline question back for the
+     * whole connect timeout (10-19 s measured on a TV).
+     */
+    private val probe = client.newBuilder().connectTimeout(REACH_SECONDS, TimeUnit.SECONDS).build()
+
     class Failure(val reason: DownloadReason, val status: Int? = null) : IOException("Download server request failed")
 
     internal fun store(target: ServerDownloadTarget) = profiles.encodeTarget(target)
@@ -90,7 +97,8 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
     internal suspend fun relay(profile: DownloadServerProfile, parts: List<String>, request: RemoteFileRelay.Request) {
         val url = requireNotNull(fileUrl(profile, parts.dropLast(1), parts.last()).toHttpUrlOrNull())
         val auth = authorization(profile, profiles.password(profile))
-        val size = sizeOf(url, auth)?.takeIf { it >= 0 } ?: throw IOException()
+        val size = sizeOf(url, auth) ?: throw RemoteFileRelay.Gone()
+        if (size < 0) throw IOException()
         val builder = Request.Builder().url(url)
         if (auth != null) builder.header("Authorization", auth)
         var response: okhttp3.Response? = null
@@ -100,6 +108,7 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
                     if (offset > 0) builder.header("Range", "bytes=$offset-")
                     response = transfers.newCall(builder.build()).execute()
                     val opened = requireNotNull(response)
+                    if (opened.code == 404) throw RemoteFileRelay.Gone()
                     if (!opened.isSuccessful || (offset > 0 && (opened.code != 206 ||
                         opened.header("Content-Range")?.startsWith("bytes $offset-") != true))) throw IOException()
                 }
@@ -217,16 +226,21 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
     internal suspend fun available(target: ServerDownloadTarget) {
         val profile = configured(target)
         if (profile.smb) {
+            SmbStorage.reach(profile, REACH_SECONDS)
             smb(profile).access { entries(emptyList()) }
             return
         }
-        inspect(address(profile), authorization(profile, profiles.password(profile)))
+        inspect(address(profile), authorization(profile, profiles.password(profile)), probe)
     }
 
     /**
      * Streams [body] onto the share as [target]. The show and season folders are made when missing.
      * An occupied name is kept even when the sizes match. This one is saved
      * beside it as `Name (2).ext`. Returns the name the file was saved under.
+     *
+     * A MOVE whose answer never arrives may still have been made, and the next attempt would then
+     * save the same film a second time as `Name (2)`. So an unanswered MOVE is checked before it
+     * counts as failed: see [moveLanded].
      */
     internal suspend fun upload(target: ServerDownloadTarget, length: Long?, body: RequestBody): String {
         val profile = configured(target)
@@ -240,7 +254,13 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
         val final = folder.newBuilder().addPathSegment(name).build()
         try {
             call(partial, auth, "PUT", body, client = transfers) { Unit }
-            call(partial, auth, "MOVE", headers = mapOf("Destination" to final.toString(), "Overwrite" to "F"), client = transfers) { Unit }
+            try {
+                call(partial, auth, "MOVE", headers = mapOf("Destination" to final.toString(), "Overwrite" to "F"), client = transfers) { Unit }
+            } catch (e: Failure) {
+                if (e.reason != DownloadReason.CONNECTION_LOST) throw e
+                val landed = try { moveLanded(sizeOf(partial, auth), sizeOf(final, auth), length) } catch (_: Failure) { false }
+                if (!landed) throw e
+            }
         } catch (e: Failure) {
             // A failed transfer leaves no hidden partial behind on the server; a retry sends it again.
             runCatching { call(partial, auth, "DELETE") { Unit } }
@@ -306,8 +326,8 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
         }.build()
     }
 
-    private suspend fun inspect(folder: HttpUrl, auth: String?): FolderInfo = call(folder, auth, "PROPFIND", PROPERTIES,
-        mapOf("Depth" to "1")) { response ->
+    private suspend fun inspect(folder: HttpUrl, auth: String?, client: OkHttpClient = this.client): FolderInfo =
+        call(folder, auth, "PROPFIND", PROPERTIES, mapOf("Depth" to "1"), client) { response ->
         if (response.code != 207) throw Failure(DownloadReason.FOLDER_UNAVAILABLE, response.code)
         val body = response.body.source()
         if (body.request(MAX_FOLDER_BYTES + 1L)) throw Failure(DownloadReason.FOLDER_UNAVAILABLE)
@@ -384,6 +404,15 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
         private fun httpDate(value: String): Long? =
             runCatching { java.time.ZonedDateTime.parse(value, java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() }.getOrNull()
 
+        /**
+         * Whether a MOVE that got no answer was made all the same: this upload's own partial (its name
+         * is unique to the upload) is gone, and the name, checked free just before the upload began,
+         * now holds a file of the size sent. Anything else — the partial still there, nothing at the
+         * name, or a different size — is not this upload, and it is never taken for it.
+         */
+        internal fun moveLanded(partialSize: Long?, finalSize: Long?, length: Long?): Boolean =
+            partialSize == null && finalSize != null && (length == null || finalSize == length)
+
         internal fun validSegment(value: String): Boolean = value.isNotBlank() && value !in setOf(".", "..") &&
             value.none { it in "/\\" || it.code < 32 }
 
@@ -393,5 +422,6 @@ class DownloadServer(http: OkHttpClient, private val profiles: DownloadServerPro
             .toRequestBody("application/xml".toMediaType())
         private const val MAX_FOLDER_BYTES = 2L * 1024 * 1024
         private const val MAX_NAME_TRIES = 50
+        private const val REACH_SECONDS = 5L
     }
 }

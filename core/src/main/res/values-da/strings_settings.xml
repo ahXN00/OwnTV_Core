@@ -252,6 +252,8 @@
     <string name="settings_afr_pause_description">Kun film. Når tv’et skal synkronisere igen til en ny skærmtilstand, venter filmen så længe, så begyndelsen ikke går tabt i det sorte billede. Et problemfrit skift pauser aldrig.</string>
     <string name="settings_afr_resolution">Tilpas opløsning</string>
     <string name="settings_afr_resolution_description">Kun film. Når skærmtilstanden skifter for en film, skifter tv’et også til filmens opløsning — 1080p for en HD-film på et 4K-tv —, aldrig over den opløsning, det startede med. Fra lader opløsningen være og lader tv’et opskalere, som regel det bedste billede.</string>
+    <string name="settings_free_frame_timing">Fri billedtiming</string>
+    <string name="settings_free_frame_timing_description">Til billeder, der hakker i ExoPlayer, men kører jævnt i mpv. ExoPlayer lægger normalt hvert billede efter den opdateringshastighed, Android oplyser for skærmen. Nogle tv\'er viser video med en anden hastighed — 50 Hz, mens Android oplyser 60 Hz — og der bliver billederne stående i ulige lang tid, så bevægelser hakker. Til: ExoPlayer viser i stedet hvert billede på sit eget tidspunkt. Ændrer intet sig, så lad den være slået fra. Gælder fra næste kanal eller film.</string>
     <string name="settings_surround_sound">Surroundsound</string>
     <string name="settings_surround_description_mobile">Afkod Dolby/DTS til surround (5.1/7.1) til en rigtig 5.1/7.1-receiver, der er tilsluttet denne enhed. Lad funktionen være SLÅET FRA ved den indbyggede højttaler, hovedtelefoner eller en stereosoundbar — flerkanalslyd kan få lyden til at halte efter billedet. Hvis synkroniseringen forskydes, skal du finjustere den i afspillerens menu Lyd → A/V-synkronisering.</string>
     <string name="settings_audio_passthrough">Dolby- og DTS-passthrough</string>
@@ -1509,6 +1511,7 @@
     <string name="settings_line_zoom">Format og zoom, når afspilningen starter</string>
     <string name="settings_line_saved_zoom">Zoom, du har ændret i afspilleren</string>
     <string name="settings_line_films_only">Kun film</string>
+    <string name="settings_line_free_frame_timing">Hvis ExoPlayer hakker, men mpv ikke gør</string>
     <string name="settings_line_volume">Over 100 %% forstærkes stille streams</string>
     <string name="settings_line_saved_volume">Lydstyrke, du har ændret i afspilleren</string>
     <string name="settings_line_surround">5.1 og 7.1, som tv’et får dem</string>

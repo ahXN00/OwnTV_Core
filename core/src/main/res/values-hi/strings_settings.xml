@@ -252,6 +252,8 @@
     <string name="settings_afr_pause_description">सिर्फ़ फ़िल्में। जब टीवी को नए डिस्प्ले मोड पर दोबारा सिंक होना पड़ता है, तो फ़िल्म इतनी देर रुकती है ताकि उसकी शुरुआत काली स्क्रीन में न छूटे। सहज बदलाव पर कभी नहीं रुकती।</string>
     <string name="settings_afr_resolution">रिज़ॉल्यूशन मिलाएँ</string>
     <string name="settings_afr_resolution_description">सिर्फ़ फ़िल्में। जब किसी फ़िल्म के लिए डिस्प्ले मोड बदलता है, तो टीवी उसके रिज़ॉल्यूशन पर भी चला जाता है — 4K टीवी पर HD फ़िल्म के लिए 1080p — पर शुरुआती रिज़ॉल्यूशन से ऊपर कभी नहीं। बंद होने पर रिज़ॉल्यूशन वैसा ही रहता है और टीवी तस्वीर को बड़ा करता है, जो आम तौर पर बेहतर होता है।</string>
+    <string name="settings_free_frame_timing">फ़्रेम की स्वतंत्र टाइमिंग</string>
+    <string name="settings_free_frame_timing_description">उस तस्वीर के लिए जो ExoPlayer पर झटके से चलती है पर mpv पर सहज। ExoPlayer आम तौर पर हर फ़्रेम को उस रीफ़्रेश दर से मिलाता है जो Android स्क्रीन के लिए बताता है। कुछ टीवी वीडियो किसी दूसरी दर पर दिखाते हैं — 50 Hz, जबकि Android 60 Hz बताता है — और वहाँ फ़्रेम स्क्रीन पर असमान समय तक रहते हैं, इसलिए हलचल अटकती है। चालू: ExoPlayer इसके बजाय हर फ़्रेम को उसके अपने समय पर दिखाता है। अगर कुछ न बदले, तो इसे बंद रहने दें। अगले चैनल या फ़िल्म से लागू होता है।</string>
     <string name="settings_surround_sound">सराउंड साउंड</string>
     <string name="settings_surround_description_mobile">इस डिवाइस से जुड़े वास्तविक 5.1/7.1 रिसीवर के लिए Dolby/DTS को सराउंड (5.1/7.1) में डिकोड करें। बिल्ट-इन स्पीकर, हेडफ़ोन या स्टीरियो साउंडबार के लिए इसे बंद रखें — मल्टीचैनल ऑडियो वीडियो से पीछे हो सकता है। यदि सिंक बिगड़ता है, तो प्लेयर के ऑडियो मेन्यू → A/V सिंक को थोड़ा समायोजित करें।</string>
     <string name="settings_audio_passthrough">Dolby और DTS पासथ्रू</string>
@@ -1509,6 +1511,7 @@
     <string name="settings_line_zoom">प्लेबैक शुरू होने पर अनुपात और ज़ूम</string>
     <string name="settings_line_saved_zoom">प्लेयर में बदला गया ज़ूम</string>
     <string name="settings_line_films_only">सिर्फ़ फ़िल्में</string>
+    <string name="settings_line_free_frame_timing">अगर ExoPlayer अटकता है पर mpv नहीं</string>
     <string name="settings_line_volume">100%% से ऊपर धीमी स्ट्रीम तेज़ होती हैं</string>
     <string name="settings_line_saved_volume">प्लेयर में बदला गया वॉल्यूम</string>
     <string name="settings_line_surround">टीवी को जैसा मिले वैसे 5.1 और 7.1</string>

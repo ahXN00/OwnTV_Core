@@ -46,6 +46,26 @@ internal class SmbAddress private constructor(val host: String, val share: Strin
 internal class SmbStorage(private val profile: DownloadServerProfile, private val password: String?) {
     private val address = SmbAddress.parse(profile.root)
 
+    companion object {
+        /**
+         * Throws [DownloadServer.Failure] unless [profile]'s host takes a connection within [seconds].
+         * The SMB library opens its socket with no connect timeout, so a host that is off waits for the
+         * system's own, minutes on some networks.
+         */
+        suspend fun reach(profile: DownloadServerProfile, seconds: Long) = kotlinx.coroutines.withContext(Dispatchers.IO) {
+            val host = SmbAddress.parse(profile.root).host
+            try {
+                runInterruptible {
+                    java.net.Socket().use { it.connect(java.net.InetSocketAddress(host, SMB_PORT), (seconds * 1000).toInt()) }
+                }
+            } catch (_: IOException) {
+                throw DownloadServer.Failure(DownloadReason.CONNECTION_LOST)
+            }
+        }
+
+        private const val SMB_PORT = 445
+    }
+
     suspend fun <T> access(block: SmbFolder.() -> T): T = connected {
         runInterruptible { block() }
     }
@@ -55,27 +75,7 @@ internal class SmbStorage(private val profile: DownloadServerProfile, private va
         // server, never "the protection this share needs is unavailable".
         var protectedSession = false
         try {
-            SMBClient(SmbSecurity.config(address.encrypted)).use { client ->
-                client.connect(address.host).use { connection ->
-                    val user = profile.username
-                    val secret = password.orEmpty().toCharArray()
-                    try {
-                        val auth = AuthenticationContext(user.substringAfter('\\'), secret, user.substringBefore('\\', ""))
-                        connection.authenticate(auth).use { session ->
-                            val encrypted = session.shouldEncryptData() && connection.negotiatedProtocol.dialect.isSmb3x
-                            if (!SmbSecurity.accept(address.encrypted, session.isSigningRequired, encrypted)) {
-                                throw DownloadServer.Failure(DownloadReason.REFUSED, 426)
-                            }
-                            protectedSession = true
-                            (session.connectShare(address.share) as DiskShare).use {
-                                SmbFolder(it, address).block()
-                            }
-                        }
-                    } finally {
-                        secret.fill('\u0000')
-                    }
-                }
-            }
+            open { protectedSession = true }.use { it.folder.block() }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: DownloadServer.Failure) {
@@ -101,6 +101,47 @@ internal class SmbStorage(private val profile: DownloadServerProfile, private va
             }
             throw DownloadServer.Failure(DownloadReason.CONNECTION_LOST)
         }
+    }
+
+    /**
+     * Blocking: connects, signs in, checks the session's protection and opens the share. [checked] runs
+     * once that protection has been accepted. The caller closes what it gets back.
+     */
+    fun open(checked: () -> Unit = {}): Opened {
+        val client = SMBClient(SmbSecurity.config(address.encrypted))
+        val closeables = ArrayList<AutoCloseable>()
+        closeables += client
+        try {
+            val connection = client.connect(address.host).also { closeables += it }
+            val user = profile.username
+            val secret = password.orEmpty().toCharArray()
+            val session = try {
+                connection.authenticate(AuthenticationContext(user.substringAfter('\\'), secret, user.substringBefore('\\', "")))
+            } finally {
+                secret.fill('\u0000')
+            }
+            closeables += session
+            val encrypted = session.shouldEncryptData() && connection.negotiatedProtocol.dialect.isSmb3x
+            if (!SmbSecurity.accept(address.encrypted, session.isSigningRequired, encrypted)) {
+                throw DownloadServer.Failure(DownloadReason.REFUSED, 426)
+            }
+            checked()
+            val share = (session.connectShare(address.share) as DiskShare).also { closeables += it }
+            return Opened(SmbFolder(share, address), connection, closeables)
+        } catch (e: Throwable) {
+            closeables.asReversed().forEach { runCatching { it.close() } }
+            throw e
+        }
+    }
+
+    /** An open share: closing it closes the share, the session, the connection and the client, in that order. */
+    class Opened internal constructor(
+        internal val folder: SmbFolder,
+        private val connection: com.hierynomus.smbj.connection.Connection,
+        private val closeables: List<AutoCloseable>,
+    ) : java.io.Closeable {
+        val connected: Boolean get() = connection.isConnected
+        override fun close() = closeables.asReversed().forEach { runCatching { it.close() } }
     }
 }
 

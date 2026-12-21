@@ -253,6 +253,8 @@
     <string name="settings_afr_pause_description">Somente filmes. Quando a TV precisa se ressincronizar com um novo modo de tela, o filme espera esse tempo para que o início não se perca na tela preta. Uma troca sem interrupção nunca pausa.</string>
     <string name="settings_afr_resolution">Ajustar a resolução</string>
     <string name="settings_afr_resolution_description">Somente filmes. Quando o modo de tela muda para um filme, a TV também muda para a resolução dele — 1080p para um filme HD em uma TV 4K —, nunca acima da resolução inicial. Desativado mantém a resolução e deixa a TV ampliar a imagem, geralmente com melhor resultado.</string>
+    <string name="settings_free_frame_timing">Tempo de quadros livre</string>
+    <string name="settings_free_frame_timing_description">Para imagens que ficam travadas no ExoPlayer, mas fluidas no mpv. O ExoPlayer normalmente alinha cada quadro com a taxa de atualização que o Android informa para a tela. Algumas TVs mostram vídeo em outra taxa — 50 Hz enquanto o Android informa 60 Hz — e nelas os quadros ficam na tela por tempos desiguais, então o movimento trava. Ativado: o ExoPlayer mostra cada quadro no seu próprio tempo. Se nada mudar, deixe desativado. Vale a partir do próximo canal ou filme.</string>
     <string name="settings_surround_sound">Som surround</string>
     <string name="settings_surround_description_mobile">Decodifique Dolby/DTS para som surround (5.1/7.1) com um receiver 5.1/7.1 de verdade conectado a este dispositivo. Deixe DESATIVADO para o alto-falante embutido, fones de ouvido ou uma soundbar estéreo — o áudio multicanal pode ficar atrasado em relação ao vídeo. Se perder a sincronização, faça um pequeno ajuste em Áudio, no menu do reprodutor → Sincronização A/V.</string>
     <string name="settings_audio_passthrough">Passthrough de Dolby e DTS</string>
@@ -1537,6 +1539,7 @@
     <string name="settings_line_zoom">Proporção e zoom ao iniciar a reprodução</string>
     <string name="settings_line_saved_zoom">Zoom que você mudou no player</string>
     <string name="settings_line_films_only">Somente filmes</string>
+    <string name="settings_line_free_frame_timing">Se o ExoPlayer trava e o mpv não</string>
     <string name="settings_line_volume">Acima de 100%% os streams baixos são amplificados</string>
     <string name="settings_line_saved_volume">Volume que você mudou no player</string>
     <string name="settings_line_surround">5.1 e 7.1 como a TV recebe</string>

@@ -252,6 +252,8 @@
     <string name="settings_afr_pause_description">Nur Filme. Muss sich der Fernseher auf einen neuen Anzeigemodus neu synchronisieren, wartet der Film so lange, damit sein Anfang nicht im schwarzen Bild verloren geht. Ein nahtloser Wechsel pausiert nie.</string>
     <string name="settings_afr_resolution">Auflösung anpassen</string>
     <string name="settings_afr_resolution_description">Nur Filme. Wechselt für einen Film der Anzeigemodus, schaltet der Fernseher auch auf dessen Auflösung um – 1080p für einen HD-Film auf einem 4K-Fernseher –, nie über die Auflösung beim Start hinaus. Aus lässt die Auflösung unverändert und den Fernseher hochskalieren, meist das bessere Bild.</string>
+    <string name="settings_free_frame_timing">Freies Bild-Timing</string>
+    <string name="settings_free_frame_timing_description">Für Bilder, die mit ExoPlayer ruckeln, mit mpv aber flüssig laufen. ExoPlayer richtet jedes Bild normalerweise an der Bildwiederholrate aus, die Android für den Bildschirm meldet. Manche Fernseher zeigen Video mit einer anderen Rate – 50 Hz, während Android 60 Hz meldet – und dort bleiben die Bilder unterschiedlich lange stehen, sodass Bewegungen ruckeln. Ein: ExoPlayer zeigt jedes Bild stattdessen zu seiner eigenen Zeit. Ändert sich nichts, besser aus lassen. Gilt ab dem nächsten Sender oder Film.</string>
     <string name="settings_surround_sound">Surround-Sound</string>
     <string name="settings_surround_description_mobile">Dolby/DTS für einen echten, mit diesem Gerät verbundenen 5.1-/7.1-Receiver als Surround-Sound (5.1/7.1) decodieren. Für den eingebauten Lautsprecher, Kopfhörer oder eine Stereo-Soundbar DEAKTIVIERT lassen — Mehrkanalton kann zu einer Verzögerung des Tons gegenüber dem Bild führen. Falls der Ton abdriftet, passen Sie ihn im Audiomenü des Players unter A/V-Synchronisierung an.</string>
     <string name="settings_audio_passthrough">Dolby- und DTS-Passthrough</string>
@@ -1509,6 +1511,7 @@
     <string name="settings_line_zoom">Seitenverhältnis und Zoom beim Start</string>
     <string name="settings_line_saved_zoom">Im Player geänderter Zoom</string>
     <string name="settings_line_films_only">Nur Filme</string>
+    <string name="settings_line_free_frame_timing">Wenn ExoPlayer ruckelt, mpv aber nicht</string>
     <string name="settings_line_volume">Über 100 %% werden leise Streams verstärkt</string>
     <string name="settings_line_saved_volume">Im Player geänderte Lautstärke</string>
     <string name="settings_line_surround">5.1 und 7.1, wie der Fernseher sie bekommt</string>

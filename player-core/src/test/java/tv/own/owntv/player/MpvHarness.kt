@@ -46,7 +46,15 @@ internal class FakeMpvCore : MpvCore {
     override fun init() {}
     override fun requestShutdown() { holdStop?.countDown() }
     override fun destroy() { destroyed = true; disposed.countDown() }
-    override fun attachSurface(surface: Surface) { surfaceDetached = false }
+    /** Set to make mpv refuse every surface it is given, as a core that cannot let go of its old one. */
+    @Volatile var refuseSurface = false
+    @Volatile var surfaceAttaches = 0
+    override fun attachSurface(surface: Surface): Boolean {
+        surfaceAttaches++
+        if (refuseSurface) return false
+        surfaceDetached = false
+        return true
+    }
     override fun detachSurface() { surfaceDetached = true }
     /** Set to keep the next `stop` inside mpv (a core stuck in a network read) until it is counted down. */
     val enteredStop = java.util.concurrent.CountDownLatch(1)

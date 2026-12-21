@@ -142,6 +142,15 @@ class LiveTuneController(
     private var current: ChannelEntity? = null
 
     private val ladder = LiveLadder()
+
+    init {
+        // A slideshow on ExoPlayer goes to mpv while this tune still has an mpv rung; with none ("ExoPlayer
+        // only", or mpv already tried) the moving picture is kept rather than replaced by an error.
+        engines.setSlideshowHandOff {
+            current?.let { !ladder.owns(it.streamUrl) || ladder.hasUntried(onMpv = true) } ?: true
+        }
+    }
+
     private var armedBudgetMs: Long = LiveLadder.NO_BUDGET
 
     /**

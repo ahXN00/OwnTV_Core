@@ -14,11 +14,17 @@ import tv.own.owntv.core.jellyfin.jellyfinItemUri
  */
 class RemoteFiles(private val jellyfin: JellyfinClient, private val webdav: DownloadServer) {
     /** [folderId] null = the account's libraries. Folders, videos and audio; anything else is left out. */
-    suspend fun jellyfin(source: SourceEntity, folderId: String?): FileListing =
+    suspend fun jellyfin(source: SourceEntity, folderId: String?): FileListing = try {
         FileListing(jellyfin.children(source, folderId).mapNotNull { item ->
             // A tile-sized picture, not the full poster.
             jellyfinEntry(item) { id, tag -> jellyfin.image(source.url, id, "Primary", tag)?.let { "$it&maxWidth=480" } }
         })
+    } catch (e: java.io.IOException) {
+        // The apps can only say the folder did not open; the cause is kept here. Never the address or the sign-in.
+        android.util.Log.w(TAG, "Jellyfin folder failed: folder=${folderId ?: "libraries"} ${e.javaClass.simpleName}" +
+            ((e as? JellyfinClient.Failure)?.let { " HTTP ${it.status}" } ?: ""))
+        throw e
+    }
 
     /** The folders and media files of [path] on [server], with same-name subtitles and lyrics beside them. */
     suspend fun webdav(server: DownloadServerProfile, path: List<String>): FileListing =
@@ -44,6 +50,8 @@ class RemoteFiles(private val jellyfin: JellyfinClient, private val webdav: Down
     } catch (_: java.io.IOException) { null }
 
     companion object {
+        private const val TAG = "RemoteFiles"
+
         /** The Jellyfin item id of a Jellyfin entry; null for anything else. */
         fun jellyfinId(file: LocalFile): String? = jellyfinItemId(file.location)
 

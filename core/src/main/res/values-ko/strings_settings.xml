@@ -251,6 +251,8 @@
     <string name="settings_afr_pause_description">영화만 해당. TV가 새 화면 모드에 다시 동기화해야 할 때, 시작 부분이 검은 화면에서 사라지지 않도록 영화가 이 시간만큼 기다립니다. 매끄러운 전환에서는 일시정지하지 않습니다.</string>
     <string name="settings_afr_resolution">해상도 맞추기</string>
     <string name="settings_afr_resolution_description">영화만 해당. 영화를 위해 화면 모드가 바뀔 때 TV를 영화의 해상도로도 전환합니다(4K TV에서 HD 영화는 1080p). 시작할 때의 해상도보다 높아지지는 않습니다. 끄면 해상도는 그대로 두고 TV가 업스케일하며, 보통 이쪽이 화질이 더 좋습니다.</string>
+    <string name="settings_free_frame_timing">자유 프레임 타이밍</string>
+    <string name="settings_free_frame_timing_description">ExoPlayer에서는 끊기지만 mpv에서는 부드러운 영상용입니다. ExoPlayer는 보통 각 프레임을 Android가 화면에 대해 보고하는 화면 주사율에 맞춥니다. 일부 TV는 다른 주사율로 영상을 표시하며(Android는 60Hz로 보고하지만 실제로는 50Hz 등), 그런 TV에서는 프레임이 화면에 머무는 시간이 고르지 않아 움직임이 끊깁니다. 켜기: ExoPlayer가 각 프레임을 그 프레임의 시간에 표시합니다. 달라지는 것이 없으면 꺼 두세요. 다음 채널 또는 영화부터 적용됩니다.</string>
     <string name="settings_surround_sound">서라운드 사운드</string>
     <string name="settings_surround_description_mobile">이 기기에 연결된 실제 5.1/7.1 리시버를 사용할 때 Dolby/DTS를 서라운드(5.1/7.1)로 디코딩합니다. 내장 스피커, 헤드폰 또는 스테레오 사운드바를 사용한다면 끄세요. 다채널 오디오가 영상보다 지연될 수 있습니다. 싱크가 어긋나면 플레이어의 오디오 메뉴 → A/V 동기화에서 미세 조정하세요.</string>
     <string name="settings_audio_passthrough">Dolby/DTS 패스스루</string>
@@ -1481,6 +1483,7 @@
     <string name="settings_line_zoom">재생 시작 시 화면비와 확대</string>
     <string name="settings_line_saved_zoom">플레이어에서 바꾼 확대</string>
     <string name="settings_line_films_only">영화만</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer는 끊기고 mpv는 부드러울 때</string>
     <string name="settings_line_volume">100%%를 넘으면 작은 스트림을 증폭</string>
     <string name="settings_line_saved_volume">플레이어에서 바꾼 볼륨</string>
     <string name="settings_line_surround">TV가 받는 그대로 5.1 및 7.1</string>

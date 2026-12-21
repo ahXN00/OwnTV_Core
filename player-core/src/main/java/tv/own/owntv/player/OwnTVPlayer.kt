@@ -622,6 +622,10 @@ class OwnTVPlayer(
                 "unsupported|connection|reset|4\\d\\d|5\\d\\d",
             RegexOption.IGNORE_CASE,
         )
+        /** mpv recovering from a jump in a feed's audio timestamps ("Invalid audio PTS", "Reset playback due
+         *  to audio timestamp reset"): logged, never the load's error. */
+        val AUDIO_RESYNC_RX = Regex("invalid audio pts|audio timestamp reset", RegexOption.IGNORE_CASE)
+
         /** mpv's own report that a live feed's video timestamps can't be trusted. See [LiveStreamQuirks]. */
         val BROKEN_PTS_RX = Regex(
             "invalid video timestamp|non-monotonic|desynchroni",
@@ -1615,6 +1619,9 @@ class OwnTVPlayer(
             if (load.lastMpvError != null && GENERIC_FAIL_RX.containsMatchIn(t)) return
             // Recorded as the load's cause it would make a healthy copy-path start read as a decoder failure.
             if (item.forceCopyThisLoad && COPY_PROBE_NOISE_RX.containsMatchIn(t)) return
+            // mpv re-syncing to a jump in the audio clock: the stream came back after a gap, not why it broke.
+            // As the cause it hid the real one: a provider that stopped answering read as an audio fault.
+            if (AUDIO_RESYNC_RX.containsMatchIn(t)) return
             load.lastMpvError = safe
         }
     }
@@ -2049,7 +2056,7 @@ class OwnTVPlayer(
         // ExoPlayer knows this straight from the track list, so a music-only VOD played on the Exo engine
         // (preferred-for-VOD, or an mpv fallback) is labelled as fast as one played on mpv.
         override fun onAudioOnlyMedia(audioOnly: Boolean) { if (!_audioOnly.value) _audioOnlyMedia.value = audioOnly }
-        override fun onError(failure: PlaybackFailure) {
+        override fun onError(failure: PlaybackFailure) = unlessServerFileGone {
             // Image-sub handoff → give playback back to mpv. Engine chains: Exo-as-primary falls back to
             // mpv; Exo-as-fallback means mpv already failed this item, so reloading it there would just
             // loop — surface the combined both-engines error.
@@ -2406,6 +2413,7 @@ class OwnTVPlayer(
         engine.preferSdr = preferSdr
         playbackSettings.value?.let {
             engine.passthroughAllowed = AudioDynamics.passthroughAllowed(it.audioPassthrough, it.nightMode, it.volumeLevelling)
+            engine.freeFrameTiming = it.exoFreeFrameTiming
         }
         // Auto frame rate and the preferred languages used to reach mpv only, so an item that landed on
         // ExoPlayer (image-subtitle handoff, "prefer ExoPlayer for VOD", or an mpv fallback) quietly
@@ -2751,16 +2759,74 @@ class OwnTVPlayer(
     private fun failExoOnly(exoError: PlaybackFailure) {
         android.util.Log.w(TAG, "VOD failed on ExoPlayer ($exoError) and the engine setting is ExoPlayer-only")
         deactivateExo()
+        _engineChip.value = "EXO" // the error screen names the engine that failed, not the one handed the surface
         _isPlaying.value = false
         _buffering.value = false
         _error.value = exoError
     }
+
+    /**
+     * The file being played from the user's own server is not there any more (moved or deleted). Waiting
+     * cannot bring it back and the other engine would be told the same, so both stop and the error says
+     * why. The item stays current, so Retry reopens it where it was once the file is back.
+     */
+    private fun failFileGone() {
+        if (_error.value == PlaybackFailure.FileGone) return
+        android.util.Log.w(TAG, "the file is no longer on its server — stopping")
+        loadGeneration++ // the engines' own failure reports for this item, still on their way, are stale
+        errorCheckJob?.cancel(); videoCheckJob?.cancel()
+        load.expectingPlayback = false
+        val failedOnExo = exoActive
+        deactivateExo()
+        if (failedOnExo) _engineChip.value = "EXO" // the error screen names the engine that was playing
+        if (initialized) mpvAsync { stopWithStopClassification("file gone") }
+        _isPlaying.value = false
+        _buffering.value = false
+        _error.value = PlaybackFailure.FileGone
+    }
+
+    /**
+     * An engine failed, or ended early, on a film from the user's own web server (WebDAV, Jellyfin). The
+     * engines only see the server's answer as a failure like any other, so ask the server once whether the
+     * file is still there: moved or deleted, it is [failFileGone]; anything else — the file is there, the
+     * server is down or does not answer the question — goes on to [otherwise], the handling it always had.
+     * For any other item [otherwise] runs at once. A file played through the relay (SMB) is told by the relay.
+     */
+    private fun unlessServerFileGone(otherwise: () -> Unit) {
+        val url = currentUrl?.takeIf {
+            !isLiveContent && currentMetaSnapshot().localFile != null &&
+                (it.startsWith("http://", ignoreCase = true) || it.startsWith("https://", ignoreCase = true))
+        }
+        if (url == null) {
+            otherwise()
+            return
+        }
+        val gen = loadGeneration
+        val headers = currentHeaders
+        val userAgent = effectiveUserAgent(url)
+        scope.launch {
+            val gone = withContext(Dispatchers.IO) { serverFileGone(url, headers, userAgent) }
+            if (gen != loadGeneration) return@launch
+            if (gone) failFileGone() else otherwise()
+        }
+    }
+
+    /** True only when the server says the file is not there (404 or 410); a failed question is not an answer. */
+    private fun serverFileGone(url: String, headers: Map<String, String>, userAgent: String): Boolean =
+        runCatching {
+            val request = okhttp3.Request.Builder().url(url).head().apply {
+                headers.forEach { (name, value) -> header(name, value) }
+                header(USER_AGENT_HEADER, userAgent)
+            }.build()
+            eofCheckHttp.newCall(request).execute().use { it.code == 404 || it.code == 410 }
+        }.getOrDefault(false)
 
     /** The engine fallback ALSO failed: stop ExoPlayer and surface one combined error. */
     private fun failBothEngines(exoError: PlaybackFailure) {
         if (tryJellyfinTranscode { failBothEngines(exoError) }) return
         android.util.Log.w(TAG, "VOD failed on BOTH engines — mpv: '$mpvFailureBeforeFallback' / exo: '$exoError'")
         deactivateExo()
+        _engineChip.value = "EXO" // ExoPlayer was the last to fail
         _isPlaying.value = false
         _buffering.value = false
         _error.value = PlaybackFailure.BothEnginesMpvFirst(exoError)
@@ -2910,8 +2976,9 @@ class OwnTVPlayer(
 
     private fun reattachMpvSurface() {
         val surface = attachedSurface ?: return
+        val surfaceGen = surfaceGeneration
         mpvAsync {
-            runCatching { this.attachSurface(surface) }.onSuccess { mpvHasSurface = true } // mpv's attachSurface (the receiver)
+            attachMpvSurface(surface, surfaceGen)
             setOptionString("force-window", "yes")
             setPropertyString("vo", targetVo())
         }
@@ -3111,7 +3178,9 @@ class OwnTVPlayer(
             scope.launch {
                 _error.collect {
                     _errorInfo.value = if (it != null) {
-                        val raw = diagnostics.recentError() ?: load.lastMpvError
+                        // A moved or deleted file is said exactly by the message; an engine line from earlier in
+                        // the film beneath it would only point the reader at the wrong cause.
+                        val raw = if (it == PlaybackFailure.FileGone) null else diagnostics.recentError() ?: load.lastMpvError
                         val info = ErrorInfo(reason = raw?.let(PlayerErrors::reasonFor), spec = mediaSpec(), raw = raw)
                         // Persist for More → "Error log" (users can't pull logcat after the fact).
                         PlaybackErrorLog.log(context, if (exoActive) "exoplayer" else "mpv", isLiveContent, info)
@@ -3614,11 +3683,15 @@ class OwnTVPlayer(
         fileRelay = null
         if (RemoteFileRelay.isRemote(url)) {
             fileRelay = runCatching {
-                RemoteFileRelay.open(url) { failed ->
-                    onMain {
-                        if (fileRelay === failed) toast(toastRenderer.text(R.string.sync_error_unreachable))
-                    }
-                }
+                RemoteFileRelay.open(
+                    url,
+                    onUnavailable = { failed ->
+                        onMain {
+                            if (fileRelay === failed) toast(toastRenderer.text(R.string.sync_error_unreachable))
+                        }
+                    },
+                    onGone = { failed -> onMain { if (fileRelay === failed) failFileGone() } },
+                )
             }.getOrNull()
             if (fileRelay == null) {
                 stop()
@@ -3803,6 +3876,10 @@ class OwnTVPlayer(
                 tv.own.owntv.core.player.EnginePreference.firstOn(onMpv = !startOnExo)
             else -> vodEngine
         }
+        // A failure leaves the label on the engine that failed; a new load names the one it opens on,
+        // so a Retry that reopens on the other engine does not keep the failed one's name.
+        if (!isLive && startOnExo && resetRetries && !isArchive) _engineChip.value = "EXO"
+        else if (!exoActive) _engineChip.value = "MPV"
         if (!isLive && startOnExo && resetRetries && !isArchive) {
             item.exoPrimaryThisItem = true
             item.exoVodFallback = true // Exo owns VOD playback as an ENGINE — same HUD interception as fallback
@@ -4216,6 +4293,7 @@ class OwnTVPlayer(
     private fun startLoad(url: String) {
         pendingUrl = null
         val gen = loadGeneration
+        val surfaceGen = surfaceGeneration
         mpvAsync {
             // Superseded by a newer load or a stop while waiting in the queue? Skip the dead load —
             // this keeps fast preview-scrolling from grinding through every channel it passed.
@@ -4231,7 +4309,7 @@ class OwnTVPlayer(
                 val surface = attachedSurface
                 if (!mpvHasSurface && surface != null && !exoActive) {
                     android.util.Log.w(TAG, "startLoad: mpv had no surface — re-attaching")
-                    runCatching { this.attachSurface(surface) }.onSuccess { mpvHasSurface = true }
+                    attachMpvSurface(surface, surfaceGen)
                     setOptionString("force-window", "yes")
                 }
                 setPropertyString("vo", targetVo())
@@ -4988,14 +5066,68 @@ class OwnTVPlayer(
         mpvAsync {
             if (gen != surfaceGeneration) return@mpvAsync // detached or replaced while queued
             val t0 = android.os.SystemClock.elapsedRealtime()
-            attachSurface(surface)
-            mpvHasSurface = true
+            if (!attachMpvSurface(surface, gen)) return@mpvAsync
             setOptionString("force-window", "yes")
             setOptionString("vo", targetVo())
             LiveDiagnosticsLog.event("mpv surface attached in ${android.os.SystemClock.elapsedRealtime() - t0}ms, pending load=$pendingLoad")
         }
         // Flush a load that was waiting for the surface (so video output inits correctly the first time).
         pendingUrl?.let { startLoad(it) }
+    }
+
+    /**
+     * On the worker: give [surface] to this core. mpv can refuse it — it could not let go of the surface
+     * it had (a core already shutting down) or it rejected the new window — and the core would then play on
+     * with no picture and nothing reporting it, so a refusal goes to [recoverRefusedSurface].
+     */
+    private fun MpvCore.attachMpvSurface(surface: Surface, surfaceGen: Int): Boolean {
+        val attached = runCatching { attachSurface(surface) }
+            .onFailure { android.util.Log.w(TAG, "mpv surface attach threw: $it") }
+            .getOrDefault(false)
+        mpvHasSurface = attached
+        if (attached) {
+            surfaceRefusalReset = false
+        } else {
+            val core = this
+            scope.launch { recoverRefusedSurface(core, surfaceGen) }
+        }
+        return attached
+    }
+
+    // A rebuild for a refused surface has been made and no surface has been taken since.
+    @Volatile private var surfaceRefusalReset = false
+
+    /**
+     * mpv refused the surface the screen is showing: rebuild the core on a fresh surface and reopen the item
+     * where it was ([reload]). A refusal from a core already being retired, for a surface replaced since,
+     * or while ExoPlayer owns the picture is stale and ignored. A second refusal before any surface has been
+     * taken never rebuilds again, so a device that refuses every surface cannot loop: a film goes to
+     * ExoPlayer where the engine setting allows it, anything else is only logged.
+     */
+    private fun recoverRefusedSurface(core: MpvCore, surfaceGen: Int) {
+        if (mpv !== core || surfaceGen != surfaceGeneration || !surfaceAttached || exoActive) return
+        if (surfaceRefusalReset) {
+            LiveDiagnosticsLog.event("mpv refused the surface again after a rebuild")
+            if (!fallbackToExoVod(PlaybackFailure.MpvOpenDecode, mpvStuck = true)) {
+                android.util.Log.e(TAG, "mpv refused the surface again after a rebuild — leaving it")
+            }
+            return
+        }
+        surfaceRefusalReset = true
+        android.util.Log.w(TAG, "mpv refused the surface — rebuilding the core")
+        LiveDiagnosticsLog.event("mpv refused the surface — rebuilding the core")
+        val url = currentUrl
+        val live = isLiveContent
+        load.expectingPlayback = false
+        hardReset()
+        if (url == null) return
+        _buffering.value = true
+        val resetGen = loadGeneration
+        scope.launch {
+            delay(CORE_RESET_SETTLE_MS) // let the fresh mpv core + recreated surface settle
+            if (resetGen != loadGeneration) return@launch // the user moved on meanwhile
+            reload(url, isLive = live, resetRetries = false)
+        }
     }
 
     fun setSurfaceSize(width: Int, height: Int) {
@@ -6173,10 +6305,16 @@ class OwnTVPlayer(
     }
 
     /** An END_FILE that no credit absorbed and that was not our own stop (see [event]). */
-    private fun onEndFile(gen: Int) {
+    private fun onEndFile(gen: Int, serverFileChecked: Boolean = false) {
         // The file that ended belonged to a load since replaced or stopped; what follows is about this one.
         if (gen != loadGeneration) {
             android.util.Log.i(TAG, "END_FILE for generation $gen, now $loadGeneration — ignored")
+            return
+        }
+        // Anything but a film that played to its end: first make sure a file from the user's own server is
+        // still there, or every rung below asks again for a file that has been moved away.
+        if (!serverFileChecked && !(load.fileLoaded && reachedEnd(_duration.value, _position.value))) {
+            unlessServerFileGone { onEndFile(gen, serverFileChecked = true) }
             return
         }
         // Dev 2/3 instant-catch: if the file ended before FILE_LOADED ever fired, the demuxer

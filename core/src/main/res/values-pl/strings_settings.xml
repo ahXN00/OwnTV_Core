@@ -254,6 +254,8 @@
     <string name="settings_afr_pause_description">Tylko filmy. Gdy telewizor musi ponownie zsynchronizować się z nowym trybem ekranu, film czeka tyle czasu, aby jego początek nie przepadł w czarnym obrazie. Płynne przełączenie nigdy nie wstrzymuje.</string>
     <string name="settings_afr_resolution">Dopasuj rozdzielczość</string>
     <string name="settings_afr_resolution_description">Tylko filmy. Gdy tryb ekranu zmienia się dla filmu, telewizor przełącza się też na jego rozdzielczość — 1080p dla filmu HD na telewizorze 4K — nigdy powyżej rozdzielczości początkowej. Wyłączone pozostawia rozdzielczość bez zmian, a telewizor skaluje obraz, zwykle z lepszym efektem.</string>
+    <string name="settings_free_frame_timing">Swobodne tempo klatek</string>
+    <string name="settings_free_frame_timing_description">Na obraz, który w ExoPlayer klatkuje, a w mpv jest płynny. ExoPlayer zwykle dopasowuje każdą klatkę do częstotliwości odświeżania, którą Android podaje dla ekranu. Niektóre telewizory wyświetlają wideo z inną częstotliwością — 50 Hz, gdy Android podaje 60 Hz — i tam klatki zostają na ekranie przez nierówny czas, więc ruch się zacina. Włączone: ExoPlayer pokazuje każdą klatkę w jej własnym czasie. Jeśli nic się nie zmienia, zostaw wyłączone. Działa od następnego kanału lub filmu.</string>
     <string name="settings_surround_sound">Dźwięk przestrzenny</string>
     <string name="settings_surround_description_mobile">Dekoduj Dolby/DTS do dźwięku przestrzennego (5.1/7.1) dla prawdziwego amplitunera 5.1/7.1 podłączonego do tego urządzenia. Pozostaw WYŁĄCZONE w przypadku wbudowanego głośnika, słuchawek lub stereofonicznego soundbara — dźwięk wielokanałowy może być opóźniony względem obrazu. Jeśli synchronizacja się rozjeżdża, skoryguj ją w menu Dźwięk odtwarzacza → Synchronizacja A/V.</string>
     <string name="settings_audio_passthrough">Passthrough Dolby i DTS</string>
@@ -1565,6 +1567,7 @@
     <string name="settings_line_zoom">Proporcje i powiększenie na starcie odtwarzania</string>
     <string name="settings_line_saved_zoom">Powiększenie zmienione w odtwarzaczu</string>
     <string name="settings_line_films_only">Tylko filmy</string>
+    <string name="settings_line_free_frame_timing">Gdy ExoPlayer klatkuje, a mpv nie</string>
     <string name="settings_line_volume">Powyżej 100%% ciche strumienie są wzmacniane</string>
     <string name="settings_line_saved_volume">Głośność zmieniona w odtwarzaczu</string>
     <string name="settings_line_surround">5.1 i 7.1 tak, jak otrzymuje je telewizor</string>

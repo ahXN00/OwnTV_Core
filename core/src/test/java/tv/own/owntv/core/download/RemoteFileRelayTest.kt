@@ -53,7 +53,12 @@ class RemoteFileRelayTest {
             assertTrue(get(it, "7-").endsWith("789"))
             assertTrue(get(it, "-4").endsWith("6789"))
         }
-        assertTrue(runCatching { get(relay) }.isFailure)
+        // A closed relay no longer serves its file. Its port is free again, and on a busy machine another
+        // listener can be given it at once; that one answers its own address, never this file.
+        val readsBeforeClose = reads.get()
+        val after = runCatching { get(relay) }.getOrNull()
+        assertFalse(after.orEmpty().startsWith("HTTP/1.1 200"))
+        assertEquals(readsBeforeClose, reads.get())
     }
 
     @Test fun unavailableFileReportsOnceUntilRecovery() {
@@ -72,6 +77,18 @@ class RemoteFileRelayTest {
             unavailable.set(true)
             assertTrue(get(relay).startsWith("HTTP/1.1 503"))
             assertEquals(2, notices.get())
+        }
+    }
+
+    @Test fun aFileGoneFromTheServerAnswers404AndIsNotAnOutage() {
+        val gone = AtomicInteger()
+        val notices = AtomicInteger()
+        RemoteFileRelay(onUnavailable = { notices.incrementAndGet() }, onGone = { gone.incrementAndGet() }) {
+            throw RemoteFileRelay.Gone()
+        }.use { relay ->
+            assertTrue(get(relay).startsWith("HTTP/1.1 404"))
+            assertEquals(1, gone.get())
+            assertEquals(0, notices.get())
         }
     }
 
