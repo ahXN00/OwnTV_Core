@@ -8,6 +8,14 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
+## core-1.0.74 — unreleased
+
+### 🐛 Fixes
+
+- **A radio channel opened from the muted preview plays at once** `64b7554c`
+- **Sound only stays on when a channel moves to the other engine by itself** `f671e42d`
+- **mpv, films and engine switches: surface, speed, pause and place stay right; playlist links, RTSP and Dolby Vision 7 play** `fba2f47d`
+
 ## core-1.0.73 — 2026-12-18
 
 **Database v58 · Backup v30**
