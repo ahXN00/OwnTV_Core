@@ -94,6 +94,7 @@ class LiveTuneControllerTest {
         override fun setReconnectProvider(provider: ReconnectUrlProvider?) {}
         var handOffCheck: (() -> Boolean)? = null
         override fun setSlideshowHandOff(check: () -> Boolean) { handOffCheck = check }
+        override fun carrySoundOnly(toMpv: Boolean) { log += if (toMpv) "sound-only-to-mpv" else "sound-only-to-exo" }
     }
 
     private class FakeHost(private val scope: TestScope) : LiveTuneController.Host {
@@ -182,6 +183,7 @@ class LiveTuneControllerTest {
         advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
         assertFalse(c.liveOnExo.value)
         assertTrue(engines.log.contains("mpv:${channel(3).streamUrl}"))
+        assertTrue(engines.log.indexOf("sound-only-to-mpv") in 0 until engines.log.indexOf("mpv:${channel(3).streamUrl}"))
         engines.mpvWatch!!.complete(MpvOutcome(opened = false, error = "nope"))
         runCurrent()
         assertEquals("mpv-abandon", engines.log.last())
@@ -594,6 +596,7 @@ class LiveTuneControllerTest {
         advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
         assertTrue(c.liveOnExo.value)
         assertEquals(1, engines.log.count { it.startsWith("exo:") })
+        assertEquals(1, engines.log.count { it == "sound-only-to-exo" })
         engines.exoWatch!!.complete("ExoPlayer never opened it")
         advanceTimeBy(5_000)
         // Nothing left to try: ExoPlayer's failure stays on screen, with no second trip to mpv.
