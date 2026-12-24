@@ -1352,8 +1352,10 @@ class LivePreviewEngine(
                     mainHandler.removeCallbacks(stallWatchdog)
                     when {
                         !tune.hasPlayed -> {
-                            LiveDiagnosticsLog.event("STATE_ENDED before first play — no action")
-                            _buffering.value = false
+                            if (!restartSilencedRadio()) {
+                                LiveDiagnosticsLog.event("STATE_ENDED before first play — no action")
+                                _buffering.value = false
+                            }
                         }
                         tune.reconnectPending || tune.gaveUp -> _buffering.value = true
                         else -> {
@@ -1970,6 +1972,23 @@ class LivePreviewEngine(
             .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, disable)
             .build()
         applyVolumeBoost(_volume.value) // re-binds the >100% effect after a player rebuild / mute change
+        restartSilencedRadio()
+    }
+
+    /**
+     * A muted tune opens with the audio track off, as a video track is assumed until the tracks are known.
+     * A radio channel then has nothing left to play, and ExoPlayer calls the stream ended before the audio
+     * track is back on — and turning a track on does not restart an ended player. Start it again, once per
+     * tune: a stream that really has ended does so again and is left alone. Returns whether it restarted.
+     */
+    private fun restartSilencedRadio(): Boolean {
+        val p = player ?: return false
+        if (p.playbackState != Player.STATE_ENDED || tune.hasPlayed || tune.radioRestarted) return false
+        if (!tune.hasAudioTrack || tune.hasVideoTrack || audioTrackDisabled) return false
+        tune.radioRestarted = true
+        LiveDiagnosticsLog.event("no picture in this channel and its sound was off — starting it again with sound")
+        p.seekToDefaultPosition()
+        return true
     }
 
     // Snapshot of the live channel taken when the app backgrounds (screensaver / Home), so it can be restored
@@ -4010,6 +4029,8 @@ internal data class TuneState(
     var textTrackList: List<TrackOption> = emptyList(),
     var textSelections: List<TextSel> = emptyList(),
     var noVideoTriggered: Boolean = false,
+    /** The one restart of a radio channel that opened muted — see [LivePreviewEngine.restartSilencedRadio]. */
+    var radioRestarted: Boolean = false,
     var readySinceMs: Long = 0L,
     var hasAudioTrack: Boolean = false,
     /** Assumed true until this stream's own track list says otherwise — an audio-only channel is the
