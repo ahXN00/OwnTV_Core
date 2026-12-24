@@ -192,9 +192,14 @@ class TsRecorderTest {
         segment(1, "3")
         assertEquals(
             listOf(listOf("V12", "S1"), listOf("W3", "S3")),
-            pair.finished().map { files -> files.map { it.readText() } },
+            (0..3).map { File(dir, "temp-$it.part").readText() }.chunked(2),
         )
+        // Both halves change, one after the other: that is one change, and one more pair.
+        pair.header(0, "Y".toByteArray()); segment(0, "4")
+        pair.header(1, "T".toByteArray()); segment(1, "4")
+        assertEquals(listOf("Y4", "T4"), (4..5).map { File(dir, "temp-$it.part").readText() })
         // Left behind by an earlier run: another one starts beside them.
-        assertEquals(2, HlsPair(temp = { File(dir, "temp-$it.part") }, limitBytes = null).finished().size)
+        HlsPair(temp = { File(dir, "temp-$it.part") }, limitBytes = null).header(0, "X".toByteArray())
+        assertEquals("X", File(dir, "temp-6.part").readText())
     }
 }

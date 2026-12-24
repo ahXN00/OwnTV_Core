@@ -1601,6 +1601,7 @@
 2	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE status = 'RECORDING' ORDER BY startMs ASC
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE status = 'SCHEDULED' ORDER BY startMs ASC
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE status IN ('SCHEDULED', 'RECORDING')
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT DISTINCT filePath FROM recordings WHERE filePath IS NOT NULL
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	UPDATE recordings SET programmeStopMs = :programmeStopMs, stopMs = MAX(stopMs, :stopMs), updatedAt = :timestamp
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	UPDATE recordings SET status = :status, failure = :failure, bytes = :bytes,
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	UPDATE recordings SET title = :title, description = :description, programmeStartMs = :programmeStartMs,
@@ -3495,57 +3496,85 @@
 1	preference-key	core/src/main/java/tv/own/owntv/core/player/ProviderLessonStore.kt	lessons
 1	file-path	core/src/main/java/tv/own/owntv/core/player/ProviderLessonStore.kt	owntv_provider_lessons
 1	empty	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	\0
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	alb
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ara
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	arm
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	baq
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ben
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	bod
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	bos
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	bul
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	bur
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	cat
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ces
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ces
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	chi
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	cym
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	cze
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	dan
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	deu
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ell
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	deu
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	dut
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ell
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	eng
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	est
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	fas
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	eus
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	fas
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	fin
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	fra
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	fra
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	fre
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	geo
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ger
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	gre
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	heb
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	hin
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	hrv
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	hun
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	hye
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ice
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ind
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	isl
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ita
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	jpn
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	kat
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	kor
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	kur
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	lav
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	lit
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	mac
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	mal
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	mkd
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	msa
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	nld
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	mao
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	may
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	mkd
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	mri
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	msa
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	mya
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	nld
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	nor
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	original
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	pan
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	per
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	pol
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	por
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ron
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ron
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	rum
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	rus
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	slk
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	slk
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	slo
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	slv
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	spa
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	sqi
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	sqi
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	srp
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	swe
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	tam
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	tel
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	tgl
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	tha
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	tib
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	tur
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	ukr
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	urd
 1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	vie
-1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	zho
+1	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	wel
+2	technical	core/src/main/java/tv/own/owntv/core/player/TrackLanguages.kt	zho
 1	technical	core/src/main/java/tv/own/owntv/core/player/VodEngineStore.kt	MOVIE
 1	preference-key	core/src/main/java/tv/own/owntv/core/player/VodEngineStore.kt	exo_urls
 1	technical	core/src/main/java/tv/own/owntv/core/player/VodEngineStore.kt	moved_to_db_v44
@@ -3559,6 +3588,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/profile/ProfileAvatarStore.kt	profile $profileId: unable to write the picture
 1	technical	core/src/main/java/tv/own/owntv/core/profile/ProfileAvatarStore.kt	profile_$profileId.jpg
 2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	\0
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	$Time
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	$it/$ref
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	%$format
 1	regex	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	-?P(?:(\\d+)Y)?(?:(\\d+)M)?(?:(\\d+)D)?(?:T(?:(\\d+)H)?(?:(\\d+)M)?(?:([\\d.]+)S)?)?
@@ -3570,12 +3600,12 @@
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	?>
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	AdaptationSet
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	Bandwidth
-1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	BaseURL
+2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	BaseURL
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	ContentProtection
 2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	Initialization
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	MPD
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	Number
-1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	Period
+2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	Period
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	Representation
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	RepresentationID
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	S
@@ -3585,12 +3615,14 @@
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	SegmentTimeline
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	SegmentURL
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	Time
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	UTCTiming
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	ac-3
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	ac-4
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	alac
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	audio
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	av01
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	availabilityStartTime
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	availabilityTimeOffset
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	avc
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	bandwidth
 2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	codecs
@@ -3598,7 +3630,7 @@
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	d
 1	mime	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	dash+xml
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	dts
-2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	duration
+3	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	duration
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	dvh
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	dynamic
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	ec-3
@@ -3608,19 +3640,23 @@
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	id
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	initialization
 2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	media
-1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	mediaPresentationDuration
+2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	mediaPresentationDuration
 2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	mimeType
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	minimumUpdatePeriod
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	mp4a
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	mp4v
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	opus
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	presentationTimeOffset
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	r
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	schemeIdUri
 2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	sourceURL
-1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	startNumber
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	start
+2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	startNumber
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	t
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	timeShiftBufferDepth
 2	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	timescale
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	type
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	value
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	video
 1	mime	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	vnd.mpeg.dash.mpd
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashManifest.kt	vorbis
@@ -3631,6 +3667,33 @@
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashRemux.kt	audio/
 1	log	core/src/main/java/tv/own/owntv/core/recording/DashRemux.kt	mux failed into ${output.name}: ${e.message}
 1	technical	core/src/main/java/tv/own/owntv/core/recording/DashRemux.kt	video/
+2	empty	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	\0
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	${it.kind}:${it.id}
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	Age
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	DASH manifest
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	DASH tracks ${selection.tracks.joinToString { "${it.kind}:${it.id}" }}
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	DASH without tracks
+2	protocol	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	Date
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	User-Agent
+1	technical	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	Z
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	http-head
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	http-iso
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	http-xsdate
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	init segment
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	joining at segment ${due.first().number}, saved up to $before
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	protected DASH
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	segment ${segment.number} given up
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	segment ${segment.number} is missing, the next one is there
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	segment ${segment.number} of ${track.representation.id} refused, try ${at.refusals}
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	segments ${before + 1} to ${due.first().number - 1} are not served any more
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	the DASH channel gave nothing new for ${waited / 1000}s
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	the DASH manifest holds an unreadable address
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	the DASH representation $id went away
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	the DASH representation $id went away, going on with ${next.id}
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	the manifest counts from $newest again, joining there
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	unreadable DASH manifest
+1	log	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	unschedulable DASH manifest
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/DashSource.kt	utc:direct
 1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsAes.kt	0X
 1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsAes.kt	0x
 1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsAes.kt	AES
@@ -3678,53 +3741,50 @@
 1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	the playlist holds an unreadable address
 1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	the sound of this channel does not arrive
 1	empty	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	\0
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX$id$MUXED_SUFFIX
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX$id-
-2	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX${row.id}-$index$TEMP_SUFFIX
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${e.reason} ${e.status}
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${it.kind}:${it.id}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${row.title} ($number)
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	(${e.message})
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	,
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.mp4
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.part
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.ts
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	/proc/mounts
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	/storage/
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	Content-Type
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	DASH manifest
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	RecordingEngine
 2	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	User-Agent
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	audio/
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash mux could not be stored id=$id: ${e.message}
-2	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash mux produced nothing id=$id
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash recording id=${row.id} tracks=${tracks.joinToString(",") { "${it.kind}:${it.id}" }} mux=$needsMux
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash recording muxed id=$id bytes=${muxed.length()}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash recording muxed id=$id bytes=${scratch.length()}
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	owntv-dash-
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	deleting temp files without a recording id=$id
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	joining leftovers failed: ${e.javaClass.simpleName}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	joining what was left of recording id=$id
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	playlist
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	publish to server failed id=${row.id} attempt=$attempt:
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording attempt $attempt ended early id=$id: $reason
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording attempt $attempt failed id=$id: ${e.javaClass.simpleName}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording cannot schedule manifest id=${row.id} rep=${track.id}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording id=${row.id} file $number becomes id=${entry.id}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording id=${row.id}: $it
+2	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording id=${row.id}: $it
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording interrupted by the system, stays open id=$id
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording lost its representation id=${row.id} rep=${track.id}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording missed id=${row.id} reason=$failure
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording refused, DRM-protected channel id=${row.id}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording refused, protected manifest id=${row.id}
-2	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording stopped, disk reserve reached id=${row.id}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording stopped, disk reserve reached id=${row.id}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording target unavailable id=$id reason=$refusal
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recovering interrupted dash recording id=${row.id} parts=${temps.size}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	segment failed id=${row.id} rep=${track.id}: ${error.message}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	segment refused id=${row.id} rep=${track.id} n=${segment.number}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	the recording is already kept elsewhere
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	$PREFIX$id$MUXED_SUFFIX
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	$PREFIX$id-$index$TEMP_SUFFIX
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	.mp4
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	.part
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	RecordingJoin
+1	mime	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	audio/
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	join could not be stored id=$id: ${e.message}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	join left something out id=$id kept=$tracks
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	join produced nothing id=$id
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	mp4
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	no room to join picture and sound id=$id needed=$size free=${there ?: here}
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	owntv-dash-
+1	regex	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	owntv-dash-(\\d+)(?:-\\d+\\.part|\\.mp4)
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	picture and sound joined id=$id bytes=$bytes
+1	mime	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	video/
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingManager.kt	${current.title} ($number)
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingManager.kt	RecordingManager
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingManager.kt	recording ${row.id} moved with the guide by ${(moved.programmeStartMs - row.programmeStartMs) / 60_000} min
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	the muxer left the sound out id=$id
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	the recording is already kept elsewhere
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	ts
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingNotifications.kt	$effectiveLocale:$name
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingNotifications.kt	owntv_recordings
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	${folderOf(uri)}/$name
@@ -6441,24 +6501,18 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	Content-Type
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	DASH with separate audio and video
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	DASH without an init segment
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	DASH without tracks
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	HLS segments are not MPEG-TS
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	HTTP ${response.code}
 2	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	User-Agent
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	WebM DASH
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	end of stream
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	init segment
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	no stream address
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	not an MPEG-TS stream
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	playlist
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	protected DASH
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the DASH manifest is not live
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the DASH representation went away
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the DASH manifest ended
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the playlist ended
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the stream ended
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: $it
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: DASH segment ${segment.number} has an unreadable address — skipped
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: DASH segment ${segment.number} refused
+2	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: $it
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: connection dropped ($why) — reconnect $failures in ${wait}ms
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: first connection failed — $why
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: giving up after $failures drops — $why
@@ -6466,9 +6520,6 @@
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: no network ($why) — waiting
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: not buffered — ${e.why}
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: session still in use ($why) — trying again in ${wait}ms
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	unreadable DASH manifest
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	unreadable init segment address
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	unschedulable DASH manifest
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	webm
 1	empty	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftManager.kt	\0
 1	file-path	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftManager.kt	-
@@ -8149,46 +8200,6 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleFonts.kt	sans-serif
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	\0
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	,
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	alb
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	arm
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	baq
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	bod
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	bur
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	ces
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	chi
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	cym
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	cze
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	deu
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	dut
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	ell
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	eus
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	fas
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	fra
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	fre
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	geo
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	ger
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	gre
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	hye
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	ice
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	isl
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	kat
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	mac
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	mao
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	may
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	mkd
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	mri
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	msa
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	mya
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	nld
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	per
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	ron
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	rum
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	slk
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	slo
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	sqi
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	tib
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	wel
-1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleLanguage.kt	zho
 2	empty	player-core/src/main/java/tv/own/owntv/player/SubtitleShift.kt	\0
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleShift.kt	%02d:%02d:%02d%c%03d
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleShift.kt	%d:%02d:%02d.%02d

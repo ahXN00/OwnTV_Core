@@ -84,6 +84,10 @@ interface RecordingDao {
     )
     suspend fun forProgramme(profileId: Long, channelId: Long, programmeStartMs: Long): RecordingEntity?
 
+    /** Every place something was recorded to, for finding temp files whose recording is over. */
+    @Query("SELECT DISTINCT filePath FROM recordings WHERE filePath IS NOT NULL")
+    suspend fun filePaths(): List<String>
+
     /** The row a file already belongs to, so that the later files of one recording are not listed twice. */
     @Query("SELECT * FROM recordings WHERE filePath = :path LIMIT 1")
     suspend fun forFile(path: String): RecordingEntity?

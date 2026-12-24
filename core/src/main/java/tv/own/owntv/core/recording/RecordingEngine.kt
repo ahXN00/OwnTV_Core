@@ -35,11 +35,12 @@ import tv.own.owntv.core.network.LearnedUserAgent
 import tv.own.owntv.core.network.StreamHeaders
 import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.core.settings.SourceOverrides
+import tv.own.owntv.core.storage.MediaFolders
+import tv.own.owntv.core.storage.MediaRoot
 import tv.own.owntv.core.storage.MediaTarget
 import tv.own.owntv.core.stalker.StalkerClient
 import tv.own.owntv.core.stalker.StreamUrlResolver
 import tv.own.owntv.core.timeshift.HlsMaster
-import tv.own.owntv.core.timeshift.resolveSegmentUrl
 import java.io.File
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
@@ -85,15 +86,14 @@ class RecordingEngine(
     /** Ids the user has just stopped or deleted; the drain loop steps over them. */
     private val suppressed = Collections.newSetFromMap(ConcurrentHashMap<Long, Boolean>())
 
-    /**
-     * The DASH state of each running recording, kept **across reconnects**.
-     *
-     * A DASH recording fixes on its Representations at the start and must keep them: a second attempt
-     * that re-chose would append a different quality to the same file, which is exactly the
-     * mid-stream codec change the mux cannot absorb. Removed, and its temp files dealt with, by
-     * [finishDashSession] when the recording ends however it ends.
-     */
-    private val dashSessions = ConcurrentHashMap<Long, DashSession>()
+    /** Picture and sound that arrived separately, and the files they wait in. A test gives its own muxer. */
+    internal var join = RecordingJoin(context)
+
+    /** Recordings being joined long after they ended, so that a delete can end the join and wait for it. */
+    private val lateJoins = ConcurrentHashMap<Long, Job>()
+
+    /** Joins that failed for another reason than room. Tried once more when the app has been started again. */
+    private val unjoinable = Collections.newSetFromMap(ConcurrentHashMap<Long, Boolean>())
 
     /**
      * What each recording knows beyond one connection. Kept when the system stops the work in the middle
@@ -127,8 +127,9 @@ class RecordingEngine(
      */
     suspend fun drainQueue(onProgress: (RecordingProgress) -> Unit) = coroutineScope {
         val report: (RecordingProgress) -> Unit = { activityTracker.progress(it); onProgress(it) }
-        // Before anything starts, so it can never race a live recording for the same temp files.
-        recoverInterruptedDashRecordings()
+        recoverInterrupted()
+        // Beside the recordings and not before them: a join takes minutes, and a programme does not wait.
+        val leftovers = launch(Dispatchers.IO) { joinLeftovers() }
         while (currentCoroutineContext().isActive) {
             queueDirty = false
             val now = clock()
@@ -163,7 +164,7 @@ class RecordingEngine(
                 if (row != null) captures[id]?.stopMs = row.stopMs
                 if (row == null || RecordingRules.isOverrunning(clock(), row.stopMs)) job.cancel()
             }
-            if (active.isEmpty()) {
+            if (active.isEmpty() && !leftovers.isActive) {
                 if (queueDirty) continue else return@coroutineScope
             }
             delay(POLL_MS)
@@ -211,10 +212,26 @@ class RecordingEngine(
     suspend fun stop(id: Long) {
         suppressed += id
         active.remove(id)?.cancelAndJoin()
+        while (lateJoins.containsKey(id)) delay(LATE_JOIN_POLL_MS) // sees the suppression within a sample
     }
 
     fun release(id: Long) {
         suppressed -= id
+    }
+
+    /**
+     * Delete what [recording] left beside its own file: temp files of picture and sound, and further files
+     * that never became an entry of their own. For deleting a recording: after [stop], before the row goes
+     * and before [release]. The recording's own file is the caller's.
+     */
+    suspend fun deleteLeftovers(recording: RecordingEntity) = withContext(Dispatchers.IO) {
+        captures.remove(recording.id)
+        val target = localTarget(recording)
+        join.delete(recording.id, target)
+        if (target == null) return@withContext
+        RecordingParts(context, target).others().forEach { part ->
+            if (recordingDao.forFile(part.stored) == null) part.delete()
+        }
     }
 
     /**
@@ -250,7 +267,10 @@ class RecordingEngine(
             return
         }
         // Only a recording that was cut off goes on from memory; a retry of a finished one starts afresh.
-        if (row.status != RecordingStatus.RECORDING) captures.remove(id)
+        if (row.status != RecordingStatus.RECORDING) {
+            captures.remove(id)
+            join.delete(id, target)
+        }
         val capture = captures.getOrPut(id) {
             Capture(RecordingOutput(target, RecordingParts(context, target), fileLimitOf(target)), row.stopMs)
         }
@@ -333,6 +353,7 @@ class RecordingEngine(
             if (e.httpCode == RecordingRules.SESSION_LIMIT_CODE) RecordingFailure.NO_CONNECTION else RecordingFailure.STREAM_UNAVAILABLE
         is HlsUnsupported -> when (e.reason) {
             HlsUnsupported.Reason.ENCRYPTED -> RecordingFailure.ENCRYPTED
+            HlsUnsupported.Reason.PROTECTED -> RecordingFailure.DRM_PROTECTED
             HlsUnsupported.Reason.SOUND -> RecordingFailure.SEPARATE_SOUND
             HlsUnsupported.Reason.FORMAT -> RecordingFailure.STREAM_UNAVAILABLE
         }
@@ -345,75 +366,47 @@ class RecordingEngine(
 
     /**
      * End a recording however it ended: put separate halves together, before the size is read, and write
-     * the row down.
+     * the row down. The halves are found by their names, so those of a run whose process died are included.
+     *
+     * [late] is a recording that ended some time ago and still had halves to join. Its row is only touched
+     * when something came of it.
      */
-    private suspend fun conclude(row: RecordingEntity, target: MediaTarget, failure: RecordingFailure, startedAt: Long) {
+    private suspend fun conclude(
+        row: RecordingEntity, target: MediaTarget, failure: RecordingFailure, startedAt: Long, late: Boolean = false,
+    ) {
         val capture = captures.remove(row.id)
         val remote = server.target(row.filePath)
+        val halves = join.hasFiles(row.id, target)
         val direct = capture?.direct
-            ?: (remote != null && row.bytes > 0 && target.length() == 0L &&
+            ?: (remote != null && !halves && row.bytes > 0 && target.length() == 0L &&
                 runCatching { server.directStorage(remote) != null }.getOrDefault(false))
-        var reason = failure
-        val pair = capture?.pair
-        val temps = if (capture == null && !dashSessions.containsKey(row.id)) orphanedDashTemps(row.id, target) else emptyList()
-        val finished = when {
-            pair != null -> finishPair(row.id, pair, target) ?: target.also {
-                if (pair.finished().isEmpty()) reason = RecordingFailure.SEPARATE_SOUND.takeIf { pair.bytes > 0 } ?: failure
-                else if (failure == RecordingFailure.NONE) reason = RecordingFailure.UNKNOWN
-            }
-            // Left by a run whose process died while the programme was still on.
-            temps.isNotEmpty() -> muxInto(row.id, target, temps).let { result ->
-                if (result.succeeded) temps.forEach { it.delete() }
-                result.movedTo ?: target
-            }
-            else -> finishDashSession(row.id, target) ?: target
+        val joined = if (halves) join.join(row.id, target) { mayJoin(row.id) } else null
+        if (joined?.outcome == RecordingJoin.Outcome.FAILED) unjoinable += row.id
+        if (late && joined != null) {
+            if (joined.outcome == RecordingJoin.Outcome.STOPPED) return
+            if (joined.made == 0 && row.status != RecordingStatus.RECORDING) return
         }
+        val reason = when {
+            joined == null -> failure
+            joined.outcome == RecordingJoin.Outcome.NO_SPACE -> RecordingFailure.NO_SPACE
+            joined.outcome == RecordingJoin.Outcome.FAILED && failure == RecordingFailure.NONE -> RecordingFailure.UNKNOWN
+            // One half and never the other.
+            joined.outcome == RecordingJoin.Outcome.DONE && joined.first == null -> RecordingFailure.SEPARATE_SOUND
+            else -> failure
+        }
+        val finished = joined?.first ?: target
         // Written straight onto a share there is nothing here to measure; the row was kept up to date.
         val bytes = if (direct) recordingDao.getById(row.id)?.bytes ?: row.bytes else finished.length()
-        finish(row, bytes, reason, row.startedAt ?: startedAt, finished.stored, direct)
+        finish(
+            row, bytes, reason, row.startedAt ?: startedAt, finished.stored, direct,
+            endedAt = row.endedAt?.takeIf { late } ?: clock(),
+            // Sent one by one, the files of a server recording could not be numbered together later.
+            withParts = remote == null || joined?.outcome != RecordingJoin.Outcome.NO_SPACE,
+        )
     }
 
-    /**
-     * The one place where an HLS recording uses the DASH mux: picture and sound of a fragmented MP4 channel,
-     * put together into one file for every pair. Says where the first is, null when none came out. The temp
-     * files stay when the muxer failed or left the sound out: a silent recording is not kept.
-     */
-    private fun finishPair(id: Long, pair: HlsPair, target: MediaTarget): MediaTarget? {
-        val parts = RecordingParts(context, target)
-        var first: MediaTarget? = null
-        for (temps in pair.finished()) {
-            val into = if (first == null) target else parts.create(parts.others().size + 2, "ts") ?: break
-            val result = muxInto(id, into, temps)
-            if (!result.succeeded) continue // the temp files are the recording: kept
-            val made = result.movedTo ?: into
-            if (!hasSound(made)) {
-                android.util.Log.w(TAG, "the muxer left the sound out id=$id")
-                made.delete()
-                continue
-            }
-            temps.forEach { it.delete() }
-            if (first == null) first = made
-        }
-        return first
-    }
-
-    private fun hasSound(target: MediaTarget): Boolean {
-        val extractor = android.media.MediaExtractor()
-        return try {
-            when (target) {
-                is MediaTarget.Path -> extractor.setDataSource(target.file.absolutePath)
-                is MediaTarget.Document -> extractor.setDataSource(context, target.uri, null)
-                else -> return true
-            }
-            (0 until extractor.trackCount).any {
-                extractor.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME).orEmpty().startsWith("audio/")
-            }
-        } catch (_: Exception) {
-            false
-        } finally {
-            extractor.release()
-        }
-    }
+    /** A late join steps aside when its recording is deleted or the work is ended. One at the end of a recording is finished. */
+    private fun mayJoin(id: Long): Boolean = lateJoins[id]?.let { it.isActive && id !in suppressed } ?: true
 
     /** How large one file may get where [target] is, null when nothing says so. */
     private fun fileLimitOf(target: MediaTarget): Long? {
@@ -477,10 +470,13 @@ class RecordingEngine(
                 // fell through to the byte pump below, which wrote the XML into the recording, read
                 // end-of-body, reported NETWORK, reconnected and appended the same XML again for the
                 // whole window — a file of concatenated manifests and a reconnect storm to produce it.
-                DashManifest.looksLikeDashManifest(contentType, peek) -> ({
-                    capture.writesDirectly(false)
-                    recordDash(row, capture.output.first, finalUrl, agent, headers, onProgress)
-                })
+                DashManifest.looksLikeDashManifest(contentType, peek) -> {
+                    val manifest = response.wholeBody(MAX_PLAYLIST_BYTES, "DASH manifest").toString(Charsets.UTF_8)
+                    ({
+                        capture.writesDirectly(false)
+                        recordDash(row, capture, finalUrl, manifest, response.headers, agent, headers, onProgress)
+                    })
+                }
                 else -> return withStreamOutput(row, capture) { output ->
                     recordTransport(row, capture, output, response.body, onProgress)
                 }
@@ -549,7 +545,7 @@ class RecordingEngine(
     /** Null while the recording may go on, the reason it ends otherwise. */
     private fun mayGoOn(row: RecordingEntity, capture: Capture, output: RecordingOutput): RecordingFailure? = when {
         RecordingRules.shouldStop(clock(), capture.stopMs) -> RecordingFailure.NONE
-        !RecordingRules.hasSpace(output.usableSpace()) -> {
+        !RecordingRules.hasSpace(minOf(output.usableSpace(), capture.pair?.usableSpace() ?: Long.MAX_VALUE)) -> {
             android.util.Log.w(TAG, "recording stopped, disk reserve reached id=${row.id}")
             RecordingFailure.NO_SPACE
         }
@@ -593,17 +589,17 @@ class RecordingEngine(
             }
         }
         capture.writesDirectly(false)
-        if (source.separateSound && capture.pair == null) {
-            val directory = (capture.output.first as? MediaTarget.Path)?.file?.parentFile ?: context.cacheDir
-            capture.pair = HlsPair(
-                temp = { index -> File(directory, "$TEMP_PREFIX${row.id}-$index$TEMP_SUFFIX") },
-                limitBytes = fileLimitOf(capture.output.first),
-            )
-        }
+        if (source.separateSound) usePair(row, capture)
         return RecorderSink(row, capture, capture.output, onProgress).also { source.run(it) }.outcome
     }
 
-    /** Where [HlsSource] writes a recording. */
+    /** Picture and sound go into a file each, joined at the end. */
+    private fun usePair(row: RecordingEntity, capture: Capture) {
+        val target = capture.output.first
+        if (capture.pair == null) capture.pair = HlsPair({ join.temp(row.id, target, it) }, limitBytes = fileLimitOf(target))
+    }
+
+    /** Where [HlsSource] and [DashSource] write a recording. */
     private inner class RecorderSink(
         private val row: RecordingEntity,
         private val capture: Capture,
@@ -640,297 +636,99 @@ class RecordingEngine(
     }
 
     /**
-     * Record a DASH channel: poll the manifest, fetch every segment that is new, repeat until the
-     * window closes.
-     *
-     * **The difference from [recordHls], and the only one that matters.** An HLS segment is MPEG-TS
-     * with audio and video already multiplexed, so concatenation produces a playable file. DASH
-     * normally keeps them in two Representations, so the two halves are written to a temp file each
-     * and muxed together at the end — see [finishDashSession]. A Representation that already carries
-     * both needs none of that and is written straight into the recording, exactly as HLS is.
-     *
-     * **The Representations are chosen once and kept**, held in [dashSessions] so a reconnect
-     * continues the same two files rather than starting a second pair at a different quality. A
-     * resolution or codec change partway through is precisely what the mux cannot absorb.
-     *
-     * **The manifest is re-read every cycle and no segment URL is ever kept**, for the same reason
-     * [recordHls] documents: several providers sign each segment individually, so a URL cached for
-     * one cycle is a 403 in the next. Segments are identified by their **number**, never their URL.
-     *
-     * **A protected manifest is refused, not attempted.** The DASH `#EXT-X-KEY`: it can only be found
-     * by asking, and writing the segments out unchanged would produce a file of the right size that
-     * will not play.
+     * Record a DASH channel until the window closes or the manifest ends. [DashSource] does the reading; it is
+     * written as fragmented MP4 HLS is: into an `.mp4` when picture and sound come together, into two temp
+     * files joined at the end when they do not.
      */
     private suspend fun recordDash(
         row: RecordingEntity,
-        target: MediaTarget,
+        capture: Capture,
         manifestUrl: String,
+        text: String,
+        answered: okhttp3.Headers,
         userAgent: String,
         headers: Map<String, String>,
         onProgress: (RecordingProgress) -> Unit,
     ): RecordingFailure {
-        while (currentCoroutineContext().isActive) {
-            if (RecordingRules.shouldStop(clock(), row.stopMs)) return RecordingFailure.NONE
-            if (!RecordingRules.hasSpace(target.usableSpace())) {
-                android.util.Log.w(TAG, "recording stopped, disk reserve reached id=${row.id}")
-                return RecordingFailure.NO_SPACE
-            }
-            val text = client.newCall(request(manifestUrl, userAgent, headers)).execute().use { response ->
-                if (!response.isSuccessful) return RecordingFailure.STREAM_UNAVAILABLE
-                response.body.string()
-            }
-            val manifest = DashManifest.parse(text) ?: return RecordingFailure.STREAM_UNAVAILABLE
-            if (manifest.contentProtected) {
-                android.util.Log.w(TAG, "recording refused, protected manifest id=${row.id}")
-                return RecordingFailure.DRM_PROTECTED
-            }
-
-            val session = dashSessions[row.id] ?: run {
-                val selection = DashRecordingPlan.selectTracks(manifest)
-                    ?: return RecordingFailure.STREAM_UNAVAILABLE
-                openDashSession(row, target, selection).also { dashSessions[row.id] = it }
-            }
-
-            var wrote = false
-            // Whichever track was resolved first sets the poll rate: the tracks of one manifest share
-            // a segment duration, and `minimumUpdatePeriod` usually decides it anyway.
-            var pace: DashRepresentation? = null
-            for (track in session.tracks) {
-                // Resolved fresh from this cycle's manifest — a SegmentTimeline lists different
-                // segments every time — but always by the id chosen at the start.
-                val representation = manifest.representations.firstOrNull { it.id == track.id }
-                    ?: run {
-                        // The quality we fixed on has gone. Said as a failure rather than quietly
-                        // continued at another one, which would change codec or resolution mid-file.
-                        android.util.Log.w(TAG, "recording lost its representation id=${row.id} rep=${track.id}")
-                        return RecordingFailure.STREAM_UNAVAILABLE
-                    }
-                if (pace == null) pace = representation
-                if (!track.initWritten) {
-                    // The initialisation segment carries the codec configuration. Without it first,
-                    // the file is a stream of fragments nothing can read — so this is fatal, unlike
-                    // a media segment, which is only a gap.
-                    val init = representation.initializationUrl
-                    if (init != null && !writeDashSegment(row, track, target, manifestUrl, init, userAgent, headers)) {
-                        return RecordingFailure.STREAM_UNAVAILABLE
-                    }
-                    track.initWritten = true
-                }
-                val plan = DashRecordingPlan.nextSegments(manifest, representation, track.lastNumber, clock())
-                if (plan.unschedulable) {
-                    android.util.Log.w(TAG, "recording cannot schedule manifest id=${row.id} rep=${track.id}")
-                    return RecordingFailure.STREAM_UNAVAILABLE
-                }
-                for (segment in plan.segments) {
-                    if (!currentCoroutineContext().isActive) return RecordingFailure.NONE
-                    if (RecordingRules.shouldStop(clock(), row.stopMs)) return RecordingFailure.NONE
-                    if (!RecordingRules.hasSpace(target.usableSpace())) return RecordingFailure.NO_SPACE
-                    val ok = writeDashSegment(
-                        row, track, target, manifestUrl, segment.url, userAgent, headers,
-                    )
-                    // One segment the provider would not serve is a gap, not a failure — the same
-                    // judgement recordHls makes, and for the same reason.
-                    if (!ok) {
-                        android.util.Log.w(TAG, "segment refused id=${row.id} rep=${track.id} n=${segment.number}")
-                    }
-                    wrote = true
-                }
-                track.lastNumber = plan.lastNumber
-            }
-            report(row, target, onProgress)
-
-            // A static manifest is a finite window — catch-up, usually. It is finished when a whole
-            // cycle finds nothing new, which is not the same as one pass: a numbered template is
-            // deliberately taken a bounded number of segments at a time.
-            if (!manifest.dynamic) {
-                if (!wrote) return RecordingFailure.NONE
-                continue
-            }
-            pace?.let { delay(DashRecordingPlan.pollIntervalMs(manifest, it)) }
-        }
-        return RecordingFailure.NONE
-    }
-
-    /**
-     * Open somewhere for each chosen Representation to be written.
-     *
-     * A single Representation carrying everything is written **straight into the recording** — no
-     * temp file, no mux, nothing to go wrong, exactly as HLS behaves. Two separate tracks each get a
-     * temp file, which is what [finishDashSession] later muxes together.
-     *
-     * Temp files sit **beside the recording** when it is an ordinary file, so they share its volume
-     * and the space checks that already guard it. A recording into a Storage Access Framework
-     * document has no sibling directory to use, so those fall back to the app's cache.
-     */
-    private fun openDashSession(
-        row: RecordingEntity,
-        target: MediaTarget,
-        selection: DashTrackSelection,
-    ): DashSession {
-        val needsMux = selection.needsMux
-        val directory = (target as? MediaTarget.Path)?.file?.parentFile ?: context.cacheDir
-        val tracks = selection.tracks.mapIndexed { index, representation ->
-            DashTrack(
-                id = representation.id,
-                kind = representation.kind,
-                temp = if (needsMux) File(directory, "$TEMP_PREFIX${row.id}-$index$TEMP_SUFFIX") else null,
-            )
-        }
-        // A reconnect reuses this session; a *new* recording must never inherit a previous one's
-        // half-written fragments, so anything left behind under these names is cleared first.
-        tracks.forEach { it.temp?.delete() }
-        android.util.Log.i(
-            TAG,
-            "dash recording id=${row.id} tracks=${tracks.joinToString(",") { "${it.kind}:${it.id}" }} mux=$needsMux",
+        val source = DashSource(
+            call = { client.newCall(request(it, userAgent, headers)).execute() },
+            position = capture.dash,
+            time = DashClock(clock, newCall = client::newCall, userAgent = userAgent),
+            edgeOnly = false,
+            clock = clock,
+            log = { android.util.Log.i(TAG, "recording id=${row.id}: $it") },
         )
-        return DashSession(tracks = tracks, needsMux = needsMux)
-    }
-
-    /** One segment or initialisation segment, appended to wherever its track is being written. */
-    private fun writeDashSegment(
-        row: RecordingEntity,
-        track: DashTrack,
-        target: MediaTarget,
-        manifestUrl: String,
-        url: String,
-        userAgent: String,
-        headers: Map<String, String>,
-    ): Boolean {
-        // Resolved against the manifest's *final* URL, so relative segment paths follow the redirects
-        // rather than the address we asked for.
-        val absolute = absoluteUrl(manifestUrl, url) ?: return false
-        return runCatching {
-            client.newCall(request(absolute, userAgent, headers)).execute().use { response ->
-                if (!response.isSuccessful) return@use false
-                // Opened per segment rather than held open, exactly as recordHls does: a recording
-                // that is killed mid-programme keeps every byte already flushed.
-                val out = track.temp?.let { java.io.FileOutputStream(it, true) } ?: target.openOutput(append = true)
-                out.use { sink -> response.body.byteStream().use { input -> input.copyTo(sink, BUFFER_BYTES) } }
-                true
-            }
-        }.getOrElse { error ->
-            android.util.Log.w(TAG, "segment failed id=${row.id} rep=${track.id}: ${error.message}")
-            false
-        }
+        source.open(manifestUrl, text, answered)
+        if (source.separateSound) usePair(row, capture)
+        return RecorderSink(row, capture, capture.output, onProgress).also { source.run(it) }.outcome
     }
 
     /**
-     * End a DASH recording: put its two halves together and clear up after it.
+     * Any recording the process died in the middle of, and whose programme is over since, is written down
+     * exactly as one whose connection dropped: what it captured is kept, and published to its server when it
+     * has one. Left alone, a device recording claimed to be recording for ever, and a server recording's
+     * capture stayed a hidden partial file nobody could open or play.
      *
-     * Called from [runRecording]'s `finally`, so it runs however the recording ended — the window
-     * closing, the user stopping it, the overrun backstop cancelling it, or a failure. Does nothing
-     * at all for a recording that was not DASH, or one written straight into the file.
-     *
-     * Returns where the finished recording now is, when muxing moved it. A muxed recording is an
-     * **MP4**, so it is given an `.mp4` name rather than the `.ts` a live recording normally gets:
-     * [RecordingRules.fileName] chooses `.ts` because a transport stream survives being cut off, but
-     * the file this produces is not one, and a file manager should not be told otherwise.
+     * One whose window is still open is left alone: it goes on, in further files where it has to.
      */
-    private suspend fun finishDashSession(id: Long, target: MediaTarget): MediaTarget? {
-        val session = dashSessions.remove(id) ?: return null
-        if (!session.needsMux) return null
-        val temps = session.tracks.mapNotNull { it.temp }
-        val result = withContext(Dispatchers.IO) { muxInto(id, target, temps) }
-        // **Kept when the mux failed.** They are the recording — a few gigabytes of it — and deleting
-        // them on the one path where the finished file does not exist would throw away everything the
-        // recording captured. `recoverInterruptedDashRecordings` tries them once more on the next
-        // pass, and clears them then if it still cannot.
-        if (result.succeeded) temps.forEach { it.delete() }
-        return result.movedTo
-    }
-
-    /**
-     * Mux [temps] into the recording, and say where it ended up.
-     *
-     * An ordinary file is muxed **directly** into its `.mp4` sibling and the empty `.ts` removed — a
-     * recording can be several gigabytes, and copying it afterwards would double both the time and
-     * the space. A Storage Access Framework document has no sibling to write to, so it is muxed in
-     * the cache and copied in; that path keeps the name it was given.
-     */
-    private fun muxInto(id: Long, target: MediaTarget, temps: List<File>): MuxResult {
-        if (target is MediaTarget.Path) {
-            val muxed = File(target.file.parentFile, RecordingRules.muxedNameOf(target.file.name))
-            if (!DashRemux.mux(temps, muxed)) {
-                android.util.Log.w(TAG, "dash mux produced nothing id=$id")
-                muxed.delete()
-                return MuxResult(succeeded = false, movedTo = null)
-            }
-            // Only once there is something to replace it with.
-            target.delete()
-            android.util.Log.i(TAG, "dash recording muxed id=$id bytes=${muxed.length()}")
-            return MuxResult(succeeded = true, movedTo = MediaTarget.Path(muxed))
-        }
-        val scratch = File(context.cacheDir, "$TEMP_PREFIX$id$MUXED_SUFFIX")
-        return try {
-            if (!DashRemux.mux(temps, scratch)) {
-                android.util.Log.w(TAG, "dash mux produced nothing id=$id")
-                return MuxResult(succeeded = false, movedTo = null)
-            }
-            scratch.inputStream().use { input ->
-                target.openOutput(append = false).use { out -> input.copyTo(out, BUFFER_BYTES) }
-            }
-            android.util.Log.i(TAG, "dash recording muxed id=$id bytes=${scratch.length()}")
-            MuxResult(succeeded = true, movedTo = null)
-        } catch (e: Exception) {
-            android.util.Log.w(TAG, "dash mux could not be stored id=$id: ${e.message}")
-            MuxResult(succeeded = false, movedTo = null)
-        } finally {
-            scratch.delete()
-        }
-    }
-
-    /**
-     * Put back together any DASH recording whose two halves were captured but never muxed, because
-     * the process died before it could.
-     *
-     * **This is what makes the temp files a safety net rather than debris.** The mux runs once, at
-     * the end — `MediaMuxer` cannot append to an existing MP4, so remuxing every couple of minutes
-     * would mean redoing the whole recording each time, sixty times over a two-hour programme. The
-     * temp files are the crash-proof part instead: each is a valid fragmented-MP4 stream, flushed a
-     * segment at a time, and this turns them into a playable recording on the next run.
-     *
-     * Runs once per drain, before anything starts, so it can never collide with a live recording.
-     *
-     * **A recording whose window is still open is left alone** and simply restarts, losing what it
-     * captured before the crash. Resuming into the same temp files would need certainty that this run
-     * picks the same Representations as the last one, and nothing on disk records what those were.
-     *
-     * Any other recording the process died in the middle of is written down here too, exactly as one
-     * whose connection dropped: what it captured is kept, and published to its server when it has one.
-     */
-    private suspend fun recoverInterruptedDashRecordings() {
+    private suspend fun recoverInterrupted() {
         for (row in recordingDao.running()) {
             if (active.containsKey(row.id) || row.id in suppressed) continue
             if (!RecordingRules.shouldStop(clock(), row.stopMs)) continue
             val target = localTarget(row) ?: continue
-            val temps = orphanedDashTemps(row.id, target)
-            if (temps.isEmpty()) {
-                // Left alone, a device recording claimed to be recording for ever, and a server
-                // recording's capture stayed a hidden partial file nobody could open or play.
-                val remote = server.target(row.filePath)
-                val direct = remote != null && runCatching { server.directStorage(remote) != null }.getOrDefault(false)
-                finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock(), target.stored, direct)
-                continue
-            }
-            android.util.Log.i(TAG, "recovering interrupted dash recording id=${row.id} parts=${temps.size}")
-            val result = withContext(Dispatchers.IO) { muxInto(row.id, target, temps) }
-            // Cleared either way this time: a second failure on the same bytes will not become a
-            // first success, and leaving gigabytes behind forever is its own fault.
-            if (result.succeeded || server.target(row.filePath) == null) temps.forEach { it.delete() }
-            val finished = result.movedTo ?: target
-            val reason = if (server.target(row.filePath) == null) RecordingFailure.NONE else RecordingFailure.NETWORK
-            finish(row, finished.length(), reason, row.startedAt ?: clock(), finished.stored)
+            if (join.hasFiles(row.id, target)) continue // [joinLeftovers]
+            val remote = server.target(row.filePath)
+            val direct = remote != null && runCatching { server.directStorage(remote) != null }.getOrDefault(false)
+            finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock(), target.stored, direct)
         }
     }
 
-    /** Temp files left behind for [id], wherever that recording was writing them. */
-    private fun orphanedDashTemps(id: Long, target: MediaTarget): List<File> {
-        val directory = (target as? MediaTarget.Path)?.file?.parentFile ?: context.cacheDir
-        val prefix = "$TEMP_PREFIX$id-"
-        return directory
-            ?.listFiles { file -> file.isFile && file.name.startsWith(prefix) && file.name.endsWith(TEMP_SUFFIX) }
-            ?.sortedBy { it.name }
-            .orEmpty()
+    /**
+     * Join what is still in two halves: the process died before the join, there was no room for it, or it
+     * failed. Found by the files and not by what the rows say, because a recording whose join failed has long
+     * ended. Files without a recording here are deleted once nobody has touched them for a week: a drive can come
+     * from another device, whose recording they may still belong to.
+     */
+    private suspend fun joinLeftovers() {
+        try {
+            for (folder in recordingFolders()) for (id in join.idsIn(folder)) {
+                currentCoroutineContext().ensureActive()
+                if (active.containsKey(id) || id in suppressed || id in unjoinable) continue
+                val row = recordingDao.getById(id)
+                val target = row?.let(::localTarget)
+                if (row?.status == RecordingStatus.SCHEDULED) continue // not begun yet
+                // The same number in another folder is another device's.
+                if (row == null || target == null || !join.liesIn(folder, target)) {
+                    if (join.lastTouched(folder, id) in 1..clock() - ORPHAN_AFTER_MS) {
+                        android.util.Log.i(TAG, "deleting temp files without a recording id=$id")
+                        join.deleteIn(folder, id)
+                    }
+                    continue
+                }
+                // About to go on.
+                if (row.status == RecordingStatus.RECORDING && !RecordingRules.shouldStop(clock(), row.stopMs)) continue
+                lateJoins[id] = requireNotNull(currentCoroutineContext()[Job])
+                try {
+                    if (id in suppressed) continue
+                    android.util.Log.i(TAG, "joining what was left of recording id=$id")
+                    conclude(row, target, RecordingFailure.NONE, row.startedAt ?: clock(), late = true)
+                } finally {
+                    lateJoins.remove(id)
+                }
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Tried again with the next run; it must not end the recordings beside it.
+            android.util.Log.w(TAG, "joining leftovers failed: ${e.javaClass.simpleName}")
+        }
+    }
+
+    /** Wherever temp files can be: beside every recording there is, where new ones go, and in the app's own folders. */
+    private suspend fun recordingFolders(): Set<File> {
+        val beside = recordingDao.filePaths().mapNotNull { (MediaTarget.of(context, it) as? MediaTarget.Path)?.file?.parentFile }
+        val root = (MediaRoot.of(context, settings.downloadRoot.first()) as? MediaRoot.Path)?.let { File(it.dir, MediaFolders.TV) }
+        return (beside + listOfNotNull(root, context.cacheDir, context.noBackupFilesDir)).toSet()
     }
 
     /** One request, carrying the channel's own headers and the User-Agent that goes with them. */
@@ -940,13 +738,7 @@ class RecordingEngine(
         return builder.build()
     }
 
-    /** A segment URI resolved against the playlist it came from; null when it is not a URL at all. */
-    private fun absoluteUrl(base: String, uri: String): String? = resolveSegmentUrl(base, uri)
-
     /** Write the byte count down and tell the pill, at most twice a second. */
-    private suspend fun report(row: RecordingEntity, target: MediaTarget, onProgress: (RecordingProgress) -> Unit) =
-        report(row, target.length(), row.filePath ?: target.stored, onProgress)
-
     private suspend fun report(row: RecordingEntity, bytes: Long, path: String, onProgress: (RecordingProgress) -> Unit) {
         val now = clock()
         if (now - lastReportAt < PROGRESS_INTERVAL_MS) return
@@ -986,6 +778,9 @@ class RecordingEngine(
         /** Where the file actually is — a muxed DASH recording has moved from `.ts` to `.mp4`. */
         filePath: String? = null,
         direct: Boolean = false,
+        endedAt: Long = clock(),
+        /** Whether the recording's further files become entries of their own now. */
+        withParts: Boolean = true,
     ) {
         val remote = server.target(row.filePath)
         var finalBytes = bytes
@@ -1041,15 +836,16 @@ class RecordingEngine(
             bytes = finalBytes,
             filePath = destination,
             startedAt = row.startedAt ?: startedAt,
-            endedAt = clock(),
+            endedAt = endedAt,
             timestamp = clock(),
         )
+        if (!withParts) return
         if (remote != null && status == RecordingStatus.COMPLETED) MediaTarget.of(context, filePath)?.delete()
         val local = MediaTarget.of(context, filePath) ?: return
         val others = RecordingParts(context, local).others()
         // Gone with its profile or deleted meanwhile: nothing more is listed.
         if (others.isEmpty() || recordingDao.getById(row.id) == null) return
-        others.forEachIndexed { index, part -> finishPart(row, remote, part, index + 2, startedAt) }
+        others.forEachIndexed { index, part -> finishPart(row, remote, part, index + 2, startedAt, endedAt) }
     }
 
     /**
@@ -1058,7 +854,7 @@ class RecordingEngine(
      * the list keeps them together, and the table allows one entry per channel and start.
      */
     private suspend fun finishPart(
-        row: RecordingEntity, remote: tv.own.owntv.core.download.ServerDownloadTarget?, part: MediaTarget, number: Int, startedAt: Long,
+        row: RecordingEntity, remote: tv.own.owntv.core.download.ServerDownloadTarget?, part: MediaTarget, number: Int, startedAt: Long, endedAt: Long,
     ) {
         if (part.length() < RecordingRules.MIN_PLAYABLE_BYTES) {
             part.delete()
@@ -1076,7 +872,9 @@ class RecordingEngine(
             }
         }
         // Written down as failed until it is where it belongs: [finish] says otherwise in a moment.
-        val entry = recordingDao.forFile(stored) ?: row.copy(
+        val listed = recordingDao.forFile(stored)
+        if (listed?.status == RecordingStatus.COMPLETED) return
+        val entry = listed ?: row.copy(
             id = 0,
             title = "${row.title} ($number)",
             programmeStartMs = row.programmeStartMs + number - 1,
@@ -1085,11 +883,11 @@ class RecordingEngine(
             failure = RecordingFailure.SERVER_UNAVAILABLE,
             filePath = stored,
             startedAt = startedAt,
-            endedAt = clock(),
+            endedAt = endedAt,
             ruleId = null,
         ).let { it.copy(id = recordingDao.upsert(it)) }
         android.util.Log.i(TAG, "recording id=${row.id} file $number becomes id=${entry.id}")
-        finish(entry, file.length(), RecordingFailure.NONE, startedAt, file.stored)
+        finish(entry, file.length(), RecordingFailure.NONE, startedAt, file.stored, endedAt = endedAt)
     }
 
     /**
@@ -1099,7 +897,7 @@ class RecordingEngine(
     private suspend fun refuse(row: RecordingEntity, failure: RecordingFailure) {
         val target = localTarget(row)
         val begun = row.status == RecordingStatus.RECORDING && target != null && withContext(Dispatchers.IO) {
-            row.bytes > 0 || target.length() > 0 || orphanedDashTemps(row.id, target).isNotEmpty()
+            row.bytes > 0 || target.length() > 0 || join.hasFiles(row.id, target)
         }
         if (!begun) return markMissed(row, failure)
         withContext(Dispatchers.IO) { conclude(row, requireNotNull(target), failure, row.startedAt ?: clock()) }
@@ -1156,6 +954,7 @@ class RecordingEngine(
     /** One recording's memory across connections; see [captures]. */
     private class Capture(val output: RecordingOutput, @Volatile var stopMs: Long) {
         val hls = HlsPosition()
+        val dash = DashPosition()
         val ts = TsJoin()
         var pair: HlsPair? = null
 
@@ -1188,49 +987,17 @@ class RecordingEngine(
         }
     }
 
-    /**
-     * One DASH recording's fixed choice of Representations, and where each is being written.
-     *
-     * Lives for the whole recording rather than one attempt — see [dashSessions].
-     */
-    private class DashSession(
-        val tracks: List<DashTrack>,
-        /** True when the two halves still have to be put back together. */
-        val needsMux: Boolean,
-    )
-
-    /** Whether the mux produced a playable file, and where it left it. */
-    private class MuxResult(val succeeded: Boolean, val movedTo: MediaTarget?)
-
-    /** One Representation being recorded, and how far through it we are. */
-    private class DashTrack(
-        /** The Representation id fixed on at the start, re-resolved against each new manifest. */
-        val id: String,
-        val kind: DashTrackKind,
-        /** Its temp file, or null when this track is written straight into the recording. */
-        val temp: File?,
-        /** The last segment number written. −1 until the first cycle has run. */
-        var lastNumber: Long = -1L,
-        /** Whether the initialisation segment has been written, which it must be before any other. */
-        var initWritten: Boolean = false,
-    )
-
     private companion object {
         const val TAG = "RecordingEngine"
         const val BUFFER_BYTES = 128 * 1024
         const val PROGRESS_INTERVAL_MS = 500L
-
-        /** Temp files for a DASH recording's separate tracks, named so a reconnect finds them again. */
-        const val TEMP_PREFIX = "owntv-dash-"
-        const val TEMP_SUFFIX = ".part"
-
-        /** What a muxed DASH recording is, as opposed to the `.ts` a live recording normally gets. */
-        const val MUXED_SUFFIX = ".mp4"
 
         /** Enough of the body to see whether the first line is `#EXTM3U`. */
         const val PLAYLIST_PEEK_BYTES = 1024L
 
         /** How often the drain loop looks for newly due rows and overrunning ones. */
         const val POLL_MS = 2_000L
+        const val LATE_JOIN_POLL_MS = 20L
+        const val ORPHAN_AFTER_MS = 7 * 24 * 60 * 60_000L
     }
 }

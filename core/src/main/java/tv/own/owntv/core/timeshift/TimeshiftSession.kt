@@ -1,5 +1,6 @@
 package tv.own.owntv.core.timeshift
 
+import tv.own.owntv.core.recording.DashPosition
 import tv.own.owntv.core.recording.HlsPosition
 import java.io.BufferedOutputStream
 import java.io.File
@@ -75,6 +76,9 @@ class TimeshiftSession(
      */
     internal val hls = HlsPosition()
 
+    /** The same for a DASH channel. */
+    internal val dash = DashPosition()
+
     private var initFile: File? = null
     private var initBytes: ByteArray? = null
 
@@ -117,6 +121,7 @@ class TimeshiftSession(
         dropAllLocked()
         // With nothing kept there is nothing to repeat: the channel starts as if tuned afresh.
         hls.main.restart()
+        dash.tracks.forEach { it.restart() }
         lock.notifyAll()
     }
 

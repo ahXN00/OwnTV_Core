@@ -114,15 +114,21 @@ class RecordingEngineRunTest {
     }
     private val preferences = fake<SharedPreferences> { name, args -> if (name == "getString") args[1] else null }
 
+    /** The further files of the recording, as entries of their own. */
+    private val entries = CopyOnWriteArrayList<RecordingEntity>()
+
     private val recordings = fake<RecordingDao> { name, args ->
         when (name) {
-            "getById", "forFile" -> row.takeIf { name == "forFile" || args[0] == row.id }
+            "getById" -> (listOf(row) + entries).firstOrNull { args[0] == it.id }
+            "forFile" -> (listOf(row) + entries).firstOrNull { args[0] == it.filePath }
+            "filePaths" -> (listOf(row) + entries).mapNotNull { it.filePath }
+            "upsert" -> (args[0] as RecordingEntity).copy(id = 100L + entries.size).also { entries += it }.id
             "running" -> listOf(row).filter { it.status == RecordingStatus.RECORDING }
             "dueAt" -> listOf(row).filter {
                 it.status in setOf(RecordingStatus.SCHEDULED, RecordingStatus.RECORDING) && it.stopMs > args[0] as Long
             }
             "updateProgress" -> {
-                row = row.copy(
+                if (args[0] == row.id) row = row.copy(
                     status = args[1] as RecordingStatus, failure = args[2] as RecordingFailure, bytes = args[3] as Long,
                     filePath = args[4] as String?, startedAt = args[5] as Long?, endedAt = args[6] as Long?,
                 )
@@ -131,6 +137,8 @@ class RecordingEngineRunTest {
             else -> error("not expected: $name")
         }
     }
+
+    private val settings by lazy { SettingsRepository(context, LocaleStore(preferences, null)) }
 
     private val engine: RecordingEngine by lazy {
         val client = OkHttpClient.Builder().readTimeout(60, TimeUnit.SECONDS).build()
@@ -143,11 +151,139 @@ class RecordingEngineRunTest {
             sourceDao = fake<SourceDao> { _, _ -> SourceEntity(id = 3, name = "p", type = SourceType.M3U, url = "http://127.0.0.1/") },
             streamUrlResolver = StreamUrlResolver(StalkerAuthManager(stalker), stalker),
             streams = OpenStreamRegistry(),
-            settings = SettingsRepository(context, LocaleStore(preferences, null)),
+            settings = settings,
             connectivity = ConnectivityObserver(context),
             activityTracker = RecordingActivityTracker(),
             server = DownloadServer(client, DownloadServerProfileStore(context)),
         )
+    }
+
+    private var room = Long.MAX_VALUE / 4
+
+    /** Halves of [pairs] pairs as a process that died left them, and a muxer that puts one behind the other. */
+    private fun leaveHalves(pairs: Int) {
+        repeat(pairs * 2) { File(dir, "owntv-dash-1-$it.part").writeBytes(ByteArray(40_000)) }
+        engine.join = RecordingJoin(
+            context,
+            mux = { inputs, output, _ -> output.writeBytes(ByteArray(inputs.sumOf { it.length() }.toInt())); true },
+            tracksOf = { listOf("video/avc", "audio/mp4a-latm") },
+            freeSpace = { room },
+        )
+    }
+
+    private fun temps() = dir.listFiles().orEmpty().filter { it.name.startsWith("owntv-dash-") }
+
+    @Test
+    fun `halves left by a dead process are joined pair by pair`() = runBlocking {
+        leaveHalves(pairs = 2)
+        row = row.copy(status = RecordingStatus.RECORDING, stopMs = System.currentTimeMillis() - 1_000)
+        engine.drainQueue {}
+        assertEquals(RecordingStatus.COMPLETED, row.status)
+        assertEquals(File(dir, "News.mp4").absolutePath, row.filePath)
+        assertEquals(80_000L, row.bytes)
+        assertEquals("News (2)", entries.single().title)
+        assertEquals(80_000L, File(dir, "News (2).mp4").length())
+        assertTrue(temps().isEmpty())
+    }
+
+    @Test
+    fun `a join that had no room says so and is made up for later`() = runBlocking {
+        leaveHalves(pairs = 1)
+        room = 0
+        row = row.copy(status = RecordingStatus.RECORDING, stopMs = System.currentTimeMillis() - 1_000)
+        engine.drainQueue {}
+        assertEquals(RecordingStatus.FAILED, row.status)
+        assertEquals(RecordingFailure.NO_SPACE, row.failure)
+        assertEquals(2, temps().size)
+
+        val ended = row.endedAt
+        Thread.sleep(20)
+        room = Long.MAX_VALUE / 4
+        engine.drainQueue {}
+        assertEquals(RecordingStatus.COMPLETED, row.status)
+        assertEquals(RecordingFailure.NONE, row.failure)
+        assertEquals("it ended when it ended", ended, row.endedAt)
+        assertTrue(temps().isEmpty())
+    }
+
+    @Test
+    fun `halves without a recording are deleted after a week, those of one still to come are not`() = runBlocking {
+        leaveHalves(pairs = 1)
+        val week = 7 * 24 * 60 * 60_000L
+        fun halves(id: Int, age: Long) = File(dir, "owntv-dash-$id-0.part")
+            .apply { writeBytes(ByteArray(10)); setLastModified(System.currentTimeMillis() - age) }
+        halves(98, week - 60_000) // may belong to a recording of another device
+        halves(99, week + 60_000)
+        row = row.copy(status = RecordingStatus.SCHEDULED, startMs = Long.MAX_VALUE - 1, stopMs = 0)
+        engine.drainQueue {}
+        assertEquals(listOf("owntv-dash-1-0.part", "owntv-dash-1-1.part", "owntv-dash-98-0.part"), temps().map { it.name }.sorted())
+    }
+
+    /** A drive of another device holds halves under a number that is used here too. */
+    @Test
+    fun `halves in another folder than the recording's are not joined into it`() = runBlocking {
+        val drive = File(dir, "drive").apply { mkdirs() }
+        val foreign = File(drive, "owntv-dash-1-0.part").apply { writeBytes(ByteArray(10)) }
+        entries += row.copy(id = 50, filePath = File(drive, "Film.ts").absolutePath, status = RecordingStatus.COMPLETED)
+        row = row.copy(status = RecordingStatus.COMPLETED, stopMs = 0, bytes = 5)
+        val before = row
+        engine.drainQueue {}
+        assertEquals(before, row)
+        assertTrue(foreign.exists())
+    }
+
+    /** Its start-up work never gets past the first query. */
+    private fun manager(): RecordingManager {
+        val dao = fake<RecordingDao> { name, args ->
+            when (name) {
+                "scheduled" -> kotlin.coroutines.intrinsics.COROUTINE_SUSPENDED
+                "forProgramme" -> null
+                "delete" -> { deleted += (args[0] as RecordingEntity).id; Unit }
+                "getById" -> row.takeIf { args[0] == it.id }
+                "updateProgress" -> { row = row.copy(status = args[1] as RecordingStatus, failure = args[2] as RecordingFailure); Unit }
+                else -> error("not expected: $name")
+            }
+        }
+        return RecordingManager(
+            context, dao, fake<SourceDao> { _, _ -> null }, settings, OpenStreamRegistry(), engine,
+            RecordingScheduler(context, dao), fake<ChannelDao> { _, _ -> null }, fake { _, _ -> null },
+        )
+    }
+    private val deleted = CopyOnWriteArrayList<Long>()
+
+    @Test
+    fun `a stop leaves the reason the engine wrote down`() = runBlocking {
+        row = row.copy(status = RecordingStatus.FAILED, failure = RecordingFailure.NO_SPACE)
+        manager().stop(row).join()
+        assertEquals(RecordingFailure.NO_SPACE, row.failure)
+        row = row.copy(status = RecordingStatus.RECORDING, failure = RecordingFailure.NONE)
+        manager().stop(row).join()
+        assertEquals("one the system cut off is ended", RecordingStatus.FAILED, row.status)
+    }
+
+    @Test
+    fun `deleting a recording takes its halves with it`() {
+        leaveHalves(pairs = 2)
+        File(dir, "News.ts").writeBytes(ByteArray(10))
+        row = row.copy(status = RecordingStatus.FAILED, failure = RecordingFailure.NO_SPACE)
+        manager().delete(row)
+        val until = System.currentTimeMillis() + 10_000
+        while (deleted.isEmpty() && System.currentTimeMillis() < until) Thread.sleep(20)
+        assertEquals(listOf(1L), deleted.toList())
+        assertTrue(temps().isEmpty())
+        assertTrue(!File(dir, "News.ts").exists())
+    }
+
+    @Test
+    fun `deleting takes the halves and the unlisted further files, never another entry's file`() = runBlocking {
+        leaveHalves(pairs = 1)
+        File(dir, "News (2).mp4").writeBytes(ByteArray(10))
+        File(dir, "News (3).mp4").writeBytes(ByteArray(10))
+        entries += row.copy(id = 50, filePath = File(dir, "News (3).mp4").absolutePath)
+        engine.deleteLeftovers(row)
+        assertTrue(temps().isEmpty())
+        assertTrue(!File(dir, "News (2).mp4").exists())
+        assertTrue(File(dir, "News (3).mp4").exists())
     }
 
     private fun waitForHold() {

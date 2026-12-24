@@ -1,6 +1,7 @@
 package tv.own.owntv.core.timeshift
 
 import tv.own.owntv.core.player.TrackLanguages
+import java.util.Locale
 
 /**
  * Which variant of a master playlist to save, and which separate sound belongs to it.
@@ -111,8 +112,11 @@ internal object HlsMaster {
         return Choice(variant, sound)
     }
 
-    /** "de", "de-AT" and "deu" are one language; the setting is stored as "deu". */
-    private fun threeLetter(tag: String): String? = TrackLanguages.fromIso6391(tag.substringBefore('-').trim())
+    /** "de", "de-AT", "deu" and "ger" are one language; the setting is stored as "deu". */
+    private fun threeLetter(tag: String): String? {
+        val code = tag.substringBefore('-').trim().lowercase(Locale.ROOT)
+        return TrackLanguages.BIBLIOGRAPHIC_TO_TERMINOLOGY[code] ?: TrackLanguages.fromIso6391(code)
+    }
 
     private fun best(from: List<Variant>, maxHeight: Int?): Variant? {
         val within = if (maxHeight == null) from else from.filter { (it.height ?: 0) <= maxHeight }

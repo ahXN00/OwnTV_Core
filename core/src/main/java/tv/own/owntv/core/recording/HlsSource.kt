@@ -15,7 +15,7 @@ internal class HlsDropped(message: String, val httpCode: Int? = null) : Exceptio
 
 /** Connecting again gives the same answer. */
 internal class HlsUnsupported(message: String, val reason: Reason) : Exception(message) {
-    enum class Reason { ENCRYPTED, SOUND, FORMAT }
+    enum class Reason { ENCRYPTED, PROTECTED, SOUND, FORMAT }
 }
 
 /** The saved stream itself, or the sound that goes into a file of its own. */

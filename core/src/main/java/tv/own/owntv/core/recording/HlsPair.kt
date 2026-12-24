@@ -8,9 +8,9 @@ import java.io.IOException
 import java.io.OutputStream
 
 /**
- * Picture and sound of an HLS channel that sends both as fragmented MP4 in playlists of their own. Neither
- * can be written into the other's file while it arrives, so each gets a temp file and the two are muxed
- * when the recording ends, as a DASH recording's are. [temp] names them, so a crash is recovered alike.
+ * Picture and sound of a channel that sends both as fragmented MP4 of their own: most DASH, and HLS with
+ * separate sound. Neither can be written into the other's file while it arrives, so each gets a temp file
+ * and the two are joined when the recording ends. [temp] names them ([RecordingJoin.temp]).
  *
  * A second pair follows when one will not do: another init segment, a drive that takes no larger file, or a
  * pair left by an earlier run, whose last fragments may be cut off. Every pair becomes one playable file.
@@ -23,9 +23,8 @@ internal class HlsPair(private val temp: (index: Int) -> File, private val limit
 
     private fun file(pair: Int, track: Int) = temp(pair * 2 + track)
 
-    /** The pairs that hold both a picture and a sound, oldest first. */
-    fun finished(): List<List<File>> =
-        (0..pair).map { listOf(file(it, 0), file(it, 1)) }.filter { files -> files.all { it.length() > 0 } }
+    /** Room left where the temp files lie, which need not be the recording's own volume. */
+    fun usableSpace(): Long = file(0, 0).parentFile?.usableSpace ?: 0L
 
     val bytes: Long get() = (0..pair).sumOf { file(it, 0).length() + file(it, 1).length() }
 
@@ -33,7 +32,11 @@ internal class HlsPair(private val temp: (index: Int) -> File, private val limit
         val before = headers[track]
         if (before?.contentEquals(bytes) == true) return
         headers[track] = bytes
-        if (before != null) next() else write(track, bytes, 0, bytes.size).also { close() }
+        if (before != null && started[track]) return next()
+        // Only a header so far: the other half changed first and began this pair. One change is one pair.
+        if (before != null) file(pair, track).delete()
+        write(track, bytes, 0, bytes.size)
+        close()
     }
 
     fun resumes(track: Int): Boolean = started[track]

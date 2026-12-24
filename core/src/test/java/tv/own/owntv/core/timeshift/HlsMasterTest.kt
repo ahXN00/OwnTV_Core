@@ -1,6 +1,7 @@
 package tv.own.owntv.core.timeshift
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -60,6 +61,15 @@ class HlsMasterTest {
         assertEquals("en.m3u8", recorded(separate, "fra")?.sound?.uri)
         assertEquals("en.m3u8", recorded(separate, "")?.sound?.uri)
         assertEquals("de.m3u8", recorded(separate.replace("DEFAULT=YES", "DEFAULT=NO"))?.sound?.uri)
+    }
+
+    @Test
+    fun `a sound is found under either of its language's two three-letter codes`() {
+        for ((listed, wanted) in listOf("ger" to "deu", "GER" to "deu", "deu" to "ger", "fre" to "fra")) {
+            val other = separate.replace("LANGUAGE=\"de\"", "LANGUAGE=\"$listed\"")
+            assertNotEquals("the master lists it", separate, other)
+            assertEquals(listed, "de.m3u8", recorded(other, wanted)?.sound?.uri)
+        }
     }
 
     @Test

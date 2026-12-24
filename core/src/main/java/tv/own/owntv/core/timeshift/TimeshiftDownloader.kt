@@ -10,18 +10,19 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.Call
+import okhttp3.Headers
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import tv.own.owntv.core.recording.DashManifest
-import tv.own.owntv.core.recording.DashRecordingPlan
+import tv.own.owntv.core.recording.DashClock
+import tv.own.owntv.core.recording.DashSource
 import tv.own.owntv.core.recording.HlsMediaPlaylist
 import tv.own.owntv.core.recording.HlsSink
 import tv.own.owntv.core.recording.HlsSource
 import tv.own.owntv.core.recording.HlsTrack
 import tv.own.owntv.core.recording.HlsUnsupported
-import tv.own.owntv.core.recording.MAX_INIT_BYTES
 import tv.own.owntv.core.recording.MAX_PLAYLIST_BYTES
 import tv.own.owntv.core.recording.wholeBody
 import java.io.InputStream
@@ -165,11 +166,11 @@ class TimeshiftDownloader(
     }
 
     /**
-     * The piece the drop cut short is closed on the wall clock; the next one follows a hole. An HLS
+     * The piece the drop cut short is closed on the wall clock; the next one follows a hole. A
      * fragment that can still be completed stays open: without its missing half the stream would be broken.
      */
     private fun breakOff() {
-        val completable = session.hls.main.partial != null && session.container == TimeshiftSession.Container.FMP4
+        val completable = (session.hls.main.partial != null || session.dash.tracks[0].partial != null) && session.container == TimeshiftSession.Container.FMP4
         if (!completable) session.endPiece(durationMs = null)
         session.markGap()
     }
@@ -185,7 +186,7 @@ class TimeshiftDownloader(
             val finalUrl = response.request.url.toString()
             when {
                 HlsMediaPlaylist.looksLikePlaylist(type, peek) -> text(response).let { { hls(finalUrl, it) } }
-                DashManifest.looksLikeDashManifest(type, peek) -> text(response).let { { dash(finalUrl, it) } }
+                DashManifest.looksLikeDashManifest(type, peek) -> text(response).let { { dash(finalUrl, it, response.headers) } }
                 else -> return transportStream(response.body.byteStream())
             }
         }
@@ -307,74 +308,32 @@ class TimeshiftDownloader(
                 if (!cutter.synced) throw NotSupported("HLS segments are not MPEG-TS")
                 return
             }
-            session.endPiece((segment.durationSecs * 1000).toLong())
+            session.endPiece(Math.round(segment.durationSecs * 1000))
             session.trim(windowMs())
         }
     }
 
-    /** One fragmented-MP4 segment of a DASH channel as one piece, readable while it is still arriving. */
-    private suspend fun fmp4Piece(url: String, durationMs: Long): Boolean =
-        call(url).use { response ->
-            if (!response.isSuccessful) return false
-            session.beginPiece()
-            val buffer = ByteArray(READ_BYTES)
-            response.body.byteStream().use { input ->
-                while (true) {
-                    currentCoroutineContext().ensureActive()
-                    val n = input.read(buffer)
-                    currentCoroutineContext().ensureActive() // see [transportStream]
-                    if (n < 0) break
-                    session.write(buffer, 0, n)
-                    session.flush()
-                    started = true
-                }
-            }
-            session.endPiece(durationMs)
-            session.trim(windowMs())
-            true
-        }
-
     // --- DASH ---------------------------------------------------------------------------------------
 
-    private suspend fun dash(url: String, firstText: String) {
-        var text = firstText
-        var representationId: String? = null
-        var lastNumber = -1L
-        while (true) {
-            currentCoroutineContext().ensureActive()
-            val manifest = DashManifest.parse(text) ?: throw NotSupported("unreadable DASH manifest")
-            if (manifest.contentProtected) throw NotSupported("protected DASH")
-            val representation = if (representationId == null) {
-                val selection = DashRecordingPlan.selectTracks(manifest) ?: throw NotSupported("DASH without tracks")
-                if (selection.needsMux) throw NotSupported("DASH with separate audio and video")
-                val chosen = selection.tracks.single()
-                if (chosen.mimeType?.contains("webm", ignoreCase = true) == true) throw NotSupported("WebM DASH")
-                val init = chosen.initializationUrl ?: throw NotSupported("DASH without an init segment")
-                session.setContainer(
-                    TimeshiftSession.Container.FMP4,
-                    fetchBytes(absolute(url, init) ?: throw NotSupported("unreadable init segment address")),
-                )
-                representationId = chosen.id
-                chosen
-            } else {
-                manifest.representations.firstOrNull { it.id == representationId }
-                    ?: throw Failure("the DASH representation went away")
-            }
-            val plan = DashRecordingPlan.nextSegments(manifest, representation, lastNumber, clock())
-            if (plan.unschedulable) throw NotSupported("unschedulable DASH manifest")
-            for (segment in plan.segments) {
-                currentCoroutineContext().ensureActive()
-                val segmentUrl = absolute(url, segment.url) ?: run {
-                    log("timeshift: DASH segment ${segment.number} has an unreadable address — skipped")
-                    continue
-                }
-                if (!fmp4Piece(segmentUrl, segment.durationMs)) log("timeshift: DASH segment ${segment.number} refused")
-            }
-            lastNumber = plan.lastNumber
-            if (!manifest.dynamic) throw Failure("the DASH manifest is not live")
-            delay(DashRecordingPlan.pollIntervalMs(manifest, representation))
-            text = fetchText(url)
+    private suspend fun dash(url: String, firstText: String, headers: Headers) {
+        val source = DashSource(
+            call = ::call,
+            position = session.dash,
+            time = DashClock(clock, newCall = client::newCall, userAgent = request.userAgent),
+            edgeOnly = true,
+            clock = clock,
+            log = { log("timeshift: $it") },
+        )
+        try {
+            source.open(url, firstText, headers)
+            if (source.separateSound) throw NotSupported("DASH with separate audio and video")
+            if (source.main.mimeType?.contains("webm", ignoreCase = true) == true) throw NotSupported("WebM DASH")
+            if (source.main.initializationUrl == null) throw NotSupported("DASH without an init segment")
+            source.run(RewindSink())
+        } catch (e: HlsUnsupported) {
+            throw NotSupported(e.message.orEmpty())
         }
+        throw Failure("the DASH manifest ended")
     }
 
     // --- HTTP ---------------------------------------------------------------------------------------
@@ -388,15 +347,8 @@ class TimeshiftDownloader(
         return call.execute()
     }
 
-    private fun fetchText(url: String): String = call(url).use(::text)
-
     /** A playlist or manifest body, read whole. */
     private fun text(response: Response): String = response.wholeBody(MAX_PLAYLIST_BYTES, "playlist").toString(Charsets.UTF_8)
-
-    /** An init segment. */
-    private fun fetchBytes(url: String): ByteArray = call(url).use { it.wholeBody(MAX_INIT_BYTES, "init segment") }
-
-    private fun absolute(base: String, uri: String): String? = resolveSegmentUrl(base, uri)
 
     private companion object {
         const val PEEK_BYTES = 1024L

@@ -450,6 +450,8 @@ class RecordingManager(
             engine.stop(recording.id)
             try {
                 val row = recordingDao.getById(recording.id) ?: return@launch
+                // The engine has written down how it ended, and why.
+                if (row.status != RecordingStatus.RECORDING) return@launch
                 if (tv.own.owntv.core.download.RemoteFileRelay.isRemote(row.filePath) ||
                     tv.own.owntv.core.download.isServerDownload(row.filePath)) return@launch
                 val bytes = MediaTarget.of(context, row.filePath)?.length() ?: 0L
@@ -523,6 +525,7 @@ class RecordingManager(
             // reached for this file: the row goes and the file stays where it is. A server that
             // is offline or refuses keeps the row, so a second try can still remove the file.
             if (engine.server.resolvable(path) && !onServer { engine.server.deleteRecording(path, current.bytes) }) return false
+            engine.deleteLeftovers(current)
         } else {
             engine.server.target(path)?.let { remote ->
                 val file = engine.stage(remote).file
@@ -549,13 +552,10 @@ class RecordingManager(
                 file.delete()
                 muxed.delete()
             }
-            MediaTarget.of(context, path)?.let { first ->
-                // Its further files normally have entries of their own and are deleted there. One without an
-                // entry was left by a crash, and nothing else would ever remove it.
-                RecordingParts(context, first).others()
-                    .filter { recordingDao.forFile(it.stored) == null }.forEach { it.delete() }
-                first.delete()
-            }
+            // Its further files normally have entries of their own and are deleted there. One without an
+            // entry was left by a crash, and nothing else would ever remove it.
+            engine.deleteLeftovers(current)
+            MediaTarget.of(context, path)?.delete()
         }
         recordingDao.delete(current)
         return true

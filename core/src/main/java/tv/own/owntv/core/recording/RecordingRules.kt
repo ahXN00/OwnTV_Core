@@ -178,7 +178,7 @@ object RecordingRules {
         RecordingFailure.METERED_CONNECTION -> res.getString(R.string.recording_failed_metered)
         RecordingFailure.FOLDER_UNAVAILABLE -> res.getString(R.string.content_downloads_reason_folder)
         RecordingFailure.SERVER_UNAVAILABLE -> res.getString(R.string.sync_error_unreachable)
-        RecordingFailure.SEPARATE_SOUND -> res.getString(R.string.recording_failed_unavailable)
+        RecordingFailure.SEPARATE_SOUND -> res.getString(R.string.recording_failed_separate_sound)
         RecordingFailure.UNKNOWN -> res.getString(R.string.recording_failed_unknown)
     }
 
