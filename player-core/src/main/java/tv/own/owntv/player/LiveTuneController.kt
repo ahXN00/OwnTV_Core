@@ -237,13 +237,33 @@ class LiveTuneController(
     fun tune(channel: ChannelEntity): Job = launch { start(channel, host.sourceOf(channel.sourceId)) }
 
     /**
+     * Retry on the error screen of a live channel: a whole new tune, with its alarm, its watcher and the
+     * other engine — an engine's own retry has none of those, so a server that accepts the connection and
+     * sends nothing left a spinner for minutes. A saved copy opens again at the instant it had reached.
+     *
+     * False when this controller drives no channel (a film, a catch-up): the engine's own retry it is.
+     */
+    fun retry(): Boolean {
+        val channel = current ?: return false
+        // The failure on screen is the full-screen tune's, not the preview's: ExoPlayer gets its turn again.
+        previewedChannelId = null
+        engineLog("retry '${channel.name}'")
+        launch { begin(channel, host.sourceOf(channel.sourceId), resolved = null, retry = true) }
+        return true
+    }
+
+    /**
      * Route [channel], arm its ladder and start the first engine. Called from inside [launch].
      *
      * [resolved] is a URL already minted for a Stalker channel by this tune (the phone mints one before
      * offering the channel to a cast receiver): minting ends the portal's previous session, so the first
      * rung reuses it and only later rungs mint again.
      */
-    suspend fun start(channel: ChannelEntity, source: SourceEntity?, resolved: String? = null) {
+    suspend fun start(channel: ChannelEntity, source: SourceEntity?, resolved: String? = null) =
+        begin(channel, source, resolved, retry = false)
+
+    /** [start]; [retry] says the same channel is opened again after an error (see the function of that name). */
+    private suspend fun begin(channel: ChannelEntity, source: SourceEntity?, resolved: String?, retry: Boolean) {
         previewJob?.cancel()
         cancelLadderJobs()
         val token = ++tuneToken
@@ -273,7 +293,7 @@ class LiveTuneController(
         engineLog("tune '${channel.name}' -> ${route.why} [${route.preference.name}]")
         // "Give up after" counts from here: the wait for a saved copy's first data is part of the tune.
         var startedAtMs = host.nowMs()
-        if (openTimeshift(channel, source, resolved) == TimeshiftStart.FAILED) {
+        if (openTimeshift(channel, source, resolved, retry) == TimeshiftStart.FAILED) {
             startedAtMs = budgetStartAfterFailedCopy(startedAtMs, host.nowMs(), budgetMsFor(source))
         }
         arm(channel, source, route.preference, token, startedAtMs)
@@ -579,7 +599,14 @@ class LiveTuneController(
      * channel when it connects. When the copy does not apply, or was tried and could not start, the
      * channel plays the ordinary way.
      */
-    private suspend fun openTimeshift(channel: ChannelEntity, source: SourceEntity?, resolved: String?): TimeshiftStart {
+    private suspend fun openTimeshift(
+        channel: ChannelEntity,
+        source: SourceEntity?,
+        resolved: String?,
+        retry: Boolean,
+    ): TimeshiftStart {
+        // Where a rewound copy was when it failed. Read first: the engines are stopped further down.
+        val retryAt = if (retry && behindLive()) timeshiftWatchingWallMs() else null
         val manager = host.timeshift ?: return TimeshiftStart.NONE
         val key = timeshiftKey(channel)
         // The channel being left, parked by the manager with what was on screen — see [TimeshiftManager.open].
@@ -597,11 +624,14 @@ class LiveTuneController(
         val stalker = host.needsResolve(source)
         var minted = resolved
         val headers = StreamHeaders.decode(SourceOverrides.headersWithReferer(channel.httpHeaders, source))
+        // "Prefer HLS", unless this channel was caught having no working `.m3u8` — what playing it directly
+        // asks for. Decided once: a copy cannot change container at a reconnect.
+        val address = if (LiveStreamQuirks.lacksHlsVariant(channel.streamUrl)) channel.streamUrl else channel.playStreamUrl(source)
         val target = TimeshiftDownloader.Target(
             url = {
                 val first = minted
                 when {
-                    !stalker -> channel.streamUrl
+                    !stalker -> address
                     // The tune's own link first; every reconnect mints a fresh one (a link is single-use).
                     first != null -> first.also { minted = null }
                     else -> host.resolve(source!!, channel.streamUrl)
@@ -625,8 +655,10 @@ class LiveTuneController(
         ts = opened.session
         val resumeAt = opened.resumeAtWallMs
         val mode = if (resumeAt == null) SettingsRepository.ResumeMode.ASK else host.timeshiftResumeMode()
-        // AUTO opens the copy where the user was; NEVER plays it from the live edge. Neither asks.
-        tsFromIndex = if (mode == SettingsRepository.ResumeMode.AUTO && resumeAt != null) opened.session.pieceAt(resumeAt) else null
+        // AUTO opens the copy where the user was; NEVER plays it from the live edge. Neither asks, and nor
+        // does a retry: the user has not been away.
+        val openAt = retryAt ?: resumeAt.takeIf { mode == SettingsRepository.ResumeMode.AUTO }
+        tsFromIndex = openAt?.let { opened.session.pieceAt(it) }
         tsWindowSec = window * 60
         // The copy is plain TS or fragmented MP4 on loopback: no container hint, no fallback address,
         // no licence, and the provider's headers stay with the downloader. A zoom or volume chosen on it
@@ -636,7 +668,7 @@ class LiveTuneController(
             meta = direct.meta.copy(contentKey = direct.meta.contentKey ?: channel.playStreamUrl(source)),
             httpHeaders = null, drmConfig = null, manifestType = null, directSource = null,
         )
-        publishTimeshift(resumeAtWallMs = resumeAt.takeIf { mode == SettingsRepository.ResumeMode.ASK })
+        publishTimeshift(resumeAtWallMs = resumeAt.takeIf { mode == SettingsRepository.ResumeMode.ASK && !retry })
         engineLog("timeshift: '${channel.name}' plays from its saved copy")
         return TimeshiftStart.COPY
     }

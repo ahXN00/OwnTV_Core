@@ -1488,6 +1488,9 @@ class OwnTVPlayer(
     @Volatile private var startedGeneration = -1
     @Volatile private var item = ItemState()
 
+    /** One rebuild per film for a dead sound output. Reset with [item], so never by the rebuild itself. */
+    private val audioRescue = AudioRescue()
+
     @Volatile private var loadGeneration = 0
     // App-issued loadfile/stop commands can leave a cleanup END_FILE behind. Track those separately
     // so mpv's event thread can classify them as STOP instead of startup failure or reconnect.
@@ -1554,6 +1557,27 @@ class OwnTVPlayer(
     // ([tv.own.owntv.core.live.CatchupContinue.liveAfterStall]).
     private val _archiveStalled = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val archiveStalled: kotlinx.coroutines.flow.SharedFlow<Unit> = _archiveStalled
+
+    /**
+     * Assigned by the app's live side: a rewind's piece of the provider's archive has ended or broken off.
+     * True when it goes on from there (the next piece, or the live stream), so no error is shown and
+     * nothing is marked finished. Asked rather than announced, because the answer decides which. Main thread.
+     */
+    var onRewindEnded: (() -> Boolean)? = null
+
+    /** The rewind on screen, if there is one, goes on by itself: a spinner until its next stream opens. */
+    private fun rewindGoesOn(): Boolean {
+        if (currentRewindStartMs == null) return false
+        val gen = loadGeneration
+        val at = _position.value
+        if (onRewindEnded?.invoke() != true) return false
+        android.util.Log.i(TAG, "rewind: this piece of the archive is over at ${at}ms — going on")
+        if (gen != loadGeneration) return true // the next stream is loading already; its state is its own
+        // Nothing more is owed to this load: its own checks must not answer for the next one.
+        load.expectingPlayback = false
+        _buffering.value = true
+        return true
+    }
 
     // Sleep timer "End of film / episode": the next natural end stops here instead of continuing.
     override var stopAtItemEnd: Boolean
@@ -2482,6 +2506,7 @@ class OwnTVPlayer(
         engine.drmConfig = currentDrm
         engine.manifestType = currentManifestType
         val restartGen = loadGeneration
+        engine.audioRescue = audioRescue
         engine.onAudioFallback = { stereoLatched ->
             if (stereoLatched) toast(toastRenderer.render(PlaybackFailure.Surround))
             // Rebuilding immediately on the same Surface leaves some Realtek/TCL decoders alive-but-
@@ -2832,7 +2857,13 @@ class OwnTVPlayer(
      *  (advance the episode queue, or signal the series VM at the end of a season). */
     private fun onExoEnded() {
         if (!exoActive || isLiveContent) return
-        if (reachedEnd(_duration.value, _position.value)) advanceAfterNaturalEnd()
+        if (reachedEnd(_duration.value, _position.value)) {
+            advanceAfterNaturalEnd()
+        } else if (currentRewindStartMs != null && !rewindGoesOn()) {
+            _isPlaying.value = false
+            _buffering.value = false
+            _error.value = PlaybackFailure.LostConnection
+        }
     }
 
     /**
@@ -2865,6 +2896,7 @@ class OwnTVPlayer(
             markFinished()
             return
         }
+        if (rewindGoesOn()) return
         if (item.autoNextCancelled || (!autoPlayNext && !isAudioQueue())) return markFinished()
         val advance: () -> Unit = when {
             isAudioQueue() -> ({
@@ -3965,6 +3997,7 @@ class OwnTVPlayer(
                 item.forceCopyThisLoad
             // THE reset. Everything a new item must not inherit is in [ItemState]; the values that are not
             // simply cleared are handed to the constructor, so the whole thing stays one statement.
+            audioRescue.reset()
             item = ItemState(
                 altFormatBaseUrl = url,
                 archiveThisItem = isArchive,
@@ -4506,6 +4539,9 @@ class OwnTVPlayer(
     fun setMuted(muted: Boolean) {
         if (initialized) mpvAsync { setPropertyBoolean("mute", muted) }
     }
+
+    /** See [PlaybackEngine.playRequested]. mpv's own state already stays "playing" while it only buffers. */
+    val playRequested: Boolean get() = if (exoActive) exoEngine?.playRequested == true else _isPlaying.value
 
     fun togglePlayPause() {
         val queued = playlist.getOrNull(playlistIndex)
@@ -6866,7 +6902,7 @@ class OwnTVPlayer(
             val reachedEnd = reachedEnd(dur, pos)
             if (reachedEnd) {
                 advanceAfterNaturalEnd()
-            } else {
+            } else if (!rewindGoesOn()) {
                 // The item did NOT reach its end: the provider dropped the connection mid-film.
                 // Nothing used to handle this — mpv went idle, the last frame stayed on screen and
                 // the app said nothing, so a cut-off movie was indistinguishable from a frozen one.

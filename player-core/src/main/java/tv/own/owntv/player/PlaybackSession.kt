@@ -264,7 +264,7 @@ class PlaybackSession(
                             when (ev.keyCode) {
                                 KeyEvent.KEYCODE_MEDIA_PLAY -> onPlay()
                                 KeyEvent.KEYCODE_MEDIA_PAUSE -> onPause()
-                                else -> if (engine?.isPlaying?.value == true) onPause() else onPlay()
+                                else -> withEngine { if (it.playRequested) onPause() else onPlay() }
                             }
                             return true
                         }
@@ -274,7 +274,7 @@ class PlaybackSession(
             }
             // Either transport button is the user speaking for themselves, so any resume this class
             // still owed is cancelled: their choice is newer than the interruption's.
-            override fun onPlay() = withEngine { interruption = null; if (!it.isPlaying.value) it.togglePlayPause() }
+            override fun onPlay() = withEngine { interruption = null; if (!it.playRequested) it.togglePlayPause() }
             override fun onPause() = pauseByChoice()
             // Nothing here may tear the player down — this session doesn't own the UI. "Stop" from a
             // system control therefore means "silence it", which is a pause the user can undo.
@@ -361,7 +361,7 @@ class PlaybackSession(
         interruption = null
         withEngine {
             // An already paused engine emits no new state to trigger publish().
-            if (it.isPlaying.value) it.togglePlayPause() else abandonFocus()
+            if (it.playRequested) it.togglePlayPause() else abandonFocus()
         }
     }
 
@@ -370,7 +370,7 @@ class PlaybackSession(
 
     private fun pauseForInterruption() {
         withEngine {
-            if (!it.isPlaying.value) return@withEngine // already paused: nothing owed, nothing to do
+            if (!it.playRequested) return@withEngine // already paused: nothing owed, nothing to do
             interruption = Interruption(it.currentMeta.value.title)
             it.togglePlayPause()
         }
@@ -380,7 +380,7 @@ class PlaybackSession(
         withEngine {
             val pause = interruption ?: return@withEngine
             interruption = null
-            if (!it.isPlaying.value) {
+            if (!it.playRequested) {
                 if (pause.stillOwed(it.currentMeta.value.title, playing = false)) it.togglePlayPause()
                 else abandonFocus()
             }

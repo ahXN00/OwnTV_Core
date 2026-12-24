@@ -50,6 +50,7 @@ class LiveTuneControllerTimeshiftTest {
                     runCatching {
                         s.use {
                             val r = it.getInputStream().bufferedReader()
+                            r.readLine()?.let { line -> requested += line.split(" ")[1] }
                             while (r.readLine()?.isNotEmpty() == true) {}
                             val out = it.getOutputStream()
                             out.write("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n".toByteArray())
@@ -108,6 +109,8 @@ class LiveTuneControllerTimeshiftTest {
         }
         override suspend fun awaitMpvFailure(): String = CompletableDeferred<String>().await()
         override fun setReconnectProvider(provider: ReconnectUrlProvider?) {}
+        @Volatile var position = 0L
+        override fun positionMs(onExo: Boolean): Long = position
     }
 
     private inner class Host(
@@ -127,6 +130,9 @@ class LiveTuneControllerTimeshiftTest {
         override suspend fun timeshiftWindowMinutes(): Int? = 15
         override suspend fun timeshiftResumeMode() = resumeMode
     }
+
+    /** What the provider was asked for, in order. */
+    private val requested = java.util.concurrent.CopyOnWriteArrayList<String>()
 
     private fun channel(id: Long, catchup: Boolean = false) = ChannelEntity(
         id = id,
@@ -196,6 +202,47 @@ class LiveTuneControllerTimeshiftTest {
         c.tune(channel(first))
         awaitLog(engines) { log -> log.count { it.startsWith("exo:") } >= 3 }
         return c to engines
+    }
+
+    /** An Xtream playlist with "Prefer HLS" on. */
+    private inner class PreferHlsHost : LiveTuneController.Host by Host() {
+        override suspend fun sourceOf(sourceId: Long) = SourceEntity(
+            id = sourceId, name = "panel", type = tv.own.owntv.core.model.SourceType.XTREAM,
+            url = "http://panel.invalid/", preferHls = true,
+        )
+    }
+
+    @Test
+    fun `the copy is saved from the address Prefer HLS plays`() = runBlocking {
+        LiveStreamQuirks.clearForTest()
+        val engines = Engines()
+        LiveTuneController(scope, engines, PreferHlsHost()).tune(channel(80))
+        repeat(100) { if (requested.isEmpty()) delay(50) }
+        assertEquals("/live/80.m3u8", requested.first())
+    }
+
+    @Test
+    fun `the copy of a channel without a working m3u8 is saved from its ts`() = runBlocking {
+        LiveStreamQuirks.clearForTest()
+        LiveStreamQuirks.rememberNoHlsVariant(channel(81).streamUrl)
+        val engines = Engines()
+        LiveTuneController(scope, engines, PreferHlsHost()).tune(channel(81))
+        repeat(100) { if (requested.isEmpty()) delay(50) }
+        assertEquals("/live/81.ts", requested.first())
+    }
+
+    @Test
+    fun `retry opens a copy again and asks nothing`() = runBlocking {
+        val engines = Engines()
+        val c = LiveTuneController(scope, engines, Host())
+        c.tune(channel(82))
+        awaitLog(engines) { log -> log.any { it.startsWith("exo:") } }
+        // The error stays up long enough for the copy, which nobody reads now, to be parked.
+        delay(5_000)
+        assertTrue(c.retry())
+        awaitLog(engines) { log -> log.count { it.startsWith("exo:") } >= 2 }
+        assertTrue(engines.log.last { it.startsWith("exo:") }.contains("/live."))
+        assertNull(c.localTimeshift.value!!.resumeAtWallMs)
     }
 
     @Test

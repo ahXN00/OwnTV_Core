@@ -3,6 +3,7 @@ package tv.own.owntv.player
 import dev.jdtech.mpv.MPVLib.MpvEndFileReason
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -396,6 +397,65 @@ class MpvEngineTest {
         h.playFilm(F1)
         h.opened(positionSecs = 0, durationSecs = 5400)
         assertEquals(5_400_000L, h.player.duration.value)
+    }
+
+    @Test
+    fun aRewindWhosePieceEndsIsAskedToGoOn() {
+        var asked = 0
+        h.player.onRewindEnded = { asked++; true }
+        // No length, so the end of the piece reads as a dropped connection.
+        h.player.play(C1, isArchive = true, rewindStartMs = 1_700_000_000_000L)
+        h.settle()
+        h.opened(positionSecs = 300)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertEquals(1, asked)
+        assertNull("the next piece is on its way", h.player.error.value)
+        assertTrue(h.player.buffering.value)
+        // With a length, the same end is a finished item.
+        h.player.play(C2, isArchive = true, rewindStartMs = 1_700_000_300_000L)
+        h.settle()
+        h.opened(positionSecs = 360, durationSecs = 360)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertEquals(2, asked)
+        assertTrue(h.player.buffering.value)
+    }
+
+    @Test
+    fun aRewindThatGoesLiveAtOnceLeavesTheNewStreamAlone() {
+        h.player.onRewindEnded = { h.player.stop(); true }
+        h.player.play(C1, isArchive = true, rewindStartMs = 1_700_000_000_000L)
+        h.settle()
+        h.opened(positionSecs = 300)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertFalse("no spinner left behind by the finished piece", h.player.buffering.value)
+    }
+
+    @Test
+    fun aRewindThatCannotGoOnSaysSo() {
+        h.player.onRewindEnded = { false }
+        h.player.play(C1, isArchive = true, rewindStartMs = 1_700_000_000_000L)
+        h.settle()
+        h.opened(positionSecs = 300)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertNotNull(h.player.error.value)
+        assertFalse(h.player.buffering.value)
+    }
+
+    @Test
+    fun aCatchUpProgrammeIsNeverTakenForARewind() {
+        var asked = 0
+        h.player.onRewindEnded = { asked++; true }
+        h.player.play(C1, isArchive = true)
+        h.settle()
+        h.opened(positionSecs = 300)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertEquals(0, asked)
+        assertNotNull(h.player.error.value)
     }
 
     @Test

@@ -742,6 +742,39 @@ class LiveTuneControllerTest {
     }
 
     @Test
+    fun `retry after giving up is a whole new tune, with its alarm and the other engine`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { budgetSecs = 10 }
+        val c = controller(engines, host)
+        c.preview(channel(70), muted = true) // opened from the preview pane, as on the television
+        runCurrent()
+        c.tune(channel(70))
+        advanceTimeBy(10_001)
+        assertEquals("exo-abandon", engines.log.last())
+        engines.exoFailed = true
+        engines.log.clear()
+
+        assertTrue(c.retry())
+        runCurrent()
+        assertEquals("ExoPlayer gets its turn again", listOf("exo:${channel(70).streamUrl}"), engines.log)
+        engines.exoWatch!!.complete("never opened")
+        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        assertEquals("mpv:${channel(70).streamUrl}", engines.log.last())
+        advanceTimeBy(10_000) // mpv stays silent too
+        assertEquals("mpv-abandon", engines.log.last())
+    }
+
+    @Test
+    fun `retry is the engine's own when no channel is being driven`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        c.tune(channel(71))
+        runCurrent()
+        c.releaseForArchive()
+        assertFalse(c.retry())
+    }
+
+    @Test
     fun `on other panels the handover from mpv keeps its asynchronous stop`() = runTest {
         LiveStreamQuirks.clearForTest()
         val engines = FakeEngines().apply { mpvHasStream = true }

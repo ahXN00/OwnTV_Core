@@ -2889,10 +2889,13 @@ class LivePreviewEngine(
     }
 
     // --- PlaybackEngine controls (full-screen HUD) ---
+    override val playRequested: Boolean
+        get() = player?.playWhenReady == true && (_state.value == State.PLAYING || _state.value == State.LOADING)
+
     override fun togglePlayPause() {
         val p = player ?: return
         // Asked to play, not only playing: a pause during buffering is a pause too.
-        if (p.playWhenReady && (_state.value == State.PLAYING || _state.value == State.LOADING)) {
+        if (playRequested) {
             p.pause()
             tune.pausedAtMs = android.os.SystemClock.elapsedRealtime()
             return
