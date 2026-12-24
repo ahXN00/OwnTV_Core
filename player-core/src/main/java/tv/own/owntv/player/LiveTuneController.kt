@@ -268,6 +268,7 @@ class LiveTuneController(
             drmProtected = channel.drmConfig != null,
             panelRefusesSegments = panelRefusesSegments(channel, source),
             untrustedCertificate = panelCertificateUntrusted(channel, source),
+            onlyMpvOpens = LiveRouting.onlyMpvOpens(channel.streamUrl),
         )
         engineLog("tune '${channel.name}' -> ${route.why} [${route.preference.name}]")
         // "Give up after" counts from here: the wait for a saved copy's first data is part of the tune.

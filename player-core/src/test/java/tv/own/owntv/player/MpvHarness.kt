@@ -45,11 +45,16 @@ internal class FakeMpvCore : MpvCore {
 
     override fun init() {}
     override fun requestShutdown() { holdStop?.countDown() }
-    override fun destroy() { destroyed = true; disposed.countDown() }
+    /** Set to keep `destroy` from ever returning, as a core stuck inside the TV's own decoder. */
+    @Volatile var holdDestroy: java.util.concurrent.CountDownLatch? = null
+    override fun destroy() { holdDestroy?.await(); destroyed = true; disposed.countDown() }
     /** Set to make mpv refuse every surface it is given, as a core that cannot let go of its old one. */
     @Volatile var refuseSurface = false
     @Volatile var surfaceAttaches = 0
+    /** Set to keep mpv inside taking a surface until it is counted down. */
+    @Volatile var holdAttach: java.util.concurrent.CountDownLatch? = null
     override fun attachSurface(surface: Surface): Boolean {
+        holdAttach?.await()
         surfaceAttaches++
         if (refuseSurface) return false
         surfaceDetached = false
@@ -68,6 +73,9 @@ internal class FakeMpvCore : MpvCore {
     }
     fun taggedEnd(id: Long) = onEventThread {
         observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_END_FILE, id, MPVLib.MpvEndFileReason.ERROR, -13) }
+    }
+    fun taggedStart(id: Long) = onEventThread {
+        observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_START_FILE, id, 0, 0) }
     }
     var rejectLoad = false
     override fun command(cmd: Array<String>): Long {
@@ -109,10 +117,12 @@ internal class FakeMpvCore : MpvCore {
 
     fun property(name: String, value: Long) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
 
+    fun property(name: String, value: Boolean) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
+
     fun property(name: String, value: String) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
 
     /** A line of mpv's log, at "warn". */
-    fun log(text: String) = onEventThread { logObservers.forEach { it.logMessage("ffmpeg", 30, text) } }
+    fun log(text: String, level: Int = 30) = onEventThread { logObservers.forEach { it.logMessage("ffmpeg", level, text) } }
 }
 
 /**
@@ -203,6 +213,17 @@ internal class MpvHarness(attachInitially: Boolean = true) {
 
     fun playLive(url: String) { player.play(url, isLive = true); settle() }
     fun playFilm(url: String) { player.play(url, isLive = false); settle() }
+
+    /** mpv opened a file or channel that has sound and no picture. */
+    fun openedSoundOnly(positionSecs: Long = 1, durationSecs: Long = 0) {
+        core.props["track-list/count"] = 1
+        core.props["track-list/0/type"] = "audio"; core.props["track-list/0/id"] = 1
+        core.props["track-list/0/codec"] = "aac"; core.props["track-list/0/selected"] = true
+        core.fileLoaded()
+        if (durationSecs > 0) core.property("duration", durationSecs)
+        core.property("time-pos", positionSecs)
+        settle()
+    }
 
     /** mpv opened the file and is showing its first picture at [positionSecs]. */
     fun opened(positionSecs: Long = 1, durationSecs: Long = 0) {

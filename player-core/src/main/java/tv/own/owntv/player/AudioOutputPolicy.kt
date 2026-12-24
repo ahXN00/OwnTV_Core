@@ -2,6 +2,7 @@ package tv.own.owntv.player
 
 import android.content.Context
 import android.content.ContextWrapper
+import android.media.MediaCrypto
 import android.os.Handler
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
@@ -16,6 +17,7 @@ import androidx.media3.exoplayer.audio.AudioRendererEventListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
 import androidx.media3.exoplayer.mediacodec.MediaCodecInfo
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
@@ -132,7 +134,6 @@ class OwnTVRenderersFactory(
             context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
             eventHandler, eventListener, allowedVideoJoiningTimeMs, out,
         )
-        if (!onSurfaceOnly && !freeFrameTiming) return
         val i = out.indexOfFirst { it is MediaCodecVideoRenderer }
         if (i < 0) return
         val timing = if (freeFrameTiming) DisplayHidingContext(context.applicationContext) else null
@@ -147,6 +148,7 @@ class OwnTVRenderersFactory(
                 .setEventHandler(eventHandler)
                 .setEventListener(eventListener)
                 .setMaxDroppedFramesToNotify(MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY),
+            context.applicationContext,
         )
     }
 
@@ -154,7 +156,38 @@ class OwnTVRenderersFactory(
         private val onSurfaceOnly: Boolean,
         private val timing: DisplayHidingContext?,
         builder: MediaCodecVideoRenderer.Builder,
+        private val context: Context,
     ) : MediaCodecVideoRenderer(builder) {
+        override fun supportsFormat(mediaCodecSelector: MediaCodecSelector, format: Format): Int =
+            super.supportsFormat(mediaCodecSelector, decodable(mediaCodecSelector, format))
+
+        override fun getDecoderInfos(
+            mediaCodecSelector: MediaCodecSelector,
+            format: Format,
+            requiresSecureDecoder: Boolean,
+        ): List<MediaCodecInfo> =
+            super.getDecoderInfos(mediaCodecSelector, decodable(mediaCodecSelector, format), requiresSecureDecoder)
+
+        override fun getMediaCodecConfiguration(
+            codecInfo: MediaCodecInfo,
+            format: Format,
+            crypto: MediaCrypto?,
+            codecOperatingRate: Float,
+        ): MediaCodecAdapter.Configuration = super.getMediaCodecConfiguration(
+            codecInfo,
+            if (codecInfo.mimeType == MimeTypes.VIDEO_H265) DolbyVisionBaseLayer.of(format) ?: format else format,
+            crypto,
+            codecOperatingRate,
+        )
+
+        /** [format], or its base layer when only that can be decoded here — see [DolbyVisionBaseLayer]. */
+        private fun decodable(selector: MediaCodecSelector, format: Format): Format {
+            val base = DolbyVisionBaseLayer.of(format) ?: return format
+            val fits = selector.getDecoderInfos(MimeTypes.VIDEO_DOLBY_VISION, false, false)
+                .any { it.isFormatSupported(context, format) }
+            return if (fits) format else base
+        }
+
         // Only a codec still to be started is refused the stand-in: a running one keeps being moved, because
         // releasing it instead costs a black screen until the next keyframe (up to 2 s measured on the TCL).
         override fun shouldUsePlaceholderSurface(codecInfo: MediaCodecInfo): Boolean =
@@ -252,6 +285,23 @@ class OwnTVRenderersFactory(
             android.util.Log.w("AudioOutputPolicy", "stereo-only sink unavailable, using device capabilities", it)
             deviceSink()
         }
+    }
+}
+
+/**
+ * Dolby Vision profile 7 (UHD Blu-ray) is an ordinary HDR10 HEVC picture with an enhancement layer that
+ * hardly any TV chip decodes. Media3 falls back to the HEVC decoder for profiles 4 and 8 only, so for 7 it
+ * took the chip's Dolby Vision decoder although none lists that profile, and no picture ever came. An HEVC
+ * decoder skips the enhancement data and shows the HDR10 picture.
+ */
+@UnstableApi
+internal object DolbyVisionBaseLayer {
+    /** The base layer of a profile 7 [format], as plain HEVC; null for every other format. */
+    fun of(format: Format): Format? {
+        if (format.sampleMimeType != MimeTypes.VIDEO_DOLBY_VISION) return null
+        val codecs = format.codecs ?: return null
+        if (!codecs.startsWith("dvhe.07") && !codecs.startsWith("dvh1.07")) return null
+        return format.buildUpon().setSampleMimeType(MimeTypes.VIDEO_H265).setCodecs(null).build()
     }
 }
 
