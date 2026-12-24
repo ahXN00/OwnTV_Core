@@ -1,5 +1,7 @@
 package tv.own.owntv.core.timeshift
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -18,6 +20,8 @@ import java.net.HttpURLConnection
 import java.net.ServerSocket
 import java.net.URL
 import java.nio.file.Files
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.concurrent.thread
@@ -33,6 +37,8 @@ class TimeshiftManagerTest {
     private val connections = AtomicInteger(0)
     @Volatile private var providerOpen = true
     @Volatile private var providerRai = true
+    /** Closed: the provider accepts a connection and sends nothing yet. */
+    @Volatile private var providerHeld = CountDownLatch(0)
 
     init {
         // Endless TS: PAT, PMT, then a keyframe every 10 video packets, 100 ms of PCR per packet.
@@ -45,6 +51,7 @@ class TimeshiftManagerTest {
                         socket.use { s ->
                             val input = s.getInputStream().bufferedReader()
                             while (input.readLine()?.isNotEmpty() == true) {}
+                            providerHeld.await()
                             val out = s.getOutputStream()
                             out.write("HTTP/1.1 200 OK\r\nContent-Type: video/mp2t\r\nConnection: close\r\n\r\n".toByteArray())
                             out.write(TsCutterTest.packet(0, true, payload = TsCutterTest.patPayload()))
@@ -251,6 +258,72 @@ class TimeshiftManagerTest {
         assertTrue("the download stops with the caller", !manager.isSaving(5))
         accepted.forEach { runCatching { it.close() } }
         silent.close()
+    }
+
+    /** A buffer folder whose free-space question is answered only when [answer] opens, for the first [held] askers. */
+    private inner class SlowDisk(held: Int) : File(dir.path) {
+        val asked = AtomicInteger(0)
+        val answer = CountDownLatch(1)
+        private val toHold = AtomicInteger(held)
+        override fun getUsableSpace(): Long {
+            val hold = toHold.getAndDecrement() > 0
+            asked.incrementAndGet()
+            if (hold) answer.await(10, TimeUnit.SECONDS)
+            return super.getUsableSpace()
+        }
+    }
+
+    @Test
+    fun `two opens of one channel at the same moment share one buffer and one connection`() = runBlocking {
+        val disk = SlowDisk(held = 2)
+        val manager = TimeshiftManager(OkHttpClient(), { disk }, idleParkMs = 10_000)
+        try {
+            val first = async(Dispatchers.Default) { manager.open("ch1", target(), 15, 5_000) }
+            val second = async(Dispatchers.Default) { manager.open("ch1", target(), 15, 5_000) }
+            assertTrue("both wait for the disk", eventually { disk.asked.get() == 2 })
+            disk.answer.countDown()
+            assertSame(first.await()!!.session, second.await()!!.session)
+            Thread.sleep(200)
+            assertEquals("one connection", 1, connections.get())
+        } finally {
+            manager.closeAll()
+        }
+    }
+
+    @Test
+    fun `an open that waited for the disk does not push out the channel chosen since`() = runBlocking {
+        val disk = SlowDisk(held = 1)
+        val manager = TimeshiftManager(OkHttpClient(), { disk }, idleParkMs = 10_000)
+        try {
+            val late = async(Dispatchers.Default) { manager.open("ch1", target(sourceId = 1), 15, 5_000) }
+            assertTrue(eventually { disk.asked.get() == 1 })
+            assertNotNull(manager.open("ch2", target(sourceId = 2), 15, 5_000))
+            disk.answer.countDown()
+            assertNull("no longer the channel being watched", late.await())
+            assertTrue(manager.isSaving(2))
+            assertEquals("one connection", 1, connections.get())
+        } finally {
+            manager.closeAll()
+        }
+    }
+
+    @Test
+    fun `an open given up during the wait leaves the buffer to the other open of the channel`() = runBlocking {
+        providerHeld = CountDownLatch(1)
+        val manager = TimeshiftManager(OkHttpClient(), { dir }, idleParkMs = 10_000)
+        try {
+            val first = async(Dispatchers.Default) { manager.open("ch1", target(sourceId = 1), 15, 10_000) }
+            assertTrue(eventually { manager.isSaving(1) })
+            val second = async(Dispatchers.Default) { manager.open("ch1", target(sourceId = 1), 15, 10_000) }
+            Thread.sleep(200)
+            first.cancelAndJoin()
+            assertTrue("still downloading for the second", manager.isSaving(1))
+            providerHeld.countDown()
+            assertFalse(second.await()!!.session.isClosed)
+            assertEquals(1, connections.get())
+        } finally {
+            manager.closeAll()
+        }
     }
 
     /**
