@@ -1,5 +1,6 @@
 package tv.own.owntv.core.timeshift
 
+import tv.own.owntv.core.recording.HlsPosition
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileInputStream
@@ -67,6 +68,13 @@ class TimeshiftSession(
      * never sets the flag cannot wait for one on resume; a stream known to set it keeps waiting.
      */
     @Volatile var savedStreamFlaggedRandomAccess: Boolean = true
+
+    /**
+     * How far the channel's HLS playlist has been saved. Kept when the pieces are dropped (a new init
+     * segment): it says what the provider was already asked for, not what is still on disk.
+     */
+    internal val hls = HlsPosition()
+
     private var initFile: File? = null
     private var initBytes: ByteArray? = null
 
@@ -107,6 +115,8 @@ class TimeshiftSession(
     /** Delete every saved piece but stay open: readers wait for the next piece, as at a new buffer's start. */
     fun discardSaved() = synchronized(lock) {
         dropAllLocked()
+        // With nothing kept there is nothing to repeat: the channel starts as if tuned afresh.
+        hls.main.restart()
         lock.notifyAll()
     }
 
@@ -129,6 +139,9 @@ class TimeshiftSession(
         pieces.addLast(piece)
         lock.notifyAll()
     }
+
+    /** A piece is being written; false after a drop or a park closed it. */
+    val hasOpenPiece: Boolean get() = synchronized(lock) { out != null }
 
     fun write(bytes: ByteArray, offset: Int, length: Int) {
         val stream = synchronized(lock) { out } ?: return

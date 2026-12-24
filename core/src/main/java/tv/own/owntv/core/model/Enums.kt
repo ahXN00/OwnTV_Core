@@ -146,5 +146,14 @@ enum class RecordingFailure {
      */
     DRM_PROTECTED,
 
+    /** The folder recordings go to cannot be written: the drive is gone, or Android does not let us. */
+    FOLDER_UNAVAILABLE,
+
+    /** The recording was made, but the server it belongs on could not be reached or refused it. */
+    SERVER_UNAVAILABLE,
+
+    /** The sound comes separately, in a form that cannot be put together with the picture. */
+    SEPARATE_SOUND,
+
     UNKNOWN,
 }

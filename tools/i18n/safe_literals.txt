@@ -1593,6 +1593,7 @@
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recording_rules WHERE enabled = 1
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recording_rules WHERE profileId = :profileId AND channelId = :channelId AND titleKey = :titleKey
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recording_rules WHERE profileId = :profileId ORDER BY title ASC
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE filePath = :path LIMIT 1
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE id = :id
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE profileId = :profileId AND channelId = :channelId
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE profileId = :profileId ORDER BY startMs DESC
@@ -3628,60 +3629,101 @@
 1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsAes.kt	AES
 1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsAes.kt	AES/CBC/PKCS5Padding
 1	empty	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	\0
-2	technical	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#
+1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#EXT-X-DISCONTINUITY
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#EXT-X-ENDLIST
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#EXT-X-KEY:
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#EXT-X-MAP:
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#EXT-X-MEDIA-SEQUENCE:
-1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#EXT-X-STREAM-INF
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#EXT-X-TARGETDURATION:
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#EXTINF:
 2	technical	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	#EXTM3U
 1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	AES-128
-1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	BANDWIDTH
 1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	IV
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	METHOD
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	NONE
-1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	URI
+2	technical	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	URI
 1	mime	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	m3u
 1	mime	core/src/main/java/tv/own/owntv/core/recording/HlsMediaPlaylist.kt	mpegurl
+3	empty	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	\0
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	$what too large
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	$what too large ($declared bytes)
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	$what: HTTP $code
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	AES-128 fragmented MP4 HLS
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	AES-128 key
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	HLS segments are not MPEG-TS
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	a master playlist inside a master playlist
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	a segment is a playlist
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	an AES-128 segment would not decrypt
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	encrypted HLS
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	every HLS variant has separate sound
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	init segment
+1	technical	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	playlist
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	segment ${segment.sequence} has an unreadable address, skipped
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	segment ${segment.sequence} has no sound
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	segment ${segment.sequence} refused
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	segments ${before + 1} to ${due.segments.first().sequence - 1} are not in the playlist
+2	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	separate sound that cannot be joined
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	sound segment
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	the AES-128 key is not a key
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	the playlist counts from ${newest} again, joining there
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	the playlist gave nothing new for ${waited / 1000}s
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	the playlist holds an unreadable address
+1	log	core/src/main/java/tv/own/owntv/core/recording/HlsSource.kt	the sound of this channel does not arrive
+1	empty	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	\0
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX$id$MUXED_SUFFIX
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX$id-
-1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX${row.id}-$index$TEMP_SUFFIX
+2	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	$TEMP_PREFIX${row.id}-$index$TEMP_SUFFIX
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${e.reason} ${e.status}
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${it.kind}:${it.id}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${row.title} ($number)
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	(${e.message})
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	,
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.mp4
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.part
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.ts
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	/proc/mounts
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	/storage/
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	Content-Type
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	RecordingEngine
 2	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	User-Agent
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	audio/
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash mux could not be stored id=$id: ${e.message}
 2	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash mux produced nothing id=$id
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash recording id=${row.id} tracks=${tracks.joinToString(",") { "${it.kind}:${it.id}" }} mux=$needsMux
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash recording muxed id=$id bytes=${muxed.length()}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	dash recording muxed id=$id bytes=${scratch.length()}
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	owntv-dash-
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	playlist
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	publish to server failed id=${row.id} attempt=$attempt:
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording attempt $attempt ended early id=$id: $reason
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording attempt $attempt failed id=$id: ${e.javaClass.simpleName}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording cannot schedule manifest id=${row.id} rep=${track.id}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording id=${row.id} file $number becomes id=${entry.id}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording id=${row.id}: $it
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording interrupted by the system, stays open id=$id
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording lost its representation id=${row.id} rep=${track.id}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording missed id=${row.id} reason=$failure
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording refused, DRM-protected channel id=${row.id}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording refused, encrypted playlist id=${row.id}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording refused, protected manifest id=${row.id}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording stopped, AES decrypt failed id=${row.id}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording stopped, AES key unavailable id=${row.id}
-3	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording stopped, disk reserve reached id=${row.id}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording stopped, segment is a playlist id=${row.id}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording target unavailable id=$id path=${row.filePath}
+2	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording stopped, disk reserve reached id=${row.id}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording target unavailable id=$id reason=$refusal
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recovering interrupted dash recording id=${row.id} parts=${temps.size}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	segment failed id=${row.id} rep=${track.id}: ${error.message}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	segment refused id=${row.id} rep=${track.id} n=${segment.number}
-1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	segment refused id=${row.id} seq=${segment.sequence}
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	the muxer left the sound out id=$id
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	the recording is already kept elsewhere
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	ts
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingNotifications.kt	$effectiveLocale:$name
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingNotifications.kt	owntv_recordings
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	${folderOf(uri)}/$name
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	.mp4
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	RecordingEngine
+3	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	mp4
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	no further file can be made
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	recording goes on in file $number
+3	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	ts
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingReceivers.kt	android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingReceivers.kt	tv.own.owntv.core.action.RECORDING_DUE
 5	empty	core/src/main/java/tv/own/owntv/core/recording/RecordingRuleMatcher.kt	\0
@@ -3691,14 +3733,20 @@
 1	regex	core/src/main/java/tv/own/owntv/core/recording/RecordingRuleMatcher.kt	\\s*[-–—:]\\s*(?:episode|ep\\.?|part|pt\\.?)\\s*\\d+\\s*$
 1	regex	core/src/main/java/tv/own/owntv/core/recording/RecordingRuleMatcher.kt	\\s+
 1	file-path	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	$stem - $stamp.ts
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	${name.substringBeforeLast('.', name)} ($number).$extension
 1	file-path	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	${name.substringBeforeLast('.', name)}$MUXED_EXTENSION
 1	file-path	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	-
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	.mp4
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	msdos
 1	file-path	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	recording
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	storage
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	vfat
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	yyyy-MM-dd HH-mm
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingScheduler.kt	RecordingScheduler
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingScheduler.kt	could not arm recording alarm id=$id: ${it.message}
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingScheduler.kt	owntv://recording/$id
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingWorker.kt	DEPRECATION
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingWorker.kt	OwnTV:recording
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingWorker.kt	owntv-recordings
 1	protocol	core/src/main/java/tv/own/owntv/core/reminder/ReminderReceivers.kt	android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
 1	protocol	core/src/main/java/tv/own/owntv/core/reminder/ReminderReceivers.kt	tv.own.owntv.core.action.REMINDER_DUE
@@ -6366,34 +6414,28 @@
 1	technical	core/src/main/java/tv/own/owntv/core/theme/Palette.kt	#
 1	empty	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	\0
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	#
-1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	#EXT-X-MAP:
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	#EXT-X-MEDIA:
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	#EXT-X-STREAM-INF
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	#EXT-X-STREAM-INF:
 2	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	AUDIO
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	BANDWIDTH
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	DEFAULT
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	GROUP-ID
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	LANGUAGE
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	NAME
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	RESOLUTION
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	TYPE
-2	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	URI
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	$what too large
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	$what too large ($declared bytes)
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 fragmented MP4 HLS
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 key
-2	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 key is not a key
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 key: HTTP ${response.code}
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	AES-128 segment would not decrypt
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	URI
+1	technical	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	YES
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	Content-Type
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	DASH with separate audio and video
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	DASH without an init segment
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	DASH without tracks
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	HLS segments are not MPEG-TS
-3	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	HTTP ${response.code}
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	HTTP ${response.code}
 2	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	User-Agent
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	WebM DASH
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	encrypted HLS
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	end of stream
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	every HLS variant has separate sound
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	init segment
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	no stream address
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	not an MPEG-TS stream
@@ -6403,6 +6445,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the DASH representation went away
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the playlist ended
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	the stream ended
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: $it
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: DASH segment ${segment.number} has an unreadable address — skipped
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: DASH segment ${segment.number} refused
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: connection dropped ($why) — reconnect $failures in ${wait}ms
@@ -6411,13 +6454,9 @@
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: joined at stream clock ${cutter.firstPcrMs}ms, saved up to ${resumeAfter ?: -1}ms, skipped ${cutter.packetsSkipped} packets
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: no network ($why) — waiting
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: not buffered — ${e.why}
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: segment ${segment.sequence} has an unreadable address — skipped
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: segment ${segment.sequence} refused
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	timeshift: session still in use ($why) — trying again in ${wait}ms
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	unreadable DASH manifest
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	unreadable HLS key address
-1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	unreadable HLS variant address
-2	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	unreadable init segment address
+1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	unreadable init segment address
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	unschedulable DASH manifest
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	webm
 1	empty	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftManager.kt	\0

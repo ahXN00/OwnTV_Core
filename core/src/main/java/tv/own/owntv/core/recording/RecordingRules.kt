@@ -92,6 +92,23 @@ object RecordingRules {
     fun retryDelayMs(attempt: Int): Long =
         (RETRY_BASE_MS * attempt).coerceAtMost(RETRY_MAX_MS)
 
+    /** Whether a connection that lasted [ranMs] was a good one, so that the next drop is waited out briefly again. */
+    fun wasHealthy(ranMs: Long): Boolean = ranMs >= HEALTHY_MS
+
+    /** Reasons that will be the same in three seconds, so connecting again is pointless. */
+    fun isFinal(failure: RecordingFailure): Boolean = when (failure) {
+        RecordingFailure.NO_SPACE, RecordingFailure.ENCRYPTED, RecordingFailure.DRM_PROTECTED,
+        RecordingFailure.SEPARATE_SOUND -> true
+        else -> false
+    }
+
+    /**
+     * Whether a recording cut off from outside stays open to be picked up again. The system may stop the
+     * work at any moment; as long as the programme runs, that is an interruption and not its end. A stop
+     * by the user is the end.
+     */
+    fun staysOpen(stoppedByUser: Boolean, now: Long, stopMs: Long): Boolean = !stoppedByUser && !shouldStop(now, stopMs)
+
     /**
      * The file one recording is written to, relative to the `TV/` folder:
      * `BBC One - The Nine O'Clock News - 2026-09-12 21-00.ts`.
@@ -121,6 +138,29 @@ object RecordingRules {
     fun muxedNameOf(name: String): String = "${name.substringBeforeLast('.', name)}$MUXED_EXTENSION"
 
     /**
+     * The name of the [number]th file of a recording that needed more than one: `… 21-00 (2).ts`. Part of
+     * the format: this is how the other files of a recording are found again after a crash.
+     */
+    fun partName(name: String, number: Int, extension: String): String =
+        "${name.substringBeforeLast('.', name)} ($number).$extension"
+
+    /**
+     * How large one file on the volume behind [path] may get before a recording goes on in the next, or null
+     * for no limit. [mounts] is `/proc/mounts`. FAT32 takes just under 4 GiB; the margin is for the segment
+     * being written. Android often hides the volume's kind behind its own layer. Its name is then looked for
+     * among the raw mounts, and when that says nothing the drive's refusal decides (see [RecordingOutput]).
+     */
+    fun fileLimitFor(path: String, mounts: String): Long? {
+        val folders = path.split('/').filter { it.isNotEmpty() }
+        val fat = mounts.lineSequence().map { it.split(' ') }.filter { it.size > 2 && it[2] in FAT32_TYPES }.any { (_, at) ->
+            val mount = at.split('/').filter { it.isNotEmpty() }
+            mount.isNotEmpty() && (folders.take(mount.size) == mount ||
+                (folders.firstOrNull() == "storage" && folders.getOrNull(1) == mount.last()))
+        }
+        return if (fat) FAT32_PART_BYTES else null
+    }
+
+    /**
      * The sentence shown on a recording that failed or was missed, or null when there is nothing to
      * explain. Lives in core because both apps show the same list and a reason worded two ways is a
      * reason the user cannot compare.
@@ -136,12 +176,19 @@ object RecordingRules {
         RecordingFailure.ENCRYPTED -> res.getString(R.string.recording_failed_encrypted)
         RecordingFailure.DRM_PROTECTED -> res.getString(R.string.recording_failed_drm)
         RecordingFailure.METERED_CONNECTION -> res.getString(R.string.recording_failed_metered)
+        RecordingFailure.FOLDER_UNAVAILABLE -> res.getString(R.string.content_downloads_reason_folder)
+        RecordingFailure.SERVER_UNAVAILABLE -> res.getString(R.string.sync_error_unreachable)
+        RecordingFailure.SEPARATE_SOUND -> res.getString(R.string.recording_failed_unavailable)
         RecordingFailure.UNKNOWN -> res.getString(R.string.recording_failed_unknown)
     }
 
     /** What a muxed recording is, as opposed to the `.ts` a live recording normally gets. */
     private const val MUXED_EXTENSION = ".mp4"
 
+    private val FAT32_TYPES = setOf("vfat", "msdos")
+    internal const val FAT32_PART_BYTES = 3_900_000_000L
+
+    private const val HEALTHY_MS = 60_000L
     private const val RETRY_BASE_MS = 3_000L
     private const val RETRY_MAX_MS = 30_000L
     private const val STAMP_PATTERN = "yyyy-MM-dd HH-mm"

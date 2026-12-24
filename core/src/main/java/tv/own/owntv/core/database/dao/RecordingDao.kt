@@ -84,6 +84,10 @@ interface RecordingDao {
     )
     suspend fun forProgramme(profileId: Long, channelId: Long, programmeStartMs: Long): RecordingEntity?
 
+    /** The row a file already belongs to, so that the later files of one recording are not listed twice. */
+    @Query("SELECT * FROM recordings WHERE filePath = :path LIMIT 1")
+    suspend fun forFile(path: String): RecordingEntity?
+
     @Query(
         "UPDATE recordings SET status = :status, failure = :failure, bytes = :bytes, " +
             "filePath = :filePath, startedAt = :startedAt, endedAt = :endedAt, updatedAt = :timestamp WHERE id = :id",
