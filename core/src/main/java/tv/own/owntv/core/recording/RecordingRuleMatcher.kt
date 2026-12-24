@@ -2,6 +2,7 @@ package tv.own.owntv.core.recording
 
 import tv.own.owntv.core.database.entity.EpgProgrammeEntity
 import tv.own.owntv.core.database.entity.RecordingEntity
+import tv.own.owntv.core.database.entity.RecordingRuleEntity
 import tv.own.owntv.core.model.RecordingStatus
 
 /**
@@ -93,6 +94,91 @@ object RecordingRuleMatcher {
                 fold(programme.title) == titleKey
         }
     }
+
+    /** What a guide refresh asks of one rule. A row in [move] is a timer, one in [extend] is being recorded now. */
+    data class Plan(
+        val add: List<EpgProgrammeEntity>,
+        val move: List<Pair<RecordingEntity, EpgProgrammeEntity>>,
+        val extend: List<Pair<RecordingEntity, EpgProgrammeEntity>>,
+    )
+
+    /**
+     * [showingsToSchedule], with a showing the guide has **moved** told apart from a new one: a second
+     * row for it would record the same programme twice, and on a one-connection account the stale row
+     * would take the connection from the right one.
+     *
+     * A showing belongs to a row this rule made when their times overlap:
+     *
+     * - a **timer** whose own start is no longer in the guide moves, however small the overlap;
+     * - a **running** recording is never moved, only kept going when the programme now ends later;
+     * - one already **recorded or cancelled** by hand keeps the showing from coming back.
+     *
+     * The last two, and a row still in the guide (two feeds can list one showing minutes apart), must
+     * share at least half of the shorter showing, so back-to-back episodes whose listed times overlap by
+     * a minute stay separate. No overlap means another showing — a repeat later in the day gets its own
+     * row. Rows scheduled by hand are left as they are.
+     */
+    fun planFor(
+        rule: RecordingRuleEntity,
+        programmes: List<EpgProgrammeEntity>,
+        existing: List<RecordingEntity>,
+        now: Long,
+    ): Plan {
+        val showings = showingsToSchedule(rule.titleKey, rule.channelId, programmes, existing, now).sortedBy { it.startMs }
+        val listed = programmes.filter { fold(it.title) == rule.titleKey }.groupBy { it.startMs }
+        val own = existing.filter {
+            it.ruleId == rule.id && it.channelId == rule.channelId && it.status in CLAIMING && fold(it.title) == rule.titleKey
+        }
+        val add = ArrayList<EpgProgrammeEntity>()
+        val changed = LinkedHashMap<Long, Pair<RecordingEntity, EpgProgrammeEntity>>()
+        for (showing in showings) {
+            val start = showing.startMs
+            val stop = showing.stopMs
+            // The same showing from a second feed, already dealt with above.
+            if ((add + changed.values.map { it.second }).any { mostlySame(it.startMs, it.stopMs, start, stop) }) continue
+            val row = own.filter { row ->
+                val stale = row.status == RecordingStatus.SCHEDULED && row.programmeStartMs !in listed
+                row.id !in changed && if (stale) {
+                    overlapMs(row.programmeStartMs, row.programmeStopMs, start, stop) > 0
+                } else {
+                    mostlySame(row.programmeStartMs, row.programmeStopMs, start, stop)
+                }
+            }.maxByOrNull { overlapMs(it.programmeStartMs, it.programmeStopMs, start, stop) }
+            when {
+                row == null -> add += showing
+                row.programmeStartMs in listed -> Unit
+                row.status == RecordingStatus.SCHEDULED -> changed[row.id] = row to showing
+                row.status == RecordingStatus.RECORDING && stop > row.programmeStopMs -> changed[row.id] = row to showing
+            }
+        }
+        // The start stayed and only the end moved.
+        for (row in own) {
+            if (row.id in changed) continue
+            val same = listed[row.programmeStartMs].orEmpty()
+            if (same.isEmpty() || same.any { it.stopMs == row.programmeStopMs }) continue
+            val showing = same.maxBy { it.stopMs }
+            if (row.status == RecordingStatus.SCHEDULED ||
+                (row.status == RecordingStatus.RECORDING && showing.stopMs > row.programmeStopMs)
+            ) {
+                changed[row.id] = row to showing
+            }
+        }
+        val (move, extend) = changed.values.partition { it.first.status == RecordingStatus.SCHEDULED }
+        return Plan(add, move, extend)
+    }
+
+    private fun overlapMs(aStart: Long, aStop: Long, bStart: Long, bStop: Long): Long =
+        (minOf(aStop, bStop) - maxOf(aStart, bStart)).coerceAtLeast(0)
+
+    private fun mostlySame(aStart: Long, aStop: Long, bStart: Long, bStop: Long): Boolean {
+        val overlap = overlapMs(aStart, aStop, bStart, bStop)
+        return overlap > 0 && overlap * 2 >= minOf(aStop - aStart, bStop - bStart)
+    }
+
+    /** A failed or missed row does not hold on to its showing: moved to later, it can still be recorded. */
+    private val CLAIMING = setOf(
+        RecordingStatus.SCHEDULED, RecordingStatus.RECORDING, RecordingStatus.COMPLETED, RecordingStatus.CANCELLED,
+    )
 
     /**
      * Rows this rule created that are still to come — what has to be cancelled when the user turns

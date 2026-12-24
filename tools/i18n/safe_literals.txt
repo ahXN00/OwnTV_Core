@@ -1601,8 +1601,14 @@
 2	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE status = 'RECORDING' ORDER BY startMs ASC
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE status = 'SCHEDULED' ORDER BY startMs ASC
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	SELECT * FROM recordings WHERE status IN ('SCHEDULED', 'RECORDING')
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	UPDATE recordings SET programmeStopMs = :programmeStopMs, stopMs = MAX(stopMs, :stopMs), updatedAt = :timestamp
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	UPDATE recordings SET status = :status, failure = :failure, bytes = :bytes,
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	UPDATE recordings SET title = :title, description = :description, programmeStartMs = :programmeStartMs,
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	WHERE id = :id AND status = 'RECORDING'
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	WHERE id = :id AND status = 'SCHEDULED'
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	filePath = :filePath, startedAt = :startedAt, endedAt = :endedAt, updatedAt = :timestamp WHERE id = :id
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	httpHeaders = :httpHeaders, filePath = :filePath, updatedAt = :timestamp
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/RecordingDao.kt	programmeStopMs = :programmeStopMs, startMs = :startMs, stopMs = :stopMs, streamUrl = :streamUrl,
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ReminderDao.kt	DELETE FROM programme_reminders WHERE id = :id
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/ReminderDao.kt	DELETE FROM programme_reminders WHERE stopMs <= :now
 2	sql	core/src/main/java/tv/own/owntv/core/database/dao/ReminderDao.kt	SELECT * FROM programme_reminders ORDER BY startMs ASC
@@ -1939,7 +1945,7 @@
 2	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	Content-Range
 1	log	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	DownloadManager
 1	log	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	Range
-1	log	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	User-Agent
+2	technical	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	User-Agent
 1	mime	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	application/octet-stream
 1	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	bytes
 1	protocol	core/src/main/java/tv/own/owntv/core/download/DownloadEngine.kt	bytes=$from-${to ?: ""}
@@ -1950,6 +1956,7 @@
 1	file-path	core/src/main/java/tv/own/owntv/core/download/DownloadManager.kt	$code - ${request.fileName}
 1	log	core/src/main/java/tv/own/owntv/core/download/DownloadManager.kt	DownloadManager
 1	file-path	core/src/main/java/tv/own/owntv/core/download/DownloadManager.kt	S%02dE%02d
+1	log	core/src/main/java/tv/own/owntv/core/download/DownloadManager.kt	picked folder refused a test file
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadNotifications.kt	$effectiveLocale:${localized.getString(R.string.common_nav_downloads)}
 1	technical	core/src/main/java/tv/own/owntv/core/download/DownloadNotifications.kt	owntv_downloads
 2	empty	core/src/main/java/tv/own/owntv/core/download/DownloadReasons.kt	\0
@@ -2111,7 +2118,7 @@
 2	empty	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	\0
 1	uri	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	$base&$body
 1	uri	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	$base?$body
-1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	${g[1]}/streaming/timeshift.php?username=${g[2]}&password=${g[3]}&stream=${g[4]}
+1	technical	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	${g[1]}/streaming/timeshift.php?username=${queryValue(g[2])}&password=${queryValue(g[3])}&stream=${g[4]}
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	${g[1]}/streaming/timeshift.php?username=${queryValue(g[2])}&password=${queryValue(g[3])}&stream=${g[6]}&start=${g[5]}&duration=${g[4]}
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	${g[1]}archive-${g[2]}-${g[3]}.ts${g[4]}
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	${prefix}archive-$startS-$durationS.ts$query
@@ -3712,6 +3719,9 @@
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recovering interrupted dash recording id=${row.id} parts=${temps.size}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	segment failed id=${row.id} rep=${track.id}: ${error.message}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	segment refused id=${row.id} rep=${track.id} n=${segment.number}
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingManager.kt	${current.title} ($number)
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingManager.kt	RecordingManager
+1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingManager.kt	recording ${row.id} moved with the guide by ${(moved.programmeStartMs - row.programmeStartMs) / 60_000} min
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	the muxer left the sound out id=$id
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	the recording is already kept elsewhere
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	ts
@@ -5634,12 +5644,13 @@
 1	file-path	core/src/main/java/tv/own/owntv/core/storage/MediaFolders.kt	Series
 1	file-path	core/src/main/java/tv/own/owntv/core/storage/MediaFolders.kt	TV
 1	technical	core/src/main/java/tv/own/owntv/core/storage/MediaFolders.kt	UTF-8
-1	empty	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	\0
+2	empty	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	\0
 1	file-path	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	avi
 1	file-path	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	m4v
 1	file-path	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	mkv
 1	file-path	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	mov
 1	file-path	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	mp4
+1	technical	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	owntv-${java.util.UUID.randomUUID()}.tmp
 1	file-path	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	ts
 1	mime	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	video/*
 1	mime	core/src/main/java/tv/own/owntv/core/storage/MediaRoot.kt	video/mp2t

@@ -217,6 +217,15 @@ class CatchupUrlTest {
     }
 
     @Test
+    fun forM3u_xcEncodesTheSignInForTheQuery() {
+        // In a path `+` and `&` stand for themselves; in a query they mean a space and the next value.
+        assertEquals(
+            "http://x:8080/streaming/timeshift.php?username=me%2Btv%40home&password=a%26b%2Bc&stream=1234&start=2021-01-01:00-00&duration=60",
+            CatchupUrl.forM3u("http://x:8080/live/me+tv%40home/a&b+c/1234.ts", "xc", null, start, end, TimeZone.getTimeZone("UTC")),
+        )
+    }
+
+    @Test
     fun timeshiftPhpAlternate_convertsPathToPhpForm() {
         val path = "http://gaming8k.top/timeshift/user1/pass1/15/2026-06-16:09-15/544435.ts"
         assertEquals(

@@ -86,14 +86,16 @@ class LiveEpgReader(
     /** Provider-fetched guide rows per channel, so the grid and the preview share one request. */
     private val providerRows = java.util.concurrent.ConcurrentHashMap<Long, CachedRows>()
 
-    /** Drop every cached now/next — the global guide offset moved, so all of them are stale. */
+    /** Drop everything cached — the global guide offset moved, and both caches hold shifted times. */
     fun clearCache() {
         cache.clear()
+        providerRows.clear()
     }
 
-    /** Drop one channel's cached now/next (its EPG match or per-channel shift changed). */
+    /** Drop what is cached for one channel (its EPG match or per-channel shift changed). */
     fun invalidate(channelId: Long) {
         cache.remove(channelId)
+        providerRows.remove(channelId)
     }
 
     /** Now/next for [ch], cached ~5 min. Prefers a manual EPG match / stored bulk guide, then falls

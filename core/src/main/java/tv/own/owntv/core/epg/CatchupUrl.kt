@@ -356,7 +356,7 @@ object CatchupUrl {
         val durationMin = (((endMs - startMs) / 60_000L).toInt()).coerceAtLeast(1)
         val fmt = java.text.SimpleDateFormat("yyyy-MM-dd:HH-mm", java.util.Locale.US).apply { timeZone = tz }
         val start = fmt.format(java.util.Date(startMs))
-        return "${g[1]}/streaming/timeshift.php?username=${g[2]}&password=${g[3]}&stream=${g[4]}" +
+        return "${g[1]}/streaming/timeshift.php?username=${queryValue(g[2])}&password=${queryValue(g[3])}&stream=${g[4]}" +
             "&start=$start&duration=$durationMin"
     }
 }

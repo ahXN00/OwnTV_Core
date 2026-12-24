@@ -103,6 +103,34 @@ interface RecordingDao {
         timestamp: Long,
     )
 
+    /** Move a timer to the showing's new time. Zero when it has started or gone meanwhile: a running row is not moved. */
+    @Query(
+        "UPDATE recordings SET title = :title, description = :description, programmeStartMs = :programmeStartMs, " +
+            "programmeStopMs = :programmeStopMs, startMs = :startMs, stopMs = :stopMs, streamUrl = :streamUrl, " +
+            "httpHeaders = :httpHeaders, filePath = :filePath, updatedAt = :timestamp " +
+            "WHERE id = :id AND status = 'SCHEDULED'",
+    )
+    suspend fun moveScheduled(
+        id: Long,
+        title: String,
+        description: String?,
+        programmeStartMs: Long,
+        programmeStopMs: Long,
+        startMs: Long,
+        stopMs: Long,
+        streamUrl: String,
+        httpHeaders: String?,
+        filePath: String?,
+        timestamp: Long,
+    ): Int
+
+    /** Let a running recording go on until [stopMs], because its programme now ends later. */
+    @Query(
+        "UPDATE recordings SET programmeStopMs = :programmeStopMs, stopMs = MAX(stopMs, :stopMs), updatedAt = :timestamp " +
+            "WHERE id = :id AND status = 'RECORDING'",
+    )
+    suspend fun extendRunning(id: Long, programmeStopMs: Long, stopMs: Long, timestamp: Long)
+
     // --- Series rules ---
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
