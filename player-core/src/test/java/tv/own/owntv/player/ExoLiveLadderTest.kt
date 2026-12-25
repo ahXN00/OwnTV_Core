@@ -61,6 +61,13 @@ class ExoLiveLadderTest {
                     ex.close()
                 }
             }
+            // A radio station: ten seconds of silent MP3 frames and no picture.
+            createContext("/radio/") { ex ->
+                val frame = ByteArray(417).also { it[0] = -1; it[1] = 0xFB.toByte(); it[2] = 0x90.toByte() }
+                ex.responseHeaders.add("Content-Type", "audio/mpeg")
+                ex.sendResponseHeaders(200, 0)
+                ex.responseBody.use { out -> repeat(383) { out.write(frame) } }
+            }
             // A one-session panel still holding the previous stream: "come back in 3 s".
             createContext("/busy/") { ex ->
                 busyRequests.incrementAndGet()
@@ -106,6 +113,13 @@ class ExoLiveLadderTest {
     }
 
     @Test
+    fun aRadioChannelPreviewedMutedPlays() {
+        engine.play("http://127.0.0.1:${server.address.port}/radio/u/p/3.mp3", muted = true)
+        runUntil(5_000, stepRealMs = 20) { engine.state.value == LivePreviewEngine.State.PLAYING }
+        assertEquals(null, engine.error.value)
+    }
+
+    @Test
     fun channelGivenUpDuringAProviderWaitStaysGivenUp() {
         engine.play("http://127.0.0.1:${server.address.port}/busy/u/p/2.ts", muted = true)
         runUntil(10_000) { engine.providerBackOff.value != null }
@@ -124,13 +138,16 @@ class ExoLiveLadderTest {
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 
-    /** Moves the clock in small steps until [done], failing after [limitMs] of player time. */
-    private fun runUntil(limitMs: Long, done: () -> Boolean) {
+    /**
+     * Moves the clock in small steps until [done], failing after [limitMs] of player time. [stepRealMs] of 20
+     * is real time, for an open that a busy machine must not lose to the engine's own alarms.
+     */
+    private fun runUntil(limitMs: Long, stepRealMs: Long = 1, done: () -> Boolean) {
         var spent = 0L
         while (!done()) {
             check(spent < limitMs) { "not reached after ${spent}ms: state=${engine.state.value} error=${engine.error.value}" }
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
-            Thread.sleep(1)
+            Thread.sleep(stepRealMs)
             spent += 20
         }
     }

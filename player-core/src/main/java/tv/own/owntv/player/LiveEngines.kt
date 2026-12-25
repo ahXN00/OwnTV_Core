@@ -106,6 +106,9 @@ interface LiveEngines {
     /** The Stalker re-resolve hook, installed on both engines, or cleared with null. */
     fun setReconnectProvider(provider: ReconnectUrlProvider?)
 
+    /** Playback is about to move to the other engine by itself: a session without its picture stays without it. */
+    fun carrySoundOnly(toMpv: Boolean) {}
+
     /** Whether ExoPlayer may give a slideshow up to another engine (see [LivePreviewEngine.slideshowHandOff]). */
     fun setSlideshowHandOff(check: () -> Boolean) {}
 
@@ -184,6 +187,14 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
     override fun setReconnectProvider(provider: ReconnectUrlProvider?) {
         exo.reconnectUrlProvider = provider
         mpv.reconnectUrlProvider = provider
+    }
+
+    override fun carrySoundOnly(toMpv: Boolean) {
+        if (toMpv) {
+            if (exo.audioOnly.value) mpv.enterAudioOnly()
+        } else if (mpv.audioOnly.value) {
+            exo.enterAudioOnly()
+        }
     }
 
     override fun setSlideshowHandOff(check: () -> Boolean) {

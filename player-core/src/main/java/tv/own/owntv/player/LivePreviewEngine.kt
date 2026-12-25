@@ -948,7 +948,7 @@ class LivePreviewEngine(
                 // Audio-plays-no-video: a video track exists but has never rendered a single frame, even
                 // though we're not in the total-freeze case above (position/audio clock IS advancing). Only
                 // fires once per load so the VM's one-shot mpv fallback isn't retriggered after it acts.
-                if (!_audioOnly.value && !tune.noVideoTriggered && hasVideo && !tune.everRendered && now - tune.readySinceMs >= NO_VIDEO_TIMEOUT_MS) {
+                if (pictureExpected() && !tune.noVideoTriggered && hasVideo && !tune.everRendered && now - tune.readySinceMs >= NO_VIDEO_TIMEOUT_MS) {
                     tune.noVideoTriggered = true
                     if (tunneledNow) { tunnelingFailed("no picture after ${now - tune.readySinceMs}ms"); return }
                     LiveDiagnosticsLog.event("progressWatchdog: no video frame after ${now - tune.readySinceMs}ms (pos=$pos advancing, video track present)")
@@ -968,7 +968,7 @@ class LivePreviewEngine(
                 // sits still — that's expected, not a frozen picture. Skip the frame-based freeze check;
                 // the position/no-progress backstop above still catches a genuinely dead feed.
                 // A tunneled decoder never calls the frame hook: there the position backstop is all.
-                val framesStuck = !tunneledNow && !_audioOnly.value && tune.everRendered && hasVideo && frames == tune.lastFrameCount
+                val framesStuck = !tunneledNow && pictureExpected() && tune.everRendered && hasVideo && frames == tune.lastFrameCount
                 tune.lastFrameCount = frames
                 if (framesStuck) {
                     if (++tune.frozenChecks >= FROZEN_LIMIT) {
@@ -992,7 +992,7 @@ class LivePreviewEngine(
                 }
                 // A slideshow: the decoder hands back frames ExoPlayer discards faster than it shows any.
                 // Same frame-hook guards as above; a tunneled decoder reports no frames to compare with.
-                if (!tunneledNow && !_audioOnly.value && tune.everRendered && hasVideo) {
+                if (!tunneledNow && pictureExpected() && tune.everRendered && hasVideo) {
                     val dropped = (currentDroppedFrames(p) - dropsBaseline).coerceAtLeast(0).toLong()
                     if (dropWatch.poll(frames.toLong(), dropped)) {
                         if (slideshowHandOff?.invoke() != false) {
@@ -1068,7 +1068,7 @@ class LivePreviewEngine(
                     )
                     val decoderStall = LiveStartRungs.stalledOpenIsDecoder(tune.decoderRebuilds > 0, videoRendererReady())
                     // Audio Mode disables the video track on purpose, so a video renderer not ready there is no verdict.
-                    if (decoderStall && !_audioOnly.value && LiveStartRungs.decoderRebuildDelayMs(tune.decoderRebuilds) != null) {
+                    if (decoderStall && pictureExpected() && LiveStartRungs.decoderRebuildDelayMs(tune.decoderRebuilds) != null) {
                         rebuildDecoderAndRetry("rebuilt decoder never started, video=false")
                         return
                     }
@@ -1352,8 +1352,10 @@ class LivePreviewEngine(
                     mainHandler.removeCallbacks(stallWatchdog)
                     when {
                         !tune.hasPlayed -> {
-                            LiveDiagnosticsLog.event("STATE_ENDED before first play — no action")
-                            _buffering.value = false
+                            if (!restartSilencedRadio()) {
+                                LiveDiagnosticsLog.event("STATE_ENDED before first play — no action")
+                                _buffering.value = false
+                            }
                         }
                         tune.reconnectPending || tune.gaveUp -> _buffering.value = true
                         else -> {
@@ -1572,6 +1574,7 @@ class LivePreviewEngine(
             )
         }
         surface = s
+        if (previous == null && s != null) pictureBack()
         if (s != null) player?.setVideoSurface(s) else player?.clearVideoSurface()
         if (s != null) {
             awaitingFreshSurface = false
@@ -1596,7 +1599,10 @@ class LivePreviewEngine(
         val start = Runnable {
             prepareOnSurface = null
             awaitingFreshSurface = false
-            if (player === p && currentUrl == url) reprepare(p, url)
+            // Nobody above this catches: the main looper or the surface callback is the caller.
+            if (player === p && currentUrl == url) {
+                runCatching { reprepare(p, url) }.onFailure { failLoad(it.message ?: it.javaClass.simpleName) }
+            }
         }
         prepareOnSurface = start
         mainHandler.postDelayed(start, FRESH_SURFACE_WAIT_MS)
@@ -1966,6 +1972,23 @@ class LivePreviewEngine(
             .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, disable)
             .build()
         applyVolumeBoost(_volume.value) // re-binds the >100% effect after a player rebuild / mute change
+        restartSilencedRadio()
+    }
+
+    /**
+     * A muted tune opens with the audio track off, as a video track is assumed until the tracks are known.
+     * A radio channel then has nothing left to play, and ExoPlayer calls the stream ended before the audio
+     * track is back on — and turning a track on does not restart an ended player. Start it again, once per
+     * tune: a stream that really has ended does so again and is left alone. Returns whether it restarted.
+     */
+    private fun restartSilencedRadio(): Boolean {
+        val p = player ?: return false
+        if (p.playbackState != Player.STATE_ENDED || tune.hasPlayed || tune.radioRestarted) return false
+        if (!tune.hasAudioTrack || tune.hasVideoTrack || audioTrackDisabled) return false
+        tune.radioRestarted = true
+        LiveDiagnosticsLog.event("no picture in this channel and its sound was off — starting it again with sound")
+        p.seekToDefaultPosition()
+        return true
     }
 
     // Snapshot of the live channel taken when the app backgrounds (screensaver / Home), so it can be restored
@@ -2756,8 +2779,21 @@ class LivePreviewEngine(
     override fun exitAudioOnly() {
         if (!_audioOnly.value) return
         _audioOnly.value = false
+        pictureBack()
         setVideoTrackDisabled(false)
         surface?.let { player?.setVideoSurface(it) }
+    }
+
+    /**
+     * Whether frames can reach a screen: not in sound-only, and not without a surface, as with the app in
+     * the background. The picture checks judge nothing then — the sound is playing as it should.
+     */
+    private fun pictureExpected(): Boolean = !_audioOnly.value && surface != null
+
+    /** The picture is wanted again: its checks start counting now, not from when the sound began. */
+    private fun pictureBack() {
+        if (tune.readySinceMs > 0L) tune.readySinceMs = android.os.SystemClock.elapsedRealtime()
+        tune.frozenChecks = 0
     }
 
     /**
@@ -3993,6 +4029,8 @@ internal data class TuneState(
     var textTrackList: List<TrackOption> = emptyList(),
     var textSelections: List<TextSel> = emptyList(),
     var noVideoTriggered: Boolean = false,
+    /** The one restart of a radio channel that opened muted — see [LivePreviewEngine.restartSilencedRadio]. */
+    var radioRestarted: Boolean = false,
     var readySinceMs: Long = 0L,
     var hasAudioTrack: Boolean = false,
     /** Assumed true until this stream's own track list says otherwise — an audio-only channel is the

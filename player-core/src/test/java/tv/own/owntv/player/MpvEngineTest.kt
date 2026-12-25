@@ -88,7 +88,7 @@ class MpvEngineTest {
         assertEquals(listOf(A, B), h.core.loads)
         // The old channel's END_FILE arrives after the new loadfile, even reading as an error: the
         // credit the loadfile took absorbs it.
-        h.core.endFile(MpvEndFileReason.ERROR, -13)
+        h.core.taggedEnd(1)
         h.opened()
         h.advance(QUIET_MS)
         assertEquals(listOf(A, B), h.core.loads)
@@ -247,11 +247,12 @@ class MpvEngineTest {
         h.player.stop()
         h.settle()
         assertEquals("null", h.core.props["vo"])
-        assertEquals("auto", h.core.props["vid"])
+        assertEquals("there is still nothing to draw on", "no", h.core.props["vid"])
 
         h.recreateSurface()
         h.playFilm(F1)
         assertEquals("mediacodec_embed", h.core.props["vo"])
+        assertEquals("auto", h.core.props["vid"])
         assertEquals(F1, h.core.loads.last())
     }
 

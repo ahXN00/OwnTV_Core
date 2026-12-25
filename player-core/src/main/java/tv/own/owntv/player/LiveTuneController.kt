@@ -268,6 +268,7 @@ class LiveTuneController(
             drmProtected = channel.drmConfig != null,
             panelRefusesSegments = panelRefusesSegments(channel, source),
             untrustedCertificate = panelCertificateUntrusted(channel, source),
+            onlyMpvOpens = LiveRouting.onlyMpvOpens(channel.streamUrl),
         )
         engineLog("tune '${channel.name}' -> ${route.why} [${route.preference.name}]")
         // "Give up after" counts from here: the wait for a saved copy's first data is part of the tune.
@@ -1068,6 +1069,7 @@ class LiveTuneController(
         if (deadlineJob?.isActive != true) startAlarm(channel, token)
         // Before the switch, so the record still names the engine that failed.
         host.recordLadderEvent(_liveOnExo.value, PlayerFailureReason.LIVE_FALLBACK, "'${channel.name}': $label — $reason")
+        if (next.onMpv == _liveOnExo.value) engines.carrySoundOnly(toMpv = next.onMpv)
         if (next.onMpv) {
             // Detached on purpose. Every automatic rung is dispatched from inside a watcher job, and the
             // handoff cancels those watchers the moment it takes over — run inline it would cancel itself

@@ -131,7 +131,7 @@ class ExoSubtitleEngine(
     // Audio Mode: the video track is deselected, so no frame can ever arrive — see [setVideoTrackDisabled].
     @Volatile private var audioOnly = false
     private val noVideoWatchdog = NoFrameWatchdog {
-        if (!firstFrameSeen && hasVideoTrack && !audioOnly) {
+        if (!firstFrameSeen && hasVideoTrack && !audioOnly && surface != null) {
             android.util.Log.w(
                 TAG,
                 "no video frame after ${noVideoTimeoutMs()}ms — falling back " +
@@ -409,8 +409,9 @@ class ExoSubtitleEngine(
         seekedThisItem = false
         audioWatchdog.reset()
         noVideoWatchdog.disarm()
-        // Nothing to wait for while Audio Mode is on — the video track is deselected on purpose.
-        if (!audioOnly) noVideoWatchdog.arm(noVideoTimeoutMs())
+        // Nothing to wait for while Audio Mode is on — the video track is deselected on purpose — or with no
+        // surface to draw on.
+        armNoVideoWatchdog()
 
         // Applied per item, before prepare: the factory is created once but each load builds a fresh
         // data source from it, so a changed UA/header set takes effect without rebuilding the player.
@@ -816,6 +817,12 @@ class ExoSubtitleEngine(
         // the intent, and nothing decodes in the meantime.
         if (!disabled && surface == null) return
         applyVideoTrackDisabled(disabled)
+        if (player != null) armNoVideoWatchdog()
+    }
+
+    /** Expect a first frame from now on, where one can come at all. */
+    private fun armNoVideoWatchdog() {
+        if (!firstFrameSeen && hasVideoTrack && !audioOnly && surface != null) noVideoWatchdog.arm(noVideoTimeoutMs())
     }
 
     private fun applyVideoTrackDisabled(disabled: Boolean) {
@@ -832,6 +839,7 @@ class ExoSubtitleEngine(
     fun setSurface(surface: Surface?) {
         this.surface = surface
         if (surface == null) {
+            noVideoWatchdog.disarm() // in the background: the sound plays on, and no frame can be drawn
             player?.clearVideoSurface()
             return
         }
@@ -839,10 +847,14 @@ class ExoSubtitleEngine(
         // Surface first, then the track: this is the deferred half of [setVideoTrackDisabled], so the
         // decoder is created against the real surface instead of a placeholder it has to be moved off.
         if (!audioOnly) applyVideoTrackDisabled(false)
+        if (player != null) armNoVideoWatchdog()
     }
 
     fun play() { player?.play() }
     fun pause() { player?.pause() }
+
+    /** The user paused it; false while it only buffers. */
+    val isPaused: Boolean get() = player?.playWhenReady == false
     fun togglePlayPause() { player?.let { if (it.isPlaying) it.pause() else it.play() } }
 
     fun seekTo(positionMs: Long) {
