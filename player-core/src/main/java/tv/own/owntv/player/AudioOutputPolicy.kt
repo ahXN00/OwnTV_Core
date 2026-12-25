@@ -77,6 +77,46 @@ object AudioOutputPolicy {
 }
 
 /**
+ * What to do when an [AudioWatchdog] calls the output dead: **one** rebuild per channel or film, then
+ * the picture is kept. An output that never starts (an HDMI or ARC fault) fails the rebuilt player the
+ * same way, and without this limit the item was opened again every 8 to 12 seconds for ever.
+ *
+ * Held by whoever rebuilds the player and outside anything a rebuild resets; [reset] on another item.
+ */
+class AudioRescue {
+    enum class Step {
+        /** Rebuild as it is: the output is stereo already, so there is nothing to fall back to. */
+        REBUILD,
+        /** Force stereo for the session, tell the user, rebuild. */
+        STEREO_REBUILD,
+        /** The rebuild is spent and did not help: leave the picture running. */
+        KEEP_PICTURE,
+    }
+
+    private var spent = false
+
+    /** Another channel or film. */
+    fun reset() { spent = false }
+
+    /**
+     * The step for a failure now. [alreadyStereo]: the output was stereo PCM, or multichannel is not
+     * allowed (setting or latch). [soundedForMs]: how long this player's sound had been running
+     * ([AudioWatchdog.soundedForMs]) — after [SOUND_HELD_MS] the last rebuild did help, and this is a new
+     * fault. Not at the first sound: an output that keeps underrunning does sound in between.
+     */
+    fun next(alreadyStereo: Boolean, soundedForMs: Long): Step {
+        if (soundedForMs >= SOUND_HELD_MS) spent = false
+        if (spent) return Step.KEEP_PICTURE
+        spent = true
+        return if (alreadyStereo) Step.REBUILD else Step.STEREO_REBUILD
+    }
+
+    companion object {
+        const val SOUND_HELD_MS = 60_000L
+    }
+}
+
+/**
  * A [DefaultRenderersFactory] that can be pinned to plain stereo PCM.
  *
  * When [forceStereo] is set the audio sink is built with [AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES]
@@ -405,6 +445,7 @@ class AudioWatchdog : AnalyticsListener {
 
     @Volatile private var armed = false
     @Volatile private var advancing = false
+    @Volatile private var advancingSinceMs = 0L
     /** Accumulated *playing* milliseconds since the audio format was accepted. */
     @Volatile private var playingSinceArmMs = 0L
     @Volatile private var lastTickMs = 0L
@@ -433,6 +474,10 @@ class AudioWatchdog : AnalyticsListener {
             if (format.channelCount !in 1..2) return false
             return !canBitstream(format.sampleMimeType) || (decoderInitialized && !passthrough)
         }
+
+    /** How long sound has been leaving the device in the current format; 0 while it has not started. */
+    val soundedForMs: Long
+        get() = if (advancing) android.os.SystemClock.elapsedRealtime() - advancingSinceMs else 0L
 
     /** Call when a new load starts. */
     fun reset() {
@@ -494,6 +539,8 @@ class AudioWatchdog : AnalyticsListener {
         eventTime: AnalyticsListener.EventTime,
         playoutStartSystemTimeMs: Long,
     ) {
+        // Reported again after every re-buffer; the sound has been running since the first.
+        if (!advancing) advancingSinceMs = android.os.SystemClock.elapsedRealtime()
         advancing = true
         // The renderer has committed to a path by the time sound actually leaves the device, so this
         // is the safe moment to conclude what it chose. **No decoder at all** means MediaCodec was
