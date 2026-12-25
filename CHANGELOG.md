@@ -10,8 +10,25 @@
 
 ## core-1.0.74 — unreleased
 
+**Database v59 · Backup v31**
+
+### ✨ New features
+
+- **Saved audio and subtitle choices can be counted and reset** `f91ce3d9`
+
 ### 🐛 Fixes
 
+- **A guide download that breaks off says so in the app's own words** `90432bf8`
+- **The question before deleting a playlist says that its favorites and history go too** `eb48e54f`
+- **Settings help says what the app really does, in every language** `4561279f`
+- **A guide that stops before its first programme is loaded again instead of counting as done** `3a5a2102`
+- **A guide address restored without its login says so instead of being asked for** `9c2d648c`
+- **A guide refresh no longer loses programmes when the server answers badly** `89cf6fad`
+- **Showing channel numbers and typing them are two separate choices** `70d98ec3`
+- **Audio sync, pre-buffer and hardware decoding changed while something plays do the right thing** `8ac47be8`
+- **A paused film no longer overwrites the place you reached on another device** `8a5e19f4`
+- **Deleting a playlist also removes its favourites and history, and unused subtitles are cleaned up** `393f036f`
+- **A backup without a password no longer holds your playlist login** `43fb3d41`
 - **Pause while a film starts on ExoPlayer is kept, and Play during a zap leaves the old channel alone** `9f62b8ae`
 - **An interrupted recording keeps the time it ended** `4c103de1`
 - **A recording in a picked folder is named after what is inside it** `cf75b066`
