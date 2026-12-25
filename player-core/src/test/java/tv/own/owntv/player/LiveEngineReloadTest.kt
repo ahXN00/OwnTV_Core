@@ -94,7 +94,7 @@ class LiveEngineReloadTest {
         val app = RuntimeEnvironment.getApplication()
         settings = SettingsRepository(app, LocaleStore.from(app))
         // The stored settings outlive a test.
-        runBlocking { settings.setNightMode(false); settings.setDefaultVolume(100) }
+        runBlocking { settings.setNightMode(false); settings.setDefaultVolume(100); settings.setLivePrerollSecs(0) }
         engine = LivePreviewEngine(
             app, StreamingHttpClient(OkHttpClient()), PlayerDiagnostics(), settings,
             ConnectivityObserver(app), PlaybackPrefsStore(inert(), settings, inert()),
@@ -264,6 +264,23 @@ class LiveEngineReloadTest {
         // been asked for again before the setting arrived.
         assertEquals("nothing is opened on the old surface", Player.STATE_IDLE, players[1].playbackState)
         untilPlaying { engine.setSurface(Surface(SurfaceTexture(0))) }
+    }
+
+    @Test
+    fun aGlobalPreBufferLeavesAPlaylistWithItsOwnAlone() {
+        // A server that never answers: the short sample would end and be reopened by itself.
+        engine.play(url("/silent/u/p/1.ts"), muted = false, prerollSecsOverride = 1)
+        settle()
+        val own = players.size
+        runBlocking { settings.setLivePrerollSecs(5) }
+        settle()
+        assertEquals("the picture is not reopened", own, players.size)
+
+        engine.play(url("/silent/u/p/2.ts"), muted = false) // follows the global one
+        settle()
+        val following = players.size
+        runBlocking { settings.setLivePrerollSecs(0) }
+        runUntil { players.size > following }
     }
 
     // --- failures ------------------------------------------------------------------------------------

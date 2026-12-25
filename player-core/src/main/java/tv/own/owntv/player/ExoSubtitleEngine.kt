@@ -599,6 +599,17 @@ class ExoSubtitleEngine(
     @Volatile var preferSdr = false
     private var builtForSoftware = false
 
+    /**
+     * Whether the running player decodes on the other path than asked for, and may change to it. False
+     * while no player runs: a film being reopened reads the setting itself when it starts. Above 1080p
+     * a playing film is not moved to software unless the user allowed that, as on mpv.
+     */
+    fun decodesOtherwise(software: Boolean): Boolean {
+        val p = player ?: return false
+        if (builtForSoftware == software) return false
+        return !software || softwareAbove1080p || (p.videoFormat?.height ?: 0) <= 1080
+    }
+
     /** The per-source User-Agent and the per-channel headers of the item mpv handed over, pushed in by
      *  [OwnTVPlayer]. Without them a stream that only opens with a custom UA/Referer on mpv would
      *  fail the moment the engine fallback took over. */
