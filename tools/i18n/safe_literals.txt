@@ -7546,6 +7546,8 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvLoadOptions.kt	video-sync
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvLoadOptions.kt	wait_keyframe=1
 2	technical	player-core/src/main/java/tv/own/owntv/player/MpvLoadOptions.kt	yes
+1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVAudioRenderer.kt	AudioOutputPolicy
+1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVAudioRenderer.kt	audio decoder says ${stated.getInteger(MediaFormat.KEY_CHANNEL_COUNT)} channels but delivers $channels — playing $channels
 11	empty	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	\0
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	$STREAM_RECONNECT_OPTIONS,$LIVE_TS_RECONNECT_OPTIONS
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	$codec is outside hwdec-codecs
@@ -7704,6 +7706,8 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	desync
 2	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	detachSurface
 2	protocol	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	dheight
+1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	did not answer in ${openingMs}ms
+1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	did not open
 1	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	direct decoder never engaged on archive
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	direct failed after retries
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	direct failed — retries exhausted, showing error
@@ -7793,6 +7797,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	live stall (mpv, Live) — reconnect budget exhausted after $MAX_LIVE_RECONNECTS attempts, surfacing error
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	live stall after ${item.liveStallReconnects} reconnects
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	live stream didn't start — trying format fallback -> ${altFormat.substringAfterLast('.')}
+1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	live: the other format $why — back to the address that has played
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	live=$isLiveContent; awaiting their END_FILEs
 1	log	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	load#=$mpvLoadCount freshSurface=$usedFreshSurface
 2	technical	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	loadfile

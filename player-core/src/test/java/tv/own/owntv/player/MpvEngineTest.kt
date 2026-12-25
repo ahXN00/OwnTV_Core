@@ -140,6 +140,79 @@ class MpvEngineTest {
         assertFalse(h.player.buffering.value)
     }
 
+    /** The channel at [A] played, dropped, and its reconnect and first retry failed: the other format is open now. */
+    private fun droppedOntoTheOtherFormat() {
+        h.playLive(A)
+        h.opened()
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.LIVE_RECONNECT_DELAY_MS + 100)
+        failToOpen() // the reconnect
+        failToOpen() // its retry
+        assertEquals(listOf(A, A, A, A_HLS), h.core.loads)
+    }
+
+    /** The open on hand fails, with [log] as mpv's reason; the next one is on its way when this returns. */
+    private fun failToOpen(log: String? = null) {
+        log?.let { h.core.log(it, level = 20) }
+        h.core.endFile(MpvEndFileReason.ERROR, -13)
+        h.advance(OwnTVPlayer.EOF_GRACE_MS + 1_100)
+    }
+
+    @Test
+    fun aChannelThatPlayedGoesBackToItsOwnAddressWhenTheOtherFormatIsRefused() {
+        droppedOntoTheOtherFormat()
+        failToOpen("http: HTTP error 404 Not Found")
+        assertEquals(A, h.core.loads.last())
+        assertEquals(5, h.core.loads.size)
+        assertNull(h.player.error.value)
+        h.opened()
+        h.advance(OwnTVPlayer.LIVE_OPEN_TIMEOUT_MS)
+        assertEquals(5, h.core.loads.size)
+        assertNull(h.player.error.value)
+    }
+
+    /** An outage longer than the first tries: every later one is spent on the address that is known to work. */
+    @Test
+    fun aChannelThatPlayedIsRetriedOnItsOwnAddressForTheRestOfAnOutage() {
+        droppedOntoTheOtherFormat()
+        repeat(20) { if (h.player.error.value == null) { h.core.endFile(MpvEndFileReason.ERROR, -13); h.advance(6_000) } }
+        assertNotNull(h.player.error.value)
+        assertEquals("the other format is asked once", 1, h.core.loads.count { it == A_HLS })
+        assertTrue("${h.core.loads}", h.core.loads.drop(4).size >= OwnTVPlayer.MAX_AUTO_RETRIES + 1)
+    }
+
+    @Test
+    fun aChannelThatPlayedGoesBackToItsOwnAddressWhenTheOtherFormatNeverAnswers() {
+        droppedOntoTheOtherFormat()
+        h.advance(OwnTVPlayer.LIVE_OPEN_TIMEOUT_MS + OwnTVPlayer.LIVE_STALL_POLL_LOW_SPEC_MS)
+        assertEquals(A, h.core.loads.last())
+        assertNull(h.player.error.value)
+    }
+
+    /** A panel that only serves HLS: the address given never played, so the other format keeps every try. */
+    @Test
+    fun aChannelThatNeverPlayedStaysOnTheOtherFormat() {
+        h.playLive(A)
+        failToOpen()
+        failToOpen()
+        assertEquals(listOf(A, A, A_HLS), h.core.loads)
+        failToOpen()
+        assertEquals(listOf(A, A, A_HLS, A_HLS), h.core.loads)
+    }
+
+    /** The other format played after the drop, so it is now the address that is known to work. */
+    @Test
+    fun aChannelThatPlaysOnTheOtherFormatIsReconnectedThere() {
+        droppedOntoTheOtherFormat()
+        h.opened()
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.LIVE_RECONNECT_DELAY_MS + 100)
+        failToOpen()
+        failToOpen()
+        assertEquals(listOf(A, A, A, A_HLS, A_HLS, A_HLS), h.core.loads.take(6))
+        assertFalse("${h.core.loads}", A in h.core.loads.drop(4))
+    }
+
     // --- films ----------------------------------------------------------------------------------------
 
     /** The next-episode card and the end-credits card read this title; without it neither appears. */
@@ -655,6 +728,7 @@ class MpvEngineTest {
         /** Past the EOF grace and the live reconnect delay, short of the frozen-picture watchdog. */
         const val QUIET_MS = 6_000L
         const val A = "http://panel.test/live/u/p/1.ts"
+        const val A_HLS = "http://panel.test/live/u/p/1.m3u8"
         const val B = "http://panel.test/live/u/p/2.ts"
         const val F1 = "http://panel.test/movie/u/p/10.mkv"
         const val F2 = "http://panel.test/movie/u/p/11.mkv"

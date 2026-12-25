@@ -3812,6 +3812,20 @@ class OwnTVPlayer(
     }
 
     /**
+     * The other format of a live channel that had played [why]: open the address it played on again, with a
+     * fresh set of retries. Once per trial of the other format, so the two cannot take turns; false when there is nothing to go back to.
+     */
+    private fun backToPlayedAddress(why: String): Boolean {
+        val url = item.playedUrl ?: return false
+        item.playedUrl = null
+        item.autoRetries = 0
+        android.util.Log.w(TAG, "live: the other format $why — back to the address that has played")
+        _buffering.value = true
+        reloadLive(url, resetRetries = false)
+        return true
+    }
+
+    /**
      * A refusal — 403, 429, a session limit — is the panel answering the *account*, and the same answer
      * waits at every URL on it. Another address can only invent a URL that 404s, so the format rungs stay
      * out of the way and let the real refusal reach the user's screen.
@@ -4163,6 +4177,7 @@ class OwnTVPlayer(
                     if (load.expectingPlayback) {
                         val openingMs = android.os.SystemClock.elapsedRealtime() - load.loadStartTime
                         if (openingMs >= LIVE_OPEN_TIMEOUT_MS) {
+                            if (_error.value == null && backToPlayedAddress("did not answer in ${openingMs}ms")) return@launch
                             // Only bound the silent hang here. The `.ts`↔`.m3u8` switch belongs to the
                             // END_FILE ladder, which already owns `item.triedAltFormat`; flipping the format
                             // here too made the two paths take turns and doubled the requests a refusing
@@ -6019,6 +6034,8 @@ class OwnTVPlayer(
                 if (value > 0) {
                     load.expectingPlayback = false // playback actually started
                     _playbackStarted.value = true
+                    item.hasPlayed = true
+                    item.playedUrl = null // the address on hand is the one that plays
                 }
                 logLiveFirstPosition()
                 maybeRefineFilmCache()
@@ -6764,6 +6781,7 @@ class OwnTVPlayer(
                         maxRetries = maxRetries(),
                         altFormatAvailable = altFormat != null,
                         catchupPhpAvailable = catchupAlt != null,
+                        playedAddressWaits = isLiveContent && item.playedUrl != null,
                         triedTolerantDemux = item.triedTolerantDemux,
                         lastMpvError = load.lastMpvError,
                     ),
@@ -6771,12 +6789,17 @@ class OwnTVPlayer(
                 if (rung == StartFailureLadder.Rung.ALT_FORMAT && altFormat != null) {
                     item.triedAltFormat = true
                     item.autoRetries = 0
+                    if (isLiveContent && item.hasPlayed) item.playedUrl = currentUrl
                     android.util.Log.w(TAG, "live stream didn't start — trying format fallback -> ${altFormat.substringAfterLast('.')}")
                     _buffering.value = true
                     delay(FALLBACK_RETRY_DELAY_MS)
                     if (gen == loadGeneration) {
                         loadUrl(altFormat, currentMetaSnapshot(), isLiveContent, 0L, resetRetries = false)
                     }
+                } else if (rung == StartFailureLadder.Rung.PLAYED_ADDRESS) {
+                    _buffering.value = true
+                    delay(FALLBACK_RETRY_DELAY_MS)
+                    if (gen == loadGeneration) backToPlayedAddress("did not open")
                 } else if (rung == StartFailureLadder.Rung.CATCHUP_PHP && catchupAlt != null) {
                     // Some Xtream panels reject the path-style catch-up URL (they return an HTML
                     // error page → "unrecognized format") but accept the PHP query form. Try it.
@@ -7076,6 +7099,11 @@ internal data class ItemState(
      *  catch-up archive the opposite, a panel whose live edge remuxes to HLS while its timeshift server
      *  only ever has `.ts` on disk. */
     @field:Volatile var triedAltFormat: Boolean = false,
+    /** This item has played, on whichever address. */
+    @field:Volatile var hasPlayed: Boolean = false,
+    /** Set while a live channel that had played is trying its other format: the address it played on, to go
+     *  back to when that does not open. Null once it was used or the other format plays. */
+    @field:Volatile var playedUrl: String? = null,
     /** This channel's early EOF has been checked once ([OwnTVPlayer.checkEarlyEof]). One shot, so a
      *  response that keeps ending early falls through to the open timeout instead of reloading forever. */
     @field:Volatile var eofChecked: Boolean = false,
