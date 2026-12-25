@@ -255,13 +255,14 @@ class LiveEngineReloadTest {
         playing(a)
         val generation = engine.surfaceGeneration.value
         LivePreviewEngine::class.java.getDeclaredField("sawUhd").apply { isAccessible = true }.set(engine, true)
-        val asked = requests.size
         runBlocking { settings.setNightMode(true) }
         runUntil { players.size == 2 }
         assertEquals(generation + 1, engine.surfaceGeneration.value)
         assertFalse(engine.hasAttachedSurface)
         settle()
-        assertEquals("nothing is opened on the old surface", asked, requests.size)
+        // The new player itself, not the number of requests: the first one's short sample may have ended and
+        // been asked for again before the setting arrived.
+        assertEquals("nothing is opened on the old surface", Player.STATE_IDLE, players[1].playbackState)
         untilPlaying { engine.setSurface(Surface(SurfaceTexture(0))) }
     }
 
@@ -312,6 +313,51 @@ class LiveEngineReloadTest {
         engine.togglePlayPause()
         assertFalse(players.last().playWhenReady)
         engine.togglePlayPause()
+        assertTrue(players.last().playWhenReady)
+    }
+
+    @Test
+    fun aPauseWhileTheTuneWaitsIsTheWaitingTunes() {
+        val waiting = WaitingTune()
+        engine.waitingTune = waiting
+        assertTrue("idle, but a tune that will play is waiting", engine.playRequested)
+        engine.togglePlayPause()
+        assertTrue(waiting.paused)
+        assertFalse(engine.playRequested)
+        engine.togglePlayPause()
+        assertFalse(waiting.paused)
+        assertTrue(engine.playRequested)
+    }
+
+    @Test
+    fun aPauseWhileTheNextTuneWaitsSilencesTheChannelBeingLeft() {
+        engine.play(url("/silent/u/p/1.ts"), muted = false)
+        settle()
+        engine.waitingTune = WaitingTune()
+        engine.togglePlayPause()
+        assertFalse(players.last().playWhenReady)
+        engine.togglePlayPause()
+        assertTrue(players.last().playWhenReady)
+    }
+
+    @Test
+    fun aChannelOpenedPausedOpensAndPlaysWhenAsked() {
+        engine.play(a, muted = false, startPaused = true)
+        runUntil { engine.state.value == LivePreviewEngine.State.PLAYING } // ready: it counts as opened
+        assertFalse(players.last().playWhenReady)
+        assertFalse(engine.playRequested)
+        assertTrue(engine.pausedByUser)
+        // A rebuild for a changed setting is the same channel going on: it stays paused.
+        val before = players.size
+        runBlocking { settings.setNightMode(true) }
+        runUntil { players.size > before && engine.state.value == LivePreviewEngine.State.PLAYING }
+        assertFalse(players.last().playWhenReady)
+        engine.togglePlayPause()
+        assertTrue(players.last().playWhenReady)
+        // The next channel does not inherit the pause.
+        engine.togglePlayPause()
+        engine.play(b, muted = false)
+        settle()
         assertTrue(players.last().playWhenReady)
     }
 

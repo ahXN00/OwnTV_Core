@@ -3898,7 +3898,9 @@ class OwnTVPlayer(
         if (isLive) _speed.value = 1.0
         // A reload of the same film keeps its pause, and the external subtitle on screen; mpv itself keeps
         // the choice of one inside the file.
-        val holdPaused = startPaused || (!resetRetries && !isLive && pausedNow())
+        // A live channel keeps it only until it has opened: after that a reload is a reconnect, or Play going
+        // back to the live edge.
+        val holdPaused = startPaused || (!resetRetries && if (isLive) load.pendingStartPaused else pausedNow())
         if (!resetRetries && item.pendingExternalAdd == null && item.pendingSelectSid == null && item.pendingSelectSubOrdinal == null) {
             val shown = _subTrackList.value.firstOrNull { it.selected }
             item.pendingExternalAdd = shown?.let { s -> sessionExternalSubs.firstOrNull { it.title == s.label } }
@@ -4532,7 +4534,7 @@ class OwnTVPlayer(
         // mpv only fires the "pause" observer on a *change*; at startup pause is already false, so the
         // observer never fires and nothing would move this off its initial value. Seed it here —
         // otherwise the HUD sits on a stale paused state while the stream is actually running.
-        _isPlaying.value = true
+        _isPlaying.value = !load.pendingStartPaused
     }
 
     /** Mute/unmute without reloading — lets preview → fullscreen reuse the same stream connection. */
@@ -4540,10 +4542,33 @@ class OwnTVPlayer(
         if (initialized) mpvAsync { setPropertyBoolean("mute", muted) }
     }
 
+    /** The live tune still waiting to open, which Play and Pause are for until an engine has its stream. */
+    @Volatile var waitingTune: WaitingTune? = null
+
+    /** The user has paused what this player holds. */
+    val pausedByUser: Boolean get() = hasActiveStream && pausedNow()
+
     /** See [PlaybackEngine.playRequested]. mpv's own state already stays "playing" while it only buffers. */
-    val playRequested: Boolean get() = if (exoActive) exoEngine?.playRequested == true else _isPlaying.value
+    val playRequested: Boolean get() = waitingTune?.let { !it.paused } ?: ownPlayRequested
+
+    private val ownPlayRequested: Boolean
+        get() = when {
+            exoActive -> exoEngine?.playRequested == true
+            mpvOpening -> !load.pendingStartPaused
+            else -> _isPlaying.value
+        }
+
+    /** mpv has been given an item and has not opened it. It starts every file playing, so a Pause given now is
+     *  kept in [LoadState.pendingStartPaused] and applied when the file is open. */
+    private val mpvOpening: Boolean
+        get() = !exoActive && !load.exoStarting && hasActiveStream && load.expectingPlayback && !load.fileLoaded
 
     fun togglePlayPause() {
+        waitingTune?.let { tune ->
+            tune.toggle()
+            // What this player still plays, the channel being left, follows.
+            if (!hasActiveStream || ownPlayRequested != tune.paused) return
+        }
         val queued = playlist.getOrNull(playlistIndex)
         if (queued?.meta?.localFile != null && !_isPlaying.value && _duration.value > 0 &&
             _position.value >= _duration.value
@@ -4561,6 +4586,11 @@ class OwnTVPlayer(
             return
         }
         if (exoActive) { exoEngine?.togglePlayPause(); return }
+        if (mpvOpening) {
+            load.pendingStartPaused = !load.pendingStartPaused
+            _isPlaying.value = !load.pendingStartPaused
+            return
+        }
         val now = android.os.SystemClock.elapsedRealtime()
         val pausedAt = load.pausedAtMs
         if (url != null && !_isPlaying.value && LiveResume.backToLiveEdge(
@@ -6110,8 +6140,11 @@ class OwnTVPlayer(
         if (exoActive) return
         when (property) {
             "pause" -> {
-                _isPlaying.value = !value
+                _isPlaying.value = !value && !load.pendingStartPaused
                 load.pausedAtMs = if (value) android.os.SystemClock.elapsedRealtime() else 0L
+                // Paused before its first position: none will come, and the channel must not count as one
+                // that never opened.
+                if (value && isLiveContent && load.fileLoaded) _playbackStarted.value = true
             }
             "paused-for-cache" -> { mpvPausedForCache = value; _buffering.value = value }
         }

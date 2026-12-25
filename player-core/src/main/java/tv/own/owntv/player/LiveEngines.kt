@@ -16,7 +16,22 @@ data class LiveRequest(
     val drmConfig: String?,
     val manifestType: String?,
     val directSource: String?,
+    /** Open the channel paused: the user pressed Pause while its tune was still waiting (see [WaitingTune]). */
+    val startPaused: Boolean = false,
 )
+
+/**
+ * A live tune that has not given its stream to an engine yet: it waits for the playlist, a portal's link,
+ * the first data of a saved copy, or the other engine's release. The engines are idle then, or still on the
+ * channel being left, so a Pause given to them would be lost and the channel would start by itself, even
+ * behind the launcher. While one is installed both engines answer and take Play and Pause for it.
+ */
+class WaitingTune(@Volatile var paused: Boolean = false) {
+    fun toggle() {
+        paused = !paused
+        LiveDiagnosticsLog.event("play/pause while the tune is still waiting: paused=$paused")
+    }
+}
 
 /**
  * Why a live engine let a channel go. [text] is for the log only; the ladder reads [httpStatus], so a
@@ -106,6 +121,15 @@ interface LiveEngines {
     /** The Stalker re-resolve hook, installed on both engines, or cleared with null. */
     fun setReconnectProvider(provider: ReconnectUrlProvider?)
 
+    /** Install the tune that is waiting to open on both engines, or null once an engine has the stream. */
+    fun setWaitingTune(tune: WaitingTune?) {}
+
+    /** Whether the user has paused what the live engine on screen holds. */
+    fun pausedByUser(onExo: Boolean): Boolean = false
+
+    /** Pause the stream ExoPlayer already holds: the preview being promoted by a tune the user paused. */
+    fun exoPause() {}
+
     /** Playback is about to move to the other engine by itself: a session without its picture stays without it. */
     fun carrySoundOnly(toMpv: Boolean) {}
 
@@ -128,6 +152,7 @@ internal fun LivePreviewEngine.play(url: String, muted: Boolean, request: LiveRe
     drmConfig = request.drmConfig,
     manifestType = request.manifestType,
     directSource = request.directSource,
+    startPaused = request.startPaused,
 )
 
 /** The real engines: the live ExoPlayer engine and the process-wide mpv player. */
@@ -164,6 +189,7 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
         logoUrl = request.meta.logoUrl,
         isLive = true,
         muted = false,
+        startPaused = request.startPaused,
         userAgent = request.userAgent,
         httpHeaders = request.httpHeaders,
         // The same stable key ExoPlayer files this channel under, so a zoom or volume set on one
@@ -188,6 +214,15 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
         exo.reconnectUrlProvider = provider
         mpv.reconnectUrlProvider = provider
     }
+
+    override fun setWaitingTune(tune: WaitingTune?) {
+        exo.waitingTune = tune
+        mpv.waitingTune = tune
+    }
+
+    override fun pausedByUser(onExo: Boolean): Boolean = if (onExo) exo.pausedByUser else mpv.pausedByUser
+
+    override fun exoPause() { if (exo.playRequested) exo.togglePlayPause() }
 
     override fun carrySoundOnly(toMpv: Boolean) {
         if (toMpv) {

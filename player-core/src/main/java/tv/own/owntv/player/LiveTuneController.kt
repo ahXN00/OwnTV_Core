@@ -176,6 +176,34 @@ class LiveTuneController(
         engines.exoPlay(url, muted, request)
     }
 
+    /** The tune no engine has the stream of yet; the engines take Play and Pause for it (see [WaitingTune]). */
+    private var waiting: WaitingTune? = null
+
+    /** A channel is being opened and no engine has its stream yet: an app asking "is anything playing"
+     *  finds both engines idle then, although Play and Pause already count. */
+    val opening: Boolean get() = waiting != null
+
+    private fun setWaiting(tune: WaitingTune?) {
+        waiting = tune
+        engines.setWaitingTune(tune)
+    }
+
+    /** An engine gets the stream now, or none will. Returns whether the user paused the tune meanwhile. */
+    private fun endWaiting(): Boolean {
+        val paused = waiting?.paused == true
+        if (waiting != null) setWaiting(null)
+        return paused
+    }
+
+    /** The user has paused the channel being opened, or else the one on screen. */
+    private fun pausedByUser(): Boolean = waiting?.paused ?: engines.pausedByUser(_liveOnExo.value)
+
+    /** Unmute the stream ExoPlayer already holds (the preview being opened full screen). */
+    private fun promoteExo() {
+        engines.exoSetMuted(false)
+        if (endWaiting()) engines.exoPause()
+    }
+
     /** When this controller last stopped ExoPlayer, for [awaitExoRelease]. */
     private var exoStoppedAtMs: Long? = null
 
@@ -226,11 +254,20 @@ class LiveTuneController(
     fun launch(block: suspend LiveTuneController.() -> Unit): Job = launchTune { block() }
 
     /** [launch], with the [tuneToken] it took passed to [block]. */
-    private fun launchTune(block: suspend LiveTuneController.(token: Int) -> Unit): Job {
+    private fun launchTune(startPaused: Boolean = false, block: suspend LiveTuneController.(token: Int) -> Unit): Job {
         tuneJob?.cancel()
         cancelLadderJobs()
         val token = ++tuneToken
-        return scope.launch { block(token) }.also { tuneJob = it }
+        val mine = WaitingTune(startPaused)
+        setWaiting(mine)
+        val job = scope.launch { block(token) }.also { tuneJob = it }
+        // Refused, cancelled or failed without an engine started, and no detached step left that would:
+        // nothing is waiting any more.
+        job.invokeOnCompletion {
+            val stillOpening = listOf(exoResolveJob, mpvHandoffJob, exoHandoffJob).any { it?.isActive == true }
+            if (waiting === mine && !stillOpening) endWaiting()
+        }
+        return job
     }
 
     /** Tune [channel] full-screen, as the one tune in flight. */
@@ -272,9 +309,12 @@ class LiveTuneController(
             // A tune asked for behind the launcher (a delayed zap landing): it would play there. The
             // return tunes it.
             retuneOnVisible = channel
+            endWaiting()
             engineLog("tune '${channel.name}' while the app is hidden — it opens on return")
             return
         }
+        // The block that led here may have stopped everything first, which ended the wait.
+        if (waiting == null) setWaiting(WaitingTune())
         recall.onWatched(channel)
         _previewBlocked.value = false
         // What earlier runs learned about the panels decides the route; a tune at launch waits for it.
@@ -445,6 +485,7 @@ class LiveTuneController(
         tuneJob?.cancel()
         cancelLadderJobs()
         tuneToken++
+        endWaiting()
         current = null
         _liveOnExo.value = false
     }
@@ -478,6 +519,7 @@ class LiveTuneController(
         parkTimeshift()
         cancelLadderJobs()
         tuneToken++
+        endWaiting()
         current = null
         _liveOnExo.value = false
         stopExo()
@@ -514,6 +556,7 @@ class LiveTuneController(
             previewJob?.cancel()
             cancelLadderJobs()
             tuneToken++
+            endWaiting()
             retuneOnVisible = current
             current?.let { channel ->
                 parkTimeshift()
@@ -723,7 +766,8 @@ class LiveTuneController(
         // Opened again even while the app is hidden: [start] then only remembers it for the return.
         if (channel != null) {
             engineLog("'${channel.name}' — its saved copy lost the connection ($why); opening it again")
-            tune(channel)
+            // Not the user's tune: a channel paused, perhaps behind another app, stays paused.
+            launchTune(startPaused = pausedByUser()) { start(channel, host.sourceOf(channel.sourceId)) }
             return
         }
         // The pane was showing the copy (Back from full screen keeps it saving): preview it directly.
@@ -756,12 +800,13 @@ class LiveTuneController(
         if (local != null) {
             // The same address is not the same picture after a pause: "live" then means re-opening it.
             if (engines.exoUrl == local && exoHolds(channel) && !behindLive()) {
-                engines.exoSetMuted(false)
+                promoteExo()
             } else {
                 engines.exoReleaseUhdDecoder()
                 exoStalkerCmd = null
                 setReconnect(null, null)
-                exoPlay(channel, local, muted = false, tsRequest ?: request(channel, source))
+                val request = tsRequest ?: request(channel, source)
+                exoPlay(channel, local, muted = false, request.copy(startPaused = endWaiting()))
             }
             host.onEngineStarted()
             watchExo(channel, source, token)
@@ -773,13 +818,13 @@ class LiveTuneController(
         }
         val url = exoUrlFor(channel, source)
         if (engines.exoUrl == url && exoHolds(channel)) {
-            engines.exoSetMuted(false) // promote — instant if already playing, otherwise keeps loading
+            promoteExo() // instant if already playing, otherwise keeps loading
         } else {
             // Leaving a UHD channel: release its 4K decoder before the rebuild (no-op for SD/HD).
             engines.exoReleaseUhdDecoder()
             exoStalkerCmd = null
             setReconnect(null, null)
-            exoPlay(channel, url, muted = false, request(channel, source))
+            exoPlay(channel, url, muted = false, request(channel, source).copy(startPaused = endWaiting()))
         }
         host.onEngineStarted()
         watchExo(channel, source, token)
@@ -787,7 +832,7 @@ class LiveTuneController(
 
     private suspend fun startOnExoStalker(channel: ChannelEntity, source: SourceEntity, token: Int, resolved: String?) {
         if (exoStalkerCmd == channel.streamUrl && resolved == null && exoHolds(channel)) {
-            engines.exoSetMuted(false) // promote the preview that already holds this command
+            promoteExo() // the preview that already holds this command
             setReconnect(channel, source)
             host.onEngineStarted()
             watchExo(channel, source, token)
@@ -822,7 +867,7 @@ class LiveTuneController(
     private fun playExoStalker(channel: ChannelEntity, source: SourceEntity, token: Int, url: String) {
         exoStalkerCmd = channel.streamUrl
         setReconnect(channel, source)
-        exoPlay(channel, url, muted = false, request(channel, source))
+        exoPlay(channel, url, muted = false, request(channel, source).copy(startPaused = endWaiting()))
         host.onEngineStarted()
         watchExo(channel, source, token)
     }
@@ -877,7 +922,7 @@ class LiveTuneController(
         }
         localUrl()?.let { local ->
             setReconnect(null, null)
-            engines.mpvPlay(local, tsRequest ?: request(channel, source))
+            engines.mpvPlay(local, (tsRequest ?: request(channel, source)).copy(startPaused = endWaiting()))
             host.onEngineStarted()
             watchMpv(channel, source, token)
             return
@@ -904,7 +949,7 @@ class LiveTuneController(
         val url = if (LiveStreamQuirks.isKnownHls(preferred)) LiveStreamQuirks.toHlsUrl(preferred) else preferred
         if (!isCurrent(token)) return // zapped away while minting
         setReconnect(if (stalker) channel else null, source)
-        engines.mpvPlay(url, request(channel, source))
+        engines.mpvPlay(url, request(channel, source).copy(startPaused = endWaiting()))
         host.onEngineStarted()
         watchMpv(channel, source, token)
     }
@@ -1099,6 +1144,9 @@ class LiveTuneController(
         // after" again (on what is left of the budget, or the fresh one given above), not only by that
         // engine's own open timeout.
         if (deadlineJob?.isActive != true) startAlarm(channel, token)
+        // The next engine takes a while to start: a channel the user paused stays paused on it, and a Play or
+        // Pause pressed meanwhile counts.
+        if (waiting == null) setWaiting(WaitingTune(pausedByUser()))
         // Before the switch, so the record still names the engine that failed.
         host.recordLadderEvent(_liveOnExo.value, PlayerFailureReason.LIVE_FALLBACK, "'${channel.name}': $label — $reason")
         if (next.onMpv == _liveOnExo.value) engines.carrySoundOnly(toMpv = next.onMpv)
@@ -1122,6 +1170,7 @@ class LiveTuneController(
      *  the honest answer is written by whoever decided to stop trying — on the engine the HUD reads. */
     private fun abandon(channel: ChannelEntity, detail: String) {
         val reason = "'${channel.name}': $detail"
+        endWaiting()
         if (_liveOnExo.value) engines.exoAbandon(reason) else engines.mpvAbandon(reason)
     }
 

@@ -109,6 +109,10 @@ class LiveTuneControllerTimeshiftTest {
         }
         override suspend fun awaitMpvFailure(): String = CompletableDeferred<String>().await()
         override fun setReconnectProvider(provider: ReconnectUrlProvider?) {}
+        @Volatile var waiting: WaitingTune? = null
+        @Volatile var pausedByUser = false
+        override fun setWaitingTune(tune: WaitingTune?) { waiting = tune }
+        override fun pausedByUser(onExo: Boolean) = pausedByUser
         @Volatile var position = 0L
         override fun positionMs(onExo: Boolean): Long = position
     }
@@ -342,6 +346,43 @@ class LiveTuneControllerTimeshiftTest {
             held.forEach { runCatching { it.close() } }
             silent.close()
         }
+    }
+
+    @Test
+    fun `a pause while the copy waits for its first data is kept when the channel then plays directly`() = runBlocking {
+        val silent = ServerSocket(0)
+        try {
+            val engines = Engines()
+            val c = LiveTuneController(scope, engines, Host())
+            val ch = ChannelEntity(id = 61, sourceId = 1, name = "ch61", streamUrl = "http://127.0.0.1:${silent.localPort}/live/61.ts")
+            c.tune(ch)
+            delay(500)
+            assertTrue("still waiting: ${engines.log}", c.opening)
+            engines.waiting!!.paused = true
+            awaitGiveUp(engines) { log -> log.any { it.startsWith("exo:") } }
+            assertEquals("exo:${ch.streamUrl}", engines.log.last())
+            assertTrue(engines.exoRequest!!.startPaused)
+            assertFalse(c.opening)
+        } finally {
+            silent.close()
+        }
+    }
+
+    @Test
+    fun `a paused channel whose copy loses the connection is opened again paused`() = runBlocking {
+        val engines = Engines()
+        val c = LiveTuneController(scope, engines, Host())
+        val ch = channel(41)
+        c.tune(ch)
+        awaitLog(engines) { log -> log.any { it.startsWith("exo:") } }
+        engines.exoWatch!!.complete(null)
+        assertFalse(engines.exoRequest!!.startPaused)
+        engines.pausedByUser = true
+        readLikeAPlayer(engines.exoUrl!!)
+        outage = true
+        awaitGiveUp(engines) { log -> log.contains("exo:${ch.streamUrl}") }
+        assertTrue(engines.log.contains("exo:${ch.streamUrl}"))
+        assertTrue(engines.exoRequest!!.startPaused)
     }
 
     private companion object {

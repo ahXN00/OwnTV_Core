@@ -577,6 +577,66 @@ class MpvEngineTest {
         assertNull(h.player.error.value)
     }
 
+    @Test
+    fun aPauseWhileTheTuneWaitsIsTheWaitingTunes() {
+        val waiting = WaitingTune()
+        h.player.waitingTune = waiting
+        assertTrue(h.player.playRequested)
+        h.player.togglePlayPause()
+        assertTrue(waiting.paused)
+        assertFalse(h.player.playRequested)
+        h.player.togglePlayPause()
+        assertFalse(waiting.paused)
+    }
+
+    @Test
+    fun aLiveChannelOpenedPausedCountsAsOpened() {
+        h.player.play(A, isLive = true, startPaused = true)
+        h.settle()
+        assertFalse(h.player.playRequested)
+        assertFalse(h.player.playbackStarted.value)
+        assertEquals(listOf(A), h.core.loads)
+        h.core.props["track-list/count"] = 1 // with sound, or the player probes the file a second time
+        h.core.props["track-list/0/type"] = "audio"
+        h.core.props["track-list/0/id"] = 1
+        h.core.fileLoaded()
+        h.settle()
+        assertEquals(true, h.core.props["pause"])
+        h.core.property("pause", true) // mpv confirms; no position will come
+        h.settle()
+        assertTrue("a paused channel has opened", h.player.playbackStarted.value)
+        h.advance(60_000)
+        assertNull(h.player.error.value)
+        assertFalse(h.player.playRequested)
+    }
+
+    @Test
+    fun playPressedBeforeAPausedChannelHasOpenedPlaysIt() {
+        h.player.play(A, isLive = true, startPaused = true)
+        h.settle()
+        h.player.togglePlayPause()
+        assertTrue(h.player.playRequested)
+        h.opened()
+        assertEquals(false, h.core.props["pause"])
+        assertTrue(h.player.playRequested)
+    }
+
+    @Test
+    fun aPauseBeforeTheChannelHasOpenedOutlivesMpvsOwnReopen() {
+        h.playLive(A)
+        assertTrue(h.player.playRequested)
+        h.player.togglePlayPause()
+        h.settle()
+        assertFalse(h.player.playRequested)
+        h.core.endFile(MpvEndFileReason.ERROR, -13) // refused: mpv tries the channel again by itself
+        h.advance(QUIET_MS)
+        assertTrue("reopened: ${h.core.loads}", h.core.loads.size > 1)
+        h.core.fileLoaded()
+        h.settle()
+        assertEquals(true, h.core.props["pause"])
+        assertFalse(h.player.playRequested)
+    }
+
     private companion object {
         /** Past the EOF grace and the live reconnect delay, short of the frozen-picture watchdog. */
         const val QUIET_MS = 6_000L

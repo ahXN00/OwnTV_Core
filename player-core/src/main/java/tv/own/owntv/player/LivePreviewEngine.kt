@@ -1759,6 +1759,8 @@ class LivePreviewEngine(
         /** The panel's own URL for this channel (Xtream `direct_source`); a LAST-RESORT retry only,
          *  never the URL tuned first — see [tv.own.owntv.core.database.entity.ChannelEntity.directSource]. */
         directSource: String? = null,
+        /** Open paused, as the user asked while the tune was still waiting. */
+        startPaused: Boolean = false,
     ) {
         LiveDiagnosticsLog.event("play() engine=$engineId url=${HttpClient.redactUrl(url)} muted=$muted")
         cancelRetry()
@@ -1771,6 +1773,7 @@ class LivePreviewEngine(
         // THE reset. Everything a new channel must not inherit from the previous one lives in
         // [TuneState], so forgetting it is one assignment that cannot be partially done.
         tune = TuneState(playStartedMs = android.os.SystemClock.elapsedRealtime(), choicesKept = reloading)
+        if (startPaused) tune.pausedAtMs = tune.playStartedMs
         // The CH+/− press that caused this tune (if any) is claimed now, so only this tune is timed from it.
         firstFrameGate.arm(tune.playStartedMs, ZapTiming.shared.claim(tune.playStartedMs))
         deadlineMisses.set(0); deadlineArmed = false; slowServerSteps.set(0)
@@ -1900,7 +1903,7 @@ class LivePreviewEngine(
      */
     private fun rebuildForSettingChange() {
         val url = currentUrl ?: return
-        val request = tunedRequest(url)
+        val request = tunedRequest(url).copy(startPaused = pausedByUser)
         releaseDecoderForUhd()
         dropPlayer()
         play(request)
@@ -2062,6 +2065,8 @@ class LivePreviewEngine(
         val drmConfig: String?,
         val manifestType: String?,
         val directSource: String?,
+        /** Only a rebuild of the player keeps the user's pause; a retry and a return play. */
+        val startPaused: Boolean = false,
     )
     @Volatile private var backgroundRestore: TunedRequest? = null
 
@@ -2074,7 +2079,7 @@ class LivePreviewEngine(
     private fun play(r: TunedRequest) = play(
         r.url, muted = r.muted, meta = r.meta, userAgent = r.userAgent, prerollSecsOverride = r.prerollSecs,
         liveBufferOverride = r.liveBufferOverride, httpHeaders = r.httpHeaders, drmConfig = r.drmConfig,
-        manifestType = r.manifestType, directSource = r.directSource,
+        manifestType = r.manifestType, directSource = r.directSource, startPaused = r.startPaused,
     )
 
     /** Backgrounded (screensaver / Home): remember what's playing, then free the stream. Paired with
@@ -2889,13 +2894,27 @@ class LivePreviewEngine(
     }
 
     // --- PlaybackEngine controls (full-screen HUD) ---
+    /** The tune still waiting to open, which Play and Pause are for until an engine has its stream. */
+    @Volatile var waitingTune: WaitingTune? = null
+
+    /** The user has paused the channel this engine holds. */
+    val pausedByUser: Boolean get() = currentUrl != null && tune.pausedAtMs != 0L
+
     override val playRequested: Boolean
+        get() = waitingTune?.let { !it.paused } ?: ownPlayRequested
+
+    private val ownPlayRequested: Boolean
         get() = player?.playWhenReady == true && (_state.value == State.PLAYING || _state.value == State.LOADING)
 
     override fun togglePlayPause() {
+        waitingTune?.let { tune ->
+            tune.toggle()
+            // What this engine still plays, the channel being left or the preview, follows.
+            if (currentUrl == null || ownPlayRequested != tune.paused) return
+        }
         val p = player ?: return
         // Asked to play, not only playing: a pause during buffering is a pause too.
-        if (playRequested) {
+        if (ownPlayRequested) {
             p.pause()
             tune.pausedAtMs = android.os.SystemClock.elapsedRealtime()
             return
