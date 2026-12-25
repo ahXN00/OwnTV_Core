@@ -284,6 +284,7 @@ val dataModule = module {
             bulkInsertHelper = get(),
             metadataDao = get(),
             epgSourceStore = get(),
+            subtitles = get(),
         )
     }
     // context, channelDao, movieDao, seriesDao, profileDao, favoriteDao, historyDao, progressDao,

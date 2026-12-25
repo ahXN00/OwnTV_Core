@@ -176,19 +176,6 @@ interface CustomCategoryDao {
     )
     suspend fun purgeSnapshotOrphans(profileId: Long, type: MediaType, itemIds: List<Long>)
 
-    /**
-     * Drops membership rows whose content row no longer exists — content is clear-then-insert on
-     * every sync, so an item's itemId goes stale. Called after a re-sync's relink
-     * (UserDataResolver), mirroring FavoriteDao.purgeOrphans.
-     */
-    @Query(
-        "DELETE FROM custom_category_members WHERE " +
-            "(mediaType = 'LIVE'   AND itemId NOT IN (SELECT id FROM channels)) OR " +
-            "(mediaType = 'MOVIE'  AND itemId NOT IN (SELECT id FROM movies))   OR " +
-            "(mediaType = 'SERIES' AND itemId NOT IN (SELECT id FROM series))",
-    )
-    suspend fun purgeOrphans()
-
     // --- browse side: paging / count / search (mirrors the ChannelDao manual-order joins) ---
 
     /**

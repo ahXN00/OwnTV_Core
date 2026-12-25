@@ -5,7 +5,7 @@ import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 
 /**
- * v58 → v59, small tables only: no row of the catalogue or of the programme guide is read or written.
+ * v58 → v59, small tables only: no row of the catalogue or of the programme guide is written.
  *
  * - `sources.sortOrder`, filled so that every list of playlists stays exactly as it was (oldest first).
  * - The programme's details on `recordings`, null for what is already recorded.
@@ -15,6 +15,11 @@ import androidx.sqlite.execSQL
  *   whose playlist is gone is left behind, or the foreign key would refuse the whole upgrade.
  * - Six indexes go that repeat the first column of a unique index or primary key of the same table. Each
  *   one was kept up to date by every write and served no query of its own.
+ * - Favourites, history, positions, manual order and custom-category places whose channel, film or show is
+ *   gone: deleting a playlist used to leave them behind, and an item's number is never given out twice, so
+ *   nothing can bring them back. A downloaded film keeps its position, Downloads still resumes by it. Episodes are left alone, because a show loads those only when it is opened.
+ * - Every kept subtitle counts as used today. Until now the last use was not written down, so its date is
+ *   the day of the download, and the clean-up of unused ones would take subtitles that are in use.
  *
  * No transaction is opened here: Room already runs the chain inside one. Last hop, so it carries
  * [OwnTVDatabase.healSchema] (standing rule).
@@ -36,6 +41,14 @@ val MIGRATION_58_59 = object : Migration(58, 59) {
         }
         if (!OwnTVDatabase.hasColumn(connection, "trending_snapshots", "feed")) addTrendingFeed(connection)
         REPEATED_INDEXES.forEach { connection.execSQL("DROP INDEX IF EXISTS `$it`") }
+        ITEM_TABLES.forEach { connection.execSQL("DELETE FROM `$it` WHERE $ITEM_GONE") }
+        connection.execSQL(
+            "DELETE FROM `playback_progress` WHERE ($ITEM_GONE) AND NOT EXISTS (SELECT 1 FROM `downloads` AS `d` " +
+                "WHERE `d`.`profileId` = `playback_progress`.`profileId` AND `d`.`mediaType` = `playback_progress`.`mediaType` " +
+                "AND `d`.`itemId` = `playback_progress`.`itemId`)",
+        )
+        connection.execSQL("DELETE FROM `series_sort_order` WHERE `seriesId` NOT IN (SELECT `id` FROM `series`)")
+        connection.execSQL("UPDATE `subtitle_cache` SET `lastUsedAt` = CAST(strftime('%s', 'now') AS INTEGER) * 1000")
         OwnTVDatabase.healSchema(connection)
     }
 
@@ -105,6 +118,13 @@ private const val ITEM_COLUMNS =
         "`providerRawName`, `canonicalTitle`, `providerLanguage`, `advertisedQuality`, `advertisedCapabilities`, " +
         "`localizedTitle`, `originalTitle`, `year`, `overview`, `posterPath`, `backdropPath`, `rating`, `trailerKey`, " +
         "`generationId`, `refreshedAt`"
+
+private val ITEM_TABLES = listOf("favorites", "watch_history", "content_order", "custom_category_members")
+
+private const val ITEM_GONE =
+    "(`mediaType` = 'LIVE' AND `itemId` NOT IN (SELECT `id` FROM `channels`)) OR " +
+        "(`mediaType` = 'MOVIE' AND `itemId` NOT IN (SELECT `id` FROM `movies`)) OR " +
+        "(`mediaType` = 'SERIES' AND `itemId` NOT IN (SELECT `id` FROM `series`))"
 
 private val REPEATED_INDEXES = listOf(
     "index_watch_history_profileId",

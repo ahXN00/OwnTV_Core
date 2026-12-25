@@ -4,6 +4,7 @@ import java.io.File
 import java.util.zip.ZipFile
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -43,6 +44,7 @@ class BackupRoundTripTest {
     private lateinit var db: OwnTVDatabase
     private lateinit var settings: SettingsRepository
     private lateinit var feeds: EpgSourceStore
+    private lateinit var userData: UserDataResolver
     private lateinit var backup: BackupManager
     private lateinit var folder: File
 
@@ -52,12 +54,13 @@ class BackupRoundTripTest {
         settings = SettingsRepository(context, LocaleStore(context.getSharedPreferences("locale", 0), null))
         feeds = EpgSourceStore(context)
         folder = File(context.cacheDir, "backup").apply { mkdirs() }
+        userData = UserDataResolver(
+            context, db.channelDao(), db.movieDao(), db.seriesDao(), db.profileDao(), db.favoriteDao(), db.historyDao(),
+            db.progressDao(), db.contentOrderDao(), db.customCategoryDao(), db.seriesSortOrderDao(), db.tombstoneDao(), db,
+        )
         backup = BackupManager(
             db.profileDao(), db.sourceDao(), settings, CustomizationStore(context, CategoryLockView(settings, CategoryUnlockSession(), db.categoryDao())),
-            UserDataResolver(
-                context, db.channelDao(), db.movieDao(), db.seriesDao(), db.profileDao(), db.favoriteDao(), db.historyDao(),
-                db.progressDao(), db.contentOrderDao(), db.customCategoryDao(), db.seriesSortOrderDao(), db.tombstoneDao(), db,
-            ),
+            userData,
             feeds, ForceMpvStore(context, db.playbackQuirkDao()), VodEngineStore(context, db.playbackQuirkDao()), db,
             MetadataOverrideStore(context), db.metadataDao(), OpenSubtitlesAuthStore(context),
             File(context.filesDir, "backgrounds"), File(context.filesDir, "subtitles"), ProfileAvatarStore(context),
@@ -190,5 +193,17 @@ class BackupRoundTripTest {
         backup.import(file).getOrThrow()
         assertEquals(listOf("http://h/get.php?username=c&password=d", "http://h/get.php?username=a&password=b"), sources().map { it.url })
         assertEquals(listOf("http://h/xmltv.php?username=a&password=b"), feeds.getAll().map { it.url })
+    }
+
+    @Test
+    fun `what waits for a deleted playlist's items is forgotten, the rest still waits`() = runBlocking {
+        fun waiting(source: Long) = JSONObject("""{"t":"MOVIE","src":$source,"rid":"r","name":"F$source","p":1,"kind":"fav","at":1}""")
+        userData.importAll(JSONArray().put(waiting(1)).put(waiting(2)))
+        userData.dropPending(1)
+        val left = context.pendingStore.data.first().asMap().values.single().toString()
+        assertTrue("F2" in left)
+        assertFalse("F1" in left)
+        userData.dropPending(2)
+        assertTrue(context.pendingStore.data.first().asMap().isEmpty())
     }
 }

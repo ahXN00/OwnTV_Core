@@ -297,7 +297,7 @@ data class DownloadEntity(
  * Deliberately a separate user-data table rather than a column on `series`: the catalog tables are
  * bulk-synced and would wipe it. Like favorites/history/content_order it foreign-keys the profile
  * only — `seriesId` is a volatile local id (content is re-inserted on sync), so stale rows are
- * dropped by [purgeOrphans] and re-attached from stable keys by UserDataResolver.
+ * dropped after a sync and re-attached from stable keys by UserDataResolver.
  */
 @Entity(
     tableName = "series_sort_order",

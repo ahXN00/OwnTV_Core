@@ -1525,7 +1525,9 @@ class BackupManager(
                         hearingImpaired = e.optBoolean("hearingImpaired", false),
                         fileName = fileName,
                         cachedPath = written.absolutePath,
-                        lastUsedAt = e.optLong("lastUsedAt", System.currentTimeMillis()),
+                        // Now, whatever the file says: bringing it back is a use, and an old date would
+                        // hand it straight to the clean-up of unused subtitles.
+                        lastUsedAt = System.currentTimeMillis(),
                     ),
                 )
             }.getOrNull()

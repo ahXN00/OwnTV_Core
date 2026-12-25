@@ -123,6 +123,28 @@ class Migration58To59Test {
         }
     }
 
+    @Test
+    fun `what deleted playlists left behind goes, a downloaded film keeps its position`() {
+        raw { db ->
+            listOf(
+                "INSERT INTO favorites (profileId, mediaType, itemId, addedAt) VALUES (1, 'LIVE', 99, 9), (1, 'MOVIE', 99, 9), (1, 'EPISODE', 99, 9)",
+                "INSERT INTO watch_history (profileId, mediaType, itemId, watchedAt) VALUES (1, 'SERIES', 99, 9)",
+                "INSERT INTO playback_progress (profileId, mediaType, itemId, positionMs, durationMs, updatedAt) VALUES (1, 'MOVIE', 98, 1, 2, 9), (1, 'MOVIE', 99, 1, 2, 9)",
+                "INSERT INTO downloads (id, profileId, mediaType, itemId, title, streamUrl, status, downloadedBytes, totalBytes, createdAt, updatedAt) " +
+                    "VALUES (1, 1, 'MOVIE', 98, 'Kept', 'http://h/98.mp4', 'COMPLETED', 1, 1, 1, 1)",
+                "INSERT INTO subtitle_cache (id, source, hearingImpaired, fileName, cachedPath, lastUsedAt) VALUES (1, 'LOCAL', 0, 'a.srt', '/a.srt', 5)",
+            ).forEach(db::execSQL)
+        }
+        val before = System.currentTimeMillis() - 1_000
+        openWithRoom()
+        raw { db ->
+            assertEquals(listOf("EPISODE|99", "LIVE|30"), db.rows("SELECT mediaType, itemId FROM favorites ORDER BY mediaType"))
+            assertEquals(listOf("40"), db.rows("SELECT itemId FROM watch_history"))
+            assertEquals(listOf("40", "98"), db.rows("SELECT itemId FROM playback_progress ORDER BY itemId"))
+            assertTrue("a kept subtitle counts as used now", db.rows("SELECT lastUsedAt FROM subtitle_cache").single().toLong() >= before)
+        }
+    }
+
     /** Room runs the migration and compares the result with the schema the app expects. */
     private fun openWithRoom(block: suspend (OwnTVDatabase) -> Unit = {}) {
         val db = Room.databaseBuilder(context, OwnTVDatabase::class.java, NAME)
@@ -153,6 +175,8 @@ class Migration58To59Test {
             "INSERT INTO trending_items (sourceId, $ITEM_COLUMNS) VALUES " +
                 "(10, 0, 900, 'MOVIE', 1, 40, 'r40', 'r40', 'Raw', 'Canon', 'DE', 'FHD', 'HDR10', 'Titel', 'Title', 2024, 'Plot', '/p', '/b', 7.5, 'yt', 'g1', 5), " +
                 "(10, 1, 901, 'SERIES', 2, 50, NULL, 's', 'Raw2', 'Canon2', NULL, NULL, NULL, 'Titel2', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'g1', 5)",
+            "INSERT INTO channels (id, sourceId, name, streamUrl, sortOrder, catchup, catchupDays) VALUES (30, 10, 'News', 'http://h/1.ts', 0, 0, 0)",
+            "INSERT INTO movies (id, sourceId, name, streamUrl, sortOrder) VALUES (40, 10, 'Film', 'http://h/1.mp4', 0)",
             "INSERT INTO favorites (id, profileId, mediaType, itemId, addedAt) VALUES (1, 1, 'LIVE', 30, 9)",
             "INSERT INTO watch_history (id, profileId, mediaType, itemId, watchedAt) VALUES (1, 1, 'MOVIE', 40, 9)",
             "INSERT INTO playback_progress (id, profileId, mediaType, itemId, positionMs, durationMs, updatedAt) VALUES (1, 1, 'MOVIE', 40, 60, 600, 9)",
