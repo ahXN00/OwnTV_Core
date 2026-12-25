@@ -40,6 +40,13 @@ class EpgSyncRetryTest {
         assertFalse(shouldRetryEpgSync(EpgRepository.GuideMatchesNoChannelException(), online = true, runAttemptCount = 0))
     }
 
+    /** Restored without its login: only the user can complete the address. */
+    @Test
+    fun `an address without its login is not retried`() {
+        val error = java.io.IOException(tv.own.owntv.core.backup.AddressSecrets.INCOMPLETE)
+        assertFalse(shouldRetryEpgSync(error, online = true, runAttemptCount = 0))
+    }
+
     /** The playlist behind a portal guide was deleted; no amount of waiting brings it back. */
     @Test
     fun `a portal guide whose playlist is gone is not retried`() {

@@ -57,6 +57,8 @@
 1	json	core/src/main/java/tv/own/owntv/core/backup/AddressSecrets.kt	language
 1	json	core/src/main/java/tv/own/owntv/core/backup/AddressSecrets.kt	live
 1	json	core/src/main/java/tv/own/owntv/core/backup/AddressSecrets.kt	login
+1	json	core/src/main/java/tv/own/owntv/core/backup/AddressSecrets.kt	m3u
+1	json	core/src/main/java/tv/own/owntv/core/backup/AddressSecrets.kt	m3u8
 1	json	core/src/main/java/tv/own/owntv/core/backup/AddressSecrets.kt	movie
 1	json	core/src/main/java/tv/own/owntv/core/backup/AddressSecrets.kt	output
 1	json	core/src/main/java/tv/own/owntv/core/backup/AddressSecrets.kt	p
@@ -787,7 +789,7 @@
 1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	SELECT `sourceId`, 'trending', $SNAPSHOT_COLUMNS FROM `trending_snapshots`
 3	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	TEXT
 1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	UPDATE `sources` SET `sortOrder` = (SELECT COUNT(*) FROM `sources` AS `other`
-1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	UPDATE `subtitle_cache` SET `lastUsedAt` = CAST(strftime('%s', 'now') AS INTEGER) * 1000
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	UPDATE `subtitle_cache` SET `lastUsedAt` = MAX(`lastUsedAt`, CAST(strftime('%s', 'now') AS INTEGER) * 1000)
 1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	WHERE `d`.`profileId` = `playback_progress`.`profileId` AND `d`.`mediaType` = `playback_progress`.`mediaType`
 1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	WHERE `other`.`createdAt` < `sources`.`createdAt`
 1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	WHERE `sourceId` IN (SELECT `id` FROM `sources`)

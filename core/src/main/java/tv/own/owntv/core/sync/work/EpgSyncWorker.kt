@@ -247,7 +247,8 @@ internal fun acceptIncompleteGuide(error: EpgRepository.IncompleteGuideException
 internal fun shouldRetryEpgSync(error: Throwable, online: Boolean, runAttemptCount: Int): Boolean {
     val definitive = error is tv.own.owntv.core.stalker.StalkerEpgLoader.PortalHasNoGuideException ||
         error is tv.own.owntv.core.repository.EpgRepository.NoProgrammesInWindowException ||
-        error is tv.own.owntv.core.repository.EpgRepository.PortalGuideSourceGoneException
+        error is tv.own.owntv.core.repository.EpgRepository.PortalGuideSourceGoneException ||
+        error.message == tv.own.owntv.core.backup.AddressSecrets.INCOMPLETE
     if (definitive) return false
     val transient = error is java.io.IOException || isTransientSyncError(error.message, online)
     return transient && runAttemptCount < MAX_EPG_RETRY_ATTEMPTS

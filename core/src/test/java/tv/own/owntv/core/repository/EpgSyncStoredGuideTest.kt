@@ -289,6 +289,19 @@ class EpgSyncStoredGuideTest {
     }
 
     @Test
+    fun `a feed that stops before its first programme leaves the source unsynced`() = runBlocking {
+        val store = EpgSourceStore(context)
+        val source = store.add("Guide", url)
+        body = feed(programme("plain", 1, 2, "next")).substringBefore("<programme").toByteArray()
+        assertTrue(runCatching { refreshEpgSource(source, repository, store) }.isFailure)
+        store.getAll().first { it.id == source.id }.let {
+            assertNull(it.lastSyncAt)
+            assertNotNull(it.lastError)
+        }
+        store.remove(source.id)
+    }
+
+    @Test
     fun `a feed that never closes counts as synced after one more try`() = runBlocking {
         val store = EpgSourceStore(context)
         val source = store.add("Guide", url)

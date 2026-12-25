@@ -9,7 +9,7 @@ import tv.own.owntv.core.repository.EpgRepository
  * synced left the guide empty for a whole refresh interval.
  *
  * A feed that arrived only in part is asked for once more. Ending without its closing tag twice is how
- * that feed is written, so it counts as synced; any other break is recorded as a failure, with what did
+ * that feed is written, so it counts as synced if it brought programmes; any other break is recorded as a failure, with what did
  * arrive stored. Returns how many programmes came; throws when none did.
  */
 suspend fun refreshEpgSource(
@@ -31,7 +31,7 @@ suspend fun refreshEpgSource(
     } catch (c: CancellationException) {
         throw c
     } catch (e: EpgRepository.IncompleteGuideException) {
-        if (e.unclosed) store.setSynced(source.id, startedAt, null) else store.markError(source.id, e.message)
+        if (e.unclosed && e.programmes > 0) store.setSynced(source.id, startedAt, null) else store.markError(source.id, e.message)
         if (e.programmes == 0) throw e
         return e.programmes
     } catch (e: Exception) {

@@ -115,7 +115,8 @@ class BackupRoundTripTest {
     }
 
     @Test
-    fun `a backup without a password holds no account and says where one is missing`() = runBlocking {
+    fun `a backup without a password holds no password and says where a login is missing`() = runBlocking {
+        // The user name in a playlist's own field stays: a restore recognises the playlist by it.
         account()
         val path = backup.export(folder).getOrThrow()
         val text = text(path)

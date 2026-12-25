@@ -132,7 +132,7 @@ class Migration58To59Test {
                 "INSERT INTO playback_progress (profileId, mediaType, itemId, positionMs, durationMs, updatedAt) VALUES (1, 'MOVIE', 98, 1, 2, 9), (1, 'MOVIE', 99, 1, 2, 9)",
                 "INSERT INTO downloads (id, profileId, mediaType, itemId, title, streamUrl, status, downloadedBytes, totalBytes, createdAt, updatedAt) " +
                     "VALUES (1, 1, 'MOVIE', 98, 'Kept', 'http://h/98.mp4', 'COMPLETED', 1, 1, 1, 1)",
-                "INSERT INTO subtitle_cache (id, source, hearingImpaired, fileName, cachedPath, lastUsedAt) VALUES (1, 'LOCAL', 0, 'a.srt', '/a.srt', 5)",
+                "INSERT INTO subtitle_cache (id, source, hearingImpaired, fileName, cachedPath, lastUsedAt) VALUES (1, 'LOCAL', 0, 'a.srt', '/a.srt', 5), (2, 'LOCAL', 0, 'b.srt', '/b.srt', 9000000000000)",
             ).forEach(db::execSQL)
         }
         val before = System.currentTimeMillis() - 1_000
@@ -141,7 +141,8 @@ class Migration58To59Test {
             assertEquals(listOf("EPISODE|99", "LIVE|30"), db.rows("SELECT mediaType, itemId FROM favorites ORDER BY mediaType"))
             assertEquals(listOf("40"), db.rows("SELECT itemId FROM watch_history"))
             assertEquals(listOf("40", "98"), db.rows("SELECT itemId FROM playback_progress ORDER BY itemId"))
-            assertTrue("a kept subtitle counts as used now", db.rows("SELECT lastUsedAt FROM subtitle_cache").single().toLong() >= before)
+            assertTrue("a kept subtitle counts as used now", db.rows("SELECT lastUsedAt FROM subtitle_cache WHERE id = 1").single().toLong() >= before)
+            assertEquals("a date ahead of the clock stays", 9000000000000, db.rows("SELECT lastUsedAt FROM subtitle_cache WHERE id = 2").single().toLong())
         }
     }
 

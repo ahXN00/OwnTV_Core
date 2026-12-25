@@ -28,7 +28,7 @@ internal object AddressSecrets {
     private val harmless = setOf("type", "output", "format", "action", "lang", "language", "country", "region", "days", "ext", "compress")
 
     /** Path words an Xtream-style panel puts in front of `<user>/<password>`. */
-    private val loginPaths = setOf("live", "movie", "series", "timeshift", "playlist", "get", "xmltv", "epg")
+    private val loginPaths = setOf("live", "movie", "series", "timeshift", "playlist", "get", "xmltv", "epg", "m3u", "m3u8")
 
     private val fileEnding = Regex("""\.(m3u8?|xml|gz|php|ts|mp4|mkv|txt|json|zip|xspf)$""", RegexOption.IGNORE_CASE)
     private val shortWord = Regex("[A-Za-z]{1,5}|[0-9]{1,3}")

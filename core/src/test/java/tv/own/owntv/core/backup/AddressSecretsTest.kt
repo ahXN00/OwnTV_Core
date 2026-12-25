@@ -22,6 +22,7 @@ class AddressSecretsTest {
             "http://h/live/bob/pw/12.ts" to "http://h/live/***/***/12.ts",
             "http://h/bob/pw/12" to "http://h/***/***/12",
             "http://h/playlist/bob/pw/m3u_plus" to "http://h/playlist/***/***/m3u_plus",
+            "http://h/m3u/bob/pw" to "http://h/m3u/***/***",
             "https://bob:pw@h/list.m3u" to "https://***:***@h/list.m3u",
             "https://h/list.m3u?token=abcdefgh" to "https://h/list.m3u?token=***",
             "https://h/u/9f8e7d6c5b4a/tv.m3u8" to "https://h/u/***/tv.m3u8",

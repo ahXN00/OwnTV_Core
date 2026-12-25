@@ -20,6 +20,7 @@ import androidx.sqlite.execSQL
  *   nothing can bring them back. A downloaded film keeps its position, Downloads still resumes by it. Episodes are left alone, because a show loads those only when it is opened.
  * - Every kept subtitle counts as used today. Until now the last use was not written down, so its date is
  *   the day of the download, and the clean-up of unused ones would take subtitles that are in use.
+ *   A later date stays, for a device whose clock has not been set yet.
  *
  * No transaction is opened here: Room already runs the chain inside one. Last hop, so it carries
  * [OwnTVDatabase.healSchema] (standing rule).
@@ -48,7 +49,7 @@ val MIGRATION_58_59 = object : Migration(58, 59) {
                 "AND `d`.`itemId` = `playback_progress`.`itemId`)",
         )
         connection.execSQL("DELETE FROM `series_sort_order` WHERE `seriesId` NOT IN (SELECT `id` FROM `series`)")
-        connection.execSQL("UPDATE `subtitle_cache` SET `lastUsedAt` = CAST(strftime('%s', 'now') AS INTEGER) * 1000")
+        connection.execSQL("UPDATE `subtitle_cache` SET `lastUsedAt` = MAX(`lastUsedAt`, CAST(strftime('%s', 'now') AS INTEGER) * 1000)")
         OwnTVDatabase.healSchema(connection)
     }
 
