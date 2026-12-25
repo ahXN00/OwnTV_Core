@@ -673,7 +673,9 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val PLAYER_HOLD_OK = stringPreferencesKey("player_hold_ok")
         val PLAYER_SHORT_OK = stringPreferencesKey("player_short_ok")
         val PLAYER_SWAP_CHANNEL_KEYS = booleanPreferencesKey("player_swap_channel_keys")
+        /** Legacy: typing needed this and [DIRECT_TUNE] both on. Read until [TYPE_CHANNEL_NUMBERS] is written. */
         val PLAYER_NUMBER_KEYS_TUNE = booleanPreferencesKey("player_number_keys_tune")
+        val TYPE_CHANNEL_NUMBERS = booleanPreferencesKey("type_channel_numbers")
         val PLAYER_DPAD_UP_DOWN = stringPreferencesKey("player_dpad_up_down")
         // Manual panel-width adjustment (v4.3.x): per section (Live/Movies/Series) a master toggle plus
         // one percentage per panel (category rail · item list/grid · preview). 100 = stock width; the
@@ -1896,13 +1898,12 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         context.dataStore.edit { it[Keys.DETAILED_DIAGNOSTICS] = enabled }
     }
 
-    /** Type a provider channel number on the remote during full-screen live playback to jump straight
-     *  to that channel. On (default). Off = number keys are ignored during playback, for anyone whose
-     *  remote sends digits accidentally or who doesn't want the keys captured. */
+    /** Show the provider's channel number beside the name in lists and the player. On by default. Typing a
+     *  number on the remote is a choice of its own, [PlayerRemoteOptions.numberKeysTune]. */
     val directTune: Flow<Boolean> = prefsFlow { it[Keys.DIRECT_TUNE] ?: true }
 
     suspend fun setDirectTune(enabled: Boolean) {
-        context.dataStore.edit { it[Keys.DIRECT_TUNE] = enabled }
+        context.dataStore.edit { writeShowChannelNumbers(it, enabled) }
     }
 
     /** With the TV player's controls hidden, Left/Right on a catch-up channel rewind and go
@@ -3511,7 +3512,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.LIVE_PREVIEW, Keys.LIVE_PREVIEW_AUDIO, Keys.GUIDE_PREVIEW_ON_OK, Keys.LIVE_PREVIEW_ON_OK, Keys.HERO_PREVIEW, Keys.VERIFY_MPV_CERTIFICATES, Keys.PREFER_SDR, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE, Keys.AFR_MATCH_RESOLUTION, Keys.AUTO_FRAME_RATE_PROMPTED, Keys.ANDROID_TV_HOME, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P,
             Keys.VOD_PREFER_EXO, Keys.MEASURED_STREAM_STATS, Keys.DETAILED_DIAGNOSTICS, Keys.DIRECT_TUNE, Keys.LIVE_LEFT_RIGHT_REWINDS, Keys.EXTERNAL_PLAYER,
             Keys.EXTERNAL_PLAYER_LIVE, Keys.EXTERNAL_PLAYER_MOVIES, Keys.EXTERNAL_PLAYER_SERIES, Keys.UPDATE_CHECK_ON_START, Keys.SURROUND_SOUND, Keys.AUTO_PLAY_NEXT, Keys.PROXY_ENABLED,
-            Keys.WEATHER_ENABLED, Keys.WEATHER_FAHRENHEIT, Keys.RESUME_LAST_CHANNEL, Keys.METADATA_ENABLED, Keys.CH_NAV_ENABLED, Keys.PLAYER_SWAP_CHANNEL_KEYS, Keys.PLAYER_NUMBER_KEYS_TUNE,
+            Keys.WEATHER_ENABLED, Keys.WEATHER_FAHRENHEIT, Keys.RESUME_LAST_CHANNEL, Keys.METADATA_ENABLED, Keys.CH_NAV_ENABLED, Keys.PLAYER_SWAP_CHANNEL_KEYS, Keys.PLAYER_NUMBER_KEYS_TUNE, Keys.TYPE_CHANNEL_NUMBERS,
             Keys.DNS_ENABLED,
             Keys.REMEMBER_LAST_LIVE, Keys.REMEMBER_LAST_MOVIES, Keys.REMEMBER_LAST_SERIES,
             Keys.REMEMBER_CAT_LIVE, Keys.REMEMBER_CAT_MOVIES, Keys.REMEMBER_CAT_SERIES, Keys.GUIDE_FOLLOWS_LIVE_CATEGORY,
@@ -3543,6 +3544,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.SURROUND_SOUND to listOf(Keys.SURROUND_MODE),
             Keys.EXTERNAL_PLAYER to listOf(Keys.EXTERNAL_PLAYER_MOVIES, Keys.EXTERNAL_PLAYER_SERIES),
             Keys.SUB_SCALE to listOf(Keys.SUB_SCALE_MPV, Keys.SUB_SCALE_EXO, Keys.SUB_STYLE_ENABLED),
+            Keys.PLAYER_NUMBER_KEYS_TUNE to listOf(Keys.TYPE_CHANNEL_NUMBERS),
         )
 
         /** Whether [k] goes into a new backup, given this device's stored [p]. */
@@ -3652,6 +3654,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             backupIntKeys.forEach { k -> each(k) { SettingsImportRules.int(k.name, o.getInt(k.name))?.let { prefs[k] = it } } }
             backupBoolKeys.forEach { k -> each(k) { prefs[k] = o.getBoolean(k.name) } }
             backupFloatKeys.forEach { k -> each(k) { SettingsImportRules.float(o.getDouble(k.name))?.let { prefs[k] = it } } }
+            restoreNumberKeysTune(prefs, o)
             if (livePreviewPanelHidden(prefs)) {
                 prefs[Keys.LIVE_PREVIEW] = false
             }
