@@ -142,6 +142,15 @@ class EpgSyncStoredGuideTest {
     }
 
     @Test
+    fun `an address restored without its login is not asked for and removes nothing`() = runBlocking {
+        val before = db.epgDao().countForSources(listOf(STORE))
+        val failure = runCatching { repository.refreshUrl(STORE, "$url?username=***&password=***", null) }.exceptionOrNull()
+        assertEquals(tv.own.owntv.core.backup.AddressSecrets.INCOMPLETE, failure?.message)
+        assertEquals(0, requests.get())
+        assertEquals(before, db.epgDao().countForSources(listOf(STORE)))
+    }
+
+    @Test
     fun `an error page answered with 200 is a failure and touches nothing`() = nothingChangesOn(
         "<html><head><title>Oops</title></head><body><p>Too many connections</body></html>",
         "{\"error\":\"too many connections\"}",

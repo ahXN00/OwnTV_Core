@@ -17,6 +17,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import tv.own.owntv.core.CorePerf
+import tv.own.owntv.core.backup.AddressSecrets
 import tv.own.owntv.core.database.BulkInsertHelper
 import tv.own.owntv.core.customize.CustomizationStore
 import tv.own.owntv.core.customize.SectionCustomizations
@@ -344,6 +345,8 @@ class EpgRepository(
         stalkerSourceIdOf(url)?.let { portalSourceId ->
             return@withContext refreshFromPortal(storeId, portalSourceId, onProgress)
         }
+        // Restored without its login: asking would only be refused, and the user has to complete it.
+        if (AddressSecrets.isMasked(url)) throw java.io.IOException(AddressSecrets.INCOMPLETE)
         val now = System.currentTimeMillis()
         val startedAt = SystemClock.elapsedRealtime()
         val from = now - WINDOW_BACK_MS
