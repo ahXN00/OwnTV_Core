@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import java.io.File
 import java.util.UUID
@@ -48,6 +49,8 @@ class TimeshiftManager(
         var windowMs: Long,
     ) {
         var download: Job? = null
+        /** The download it was parked with, which can be inside a read for a moment longer. */
+        var ending: Job? = null
         var idleJob: Job? = null
         var closeJob: Job? = null
         /** The wall-clock instant on screen when the user left, for "Resume from buffer". */
@@ -236,7 +239,10 @@ class TimeshiftManager(
             log = { android.util.Log.i(TAG, it) },
             clock = clock,
         )
+        val ending = buffer.ending
         buffer.download = scope.launch {
+            // Both write into the same copy; the old one's last words must not be taken for the new one's.
+            withTimeoutOrNull(ENDING_MS) { ending?.join() }
             val outcome = downloader.run()
             result?.complete(outcome)
             if (!isActive) return@launch
@@ -259,6 +265,7 @@ class TimeshiftManager(
 
     private fun parkLocked(buffer: Buffer, leftAtWallMs: Long?) {
         if (active === buffer) active = null
+        buffer.download?.let { buffer.ending = it }
         buffer.download?.cancel()
         buffer.download = null
         buffer.idleJob?.cancel()
@@ -342,6 +349,8 @@ class TimeshiftManager(
     }
 
     private companion object {
+        /** Longer than a cancelled read normally takes to return, short enough to wait for. */
+        const val ENDING_MS = 2_000L
         const val TAG = "Timeshift"
         /** No player reading this long = nobody is watching; a handover between engines takes ≈1 s. */
         const val IDLE_PARK_MS = 4_000L

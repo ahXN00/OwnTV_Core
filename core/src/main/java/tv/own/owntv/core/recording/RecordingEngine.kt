@@ -1,12 +1,12 @@
 package tv.own.owntv.core.recording
 
 import android.content.Context
+import kotlinx.coroutines.CompletableJob
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.asContextElement
 import kotlinx.coroutines.awaitCancellation
-import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -26,6 +26,9 @@ import tv.own.owntv.core.live.StreamPurpose
 import tv.own.owntv.core.live.connectionBudget
 import tv.own.owntv.core.download.DownloadReasons
 import tv.own.owntv.core.download.DownloadServer
+import tv.own.owntv.core.download.ServerDownloadTarget
+import tv.own.owntv.core.download.SmbStorage
+import tv.own.owntv.core.epg.CatchupUrl
 import tv.own.owntv.core.model.DownloadReason
 import tv.own.owntv.core.model.RecordingFailure
 import tv.own.owntv.core.model.RecordingStatus
@@ -81,13 +84,26 @@ class RecordingEngine(
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     /** Recordings currently running, so one can be stopped precisely without touching the others. */
-    private val active = ConcurrentHashMap<Long, Job>()
+    private val active = ConcurrentHashMap<Long, Running>()
 
-    /** Ids the user has just stopped or deleted; the drain loop steps over them. */
-    private val suppressed = Collections.newSetFromMap(ConcurrentHashMap<Long, Boolean>())
+    /** [disconnected] is completed when the last connection is closed; [job] ends when all of it is written down. */
+    private class Running(val job: Job, val disconnected: CompletableJob)
+
+    /** Ids the user has just stopped or deleted; the drain loop steps over them. Counted: a stop and a delete can overlap. */
+    private val suppressed: MutableMap<Long, Int> = ConcurrentHashMap()
 
     /** Picture and sound that arrived separately, and the files they wait in. A test gives its own muxer. */
     internal var join = RecordingJoin(context)
+
+    /** Opens the file a recording is written into on its share, for as long as the write runs. A test gives its own. */
+    internal var share: suspend (SmbStorage, ServerDownloadTarget, String, suspend (MediaTarget) -> RecordingFailure) -> RecordingFailure =
+        { storage, remote, stored, write ->
+            storage.connected {
+                recording(remote, existing = false).use { file ->
+                    write(tv.own.owntv.core.storage.SmbRecordingTarget(file, ::capacity, stored, remote.fileName))
+                }
+            }
+        }
 
     /** Recordings being joined long after they ended, so that a delete can end the join and wait for it. */
     private val lateJoins = ConcurrentHashMap<Long, Job>()
@@ -127,8 +143,7 @@ class RecordingEngine(
      */
     suspend fun drainQueue(onProgress: (RecordingProgress) -> Unit) = coroutineScope {
         val report: (RecordingProgress) -> Unit = { activityTracker.progress(it); onProgress(it) }
-        recoverInterrupted()
-        // Beside the recordings and not before them: a join takes minutes, and a programme does not wait.
+        // Beside the recordings and not before them: a join or an upload takes minutes, and a programme does not wait.
         val leftovers = launch(Dispatchers.IO) { joinLeftovers() }
         while (currentCoroutineContext().isActive) {
             queueDirty = false
@@ -158,11 +173,11 @@ class RecordingEngine(
             // A recording whose window has closed while its read was blocked: the pump checks the
             // clock itself, but a socket that never delivers another byte would keep the job alive
             // past its stop time. This is the backstop, and it is why the stop is reliable.
-            active.forEach { (id, job) ->
+            active.forEach { (id, running) ->
                 val row = recordingDao.getById(id)
                 // A programme that runs over has its end moved while it is being recorded.
                 if (row != null) captures[id]?.stopMs = row.stopMs
-                if (row == null || RecordingRules.isOverrunning(clock(), row.stopMs)) job.cancel()
+                if (row == null || RecordingRules.isOverrunning(clock(), row.stopMs)) running.job.cancel()
             }
             if (active.isEmpty() && !leftovers.isActive) {
                 if (queueDirty) continue else return@coroutineScope
@@ -173,26 +188,33 @@ class RecordingEngine(
 
     private fun kotlinx.coroutines.CoroutineScope.start(row: RecordingEntity, report: (RecordingProgress) -> Unit) {
         val claim = streams.claim(row.sourceId, StreamPurpose.RECORDING)
+        val disconnected = Job()
+        // As soon as the last connection is closed: joining and sending the file can take minutes, and the
+        // playlist's connection is free for watching meanwhile.
+        val letGo = {
+            streams.release(claim)
+            activityTracker.finished(row.id)
+            disconnected.complete()
+            Unit
+        }
         // LAZY so the job is in the map before it can finish and try to remove itself.
         val job = launch(start = CoroutineStart.LAZY) {
             val guard = CallGuard()
-            try {
-                withContext(Dispatchers.IO + guards.asContextElement(guard)) {
-                    // A blocking read does not notice a cancel; closing its connection is what ends it. Woken
-                    // when the stop is asked for, not when the read has run into its timeout.
-                    val watcher = launch(Dispatchers.Unconfined) {
-                        try { awaitCancellation() } finally { guard.cancel() }
-                    }
-                    runRecording(row.id, report)
-                    watcher.cancel()
+            withContext(Dispatchers.IO + guards.asContextElement(guard)) {
+                // A blocking read does not notice a cancel; closing its connection is what ends it. Woken
+                // when the stop is asked for, not when the read has run into its timeout.
+                val watcher = launch(Dispatchers.Unconfined) {
+                    try { awaitCancellation() } finally { guard.cancel() }
                 }
-            } finally {
-                streams.release(claim)
-                activityTracker.finished(row.id)
+                runRecording(row.id, report, letGo)
+                watcher.cancel()
             }
         }
-        active[row.id] = job
-        job.invokeOnCompletion { active.remove(row.id, job) }
+        active[row.id] = Running(job, disconnected)
+        job.invokeOnCompletion {
+            letGo() // also when it was cancelled before it began
+            active.remove(row.id)
+        }
         job.start()
     }
 
@@ -207,16 +229,28 @@ class RecordingEngine(
 
     /**
      * Stop the recording of [id] and wait for it to let go of the file, keeping the drain loop off it
-     * until [release] is called — the same handshake pause/delete use for a download.
+     * until [release] is called — the same handshake pause/delete use for a download. [onDisconnected] is
+     * called when its last connection is closed, which can be minutes earlier.
      */
-    suspend fun stop(id: Long) {
-        suppressed += id
-        active.remove(id)?.cancelAndJoin()
+    suspend fun stop(id: Long, onDisconnected: () -> Unit = {}) {
+        suppressed.merge(id, 1, Int::plus)
+        val running = active[id]
+        running?.job?.cancel()
+        running?.disconnected?.join()
+        onDisconnected()
+        running?.job?.join()
         while (lateJoins.containsKey(id)) delay(LATE_JOIN_POLL_MS) // sees the suppression within a sample
     }
 
     fun release(id: Long) {
-        suppressed -= id
+        suppressed.computeIfPresent(id) { _, times -> (times - 1).takeIf { it > 0 } }
+    }
+
+    /** End a recording the system cut off and that was waiting to go on: after [stop], when nothing runs for it. */
+    suspend fun finishInterrupted(row: RecordingEntity) = withContext(Dispatchers.IO) {
+        val startedAt = row.startedAt ?: clock()
+        val target = localTarget(row) ?: return@withContext finish(row, 0, RecordingFailure.FOLDER_UNAVAILABLE, startedAt)
+        conclude(row, target, RecordingFailure.NONE, startedAt)
     }
 
     /**
@@ -251,7 +285,7 @@ class RecordingEngine(
             if (staged.file.exists() || !mp4.exists()) staged else MediaTarget.Path(mp4)
         } ?: MediaTarget.of(context, row.filePath)
 
-    private suspend fun runRecording(id: Long, onProgress: (RecordingProgress) -> Unit) {
+    private suspend fun runRecording(id: Long, onProgress: (RecordingProgress) -> Unit, letGo: () -> Unit) {
         var row = recordingDao.getById(id) ?: return
         val startedAt = clock()
         val target = localTarget(row) ?: return finish(row, 0, RecordingFailure.FOLDER_UNAVAILABLE, startedAt)
@@ -263,6 +297,7 @@ class RecordingEngine(
         }
         if (refusal != null) {
             android.util.Log.w(TAG, "recording target unavailable id=$id reason=$refusal")
+            letGo()
             conclude(row, target, refusal, startedAt)
             return
         }
@@ -326,13 +361,14 @@ class RecordingEngine(
         } finally {
             // Also the path a cancellation takes: a recording stopped by hand, or by the drain loop's
             // overrun backstop, still has its bytes written down and its file kept.
+            letGo()
             val cutOff = !currentCoroutineContext().isActive
             withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
                 if (cutOff && RecordingRules.staysOpen(id in suppressed, clock(), capture.stopMs) &&
                     recordingDao.getById(id) != null
                 ) {
                     android.util.Log.i(TAG, "recording interrupted by the system, stays open id=$id")
-                    writeProgress(row, capture.bytes, pathOf(row, capture.output))
+                    writeProgress(row, maxOf(row.bytes, capture.bytes), pathOf(row, capture.output))
                 } else {
                     conclude(row, capture.output.first, failure, startedAt)
                 }
@@ -377,14 +413,16 @@ class RecordingEngine(
         val capture = captures.remove(row.id)
         val remote = server.target(row.filePath)
         val halves = join.hasFiles(row.id, target)
-        val direct = capture?.direct
-            ?: (remote != null && !halves && row.bytes > 0 && target.length() == 0L &&
-                runCatching { server.directStorage(remote) != null }.getOrDefault(false))
+        val direct = capture?.direct ?: keptOnShare(row, target)
         val joined = if (halves) join.join(row.id, target) { mayJoin(row.id) } else null
         if (joined?.outcome == RecordingJoin.Outcome.FAILED) unjoinable += row.id
         if (late && joined != null) {
             if (joined.outcome == RecordingJoin.Outcome.STOPPED) return
-            if (joined.made == 0 && row.status != RecordingStatus.RECORDING) return
+            if (joined.made == 0 && row.status != RecordingStatus.RECORDING) {
+                // One half and never the other: looking again gives the same answer.
+                if (joined.outcome == RecordingJoin.Outcome.DONE) unjoinable += row.id
+                return
+            }
         }
         val reason = when {
             joined == null -> failure
@@ -396,13 +434,23 @@ class RecordingEngine(
         }
         val finished = joined?.first ?: target
         // Written straight onto a share there is nothing here to measure; the row was kept up to date.
-        val bytes = if (direct) recordingDao.getById(row.id)?.bytes ?: row.bytes else finished.length()
+        val bytes = if (direct) maxOf(capture?.bytes ?: 0L, recordingDao.getById(row.id)?.bytes ?: row.bytes) else finished.length()
         finish(
             row, bytes, reason, row.startedAt ?: startedAt, finished.stored, direct,
             endedAt = row.endedAt?.takeIf { late } ?: clock(),
             // Sent one by one, the files of a server recording could not be numbered together later.
             withParts = remote == null || joined?.outcome != RecordingJoin.Outcome.NO_SPACE,
         )
+    }
+
+    /**
+     * Whether what [row] has recorded lies on its share already. Asked when nothing of the run that wrote it is
+     * remembered: a stream that has to be a local file first is one, even when the share could be written to.
+     */
+    internal suspend fun keptOnShare(row: RecordingEntity, target: MediaTarget): Boolean {
+        val remote = server.target(row.filePath) ?: return false
+        return row.bytes > 0 && target.length() == 0L && !join.hasFiles(row.id, target) &&
+            runCatching { server.directStorage(remote) != null }.getOrDefault(false)
     }
 
     /** A late join steps aside when its recording is deleted or the work is ended. One at the end of a recording is finished. */
@@ -438,7 +486,13 @@ class RecordingEngine(
             android.util.Log.w(TAG, "recording refused, DRM-protected channel id=${row.id}")
             return RecordingFailure.DRM_PROTECTED
         }
-        val (url, agent, headers) = resolveTarget(row, channel)
+        val (address, agent, headers) = resolveTarget(row, channel)
+        // An archive always begins at the start of the programme, so a connection that broke is taken up with
+        // an address that starts later. Somewhat before the last picture: what is there twice is left out.
+        val later = if (RecordingSchedule.isCatchUp(row) && !capture.wholeArchive) {
+            capture.ts.savedMs?.let { CatchupUrl.startingLater(address, it - ARCHIVE_OVERLAP_MS) }
+        } else null
+        val url = later?.first ?: address
 
         // A playlist's own answer is closed before its segments are fetched: held open for the whole
         // recording, it can be the account's only connection.
@@ -450,6 +504,7 @@ class RecordingEngine(
                     // and it is a refusal rather than a fault.
                     RecordingFailure.NO_CONNECTION
                 } else {
+                    if (later != null) capture.wholeArchive = true
                     RecordingFailure.STREAM_UNAVAILABLE
                 }
             }
@@ -477,8 +532,13 @@ class RecordingEngine(
                         recordDash(row, capture, finalUrl, manifest, response.headers, agent, headers, onProgress)
                     })
                 }
+                // "Too many users" and the like, sent as if it were the channel.
+                RecordingRules.looksLikePage(peek) -> {
+                    if (later != null) capture.wholeArchive = true
+                    return RecordingFailure.STREAM_UNAVAILABLE
+                }
                 else -> return withStreamOutput(row, capture) { output ->
-                    recordTransport(row, capture, output, response.body, onProgress)
+                    recordTransport(row, capture, output, response.body, later?.second ?: 0L, onProgress)
                 }
             }
         }
@@ -493,20 +553,17 @@ class RecordingEngine(
         val storage = remote?.let { server.directStorage(it) }
         capture.writesDirectly(storage != null)
         if (remote == null || storage == null) return write(capture.output)
-        return storage.connected {
-            recording(remote, existing = false).use { file ->
-                val share = tv.own.owntv.core.storage.SmbRecordingTarget(file, ::capacity, requireNotNull(row.filePath), remote.fileName)
-                try {
-                    write(RecordingOutput(share, parts = null))
-                } catch (e: kotlinx.coroutines.CancellationException) {
-                    throw e
-                } catch (e: WriteFailure) {
-                    throw e.cause // the share's own error, for [connected] to judge
-                } catch (e: Exception) {
-                    // The channel's: passed on as an exception it would be blamed on the server.
-                    currentCoroutineContext().ensureActive()
-                    failureOf(e)
-                }
+        return share(storage, remote, requireNotNull(row.filePath)) { file ->
+            try {
+                write(RecordingOutput(file, parts = null).also { capture.directOutput = it })
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: WriteFailure) {
+                throw e.cause // the share's own error, for [SmbStorage.connected] to judge
+            } catch (e: Exception) {
+                // The channel's: passed on as an exception it would be blamed on the server.
+                currentCoroutineContext().ensureActive()
+                failureOf(e)
             }
         }
     }
@@ -516,9 +573,12 @@ class RecordingEngine(
         capture: Capture,
         output: RecordingOutput,
         body: okhttp3.ResponseBody,
+        laterMs: Long,
         onProgress: (RecordingProgress) -> Unit,
     ): RecordingFailure {
-        val recorder = TsRecorder(capture.ts, output, clock)
+        val catchUp = RecordingSchedule.isCatchUp(row)
+        val recorder = TsRecorder(capture.ts, output, clock, archiveLaterMs = laterMs.takeIf { catchUp })
+        var empty = true
         body.byteStream().use { input ->
             try {
                 val buffer = ByteArray(BUFFER_BYTES)
@@ -531,8 +591,13 @@ class RecordingEngine(
                         // archive stream ends because it has served the whole programme; a live
                         // stream never ends of its own accord, so when it does the provider
                         // dropped us and the right answer is to reconnect and append.
-                        return if (RecordingSchedule.isCatchUp(row)) RecordingFailure.NONE else RecordingFailure.NETWORK
+                        if (empty && laterMs > 0) {
+                            capture.wholeArchive = true // not served from there: from the start, then
+                            return RecordingFailure.NETWORK
+                        }
+                        return if (catchUp) RecordingFailure.NONE else RecordingFailure.NETWORK
                     }
+                    empty = false
                     recorder.feed(buffer, read)
                     report(row, output.totalBytes, pathOf(row, capture.output), onProgress)
                 }
@@ -633,6 +698,8 @@ class RecordingEngine(
 
         override fun end(track: HlsTrack, segment: HlsMediaPlaylist.Segment, complete: Boolean) =
             capture.pair?.close() ?: output.endSegment()
+
+        override fun finished() = output.close()
     }
 
     /**
@@ -672,14 +739,22 @@ class RecordingEngine(
      * One whose window is still open is left alone: it goes on, in further files where it has to.
      */
     private suspend fun recoverInterrupted() {
-        for (row in recordingDao.running()) {
-            if (active.containsKey(row.id) || row.id in suppressed) continue
-            if (!RecordingRules.shouldStop(clock(), row.stopMs)) continue
-            val target = localTarget(row) ?: continue
-            if (join.hasFiles(row.id, target)) continue // [joinLeftovers]
-            val remote = server.target(row.filePath)
-            val direct = remote != null && runCatching { server.directStorage(remote) != null }.getOrDefault(false)
-            finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock(), target.stored, direct)
+        val worker = requireNotNull(currentCoroutineContext()[Job])
+        for (id in recordingDao.running().map { it.id }) {
+            if (active.containsKey(id) || id in suppressed) continue
+            lateJoins[id] = worker
+            try {
+                if (id in suppressed) continue
+                // Read again: sending the one before can have taken minutes.
+                val row = recordingDao.getById(id)?.takeIf { it.status == RecordingStatus.RECORDING } ?: continue
+                if (!RecordingRules.shouldStop(clock(), row.stopMs)) continue
+                val target = localTarget(row) ?: continue
+                if (join.hasFiles(row.id, target)) continue // [joinLeftovers]
+                val direct = keptOnShare(row, target)
+                finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock(), target.stored, direct)
+            } finally {
+                lateJoins.remove(id)
+            }
         }
     }
 
@@ -691,6 +766,7 @@ class RecordingEngine(
      */
     private suspend fun joinLeftovers() {
         try {
+            recoverInterrupted()
             for (folder in recordingFolders()) for (id in join.idsIn(folder)) {
                 currentCoroutineContext().ensureActive()
                 if (active.containsKey(id) || id in suppressed || id in unjoinable) continue
@@ -962,11 +1038,20 @@ class RecordingEngine(
         var direct: Boolean? = null
             private set
 
-        val bytes: Long get() = pair?.bytes ?: output.totalBytes
+        /** The file on the share, as the newest connection left it. */
+        @Volatile var directOutput: RecordingOutput? = null
+
+        /** The provider's archive does not serve this programme from later on. */
+        var wholeArchive = false
+
+        val bytes: Long get() = pair?.bytes ?: directOutput?.totalBytes ?: output.totalBytes
 
         /** A reconnect must never leave one half on the share and the other here. */
         fun writesDirectly(now: Boolean) {
-            if (direct != null && direct != now) throw java.io.IOException("the recording is already kept elsewhere")
+            if (direct != null && direct != now) {
+                if (bytes > 0) throw java.io.IOException("the recording is already kept elsewhere")
+                directOutput = null // an answer with nothing in it settled nothing
+            }
             direct = now
         }
     }
@@ -998,6 +1083,9 @@ class RecordingEngine(
         /** How often the drain loop looks for newly due rows and overrunning ones. */
         const val POLL_MS = 2_000L
         const val LATE_JOIN_POLL_MS = 20L
+
+        /** Addresses go by the minute and players start at a keyframe; this much is asked for a second time. */
+        const val ARCHIVE_OVERLAP_MS = 30_000L
         const val ORPHAN_AFTER_MS = 7 * 24 * 60 * 60_000L
     }
 }

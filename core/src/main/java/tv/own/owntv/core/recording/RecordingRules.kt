@@ -34,6 +34,13 @@ object RecordingRules {
      */
     const val MIN_PLAYABLE_BYTES = 32L * 1024L
 
+    /** The beginning of an HTML page or a JSON message: text that starts with one of their brackets. */
+    fun looksLikePage(start: String): Boolean {
+        val text = start.trimStart('\uFEFF', ' ', '\t', '\r', '\n')
+        return (text.startsWith('<') || text.startsWith('{')) &&
+            text.none { it == '\uFFFD' || (it < ' ' && it !in "\t\r\n") }
+    }
+
     /** True while there is still room to write. [freeBytes] is the target volume's usable space. */
     fun hasSpace(freeBytes: Long): Boolean = freeBytes > RESERVE_BYTES
 

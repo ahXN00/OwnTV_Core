@@ -83,14 +83,20 @@ class HlsSourceTest {
         val headers = mutableListOf<String>()
         var gaps = 0
         var segments = 0
+        val order = mutableListOf<String>()
+        /** Something was written since the last end. */
+        var open = false
         override suspend fun proceed() = true
         override fun gap() { gaps++ }
         override fun header(track: HlsTrack, init: ByteArray) { headers += "$track:${String(init)}" }
         override fun resumes(track: HlsTrack) = true
-        override fun begin(track: HlsTrack, segment: HlsMediaPlaylist.Segment, resumed: Boolean) { segments++ }
-        override fun write(track: HlsTrack, bytes: ByteArray, offset: Int, length: Int) =
+        override fun begin(track: HlsTrack, segment: HlsMediaPlaylist.Segment, resumed: Boolean) { segments++; order += segment.uri }
+        override fun write(track: HlsTrack, bytes: ByteArray, offset: Int, length: Int) {
+            open = true
             (if (track == HlsTrack.MAIN) main else sound).write(bytes, offset, length)
-        override fun end(track: HlsTrack, segment: HlsMediaPlaylist.Segment, complete: Boolean) = Unit
+        }
+        override fun end(track: HlsTrack, segment: HlsMediaPlaylist.Segment, complete: Boolean) { open = false }
+        override fun finished() { open = false }
         val text get() = main.toString("UTF-8")
     }
 
@@ -295,6 +301,32 @@ class HlsSourceTest {
         assertEquals("v2;v3;v4;", saved.text)
         assertEquals("s2;s3;s4;s5;", saved.sound.toString("UTF-8"))
         assertEquals(listOf("MAIN:vi", "SOUND:si"), saved.headers)
+        assertEquals("side by side", listOf("v2", "s2", "v3", "s3", "v4", "s4", "s5"), saved.order)
+    }
+
+    /** The drive takes no larger file in the middle of a programme that is listed whole. */
+    @Test
+    fun `the sound goes into the same pair as its picture`() = runTest {
+        val names = (1..6).map { "v$it" }.toTypedArray()
+        val sounds = (1..6).map { "s$it" }.toTypedArray()
+        val provider = Provider(
+            "live.m3u8" to listOf(master), "video.m3u8" to listOf(list(1, *names, end = true, map = "vi")),
+            "sound.m3u8" to listOf(list(1, *sounds, end = true, map = "si")),
+            "vi" to listOf("V"), "si" to listOf("S"), *segments(*names, *sounds),
+        )
+        val dir = java.nio.file.Files.createTempDirectory("pair").toFile()
+        val pair = HlsPair({ java.io.File(dir, "$it") }, limitBytes = 7)
+        connect(provider, HlsPosition(), object : HlsSink {
+            override suspend fun proceed() = true
+            override fun header(track: HlsTrack, init: ByteArray) = pair.header(track.ordinal, init)
+            override fun resumes(track: HlsTrack) = pair.resumes(track.ordinal)
+            override fun begin(track: HlsTrack, segment: HlsMediaPlaylist.Segment, resumed: Boolean) = pair.begin(track.ordinal, resumed)
+            override fun write(track: HlsTrack, bytes: ByteArray, offset: Int, length: Int) = pair.write(track.ordinal, bytes, offset, length)
+            override fun end(track: HlsTrack, segment: HlsMediaPlaylist.Segment, complete: Boolean) = pair.close()
+        })
+        val files = (0..5).map { java.io.File(dir, "$it").readText() }
+        dir.deleteRecursively()
+        assertEquals(listOf("Vv1;v2;", "Ss1;s2;", "Vv3;v4;", "Ss3;s4;", "Vv5;v6;", "Ss5;s6;"), files)
     }
 
     /** The table with a right checksum: the joiner ignores a damaged one, as players do. */
@@ -324,9 +356,9 @@ class HlsSourceTest {
         }
     }.toByteArray()
 
-    /** Ten silent AAC frames as packed audio. */
-    private fun aac(): ByteArray = ByteArrayOutputStream().apply {
-        repeat(10) {
+    /** Silent AAC frames as packed audio. */
+    private fun aac(frames: Int = 10): ByteArray = ByteArrayOutputStream().apply {
+        repeat(frames) {
             val size = 7 + 20
             write(byteArrayOf(0xFF.toByte(), 0xF1.toByte(), 0x4C, 0x80.toByte(), (size shr 3).toByte(), ((size and 7) shl 5 or 0x1F).toByte(), 0xFC.toByte()))
             write(ByteArray(20))
@@ -338,7 +370,7 @@ class HlsSourceTest {
         val provider = Provider(
             "live.m3u8" to listOf(master),
             "video.m3u8" to listOf(list(1, "v1", "v2", end = true)), "sound.m3u8" to listOf(list(1, "s1", "s2", end = true)),
-            "v1" to listOf(tsSegment(0)), "v2" to listOf(tsSegment(2_000)), "s1" to listOf(aac()), "s2" to listOf(aac()),
+            "v1" to listOf(tsSegment(0)), "v2" to listOf(tsSegment(2_000)), "s1" to listOf(aac()), "s2" to listOf(aac(200)),
         )
         val saved = Saved()
         assertEquals(null, connect(provider, HlsPosition(), saved))
@@ -347,6 +379,7 @@ class HlsSourceTest {
         val pids = bytes.indices.step(188).map { ((bytes[it + 1].toInt() and 0x1F) shl 8) or (bytes[it + 2].toInt() and 0xFF) }
         assertEquals(8, pids.count { it == VIDEO_PID })
         assertTrue("sound packets are there: $pids", pids.any { it !in setOf(0, PMT_PID, VIDEO_PID) })
+        assertFalse("the sound held back to the end is closed too", saved.open)
     }
 
     @Test

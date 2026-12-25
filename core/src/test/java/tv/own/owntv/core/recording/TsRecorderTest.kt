@@ -49,7 +49,7 @@ class TsRecorderTest {
     }
 
     private fun record(memory: TsJoin, output: RecordingOutput, bytes: ByteArray, chunk: Int = 1_000) {
-        val recorder = TsRecorder(memory, output) { 0L }
+        val recorder = TsRecorder(memory, output, { 0L })
         bytes.toList().chunked(chunk).forEach { recorder.feed(it.toByteArray(), it.size) }
         output.close()
     }
@@ -71,6 +71,36 @@ class TsRecorderTest {
         val clocks = clocks(file.readBytes())
         assertEquals(clocks.sorted().distinct(), clocks)
         assertEquals((0L until 50_000L step 500).toList(), clocks)
+    }
+
+    private fun again(memory: TsJoin, output: RecordingOutput, bytes: ByteArray, laterMs: Long) {
+        val recorder = TsRecorder(memory, output, { 0L }, archiveLaterMs = laterMs)
+        bytes.toList().chunked(1_000).forEach { recorder.feed(it.toByteArray(), it.size) }
+        output.close()
+    }
+
+    /** An archive always begins at the start of the programme, however much of it is here. */
+    @Test
+    fun `an archive that begins again after minutes is not written twice`() {
+        val memory = TsJoin()
+        val output = output()
+        again(memory, output, ts(50_000, 650_000), laterMs = 0)
+        again(memory, output, ts(50_000, 700_000), laterMs = 0)
+        // Asked for from later on, and served from the start all the same.
+        again(memory, output, ts(50_000, 750_000), laterMs = 600_000)
+        assertEquals((50_000L until 750_000L step 500).toList(), clocks(file.readBytes()))
+        assertEquals(699_500L, memory.savedMs)
+    }
+
+    @Test
+    fun `an archive asked for from later on goes on, also when its clock starts anew`() {
+        val memory = TsJoin()
+        val output = output()
+        again(memory, output, ts(0, 600_000), laterMs = 0)
+        again(memory, output, ts(540_000, 650_000), laterMs = 540_000)
+        assertEquals((0L until 650_000L step 500).toList(), clocks(file.readBytes()))
+        again(memory, output, ts(0, 100_000), laterMs = 600_000)
+        assertEquals("ten minutes and what came since", 699_500L, memory.savedMs)
     }
 
     @Test

@@ -2125,9 +2125,14 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	${prefix}archive-$startS-$durationS.ts$query
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	${prefix}index-$startS-$durationS.m3u8$query
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	${prefix}timeshift_abs-$startS.m3u8$query
+1	technical	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	${start + seconds}-$left
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	%2B
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	&
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	&start=$start&duration=$durationMin
+1	technical	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	(?<=/)\\d+(?=/\\d{4}-\\d\\d-\\d\\d:\\d\\d-\\d\\d/)|(?<=[?&]duration=)\\d+
+1	technical	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	(?<=/archive-)(\\d+)-(\\d+)(?=\\.ts)
+1	technical	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	(?<=[/=])\\d{4}-\\d\\d-\\d\\d:\\d\\d-\\d\\d(?=[/&]|$)
+1	technical	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	(?<=[?&]utc=)\\d+(?=&|$)
 1	regex	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	([yMLwdDFuHkKhmsS])\\1+
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	+
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	.m3u8
@@ -2136,9 +2141,10 @@
 1	uri	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	?
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	?$it
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	?utc={utc}&lutc={lutc}
-4	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	UTC
+5	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	UTC
 2	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	UTF-8
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	YmdHMS
+1	technical	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	[?&](?:duration|offset|dur)=
 1	regex	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	\\$?\\{([A-Za-z_][A-Za-z0-9_-]*)(?::([^}]*))?\\}
 1	regex	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	\\$\\{\\((b|e)\\)([^}]+?)(?::(utc))?\\}
 1	regex	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	^(.*/)index-(\\d+)-(\\d+)\\.m3u8((?:\\?.*)?)$
@@ -2170,7 +2176,7 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	utcstart
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	xc
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	xtream
-1	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	yyyy-MM-dd:HH-mm
+2	protocol	core/src/main/java/tv/own/owntv/core/epg/CatchupUrl.kt	yyyy-MM-dd:HH-mm
 1	log	core/src/main/java/tv/own/owntv/core/epg/EpgAutoMatcher.kt	applied=${applied.size} review=${review.size} withheld=$withheld
 1	log	core/src/main/java/tv/own/owntv/core/epg/EpgAutoMatcher.kt	channels=${channels.size} unmatched=${unmatched.size}
 1	log	core/src/main/java/tv/own/owntv/core/epg/EpgAutoMatcher.kt	epg_automatch candidates=${candidates.size} withProgrammes=${idsWithProgrammes.size}
@@ -3802,6 +3808,7 @@
 1	regex	core/src/main/java/tv/own/owntv/core/recording/RecordingRuleMatcher.kt	[^\\p{L}\\p{N}]+
 1	regex	core/src/main/java/tv/own/owntv/core/recording/RecordingRuleMatcher.kt	\\s*[-–—:]\\s*(?:episode|ep\\.?|part|pt\\.?)\\s*\\d+\\s*$
 1	regex	core/src/main/java/tv/own/owntv/core/recording/RecordingRuleMatcher.kt	\\s+
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	\0
 1	file-path	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	$stem - $stamp.ts
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	${name.substringBeforeLast('.', name)} ($number).$extension
 1	file-path	core/src/main/java/tv/own/owntv/core/recording/RecordingRules.kt	${name.substringBeforeLast('.', name)}$MUXED_EXTENSION

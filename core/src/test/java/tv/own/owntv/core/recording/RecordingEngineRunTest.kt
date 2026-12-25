@@ -23,6 +23,7 @@ import tv.own.owntv.core.database.entity.RecordingEntity
 import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.download.DownloadServer
 import tv.own.owntv.core.download.DownloadServerProfileStore
+import tv.own.owntv.core.download.ServerDownloadTarget
 import tv.own.owntv.core.i18n.LocaleStore
 import tv.own.owntv.core.live.OpenStreamRegistry
 import tv.own.owntv.core.model.RecordingFailure
@@ -34,6 +35,12 @@ import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.core.stalker.StalkerAuthManager
 import tv.own.owntv.core.stalker.StalkerClient
 import tv.own.owntv.core.stalker.StreamUrlResolver
+import tv.own.owntv.core.storage.MediaTarget
+import tv.own.owntv.core.timeshift.TsCutterTest.Companion.PMT_PID
+import tv.own.owntv.core.timeshift.TsCutterTest.Companion.VIDEO_PID
+import tv.own.owntv.core.timeshift.TsCutterTest.Companion.packet
+import tv.own.owntv.core.timeshift.TsCutterTest.Companion.patPayload
+import tv.own.owntv.core.timeshift.TsCutterTest.Companion.pmtPayload
 import java.io.File
 import java.lang.reflect.Proxy
 import java.net.ServerSocket
@@ -53,6 +60,10 @@ class RecordingEngineRunTest {
     /** Holds after its first bytes, as a channel does whose sender has gone quiet. */
     private val holding = CountDownLatch(1)
     @Volatile private var status = "200 OK"
+    /** What the channel sends before it goes quiet. */
+    @Volatile private var video = ByteArray(300_000)
+    /** Whole answers, given in this order before the channel itself is served. */
+    private val answers = java.util.concurrent.ConcurrentLinkedQueue<ByteArray>()
 
     @Volatile private var row = RecordingEntity(
         id = 1, profileId = 1, channelId = 5, sourceId = 3, channelName = "Channel", title = "News",
@@ -73,7 +84,16 @@ class RecordingEngineRunTest {
                     runCatching {
                         val reader = socket.getInputStream().bufferedReader()
                         requests += generateSequence { reader.readLine()?.takeIf(String::isNotEmpty) }.joinToString("\n")
-                        val body = ByteArray(300_000)
+                        answers.poll()?.let { whole ->
+                            socket.getOutputStream().apply {
+                                write("HTTP/1.1 200 OK\r\nContent-Length: ${whole.size}\r\nConnection: close\r\n\r\n".toByteArray())
+                                write(whole)
+                                flush()
+                            }
+                            socket.close()
+                            return@thread
+                        }
+                        val body = video
                         socket.getOutputStream().apply {
                             write("HTTP/1.1 $status\r\nContent-Type: video/mp2t\r\n\r\n".toByteArray())
                             if (status.startsWith("200")) write(body)
@@ -112,7 +132,8 @@ class RecordingEngineRunTest {
         override fun getSystemService(name: String): Any? = null
         override fun getSharedPreferences(name: String, mode: Int): SharedPreferences = preferences
     }
-    private val preferences = fake<SharedPreferences> { name, args -> if (name == "getString") args[1] else null }
+    private val stored = mutableMapOf<String, String>()
+    private val preferences = fake<SharedPreferences> { name, args -> if (name == "getString") stored[args[0]] ?: args[1] else null }
 
     /** The further files of the recording, as entries of their own. */
     private val entries = CopyOnWriteArrayList<RecordingEntity>()
@@ -138,6 +159,27 @@ class RecordingEngineRunTest {
         }
     }
 
+    private val streams = OpenStreamRegistry()
+
+    private val remote = ServerDownloadTarget("nas", listOf("TV"), "News.ts", "TV")
+
+    /** The recording goes onto a share. Its partial file is one of this machine's; nothing else of it answers. */
+    private fun recordOntoShare(): File {
+        stored["servers"] = """[{"id":"nas","root":"smb://nowhere.invalid/share","username":"u"}]"""
+        row = row.copy(filePath = remote.store())
+        val partial = File(dir, "on the share")
+        engine.share = { _, _, _, write -> write(MediaTarget.Path(partial)) }
+        return partial
+    }
+
+    private fun eventually(what: String, seconds: Int = 15, check: () -> Boolean) {
+        val until = System.currentTimeMillis() + seconds * 1_000
+        while (!check()) {
+            assertTrue(what, System.currentTimeMillis() < until)
+            Thread.sleep(20)
+        }
+    }
+
     private val settings by lazy { SettingsRepository(context, LocaleStore(preferences, null)) }
 
     private val engine: RecordingEngine by lazy {
@@ -150,7 +192,7 @@ class RecordingEngineRunTest {
             client = client,
             sourceDao = fake<SourceDao> { _, _ -> SourceEntity(id = 3, name = "p", type = SourceType.M3U, url = "http://127.0.0.1/") },
             streamUrlResolver = StreamUrlResolver(StalkerAuthManager(stalker), stalker),
-            streams = OpenStreamRegistry(),
+            streams = streams,
             settings = settings,
             connectivity = ConnectivityObserver(context),
             activityTracker = RecordingActivityTracker(),
@@ -257,8 +299,8 @@ class RecordingEngineRunTest {
         manager().stop(row).join()
         assertEquals(RecordingFailure.NO_SPACE, row.failure)
         row = row.copy(status = RecordingStatus.RECORDING, failure = RecordingFailure.NONE)
-        manager().stop(row).join()
-        assertEquals("one the system cut off is ended", RecordingStatus.FAILED, row.status)
+        manager().stop(row)
+        eventually("one the system cut off is ended") { row.status == RecordingStatus.FAILED }
     }
 
     @Test
@@ -344,5 +386,116 @@ class RecordingEngineRunTest {
         assertTrue(requests.first().startsWith("GET /old "))
         assertEquals(RecordingStatus.FAILED, row.status)
         assertEquals(RecordingFailure.CHANNEL_GONE, row.failure)
+    }
+
+    // --- Onto a share ---
+
+    @Test
+    fun `an interrupted recording onto a share keeps the size it has there`() = runBlocking {
+        val partial = recordOntoShare()
+        val work = scope.launch { engine.drainQueue {} }
+        waitForHold()
+        work.cancelAndJoin()
+        assertEquals(300_000L, partial.length())
+        assertEquals(RecordingStatus.RECORDING, row.status)
+        assertEquals(300_000L, row.bytes)
+    }
+
+    @Test
+    fun `what is here is sent, only what is not here is on the share already`() = runBlocking {
+        recordOntoShare()
+        row = row.copy(bytes = 300_000)
+        val here = File(dir, "${remote.id}.mp4")
+        assertTrue(engine.keptOnShare(row, MediaTarget.Path(here)))
+        here.writeBytes(ByteArray(300_000))
+        assertTrue(!engine.keptOnShare(row, MediaTarget.Path(here)))
+        assertTrue(!engine.keptOnShare(row.copy(filePath = File(dir, "News.ts").path), MediaTarget.Path(File(dir, "News.ts"))))
+    }
+
+    /** It is waiting for the system to let it go on, and the user does not want it to. */
+    @Test
+    fun `stopping an interrupted recording onto a share ends it`() {
+        recordOntoShare()
+        row = row.copy(status = RecordingStatus.RECORDING, bytes = 300_000)
+        manager().stop(row)
+        eventually("ended") { row.status != RecordingStatus.RECORDING }
+        assertEquals(remote.store(), row.filePath)
+    }
+
+    @Test
+    fun `an answer with nothing in it does not settle where the recording is kept`() = runBlocking {
+        recordOntoShare()
+        answers += ByteArray(0)
+        answers += "#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXT-X-MAP:URI=\"i\"\n#EXTINF:4,\na\n#EXT-X-ENDLIST\n".toByteArray()
+        answers += "init".toByteArray()
+        answers += ByteArray(80_000)
+        kotlinx.coroutines.withTimeout(20_000) { engine.drainQueue {} }
+        assertEquals(80_004L, File(dir, "${remote.id}.mp4").length())
+    }
+
+    @Test
+    fun `an error page sent as a channel is not recorded`() = runBlocking {
+        repeat(9) { answers += "\n<!DOCTYPE html><html><body>Too many users</body></html>".toByteArray() }
+        row = row.copy(stopMs = System.currentTimeMillis() + 2_000)
+        engine.drainQueue {}
+        assertEquals(RecordingFailure.STREAM_UNAVAILABLE, row.failure)
+        assertEquals(0L, File(dir, "News.ts").length())
+    }
+
+    // --- Letting go of the connection ---
+
+    @Test
+    fun `a stop frees the connection before the file is put together, a delete waits for all of it`() = runBlocking {
+        val work = scope.launch { engine.drainQueue {} }
+        waitForHold()
+        leaveHalves(pairs = 1)
+        val joining = CountDownLatch(1)
+        val mayJoin = CountDownLatch(1)
+        engine.join = RecordingJoin(
+            context,
+            mux = { _, output, _ -> joining.countDown(); mayJoin.await(); output.writeBytes(ByteArray(80_000)); true },
+            tracksOf = { listOf("video/avc", "audio/mp4a-latm") },
+            freeSpace = { room },
+        )
+        assertEquals(1, streams.openOn(3).recording)
+        val manager = manager()
+        val free = manager.stop(row)
+        assertTrue("the join began", joining.await(10, TimeUnit.SECONDS))
+        kotlinx.coroutines.withTimeout(2_000) { free.join() }
+        assertEquals(0, streams.openOn(3).recording)
+        assertEquals("still being written down", RecordingStatus.RECORDING, row.status)
+
+        manager.delete(row)
+        Thread.sleep(500)
+        assertTrue("the join still has the files", deleted.isEmpty())
+        mayJoin.countDown()
+        eventually("deleted") { deleted.isNotEmpty() }
+        assertTrue(temps().isEmpty())
+        work.cancelAndJoin()
+    }
+
+    // --- From the archive ---
+
+    /** Half-second pictures from [from] to [until] s, a keyframe every two seconds. */
+    private fun ts(from: Int, until: Int): ByteArray = java.io.ByteArrayOutputStream().apply {
+        write(packet(pid = 0, pusi = true, payload = patPayload()))
+        write(packet(pid = PMT_PID, pusi = true, payload = pmtPayload()))
+        for (ms in from * 1_000L until until * 1_000L step 500) write(packet(pid = VIDEO_PID, pusi = true, rai = ms % 2_000 == 0L, pcrMs = ms))
+    }.toByteArray()
+
+    @Test
+    fun `a programme from the archive is asked for from where it broke off`() = runBlocking {
+        video = ts(0, 600)
+        row = row.copy(
+            programmeStopMs = 0, streamUrl = "http://127.0.0.1:${provider.localPort}/timeshift/u/p/60/2026-01-01:20-55/7.ts",
+        )
+        val work = scope.launch { engine.drainQueue {} }
+        waitForHold()
+        work.cancelAndJoin()
+        val again = scope.launch { engine.drainQueue {} }
+        eventually("asked again") { requests.size > 1 }
+        again.cancelAndJoin()
+        assertTrue(requests[0], requests[0].startsWith("GET /timeshift/u/p/60/2026-01-01:20-55/7.ts "))
+        assertTrue(requests[1], requests[1].startsWith("GET /timeshift/u/p/51/2026-01-01:21-04/7.ts "))
     }
 }

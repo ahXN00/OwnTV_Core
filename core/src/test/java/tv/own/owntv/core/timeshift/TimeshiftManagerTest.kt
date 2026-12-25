@@ -338,4 +338,40 @@ class TimeshiftManagerTest {
         }
         return condition()
     }
+
+    /** Both write into the same copy, and the first one's last words would be taken for the second one's. */
+    @Test
+    fun `a woken buffer waits for the download it was parked with to end`() = runBlocking {
+        val running = AtomicInteger(0)
+        val most = AtomicInteger(0)
+        val slow = CountDownLatch(1)
+        val polls = AtomicInteger(0)
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            most.accumulateAndGet(running.incrementAndGet(), ::maxOf)
+            try {
+                val path = chain.request().url.encodedPath
+                if (path.endsWith("m3u8") && polls.incrementAndGet() == 2) {
+                    slow.countDown()
+                    Thread.sleep(700) // a read that takes no notice of being cancelled
+                }
+                val body = if (path.endsWith("m3u8")) "#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXT-X-MAP:URI=\"i\"\n#EXTINF:1,\na\n#EXTINF:1,\nb\n" else path
+                okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1).code(200).message("")
+                    .body(okhttp3.ResponseBody.create(null, body)).build()
+            } finally {
+                running.decrementAndGet()
+            }
+        }.build()
+        val manager = TimeshiftManager(client, { dir }, idleParkMs = 10_000)
+        val target = TimeshiftDownloader.Target({ "http://provider.test/live.m3u8" }, "test", emptyMap(), null)
+        try {
+            val session = manager.open("ch1", target, 15, 5_000)!!.session
+            assertTrue(slow.await(10, TimeUnit.SECONDS))
+            manager.park(session, null)
+            assertSame(session, manager.open("ch1", target, 15, 5_000)!!.session)
+            assertTrue("downloading again", eventually { polls.get() > 2 })
+            assertEquals(1, most.get())
+        } finally {
+            manager.closeAll()
+        }
+    }
 }

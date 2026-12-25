@@ -40,6 +40,9 @@ internal interface HlsSink {
 
     /** Always follows [begin]; [complete] is false when the segment broke off. */
     fun end(track: HlsTrack, segment: HlsMediaPlaylist.Segment, complete: Boolean)
+
+    /** The source has ended quietly; what it still held back has been written. */
+    fun finished() {}
 }
 
 /** How far one playlist has been saved. Belongs to the copy, not to the connection. */
@@ -218,15 +221,15 @@ internal class HlsSource(
         sound.lastNewAt = clock()
         while (true) {
             currentCoroutineContext().ensureActive()
-            if (!sink.proceed()) return finish()
+            if (!sink.proceed()) return finish(sink)
             val goOn = when {
                 hasSound && !fragmented -> joined(sink)
-                hasSound -> deliver(main, sink) && deliver(sound, sink)
-                else -> deliver(main, sink)
+                hasSound -> deliver(listOf(main, sound), sink)
+                else -> deliver(listOf(main), sink)
             }
-            if (!goOn) return finish()
+            if (!goOn) return finish(sink)
             if (main.playlist.endList && position.main.lastSequence >= (main.playlist.segments.lastOrNull()?.sequence ?: -1L)) {
-                return finish()
+                return finish(sink)
             }
             firstCycle = false
             val restarted = checkProgress(main) or (separateSound && checkProgress(sound))
@@ -235,8 +238,9 @@ internal class HlsSource(
         }
     }
 
-    private fun finish() {
+    private fun finish(sink: HlsSink) {
         joiner?.finish()
+        sink.finished()
     }
 
     /**
@@ -275,13 +279,21 @@ internal class HlsSource(
         return due.segments
     }
 
-    private suspend fun deliver(track: Track, sink: HlsSink): Boolean {
-        for (segment in due(track, sink)) {
+    /**
+     * Picture and sound side by side and never one list after the other: when the drive takes no larger file,
+     * both go on in the next one, and at the same moment of the programme.
+     */
+    private suspend fun deliver(tracks: List<Track>, sink: HlsSink): Boolean {
+        val due = tracks.map { ArrayDeque(due(it, sink)) }
+        val seconds = DoubleArray(tracks.size)
+        while (true) {
+            val next = tracks.indices.filter { due[it].isNotEmpty() }.minByOrNull { seconds[it] } ?: return true
             if (!sink.proceed()) return false
-            header(track, segment, sink)
-            save(track, segment, sink, joiner = null)
+            val segment = due[next].removeFirst()
+            header(tracks[next], segment, sink)
+            save(tracks[next], segment, sink, joiner = null)
+            seconds[next] += segment.durationSecs
         }
-        return true
     }
 
     private fun header(track: Track, segment: HlsMediaPlaylist.Segment, sink: HlsSink) {

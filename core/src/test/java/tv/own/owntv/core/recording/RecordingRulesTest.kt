@@ -264,6 +264,15 @@ class RecordingRulesTest {
     }
 
     @Test
+    fun `a page or a message is told from a stream`() {
+        assertTrue(RecordingRules.looksLikePage("\uFEFF\r\n <!DOCTYPE html>\n<html>"))
+        assertTrue(RecordingRules.looksLikePage("{\"error\":\"max connections\"}"))
+        assertFalse(RecordingRules.looksLikePage(""))
+        assertFalse(RecordingRules.looksLikePage("G\u0000<html>"))
+        assertFalse("binary that happens to begin so", RecordingRules.looksLikePage("{\u0001\uFFFD"))
+    }
+
+    @Test
     fun `only a FAT32 volume has a limit, also when Android shows it through its own layer`() {
         val mounts = """
             /dev/block/dm-5 /data f2fs rw 0 0

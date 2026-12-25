@@ -24,6 +24,9 @@ internal class DashTrackPosition {
     /** What the track was read from last, to find another like it when it is gone. */
     var saved: DashRepresentation? = null
 
+    /** What the numbers were counted from when the newest segment was saved. */
+    var countedFrom: List<Any?>? = null
+
     /** The segment the provider keeps refusing: how often, and since when. */
     var refusedNumber = -1L
         private set
@@ -248,12 +251,9 @@ internal class DashSource(
         while (true) {
             currentCoroutineContext().ensureActive()
             if (!sink.proceed()) return
-            var found = false
-            for (track in used) {
-                val due = due(track, sink)
-                found = found || due.isNotEmpty()
-                if (!deliver(track, due, sink)) return
-            }
+            val due = used.map { due(it, sink) }
+            val found = due.any { it.isNotEmpty() }
+            if (!deliver(due, sink)) return
             // A finished window is taken a bounded number of segments at a time, so it has ended when a whole
             // cycle found nothing more.
             if (!manifest.dynamic && !found) return
@@ -289,45 +289,71 @@ internal class DashSource(
         return due
     }
 
-    private suspend fun deliver(track: Track, due: List<DashSegment>, sink: HlsSink): Boolean {
-        val at = track.position
-        for ((index, segment) in due.withIndex()) {
+    /** The tracks of [used] side by side, for the same reason as in [HlsSource]. */
+    private suspend fun deliver(due: List<List<DashSegment>>, sink: HlsSink): Boolean {
+        val index = IntArray(used.size)
+        val ms = LongArray(used.size)
+        while (true) {
+            val next = used.indices.filter { index[it] < due[it].size }.minByOrNull { ms[it] } ?: return true
             if (!sink.proceed()) return false
-            if (save(track, segment, sink)) continue
-            at.refused(segment.number, clock())
-            log("segment ${segment.number} of ${track.representation.id} refused, try ${at.refusals}")
-            if (at.refusals < LOOK_AHEAD_TRIES) return true
-            val next = due.getOrNull(index + 1)
-            if (next != null && save(track, next, sink)) {
-                log("segment ${segment.number} is missing, the next one is there")
-                sink.gap()
-                return true // the rest comes with the next read
+            val segment = due[next][index[next]]
+            if (deliver(used[next], segment, due[next].getOrNull(index[next] + 1), sink)) {
+                index[next]++
+                ms[next] += segment.durationMs
+            } else {
+                index[next] = due[next].size // the rest comes with the next read
             }
-            if (at.refusals < GIVE_UP_TRIES || clock() - at.refusedSince < GIVE_UP_MS) return true
-            log("segment ${segment.number} given up")
-            at.done(segment.number)
-            sink.gap()
-            return true
         }
-        return true
+    }
+
+    /** False when [segment] was refused and [track] is done for this read. */
+    private suspend fun deliver(track: Track, segment: DashSegment, next: DashSegment?, sink: HlsSink): Boolean {
+        if (save(track, segment, sink)) return true
+        val at = track.position
+        at.refused(segment.number, clock())
+        log("segment ${segment.number} of ${track.representation.id} refused, try ${at.refusals}")
+        if (at.refusals < LOOK_AHEAD_TRIES) return false
+        if (next != null && save(track, next, sink)) {
+            log("segment ${segment.number} is missing, the next one is there")
+            sink.gap()
+            return false
+        }
+        if (at.refusals < GIVE_UP_TRIES || clock() - at.refusedSince < GIVE_UP_MS) return false
+        log("segment ${segment.number} given up")
+        at.done(segment.number)
+        sink.gap()
+        return false
     }
 
     /**
      * Nothing new for a few segment lengths. A list that ends below what was saved counts from the start
      * again and is joined there; otherwise the connection is as good as dropped.
+     *
+     * Where the numbers come from the clock, a lower one can also be a clock that was put back. They count
+     * anew only when the manifest says so, and then a far lower number needs no waiting.
      */
     private fun checkProgress(track: Track) {
         val patience = (track.representation.segmentDurationMs * STALL_SEGMENTS).coerceIn(STALL_MIN_MS, STALL_MAX_MS)
         val waited = clock() - track.lastNewAt
-        if (waited < patience) return
-        val newest = (track.representation.segments as? DashSegments.Explicit)?.takeIf { it.open == null }?.segments?.lastOrNull()?.number
-        if (newest == null || newest >= track.position.lastNumber) {
+        val segments = track.representation.segments
+        val clocked = segments is DashSegments.Numbered || (segments as? DashSegments.Explicit)?.open != null
+        val anew = !clocked || countedFrom(track) != track.position.countedFrom
+        if (waited < patience && !(anew && segments is DashSegments.Numbered)) return
+        val last = track.position.lastNumber
+        val newest = if (anew) DashRecordingPlan.nextSegments(manifest, track.representation, -1L, time.now()).segments.lastOrNull()?.number else null
+        if (waited < patience && (newest == null || newest >= last - HlsTrackPosition.START_SEGMENTS)) return
+        if (newest == null || newest >= last) {
             throw HlsDropped("the DASH channel gave nothing new for ${waited / 1000}s")
         }
         log("the manifest counts from $newest again, joining there")
         track.position.restart()
         track.lastNewAt = clock()
     }
+
+    private fun countedFrom(track: Track): List<Any?> = listOf(
+        manifest.availabilityStartTimeMs, track.representation.period.startMs,
+        (track.representation.segments as? DashSegments.Numbered)?.startNumber,
+    )
 
     private fun header(track: Track, sink: HlsSink) {
         val init = track.representation.initializationUrl ?: return
@@ -375,6 +401,7 @@ internal class DashSource(
             }
         }
         at.done(segment.number)
+        at.countedFrom = countedFrom(track)
         track.lastNewAt = clock()
         return true
     }

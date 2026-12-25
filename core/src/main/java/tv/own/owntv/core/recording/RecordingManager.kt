@@ -443,33 +443,24 @@ class RecordingManager(
      * Stop a recording that is running, keeping what it has captured — a `.ts` is playable to
      * whatever point it reached, so this is a finished short recording and not a failure.
      *
-     * The returned job ends once the recording has let go of its connection.
+     * The returned job ends once the recording has let go of its connection. Putting the file together and
+     * sending it to its server goes on after that, by itself.
      */
-    fun stop(recording: RecordingEntity): Job =
+    fun stop(recording: RecordingEntity): Job {
+        val disconnected = Job()
         scope.launch {
-            engine.stop(recording.id)
             try {
+                engine.stop(recording.id) { disconnected.complete() }
                 val row = recordingDao.getById(recording.id) ?: return@launch
-                // The engine has written down how it ended, and why.
-                if (row.status != RecordingStatus.RECORDING) return@launch
-                if (tv.own.owntv.core.download.RemoteFileRelay.isRemote(row.filePath) ||
-                    tv.own.owntv.core.download.isServerDownload(row.filePath)) return@launch
-                val bytes = MediaTarget.of(context, row.filePath)?.length() ?: 0L
-                val (status, failure) = RecordingRules.outcomeOf(bytes, RecordingFailure.NONE)
-                recordingDao.updateProgress(
-                    id = row.id,
-                    status = status,
-                    failure = failure,
-                    bytes = bytes,
-                    filePath = row.filePath,
-                    startedAt = row.startedAt,
-                    endedAt = System.currentTimeMillis(),
-                    timestamp = System.currentTimeMillis(),
-                )
+                // The engine has written down how it ended, and why. One the system had cut off had nobody to do so.
+                if (row.status == RecordingStatus.RECORDING) engine.finishInterrupted(row)
             } finally {
+                disconnected.complete()
                 engine.release(recording.id)
             }
         }
+        return disconnected
+    }
 
     /** Drop a scheduled recording without touching anything on disk. */
     fun cancel(recording: RecordingEntity) {

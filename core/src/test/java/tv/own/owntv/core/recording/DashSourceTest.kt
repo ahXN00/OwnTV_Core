@@ -253,6 +253,53 @@ class DashSourceTest {
         assertEquals(1, saved.headers.size)
     }
 
+    /** The provider's packager was started again and counts from one. */
+    @Test
+    fun `a numbered channel that counts anew is joined there`() = runTest {
+        val anew = numbered.replace("1970-01-01T00:00:00Z", "1970-01-01T00:16:46Z").replace("s-", "n-")
+        val saved = Saved(stopAfter = 8)
+        val channel = Channel(this, manifest = { if (currentTime < 7_000) numbered else anew }) { path ->
+            path.takeIf { it.startsWith("n-") }?.drop(2)?.toLong()?.let { if (T0 + 6_000 + it * 2_000 <= T0 + currentTime) "$it;" else 404 }
+        }
+        assertEquals(null, connect(channel, saved))
+        val restart = saved.numbers.indexOfFirst { it < 100 }
+        assertTrue("${saved.numbers}", restart in 1..5)
+        assertInOrder(saved.numbers.drop(restart))
+    }
+
+    @Test
+    fun `a clock that went back is not a channel that counts anew`() = runTest {
+        val saved = Saved(stopAfter = 20)
+        var back = 0L
+        val source = Channel(this)
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            val answer = source.call(chain.request().url.toString())
+            if (currentTime > 9_000) back = 40_000
+            answer.newBuilder().header("Date", httpDate(source.now - back)).build()
+        }.build()
+        val dash = DashSource(
+            call = { client.newCall(Request.Builder().url(it).build()).execute() }, position = DashPosition(),
+            time = DashClock({ source.now }, uptime = { currentTime }, newCall = client::newCall, userAgent = "test"),
+            edgeOnly = false, clock = { currentTime }, log = { log += it },
+        )
+        dash.open("http://provider.test/live.mpd", numbered, okhttp3.Headers.headersOf())
+        val end = runCatching { dash.run(saved) }.exceptionOrNull()
+        assertTrue("$end", end is HlsDropped)
+        assertInOrder(saved.numbers)
+    }
+
+    @Test
+    fun `picture and sound are fetched side by side, each by its own segment length`() = runTest {
+        fun track(name: String, seconds: Int, codec: String) = "<AdaptationSet mimeType=\"${if (name == "v") "video" else "audio"}/mp4\">" +
+            "<SegmentTemplate media=\"$name-${'$'}Number${'$'}\" initialization=\"init\" duration=\"$seconds\"/>" +
+            "<Representation id=\"$name\" bandwidth=\"1\" codecs=\"$codec\"/></AdaptationSet>"
+        val mpd = "<MPD type=\"static\" mediaPresentationDuration=\"PT12S\"><Period>" +
+            track("v", 4, "avc1.4d401f") + track("a", 2, "mp4a.40.2") + "</Period></MPD>"
+        val saved = Saved(stopAfter = 99)
+        assertEquals(null, connect(Channel(this, manifest = { mpd }) { if (it.length == 3) "x" else null }, saved))
+        assertEquals(listOf("v-1", "a-1", "a-2", "v-2", "a-3", "a-4", "v-3", "a-5", "a-6"), saved.order.filter { it.length == 3 })
+    }
+
     @Test
     fun `a rewind buffer that comes back late joins the live edge and marks the hole`() = runTest {
         val position = DashPosition()

@@ -28,6 +28,11 @@ class TsCutter(
      * stream that never flags them cannot be asked to wait for a flag on resume.
      */
     private val savedStreamFlaggedRandomAccess: Boolean = true,
+    /**
+     * For a source that repeats more than a provider's usual burst: given the first stream-clock value of this
+     * connection, the value up to which it is saved already. Null, or null from it: [resumeAfterPcrMs] decides.
+     */
+    private val savedUntil: ((firstPcrMs: Long) -> Long?)? = null,
     private val wallClock: () -> Long = System::currentTimeMillis,
 ) {
     /** Where the packets go. [cut] closes the running piece and opens the next. */
@@ -54,6 +59,7 @@ class TsCutter(
 
     /** Still inside the provider's replay of what the copy already holds (see [resumeAfterPcrMs]). */
     private var skippingReplay = resumeAfterPcrMs != null
+    private var savedUntilMs: Long? = null
     /** Past the replay, waiting for a place a player can start. */
     private var awaitingStart = false
     /** Packets dropped as already saved — for the join's log line. */
@@ -236,12 +242,15 @@ class TsCutter(
     }
 
     private fun onPcr(ms: Long) {
-        if (firstPcrMs < 0) firstPcrMs = ms
+        if (firstPcrMs < 0) {
+            firstPcrMs = ms
+            if (skippingReplay) savedUntilMs = savedUntil?.invoke(ms)
+        }
         if (skippingReplay) {
             val saved = resumeAfterPcrMs ?: -1L
             // Behind the saved copy by less than a provider's replay: already saved. Anything else — the
             // stream moved on, or its clock restarted — is new.
-            val replayed = ms <= saved && saved - ms <= MAX_REPLAY_MS
+            val replayed = savedUntilMs?.let { ms <= it } ?: (ms <= saved && saved - ms <= MAX_REPLAY_MS)
             if (!replayed) {
                 skippingReplay = false
                 awaitingStart = true
