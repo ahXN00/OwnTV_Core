@@ -442,14 +442,14 @@ class RecordingEngine(
         var finished = joined?.first ?: target
         if (joined?.firstMade == true && finished is MediaTarget.Document) {
             // Its size first: that is how [localTarget] knows it again if the app dies before the new name is written down.
-            writeProgress(row, finished.length(), finished.stored)
+            writeProgress(row, finished.length(), finished.stored, endedAt = row.endedAt)
             finished = RecordingParts(context, finished).asMp4(finished)
         }
         // Written straight onto a share there is nothing here to measure; the row was kept up to date.
         val bytes = if (direct) maxOf(capture?.bytes ?: 0L, recordingDao.getById(row.id)?.bytes ?: row.bytes) else finished.length()
         finish(
             row, bytes, reason, row.startedAt ?: startedAt, finished.stored, direct,
-            endedAt = row.endedAt?.takeIf { late } ?: clock(),
+            endedAt = if (late) endOf(row) else clock(),
             // Sent one by one, the files of a server recording could not be numbered together later.
             withParts = remote == null || joined?.outcome != RecordingJoin.Outcome.NO_SPACE,
         )
@@ -464,6 +464,9 @@ class RecordingEngine(
         return row.bytes > 0 && target.length() == 0L && !join.hasFiles(row.id, target) &&
             runCatching { server.directStorage(remote) != null }.getOrDefault(false)
     }
+
+    /** When a recording that is over ended: as written down, or with its window when the app died in it. */
+    private fun endOf(row: RecordingEntity): Long = row.endedAt ?: minOf(clock(), row.stopMs)
 
     /** A late join steps aside when its recording is deleted or the work is ended. One at the end of a recording is finished. */
     private fun mayJoin(id: Long): Boolean = lateJoins[id]?.let { it.isActive && id !in suppressed } ?: true
@@ -763,7 +766,7 @@ class RecordingEngine(
                 val target = localTarget(row) ?: continue
                 if (join.hasFiles(row.id, target)) continue // [joinLeftovers]
                 val direct = keptOnShare(row, target)
-                finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock(), target.stored, direct)
+                finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock(), target.stored, direct, endedAt = endOf(row))
             } finally {
                 lateJoins.remove(id)
             }
@@ -835,14 +838,14 @@ class RecordingEngine(
         onProgress(RecordingProgress(row.id, row.title, row.channelName, bytes, row.stopMs))
     }
 
-    private suspend fun writeProgress(row: RecordingEntity, bytes: Long, path: String) = recordingDao.updateProgress(
+    private suspend fun writeProgress(row: RecordingEntity, bytes: Long, path: String, endedAt: Long? = null) = recordingDao.updateProgress(
         id = row.id,
         status = RecordingStatus.RECORDING,
         failure = RecordingFailure.NONE,
         bytes = bytes,
         filePath = path,
         startedAt = row.startedAt ?: clock(),
-        endedAt = null,
+        endedAt = endedAt,
         timestamp = clock(),
     )
 
