@@ -9,6 +9,10 @@ import kotlinx.coroutines.flow.transformLatest
 /** How soon a Pause given somewhere else, a headset say, shows on the button of a stream still loading. */
 private const val PLAY_REQUESTED_POLL_MS = 150L
 
+/** After this many answers without a change (half a minute), something paused or failed is asked once a second. */
+private const val PLAY_REQUESTED_FAST_POLLS = 200
+private const val PLAY_REQUESTED_IDLE_POLL_MS = 1_000L
+
 /** [PlaybackEngine.playRequested] as it changes, for a Play/Pause button: Pause from the tune on, not from the first picture. */
 fun PlaybackEngine.playRequestedUpdates(): Flow<Boolean> = playRequestedUpdates(isPlaying) { playRequested }
 
@@ -23,10 +27,14 @@ internal fun playRequestedUpdates(
     pollMs: Long = PLAY_REQUESTED_POLL_MS,
     requested: () -> Boolean,
 ): Flow<Boolean> = isPlaying.transformLatest { playing ->
+    var last: Boolean? = null
+    var same = 0
     while (true) {
         val now = requested()
         emit(now)
         if (playing && now) break
-        delay(pollMs)
+        same = if (now == last) same + 1 else 0
+        last = now
+        delay(if (same < PLAY_REQUESTED_FAST_POLLS) pollMs else maxOf(pollMs, PLAY_REQUESTED_IDLE_POLL_MS))
     }
 }.distinctUntilChanged()

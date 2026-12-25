@@ -2917,9 +2917,8 @@ class LivePreviewEngine(
 
     override fun togglePlayPause() {
         waitingTune?.let { tune ->
-            tune.toggle()
             // What this engine still plays, the channel being left or the preview, follows.
-            if (currentUrl == null || ownPlayRequested != tune.paused) return
+            if (!tune.toggle(leftPlays = currentUrl != null && ownPlayRequested) || currentUrl == null) return
         }
         val p = player ?: return
         // Asked to play, not only playing: a pause during buffering is a pause too.

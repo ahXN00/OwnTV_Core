@@ -3086,10 +3086,13 @@ class OwnTVPlayer(
         pendingUrl = null
         load.pendingExoStart = false
         load.exoStarting = true
+        // Play and Pause pressed until ExoPlayer has started change this; what mpv last said is over.
+        load.pendingStartPaused = startPaused
+        load.pausedAtMs = 0L
         val start = {
             scope.launch {
                 if (settleMs > 0) delay(settleMs)
-                if (gen == loadGeneration) startExoOnSurface(url, positionMs, sub, startPaused, freshSurface)
+                if (gen == loadGeneration) startExoOnSurface(url, positionMs, sub, load.pendingStartPaused, freshSurface)
             }
         }
         // Between a reset and the next core there is no mpv to stop.
@@ -4572,20 +4575,19 @@ class OwnTVPlayer(
     private val ownPlayRequested: Boolean
         get() = when {
             exoActive -> exoEngine?.playRequested == true
-            mpvOpening -> !load.pendingStartPaused
+            opening -> !load.pendingStartPaused
             else -> _isPlaying.value
         }
 
-    /** mpv has been given an item and has not opened it. It starts every file playing, so a Pause given now is
-     *  kept in [LoadState.pendingStartPaused] and applied when the file is open. */
-    private val mpvOpening: Boolean
-        get() = !exoActive && !load.exoStarting && hasActiveStream && load.expectingPlayback && !load.fileLoaded
+    /** mpv has been given an item and has not opened it, or ExoPlayer waits for mpv to let go. Both start
+     *  playing, so a Pause given now is kept in [LoadState.pendingStartPaused] and applied at the start. */
+    private val opening: Boolean
+        get() = !exoActive && hasActiveStream && (load.exoStarting || (load.expectingPlayback && !load.fileLoaded))
 
     fun togglePlayPause() {
         waitingTune?.let { tune ->
-            tune.toggle()
             // What this player still plays, the channel being left, follows.
-            if (!hasActiveStream || ownPlayRequested != tune.paused) return
+            if (!tune.toggle(leftPlays = hasActiveStream && ownPlayRequested)) return
         }
         val queued = playlist.getOrNull(playlistIndex)
         if (queued?.meta?.localFile != null && !_isPlaying.value && _duration.value > 0 &&
@@ -4604,7 +4606,7 @@ class OwnTVPlayer(
             return
         }
         if (exoActive) { exoEngine?.togglePlayPause(); return }
-        if (mpvOpening) {
+        if (opening) {
             load.pendingStartPaused = !load.pendingStartPaused
             _isPlaying.value = !load.pendingStartPaused
             return
@@ -4973,6 +4975,7 @@ class OwnTVPlayer(
         liveStallJob?.cancel()
         if (initialized) mpvAsync { stopWithStopClassification("stop") }
         currentUrl = null
+        abandonedLiveUrl = null
         pendingUrl = null
         _isPlaying.value = false
         _buffering.value = false
@@ -4989,7 +4992,7 @@ class OwnTVPlayer(
         _error.value = PlayerErrors.visibleFailure(reason, url, PlaybackFailure.Channel)
     }
 
-    /** The channel [abandonLive] gave up on, for [retry]; cleared by the next load. */
+    /** The channel [abandonLive] gave up on, for [retry]; cleared by the next load and by [stop]. */
     private var abandonedLiveUrl: String? = null
 
     /**

@@ -341,6 +341,19 @@ class LiveEngineReloadTest {
     }
 
     @Test
+    fun playForTheNextTuneLeavesAChannelPausedBeforeAlone() {
+        engine.play(url("/silent/u/p/1.ts"), muted = false)
+        settle()
+        engine.togglePlayPause()
+        val waiting = WaitingTune()
+        engine.waitingTune = waiting
+        engine.togglePlayPause()
+        engine.togglePlayPause()
+        assertFalse(waiting.paused)
+        assertFalse("the user had paused it before the zap", players.last().playWhenReady)
+    }
+
+    @Test
     fun aChannelOpenedPausedOpensAndPlaysWhenAsked() {
         engine.play(a, muted = false, startPaused = true)
         runUntil { engine.state.value == LivePreviewEngine.State.PLAYING } // ready: it counts as opened

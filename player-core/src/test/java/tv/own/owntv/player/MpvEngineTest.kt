@@ -663,6 +663,36 @@ class MpvEngineTest {
     }
 
     @Test
+    fun aPauseWhileExoPlayerWaitsForMpvIsKept() {
+        h.playFilm(F1)
+        h.opened(positionSecs = 0)
+        val holdStop = java.util.concurrent.CountDownLatch(1)
+        h.core.holdStop = holdStop
+        h.player.toggleVodEngine() // to ExoPlayer, which waits until mpv has stopped
+        assertTrue("it will play", h.player.playRequested)
+        h.player.togglePlayPause()
+        assertFalse(h.player.playRequested)
+        holdStop.countDown()
+        h.settle()
+        h.advance(1_000)
+        h.recreateSurface()
+        assertTrue(h.player.exoActiveState.value)
+        assertFalse("still paused when ExoPlayer has it", h.player.playRequested)
+    }
+
+    @Test
+    fun aStoppedPlayerHasNothingToRetry() {
+        h.playLive(A)
+        h.player.abandonLive("gave up")
+        h.player.stop()
+        val loads = h.core.loads.size
+        h.player.retry()
+        h.settle()
+        assertEquals(loads, h.core.loads.size)
+        assertFalse(h.player.hasActiveStream)
+    }
+
+    @Test
     fun aCatchUpPausedWhileItsLinkWasFetchedOpensPaused() {
         for (paused in listOf(true, false)) {
             h.player.waitingTune = WaitingTune(paused)

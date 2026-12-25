@@ -27,9 +27,20 @@ data class LiveRequest(
  * behind the launcher. While one is installed both engines answer and take Play and Pause for it.
  */
 class WaitingTune(@Volatile var paused: Boolean = false) {
-    fun toggle() {
+    /** The Pause given to this tune also paused the channel being left. */
+    private var leftPaused = false
+
+    /**
+     * Play or Pause for this tune. True when the channel being left, playing now or not ([leftPlays]), is to be
+     * toggled as well: a Pause silences it, and Play brings back only what that Pause silenced, never a channel
+     * the user had paused before.
+     */
+    fun toggle(leftPlays: Boolean): Boolean {
         paused = !paused
         LiveDiagnosticsLog.event("play/pause while the tune is still waiting: paused=$paused")
+        val follows = if (paused) leftPlays else leftPaused && !leftPlays
+        leftPaused = paused && leftPlays
+        return follows
     }
 }
 
