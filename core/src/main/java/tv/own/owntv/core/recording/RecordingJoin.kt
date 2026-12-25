@@ -27,8 +27,11 @@ internal class RecordingJoin(
 ) {
     enum class Outcome { DONE, NO_SPACE, FAILED, STOPPED }
 
-    /** [first] is the recording's first file if there is one now, and [made] how many files came out this time. */
-    class Result(val outcome: Outcome, val first: MediaTarget?, val made: Int)
+    /**
+     * [first] is the recording's first file if there is one now, and [made] how many files came out this time;
+     * [firstMade] when the first is one of them.
+     */
+    class Result(val outcome: Outcome, val first: MediaTarget?, val made: Int, val firstMade: Boolean = false)
 
     private fun folderFor(target: MediaTarget): File = (target as? MediaTarget.Path)?.file?.parentFile ?: context.cacheDir
 
@@ -73,22 +76,26 @@ internal class RecordingJoin(
     fun join(id: Long, target: MediaTarget, goOn: () -> Boolean = { true }): Result {
         var first = existing(target)
         var made = 0
+        var firstMade = false
         var outcome = Outcome.DONE
         for (temps in pairs(id, target)) {
-            val into = if (first == null) target
-                else RecordingParts(context, target).let { it.create(it.others().size + 2, "mp4") } ?: return Result(Outcome.FAILED, first, made)
+            val into = if (first == null) RecordingParts(context, target).thereAgain()
+                else RecordingParts(context, target).let { it.create(it.others().size + 2, "mp4") } ?: return Result(Outcome.FAILED, first, made, firstMade)
             val (result, file) = join(id, temps, into, goOn)
             if (file != null) {
                 temps.forEach { it.delete() }
                 made++
-                if (first == null) first = file
+                if (first == null) {
+                    first = file
+                    firstMade = true
+                }
                 continue
             }
-            if (into !== target) into.delete() // a document is there from the moment it is named
-            if (result == Outcome.STOPPED) return Result(result, first, made)
+            if (first != null) into.delete() // a document is there from the moment it is named
+            if (result == Outcome.STOPPED) return Result(result, first, made, firstMade)
             if (outcome != Outcome.NO_SPACE) outcome = result
         }
-        return Result(outcome, first, made)
+        return Result(outcome, first, made, firstMade)
     }
 
     /** The recording's own file, when something is in it already. */

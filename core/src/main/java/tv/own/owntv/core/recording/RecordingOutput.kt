@@ -25,6 +25,10 @@ internal class RecordingParts(private val context: Context, private val first: M
     fun create(number: Int, extension: String): MediaTarget? {
         val name = name(number, extension)
         if (first is MediaTarget.Path) return MediaTarget.Path(File(first.file.parentFile, name))
+        return createNamed(name)
+    }
+
+    private fun createNamed(name: String): MediaTarget? {
         val uri = (first as? MediaTarget.Document)?.uri ?: return null
         return runCatching {
             val folder = DocumentsContract.buildDocumentUriUsingTree(uri, folderOf(uri) ?: return null)
@@ -32,16 +36,44 @@ internal class RecordingParts(private val context: Context, private val first: M
         }.getOrNull()?.let { MediaTarget.Document(context, it) }
     }
 
-    /** [target], still empty, under an `.mp4` name; unchanged when the folder will not rename it. */
+    /**
+     * [target] under an `.mp4` name. A file must still be empty; a document is renamed as it is, and has another
+     * address afterwards. It keeps its name when the folder will not rename it, or has a file of that name already.
+     */
     fun asMp4(target: MediaTarget): MediaTarget {
         val name = RecordingRules.muxedNameOf(target.displayName)
         return when (target) {
             is MediaTarget.Path -> MediaTarget.Path(File(target.file.parentFile, name)).also { target.delete() }
-            is MediaTarget.Document -> runCatching {
-                DocumentsContract.renameDocument(context.contentResolver, target.uri, name)
-            }.getOrNull()?.let { MediaTarget.Document(context, it) } ?: target
+            is MediaTarget.Document -> {
+                val named = sibling(name)
+                if (named?.exists() == true) return target
+                val size = target.length()
+                val answer = runCatching { DocumentsContract.renameDocument(context.contentResolver, target.uri, name) }
+                    .getOrNull()?.let { MediaTarget.Document(context, it) }
+                // What the folder answers is not always what it did: the address that leads to the file counts.
+                listOfNotNull(target, answer, named).firstOrNull { it.exists() && it.length() == size } ?: target
+            }
             else -> target
         }
+    }
+
+    /**
+     * The first document under the `.mp4` name it got, when the app died before that was written down; [bytes]
+     * is its size, noted before the renaming. Another recording can have the same name, and so can a copy the
+     * user made: only a file of exactly that size is taken for this one.
+     */
+    fun renamed(bytes: Long): MediaTarget? {
+        if (first !is MediaTarget.Document || bytes <= 0 || first.exists()) return null
+        return sibling(RecordingRules.muxedNameOf(first.displayName))?.takeIf { it.length() == bytes }
+    }
+
+    /**
+     * The first file, made anew when it is a document that is gone: two recordings of the same name share one
+     * until the first of them gets its `.mp4` name. Only a document has to be there before it is written.
+     */
+    fun thereAgain(): MediaTarget {
+        if (first !is MediaTarget.Document || first.exists()) return first
+        return createNamed(first.displayName) ?: first
     }
 
     private fun name(number: Int, extension: String) = RecordingRules.partName(first.displayName, number, extension)
@@ -165,7 +197,7 @@ internal class RecordingOutput(
     }
 
     /** Goes on in a new file, with the header in front when the stream has one. */
-    fun nextPart(extension: String = current.displayName.substringAfterLast('.', "ts")) {
+    fun nextPart(extension: String = if (initSegment != null) "mp4" else "ts") {
         close()
         earlier += size
         current = parts?.create(++number, extension) ?: throw WriteFailure(IOException("no further file can be made"))

@@ -259,6 +259,8 @@ dependencies {
     testImplementation(libs.kxml2)
     // Virtual time for the sports repository's refresh loop (same artifact :player-core tests with).
     testImplementation(libs.kotlinx.coroutines.test)
+    // The system's own document classes, for files in a folder of the system picker (same one :player-core uses).
+    testImplementation(libs.robolectric)
     androidTestImplementation(libs.androidx.junit)
     // The runner named in `testInstrumentationRunner` above. Not transitive from androidx.test.ext.
     androidTestImplementation(libs.androidx.test.runner)

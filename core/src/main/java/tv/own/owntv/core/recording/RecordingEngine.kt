@@ -256,7 +256,8 @@ class RecordingEngine(
     /**
      * Delete what [recording] left beside its own file: temp files of picture and sound, and further files
      * that never became an entry of their own. For deleting a recording: after [stop], before the row goes
-     * and before [release]. The recording's own file is the caller's.
+     * and before [release]. The recording's own file is the caller's, unless it has another name by now than
+     * the row says.
      */
     suspend fun deleteLeftovers(recording: RecordingEntity) = withContext(Dispatchers.IO) {
         captures.remove(recording.id)
@@ -266,6 +267,7 @@ class RecordingEngine(
         RecordingParts(context, target).others().forEach { part ->
             if (recordingDao.forFile(part.stored) == null) part.delete()
         }
+        if (target is MediaTarget.Document && target.stored != recording.filePath) target.delete()
     }
 
     /**
@@ -278,17 +280,22 @@ class RecordingEngine(
     internal fun stage(remote: tv.own.owntv.core.download.ServerDownloadTarget): MediaTarget.Path =
         MediaTarget.Path(File(context.noBackupFilesDir, remote.id.toString() + ".ts"))
 
-    private fun localTarget(row: RecordingEntity): MediaTarget? =
+    private suspend fun localTarget(row: RecordingEntity): MediaTarget? =
         server.target(row.filePath)?.let(::stage)?.let { staged ->
             // Fragmented MP4 was renamed as soon as it was recognised; the row only knows the server's name.
             val mp4 = File(staged.file.parentFile, RecordingRules.muxedNameOf(staged.file.name))
             if (staged.file.exists() || !mp4.exists()) staged else MediaTarget.Path(mp4)
-        } ?: MediaTarget.of(context, row.filePath)
+        } ?: MediaTarget.of(context, row.filePath)?.let { target ->
+            // The app died between renaming the file and writing that down; see [conclude].
+            if (row.status != RecordingStatus.RECORDING) return target
+            RecordingParts(context, target).renamed(row.bytes)?.takeIf { recordingDao.forFile(it.stored) == null } ?: target
+        }
 
     private suspend fun runRecording(id: Long, onProgress: (RecordingProgress) -> Unit, letGo: () -> Unit) {
         var row = recordingDao.getById(id) ?: return
         val startedAt = clock()
-        val target = localTarget(row) ?: return finish(row, 0, RecordingFailure.FOLDER_UNAVAILABLE, startedAt)
+        val target = localTarget(row)?.let { RecordingParts(context, it).thereAgain() }
+            ?: return finish(row, 0, RecordingFailure.FOLDER_UNAVAILABLE, startedAt)
         val remote = server.target(row.filePath)
         val refusal = when {
             remote != null -> RecordingFailure.SERVER_UNAVAILABLE.takeUnless { server.canWrite(remote) }
@@ -432,7 +439,12 @@ class RecordingEngine(
             joined.outcome == RecordingJoin.Outcome.DONE && joined.first == null -> RecordingFailure.SEPARATE_SOUND
             else -> failure
         }
-        val finished = joined?.first ?: target
+        var finished = joined?.first ?: target
+        if (joined?.firstMade == true && finished is MediaTarget.Document) {
+            // Its size first: that is how [localTarget] knows it again if the app dies before the new name is written down.
+            writeProgress(row, finished.length(), finished.stored)
+            finished = RecordingParts(context, finished).asMp4(finished)
+        }
         // Written straight onto a share there is nothing here to measure; the row was kept up to date.
         val bytes = if (direct) maxOf(capture?.bytes ?: 0L, recordingDao.getById(row.id)?.bytes ?: row.bytes) else finished.length()
         finish(
@@ -771,7 +783,7 @@ class RecordingEngine(
                 currentCoroutineContext().ensureActive()
                 if (active.containsKey(id) || id in suppressed || id in unjoinable) continue
                 val row = recordingDao.getById(id)
-                val target = row?.let(::localTarget)
+                val target = row?.let { localTarget(it) }
                 if (row?.status == RecordingStatus.SCHEDULED) continue // not begun yet
                 // The same number in another folder is another device's.
                 if (row == null || target == null || !join.liesIn(folder, target)) {
@@ -851,7 +863,7 @@ class RecordingEngine(
         bytes: Long,
         failure: RecordingFailure,
         startedAt: Long,
-        /** Where the file actually is — a muxed DASH recording has moved from `.ts` to `.mp4`. */
+        /** Where the file actually is: one with MP4 in it has moved from `.ts` to `.mp4`. */
         filePath: String? = null,
         direct: Boolean = false,
         endedAt: Long = clock(),
