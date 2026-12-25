@@ -17,6 +17,7 @@ import androidx.media3.exoplayer.audio.AudioRendererEventListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import androidx.media3.exoplayer.audio.MediaCodecAudioRenderer
 import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
 import androidx.media3.exoplayer.mediacodec.MediaCodecInfo
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
@@ -296,6 +297,13 @@ class OwnTVRenderersFactory(
             context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
             audioSink, eventHandler, eventListener, out,
         )
+        val i = out.indexOfFirst { it is MediaCodecAudioRenderer }
+        // Built as DefaultRenderersFactory builds its own.
+        if (i >= 0) {
+            out[i] = OwnTVAudioRenderer(
+                context, codecAdapterFactory, mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, audioSink,
+            )
+        }
         if (FfmpegAudio.available) out.add(FfmpegAudioRenderer(eventHandler, eventListener, audioSink))
     }
 
