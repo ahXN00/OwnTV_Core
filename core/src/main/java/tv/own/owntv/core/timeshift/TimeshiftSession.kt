@@ -61,6 +61,12 @@ class TimeshiftSession(
      * stream has no such clock. A reconnect skips what it already has up to here — see [TsCutter].
      */
     @Volatile var savedPcrMs: Long? = null
+
+    /**
+     * Whether the connection that wrote the saved copy flagged random-access keyframes. A stream that
+     * never sets the flag cannot wait for one on resume; a stream known to set it keeps waiting.
+     */
+    @Volatile var savedStreamFlaggedRandomAccess: Boolean = true
     private var initFile: File? = null
     private var initBytes: ByteArray? = null
 
@@ -359,6 +365,7 @@ class TimeshiftSession(
 
     private fun dropAllLocked() {
         savedPcrMs = null
+        savedStreamFlaggedRandomAccess = true
         runCatching { out?.close() }
         out = null
         pieces.forEach { it.file.delete() }
