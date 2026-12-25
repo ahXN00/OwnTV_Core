@@ -951,6 +951,24 @@ class LiveTuneControllerTest {
     }
 
     @Test
+    fun `a pause while a catch-up's link is fetched reaches the archive`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        var handedOver: WaitingTune? = null
+        c.launch {
+            delay(1_000) // the archive's address
+            releaseForArchive()
+            handedOver = engines.waiting // what the player finds when it is given the archive next
+        }
+        runCurrent()
+        engines.waiting!!.paused = true
+        advanceTimeBy(1_001)
+        assertEquals(true, handedOver?.paused)
+        assertFalse("and ends with the tune", c.opening)
+        assertEquals(null, engines.waiting)
+    }
+
+    @Test
     fun `giving up while the link is awaited ends the wait`() = runTest {
         val engines = FakeEngines()
         val host = FakeHost(this).apply { stalker = true; budgetSecs = 10 }

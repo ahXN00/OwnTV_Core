@@ -3409,6 +3409,9 @@ class OwnTVPlayer(
         jellyfinOfflineUri: String? = null,
     ) {
         cancelQueueLookup()
+        // A catch-up is opened by the app, not by the controller: it takes over the tune that waited for its address.
+        val pausedWhileWaiting = isArchive && waitingTune?.paused == true
+        if (isArchive) waitingTune = null
         _speed.value = 1.0
         finishJellyfinPlayback()
         jellyfinAlternate = null
@@ -3449,7 +3452,7 @@ class OwnTVPlayer(
             startPositionMs,
             muted,
             isArchive = isArchive,
-            startPaused = startPaused,
+            startPaused = startPaused || pausedWhileWaiting,
         )
         if (!isLive && jellyfinSourceId != null && jellyfinOfflineUri != null) {
             val generation = loadGeneration

@@ -590,6 +590,20 @@ class MpvEngineTest {
     }
 
     @Test
+    fun aCatchUpPausedWhileItsLinkWasFetchedOpensPaused() {
+        for (paused in listOf(true, false)) {
+            h.player.waitingTune = WaitingTune(paused)
+            h.player.play(C1, isArchive = true)
+            h.settle()
+            assertNull("the player has the archive now", h.player.waitingTune)
+            assertEquals(!paused, h.player.playRequested)
+            h.opened()
+            assertEquals(paused, h.core.props["pause"])
+            assertEquals(!paused, h.player.playRequested)
+        }
+    }
+
+    @Test
     fun aLiveChannelOpenedPausedCountsAsOpened() {
         h.player.play(A, isLive = true, startPaused = true)
         h.settle()

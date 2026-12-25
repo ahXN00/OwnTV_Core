@@ -519,7 +519,9 @@ class LiveTuneController(
         parkTimeshift()
         cancelLadderJobs()
         tuneToken++
-        endWaiting()
+        // Inside its own [launch] a catch-up is about to give the player its archive, which takes a Pause
+        // pressed while the address was fetched from the waiting tune; the end of that job ends the wait.
+        if (tuneJob?.isActive != true) endWaiting()
         current = null
         _liveOnExo.value = false
         stopExo()
