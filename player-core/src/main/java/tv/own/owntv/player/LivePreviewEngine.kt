@@ -304,7 +304,8 @@ class LivePreviewEngine(
         playbackSettings.field { it.livePrerollSecs }.onEach {
             val changed = livePrerollSecs != it
             livePrerollSecs = it
-            if (changed) currentUrl?.let { _ -> rebuildForSettingChange() }
+            // As above: a playlist with its own pre-buffer does not follow the global one.
+            if (changed && prerollOverrideSecs == null) currentUrl?.let { _ -> rebuildForSettingChange() }
         }.launchIn(settingsScope)
         // Surround mode only takes effect on the next player build (the audio sink's capabilities are
         // fixed at construction), so a change while a channel is playing rebuilds it — same as mpv's

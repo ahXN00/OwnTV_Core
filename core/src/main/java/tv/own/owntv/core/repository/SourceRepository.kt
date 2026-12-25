@@ -96,18 +96,21 @@ class SourceRepository(
     )
 
     private suspend fun addAndLink(profileId: Long, source: SourceEntity): SourceEntity {
-        val id = sourceDao.insert(source)
+        val last = source.copy(sortOrder = sourceDao.nextSortOrder())
+        val id = sourceDao.insert(last)
         sourceDao.link(ProfileSourceCrossRef(profileId = profileId, sourceId = id))
-        return source.copy(id = id)
+        return last.copy(id = id)
     }
 
     /**
      * Deletes the playlist and everything remembered for its items: engine pins,
-     * sound-only marks, audio delays, and every profile's zoom, volume and track choices. Those rows
-     * are keyed by content, not by a foreign key, so without this they outlived the playlist forever.
+     * sound-only marks, audio delays, and every profile's favourites, history, positions, manual order,
+     * custom-category places, reminders, zoom, volume and track choices. Those rows are keyed by content,
+     * not by a foreign key, so without this they outlived the playlist forever.
      */
     suspend fun deleteSource(source: SourceEntity) {
-        sourceDao.delete(source)
+        sourceDao.deleteWithUserData(source)
+        runCatching { userData.dropPending(source.id) }
         runCatching { playbackQuirkDao.deleteBySource(source.id) }
         runCatching { playbackPrefsDao.deleteBySource(source.id) }
     }

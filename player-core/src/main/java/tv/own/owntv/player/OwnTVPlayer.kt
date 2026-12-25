@@ -1064,9 +1064,9 @@ class OwnTVPlayer(
     }
 
     /**
-     * ExoPlayer's counterpart of [reloadCurrentInPlace]: rebuild it at its position, so an audio setting
-     * it reads at build time (surround, passthrough) reaches the film playing now. The subtitle on screen
-     * comes along, as on the HUD engine toggle.
+     * ExoPlayer's counterpart of [reloadCurrentInPlace]: rebuild it at its position, so a setting it
+     * reads at build time (surround, passthrough, hardware decoding) reaches the film playing now. The
+     * subtitle on screen comes along, as on the HUD engine toggle.
      */
     private fun rebuildExoInPlace() {
         val url = currentUrl ?: return
@@ -1324,6 +1324,12 @@ class OwnTVPlayer(
         playbackSettings.field { it.hwDecoding }.onEach { on ->
             hwDecoding = on
             if (initialized) mpvAsync { applyRenderConfig() }
+            // ExoPlayer's decoder order is fixed when it is built, so the film playing now is reopened at its
+            // place. A film a rescue already moved to software stays there, and a catch-up programme, which
+            // can only be reopened at its beginning, keeps its decoder until the next one.
+            if (exoActive && !item.archiveThisItem &&
+                exoEngine?.decodesOtherwise(software = !on || item.forceSoftwareThisLoad) == true
+            ) rebuildExoInPlace()
         }.launchIn(scope)
         playbackSettings.field { it.softwareDecodeAbove1080p }.onEach { on ->
             softwareAbove1080p = on
@@ -1435,7 +1441,8 @@ class OwnTVPlayer(
         }.launchIn(scope)
         playbackSettings.field { it.audioDelayMs }.onEach { ms ->
             baseAudioDelayMs = ms // the Settings default each new file resets to
-            applyAudioDelay(ms)
+            // A delay remembered for this title outranks the global one.
+            if (!_audioDelayRemembered.value) applyAudioDelay(ms)
         }.launchIn(scope)
         playbackSettings.outputAudioDelayMs(context).onEach { ms ->
             outputAudioDelayMs = ms

@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import tv.own.owntv.core.backup.AddressSecrets
 import tv.own.owntv.core.R
 import tv.own.owntv.core.backup.BackupManager
 import tv.own.owntv.core.database.dao.ProfileDao
@@ -518,7 +519,8 @@ class SourceImporter(
      * Playlists that already hold content (a restore onto a set-up device) are left alone.
      *
      * An Xtream playlist, or a Stalker playlist with a portal login, restored without its password (a
-     * backup made with no backup password) is not fetched: the panel would refuse it. Returns those
+     * backup made with no backup password) is not fetched: the panel would refuse it. Nor is one whose
+     * address was saved without the login in it (see [AddressSecrets]). Returns those
      * playlists' names so the result can say which ones wait for a password; entering it in the
      * playlist's edit form fetches it.
      */
@@ -529,7 +531,7 @@ class SourceImporter(
             if (counts.channels + counts.movies + counts.series > 0) return@forEach
             val needsLogin = source.type in setOf(SourceType.XTREAM, SourceType.JELLYFIN) ||
                 (source.type == SourceType.STALKER && !source.username.isNullOrBlank())
-            if (needsLogin && source.password.isNullOrBlank()) {
+            if ((needsLogin && source.password.isNullOrBlank()) || AddressSecrets.isMasked(source.url)) {
                 needPassword += source.name
                 return@forEach
             }

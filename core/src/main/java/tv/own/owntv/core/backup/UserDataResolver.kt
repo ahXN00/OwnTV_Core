@@ -362,6 +362,19 @@ class UserDataResolver(
         }
     }
 
+    /** Forgets what still waits for an item of [sourceId], once that playlist is deleted: it can never arrive. */
+    suspend fun dropPending(sourceId: Long) {
+        context.pendingStore.edit { prefs ->
+            val waiting = prefs[PENDING_KEY]?.let { runCatching { JSONArray(it) }.getOrNull() } ?: return@edit
+            val kept = JSONArray()
+            for (i in 0 until waiting.length()) {
+                val e = waiting.getJSONObject(i)
+                if (e.optLong("src", -1) != sourceId) kept.put(e)
+            }
+            if (kept.length() == 0) prefs.remove(PENDING_KEY) else prefs[PENDING_KEY] = kept.toString()
+        }
+    }
+
     /** Merge-restore (backup): appends the backup's records to the pending set (deduplicated) and
      *  tries resolving — never drops records already pending for profiles not in the backup.
      *
