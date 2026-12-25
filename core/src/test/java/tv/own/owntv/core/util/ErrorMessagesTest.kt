@@ -79,4 +79,13 @@ class ErrorMessagesTest {
         assertEquals(FriendlySyncFailure.AddressIncomplete, classifySyncFailure(tv.own.owntv.core.backup.AddressSecrets.INCOMPLETE, online = true))
         assertEquals(false, isTransientSyncError(tv.own.owntv.core.backup.AddressSecrets.INCOMPLETE, online = true))
     }
+
+    @Test
+    fun `an answer that is no guide and one that stopped halfway have messages of their own`() {
+        assertEquals(FriendlySyncFailure.MalformedGuide, classifySyncFailure(EpgRepository.NotAGuideException().message, online = true))
+        assertEquals(
+            FriendlySyncFailure.StreamInterrupted,
+            classifySyncFailure(EpgRepository.IncompleteGuideException(5, null).message, online = true),
+        )
+    }
 }

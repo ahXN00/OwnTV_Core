@@ -52,8 +52,9 @@ fun classifySyncFailure(raw: String?, online: Boolean): FriendlySyncFailure = wh
     raw.containsAny("timeout", "timed out") -> FriendlySyncFailure.Timeout
     raw.containsAny("Unable to resolve host", "UnknownHost", "No address associated") -> FriendlySyncFailure.Unreachable
     raw.containsAny("Failed to connect", "ECONNREFUSED", "Connection refused", "Connection reset") -> FriendlySyncFailure.ConnectionFailed
-    // The last one is a gzip body cut off mid-download — a guide feed the server dropped.
-    raw.containsAny("stream was reset", "PROTOCOL_ERROR", "StreamReset", "Unexpected end of ZLIB input stream") ->
+    // The last two are a guide feed the server dropped: a gzip body cut off mid-download, and one that
+    // ended without its closing tag (EpgRepository.IncompleteGuideException).
+    raw.containsAny("stream was reset", "PROTOCOL_ERROR", "StreamReset", "Unexpected end of ZLIB input stream", "Guide ended before its closing tag") ->
         FriendlySyncFailure.StreamInterrupted
     raw.contains("Portal login rejected", ignoreCase = true) -> FriendlySyncFailure.AuthenticationRejected
     raw.containsAny("MAC may not be authorized", "MAC not authorized", "Portal rejected", "no valid MAC") -> FriendlySyncFailure.MacNotAuthorised
@@ -67,7 +68,8 @@ fun classifySyncFailure(raw: String?, online: Boolean): FriendlySyncFailure = wh
     raw.contains("HTTP 404", ignoreCase = true) -> FriendlySyncFailure.NotFound
     raw.containsAny("HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504") -> FriendlySyncFailure.ServerError
     raw.containsAny("CertPath", "SSLHandshake", "trust anchor", "CertificateException") -> FriendlySyncFailure.SecureConnectionFailed
-    raw.containsAny("END_TAG", "START_TAG", "XmlPull", "PullParser", "ParserException") -> FriendlySyncFailure.MalformedGuide
+    // The last one is an error page or a line of text where the guide should be (EpgRepository.NotAGuideException).
+    raw.containsAny("END_TAG", "START_TAG", "XmlPull", "PullParser", "ParserException", "Answer is not an XMLTV guide") -> FriendlySyncFailure.MalformedGuide
     raw.contains("Guide channels match no playlist channel") -> FriendlySyncFailure.GuideMatchesNoChannel
     raw.containsAny("Portal returned no guide", "no programmes in the guide window") -> FriendlySyncFailure.GuideEmpty
     raw.contains("playlist_file_unavailable", ignoreCase = true) -> FriendlySyncFailure.PlaylistFileUnavailable
