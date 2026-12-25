@@ -54,7 +54,7 @@ fun classifySyncFailure(raw: String?, online: Boolean): FriendlySyncFailure = wh
     raw.containsAny("Failed to connect", "ECONNREFUSED", "Connection refused", "Connection reset") -> FriendlySyncFailure.ConnectionFailed
     // The last two are a guide feed the server dropped: a gzip body cut off mid-download, and one that
     // ended without its closing tag (EpgRepository.IncompleteGuideException).
-    raw.containsAny("stream was reset", "PROTOCOL_ERROR", "StreamReset", "Unexpected end of ZLIB input stream", "Guide ended before its closing tag") ->
+    raw.containsAny("stream was reset", "PROTOCOL_ERROR", "StreamReset", "Unexpected end of ZLIB input stream", "unexpected end of stream", "Guide ended before its closing tag") ->
         FriendlySyncFailure.StreamInterrupted
     raw.contains("Portal login rejected", ignoreCase = true) -> FriendlySyncFailure.AuthenticationRejected
     raw.containsAny("MAC may not be authorized", "MAC not authorized", "Portal rejected", "no valid MAC") -> FriendlySyncFailure.MacNotAuthorised

@@ -87,5 +87,6 @@ class ErrorMessagesTest {
             FriendlySyncFailure.StreamInterrupted,
             classifySyncFailure(EpgRepository.IncompleteGuideException(5, null).message, online = true),
         )
+        assertEquals(FriendlySyncFailure.StreamInterrupted, classifySyncFailure("unexpected end of stream", online = true))
     }
 }
