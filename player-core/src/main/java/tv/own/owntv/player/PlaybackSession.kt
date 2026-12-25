@@ -120,6 +120,9 @@ class PlaybackSession(
      * button did nothing. Assigned once by the app's live screen; null keeps the old no-op.
      */
     var livePrevious: (() -> Unit)? = null
+
+    /** "Next" on a live channel, which no engine can answer either: only the app knows its list. Null does nothing. */
+    var liveNext: (() -> Unit)? = null
     private var collectJob: Job? = null
     private var session: MediaSession? = null
 
@@ -164,7 +167,8 @@ class PlaybackSession(
             engine.currentMeta,
             engine.position,
             engine.duration,
-        ) { playing, meta, position, duration -> State(playing, meta, position, duration, engine.isLiveContent) }
+            engine.playRequestedUpdates(),
+        ) { playing, meta, position, duration, requested -> State(playing, requested, meta, position, duration, engine.isLiveContent) }
             .onEach(::publish)
             .launchIn(scope)
     }
@@ -186,6 +190,8 @@ class PlaybackSession(
 
     private data class State(
         val playing: Boolean,
+        /** Asked to play, loading included: what the card's button goes by. */
+        val requested: Boolean,
         val meta: MediaMeta,
         val positionMs: Long,
         val durationMs: Long,
@@ -235,7 +241,7 @@ class PlaybackSession(
                 PlaybackState.Builder()
                     .setActions(actions)
                     .setState(
-                        if (state.playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED,
+                        if (state.playing || state.requested) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED,
                         state.positionMs,
                         if (state.playing) 1f else 0f,
                     )
@@ -297,8 +303,8 @@ class PlaybackSession(
                 val seek = it.nav.value.skipSeekMs(seekOnStandaloneSkip, it.isLiveContent, forward, it.seekStepMs.value)
                 when {
                     seek != null -> it.seekBy(seek)
+                    it.isLiveContent -> (if (forward) liveNext else livePrevious)?.invoke()
                     forward -> it.next()
-                    it.isLiveContent -> livePrevious?.invoke()
                     else -> it.previous()
                 }
             }
