@@ -20,7 +20,7 @@ import tv.own.owntv.core.model.MediaType
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
+        // Every index below starts with profileId, so it needs none of its own.
         Index(value = ["profileId", "mediaType", "itemId"], unique = true),
     ],
 )
@@ -38,7 +38,6 @@ data class FavoriteEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index(value = ["profileId", "watchedAt"]),
         Index(value = ["profileId", "mediaType", "itemId"], unique = true),
     ],
@@ -57,7 +56,6 @@ data class WatchHistoryEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index(value = ["profileId", "mediaType", "itemId"], unique = true),
     ],
 )
@@ -85,7 +83,6 @@ data class PlaybackProgressEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index(value = ["profileId", "mediaType", "contextKey"]),
         Index(value = ["profileId", "mediaType", "contextKey", "itemId"], unique = true),
     ],
@@ -126,7 +123,8 @@ data class ContentOrderEntity(
     foreignKeys = [
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
-    indices = [Index("profileId"), Index("sourceId")],
+    // The primary key starts with profileId, so it needs no index of its own.
+    indices = [Index("sourceId")],
 )
 data class PlaybackPrefsEntity(
     val profileId: Long,

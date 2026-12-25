@@ -96,9 +96,10 @@ class SourceRepository(
     )
 
     private suspend fun addAndLink(profileId: Long, source: SourceEntity): SourceEntity {
-        val id = sourceDao.insert(source)
+        val last = source.copy(sortOrder = sourceDao.nextSortOrder())
+        val id = sourceDao.insert(last)
         sourceDao.link(ProfileSourceCrossRef(profileId = profileId, sourceId = id))
-        return source.copy(id = id)
+        return last.copy(id = id)
     }
 
     /**

@@ -16,6 +16,10 @@ interface SourceDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(source: SourceEntity): Long
 
+    /** The [SourceEntity.sortOrder] that puts a new playlist after every other one. */
+    @Query("SELECT COALESCE(MAX(sortOrder) + 1, 0) FROM sources")
+    suspend fun nextSortOrder(): Int
+
     @Update
     suspend fun update(source: SourceEntity)
 
@@ -31,7 +35,7 @@ interface SourceDao {
     @Query("SELECT * FROM sources WHERE id = :id")
     suspend fun getById(id: Long): SourceEntity?
 
-    @Query("SELECT * FROM sources ORDER BY createdAt ASC")
+    @Query("SELECT * FROM sources ORDER BY sortOrder ASC, createdAt ASC, id ASC")
     fun observeAll(): Flow<List<SourceEntity>>
 
     @Query("UPDATE sources SET lastSyncAt = :timestamp WHERE id = :id")
@@ -125,7 +129,7 @@ interface SourceDao {
     @Query(
         "SELECT s.* FROM sources s " +
             "INNER JOIN profile_source ps ON ps.sourceId = s.id " +
-            "WHERE ps.profileId = :profileId ORDER BY s.createdAt ASC",
+            "WHERE ps.profileId = :profileId ORDER BY s.sortOrder ASC, s.createdAt ASC, s.id ASC",
     )
     fun observeForProfile(profileId: Long): Flow<List<SourceEntity>>
 
@@ -138,7 +142,7 @@ interface SourceDao {
     @Query("SELECT id FROM sources")
     suspend fun allSourceIds(): List<Long>
 
-    @Query("SELECT * FROM sources ORDER BY createdAt ASC")
+    @Query("SELECT * FROM sources ORDER BY sortOrder ASC, createdAt ASC, id ASC")
     suspend fun getAllOnce(): List<SourceEntity>
 
     @Query("SELECT * FROM profile_source")

@@ -195,6 +195,12 @@ val verifyI18nLiterals = tasks.register<VerifyI18nLiterals>("verifyI18nLiterals"
 // Inputs are declared above, so an unchanged source tree makes this UP-TO-DATE and free.
 tasks.named("preBuild") { dependsOn(verifyI18nLiterals) }
 
+// The Android build of the bundled SQLite holds the same classes but no library a PC can load; unit tests
+// take the PC build instead.
+configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach {
+    exclude(group = "androidx.sqlite", module = "sqlite-bundled-android")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.kotlinx.coroutines.android)
@@ -261,6 +267,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     // The system's own document classes, for files in a folder of the system picker (same one :player-core uses).
     testImplementation(libs.robolectric)
+    // The bundled SQLite for the PC (see the exclusion below), so database tests run without a device.
+    testRuntimeOnly(libs.androidx.sqlite.bundled.jvm)
     androidTestImplementation(libs.androidx.junit)
     // The runner named in `testInstrumentationRunner` above. Not transitive from androidx.test.ext.
     androidTestImplementation(libs.androidx.test.runner)

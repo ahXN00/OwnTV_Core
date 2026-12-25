@@ -84,6 +84,14 @@ data class RecordingEntity(
     val ruleId: Long? = null,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis(),
+    // The programme's details line (v59), in the guide's own form (see [EpgProgrammeEntity]) and copied
+    // when the recording is made: the guide forgets a programme days later, the file stays. Null when the
+    // feed does not carry it.
+    val categories: String? = null,
+    val year: Int? = null,
+    val rating: String? = null,
+    val lengthMin: Int? = null,
+    val episode: String? = null,
 )
 
 /**

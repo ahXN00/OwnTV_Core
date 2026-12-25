@@ -702,6 +702,67 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration56To57.kt	episodes
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration56To57.kt	imageUrl
 1	sql	core/src/main/java/tv/own/owntv/core/database/Migration57To58.kt	CREATE TABLE IF NOT EXISTS `local_file_progress` ( `profileId` INTEGER NOT NULL, `path` TEXT NOT NULL, `sizeBytes` INTEGER NOT NULL, `positionMs` INTEGER NOT NULL, `durationMs` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`profileId`, `path`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	ALTER TABLE `recordings` ADD COLUMN `$column` $type
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	ALTER TABLE `sources` ADD COLUMN `sortOrder` INTEGER NOT NULL DEFAULT 0
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	ALTER TABLE `trending_items_new` RENAME TO `trending_items`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	ALTER TABLE `trending_snapshots_new` RENAME TO `trending_snapshots`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	CREATE INDEX IF NOT EXISTS `index_trending_items_mediaType_tmdbId` ON `trending_items` (`mediaType`, `tmdbId`)
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	CREATE INDEX IF NOT EXISTS `index_trending_items_sourceId_feed_mediaType_providerItemId`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	CREATE TABLE `trending_items_new` (`sourceId` INTEGER NOT NULL, `feed` TEXT NOT NULL,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	CREATE TABLE `trending_snapshots_new` (`sourceId` INTEGER NOT NULL, `feed` TEXT NOT NULL,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	DROP INDEX IF EXISTS `$it`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	DROP TABLE `trending_items`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	DROP TABLE `trending_snapshots`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	FOREIGN KEY(`sourceId`) REFERENCES `sources`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	FOREIGN KEY(`sourceId`, `feed`) REFERENCES `trending_snapshots_new`(`sourceId`, `feed`)
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	INSERT INTO `trending_items_new` (`sourceId`, `feed`, $ITEM_COLUMNS)
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	INSERT INTO `trending_snapshots_new` (`sourceId`, `feed`, $SNAPSHOT_COLUMNS)
+2	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	INTEGER
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	ON UPDATE NO ACTION ON DELETE CASCADE )
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	ON `trending_items` (`sourceId`, `feed`, `mediaType`, `providerItemId`)
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	OR (`other`.`createdAt` = `sources`.`createdAt` AND `other`.`id` < `sources`.`id`))
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	PRIMARY KEY(`sourceId`, `feed`),
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	PRIMARY KEY(`sourceId`, `feed`, `position`),
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	SELECT `sourceId`, 'trending', $ITEM_COLUMNS FROM `trending_items`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	SELECT `sourceId`, 'trending', $SNAPSHOT_COLUMNS FROM `trending_snapshots`
+3	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	TEXT
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	UPDATE `sources` SET `sortOrder` = (SELECT COUNT(*) FROM `sources` AS `other`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	WHERE `other`.`createdAt` < `sources`.`createdAt`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	WHERE `sourceId` IN (SELECT `id` FROM `sources`)
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	WHERE `sourceId` IN (SELECT `sourceId` FROM `trending_snapshots_new`)
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`candidateFetchedAt` INTEGER NOT NULL, `generationId` TEXT NOT NULL, `itemCount` INTEGER NOT NULL,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`generationId` TEXT NOT NULL, `refreshedAt` INTEGER NOT NULL,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`generationId`, `refreshedAt`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`lastAttemptStatus` TEXT NOT NULL DEFAULT 'NEVER', `failureStage` TEXT,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`localizedTitle` TEXT NOT NULL, `originalTitle` TEXT, `year` INTEGER, `overview` TEXT,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`localizedTitle`, `originalTitle`, `year`, `overview`, `posterPath`, `backdropPath`, `rating`, `trailerKey`,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`matchedItemCount` INTEGER NOT NULL DEFAULT 0, `lastAttemptAt` INTEGER NOT NULL DEFAULT 0,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`matchedItemCount`, `lastAttemptAt`, `lastAttemptStatus`, `failureStage`
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`position` INTEGER NOT NULL, `tmdbId` INTEGER NOT NULL, `mediaType` TEXT NOT NULL,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`position`, `tmdbId`, `mediaType`, `trendingRank`, `providerItemId`, `providerRemoteId`, `providerStableKey`,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`posterPath` TEXT, `backdropPath` TEXT, `rating` REAL, `trailerKey` TEXT,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`providerLanguage` TEXT, `advertisedQuality` TEXT, `advertisedCapabilities` TEXT,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`providerRawName`, `canonicalTitle`, `providerLanguage`, `advertisedQuality`, `advertisedCapabilities`,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`providerStableKey` TEXT NOT NULL, `providerRawName` TEXT NOT NULL, `canonicalTitle` TEXT NOT NULL,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`status` TEXT NOT NULL, `metadataLanguage` TEXT NOT NULL, `refreshedAt` INTEGER NOT NULL,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`status`, `metadataLanguage`, `refreshedAt`, `candidateFetchedAt`, `generationId`, `itemCount`,
+1	sql	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	`trendingRank` INTEGER NOT NULL, `providerItemId` INTEGER NOT NULL, `providerRemoteId` TEXT,
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	categories
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	episode
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	feed
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	index_content_order_profileId
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	index_epg_channels_sourceId
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	index_favorites_profileId
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	index_playback_prefs_profileId
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	index_playback_progress_profileId
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	index_watch_history_profileId
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	lengthMin
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	rating
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	recordings
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	sortOrder
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	sources
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	trending_snapshots
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/Migration58To59.kt	year
 18	sql	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	)
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	,
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	?
@@ -780,7 +841,7 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	CREATE INDEX IF NOT EXISTS `index_content_order_profileId_mediaType_contextKey` ON `content_order` (`profileId`, `mediaType`, `contextKey`)
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	CREATE INDEX IF NOT EXISTS `index_content_order_profileId` ON `content_order` (`profileId`)
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	CREATE INDEX IF NOT EXISTS `index_epg_channels_normName` ON `epg_channels` (`normName`)
-2	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	CREATE INDEX IF NOT EXISTS `index_epg_channels_sourceId` ON `epg_channels` (`sourceId`)
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	CREATE INDEX IF NOT EXISTS `index_epg_channels_sourceId` ON `epg_channels` (`sourceId`)
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	CREATE INDEX IF NOT EXISTS `index_epg_programmes_epgChannelId_startMs` ON `epg_programmes` (`epgChannelId`, `startMs`)
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	CREATE INDEX IF NOT EXISTS `index_epg_programmes_sourceId_epgChannelId` ON `epg_programmes` (`sourceId`, `epgChannelId`)
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/OwnTVDatabase.kt	CREATE INDEX IF NOT EXISTS `index_epg_programmes_sourceId` ON `epg_programmes` (`sourceId`)
@@ -1096,7 +1157,7 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/CategoryDao.kt	DELETE FROM categories WHERE sourceId = :sourceId AND mediaType = :type
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/CategoryDao.kt	DELETE FROM categories WHERE sourceId = :sourceId AND mediaType = :type AND remoteId IN (:remoteIds)
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/CategoryDao.kt	JOIN sources ON sources.id = categories.sourceId
-1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/CategoryDao.kt	ORDER BY sources.createdAt ASC, categories.sortOrder ASC, categories.name ASC
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/CategoryDao.kt	ORDER BY sources.sortOrder ASC, sources.createdAt ASC, sources.id ASC, categories.sortOrder ASC, categories.name ASC
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/CategoryDao.kt	SELECT * FROM categories WHERE id = :id
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/CategoryDao.kt	SELECT * FROM categories WHERE sourceId = :sourceId AND mediaType = :type AND remoteId IN (:remoteIds)
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/CategoryDao.kt	SELECT COUNT(*) FROM categories WHERE sourceId IN (:sourceIds) AND mediaType = :type
@@ -1726,8 +1787,9 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	AND (:hlsSupported = 1 OR hlsSupported != 1)
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	INNER JOIN profile_source ps ON ps.sourceId = s.id
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	SELECT * FROM profile_source
-2	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	SELECT * FROM sources ORDER BY createdAt ASC
+2	sql	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	SELECT * FROM sources ORDER BY sortOrder ASC, createdAt ASC, id ASC
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	SELECT * FROM sources WHERE id = :id
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	SELECT COALESCE(MAX(sortOrder) + 1, 0) FROM sources
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	SELECT id FROM sources
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	SELECT profileId FROM profile_source WHERE sourceId = :sourceId
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	SELECT s.* FROM sources s
@@ -1746,7 +1808,7 @@
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	UPDATE sources SET password = NULL WHERE id = :id
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	UPDATE sources SET serverTimeZone = :zone WHERE id = :id
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	UPDATE sources SET vodEnginePreference = :preference WHERE id = :id
-1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	WHERE ps.profileId = :profileId ORDER BY s.createdAt ASC
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/SourceDao.kt	WHERE ps.profileId = :profileId ORDER BY s.sortOrder ASC, s.createdAt ASC, s.id ASC
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SubtitleDao.kt	DELETE FROM subtitle_cache WHERE id = :id
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/SubtitleDao.kt	DELETE FROM subtitle_link WHERE profileId = :profileId AND cacheId = :cacheId
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/SubtitleDao.kt	DELETE FROM subtitle_link WHERE profileId = :profileId AND cacheId = :cacheId AND mediaType = :mediaType
@@ -1780,14 +1842,14 @@
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TombstoneDao.kt	SELECT * FROM user_data_tombstones
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TombstoneDao.kt	SELECT COUNT(*) FROM user_data_tombstones
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TombstoneDao.kt	SELECT deletedAt FROM user_data_tombstones WHERE profileId = :profileId AND kind = :kind AND identity = :identity
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	DELETE FROM trending_items WHERE sourceId = :sourceId
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_items ORDER BY sourceId, position
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_items WHERE sourceId = :sourceId ORDER BY position
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_items WHERE sourceId IN (:sourceIds) ORDER BY sourceId, position
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_snapshots WHERE sourceId = :sourceId LIMIT 1
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_snapshots WHERE sourceId IN (:sourceIds) ORDER BY sourceId
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	DELETE FROM trending_items WHERE sourceId = :sourceId AND feed = :feed
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_items ORDER BY sourceId, feed, position
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_items WHERE sourceId = :sourceId AND feed = :feed ORDER BY position
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_items WHERE sourceId IN (:sourceIds) AND feed = :feed ORDER BY sourceId, position
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_snapshots WHERE sourceId = :sourceId AND feed = :feed LIMIT 1
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	SELECT * FROM trending_snapshots WHERE sourceId IN (:sourceIds) AND feed = :feed ORDER BY sourceId
 1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	UPDATE trending_snapshots SET lastAttemptAt = :attemptAt, lastAttemptStatus = 'FAILED',
-1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	failureStage = :stage WHERE sourceId = :sourceId
+1	sql	core/src/main/java/tv/own/owntv/core/database/dao/TrendingDao.kt	failureStage = :stage WHERE sourceId = :sourceId AND feed = :feed
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/TvProviderProgramDao.kt	AND mediaType = :mediaType AND groupId = :groupId LIMIT 1
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/TvProviderProgramDao.kt	DELETE FROM tv_provider_programs WHERE profileId = :profileId
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/dao/TvProviderProgramDao.kt	DELETE FROM tv_provider_programs WHERE profileId = :profileId AND surface = :surface AND mediaType = :mediaType AND groupId = :groupId
@@ -1830,7 +1892,7 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/EpgEntities.kt	epg_programmes
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/EpgEntities.kt	index_epg_programmes_natural_key
 1	log	core/src/main/java/tv/own/owntv/core/database/entity/EpgEntities.kt	normName
-3	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/EpgEntities.kt	sourceId
+2	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/EpgEntities.kt	sourceId
 3	log	core/src/main/java/tv/own/owntv/core/database/entity/EpgEntities.kt	startMs
 2	log	core/src/main/java/tv/own/owntv/core/database/entity/EpgEntities.kt	stopMs
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/FtsEntities.kt	channels_fts
@@ -1841,7 +1903,7 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/MetadataEntities.kt	metadata_match
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/MetadataEntities.kt	tmdbId
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/MetadataEntities.kt	updatedAt
-3	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/ProfileEntities.kt	0
+4	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/ProfileEntities.kt	0
 1	sql	core/src/main/java/tv/own/owntv/core/database/entity/ProfileEntities.kt	1
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/ProfileEntities.kt	id
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/ProfileEntities.kt	profileId
@@ -1882,12 +1944,14 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/SubtitleEntities.kt	subtitle_timing
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	'NEVER'
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	0
+5	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	feed
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	id
 2	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	mediaType
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	position
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	providerItemId
 6	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	sourceId
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	tmdbId
+1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	trending
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	trending_items
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TrendingEntities.kt	trending_snapshots
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/TvProviderEntities.kt	groupId
@@ -1912,7 +1976,7 @@
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/UserDataEntities.kt	playback_prefs
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/UserDataEntities.kt	playback_progress
 1	sql	core/src/main/java/tv/own/owntv/core/database/entity/UserDataEntities.kt	playback_quirks
-30	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/UserDataEntities.kt	profileId
+25	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/UserDataEntities.kt	profileId
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/UserDataEntities.kt	seriesId
 1	room-schema	core/src/main/java/tv/own/owntv/core/database/entity/UserDataEntities.kt	series_sort_order
 2	sql	core/src/main/java/tv/own/owntv/core/database/entity/UserDataEntities.kt	sourceId
