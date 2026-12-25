@@ -32,6 +32,9 @@ sealed interface FriendlySyncFailure {
     data object PlaylistFileUnavailable : FriendlySyncFailure
     data object PlaylistPathUnsupported : FriendlySyncFailure
     data object InvalidAddress : FriendlySyncFailure
+
+    /** The address was restored from a backup without a password, which leaves the login out of it. */
+    data object AddressIncomplete : FriendlySyncFailure
     data class Unknown(val rawMessage: String) : FriendlySyncFailure
 }
 
@@ -68,6 +71,7 @@ fun classifySyncFailure(raw: String?, online: Boolean): FriendlySyncFailure = wh
     raw.contains("Guide channels match no playlist channel") -> FriendlySyncFailure.GuideMatchesNoChannel
     raw.containsAny("Portal returned no guide", "no programmes in the guide window") -> FriendlySyncFailure.GuideEmpty
     raw.contains("playlist_file_unavailable", ignoreCase = true) -> FriendlySyncFailure.PlaylistFileUnavailable
+    raw.contains("address_incomplete", ignoreCase = true) -> FriendlySyncFailure.AddressIncomplete
     raw.contains("playlist_path_unsupported", ignoreCase = true) -> FriendlySyncFailure.PlaylistPathUnsupported
     // OkHttp's own refusals of an address it cannot parse.
     raw.containsAny("Expected URL scheme", "Invalid URL host", "unexpected url", "Unexpected URL") -> FriendlySyncFailure.InvalidAddress

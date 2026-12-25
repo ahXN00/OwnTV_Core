@@ -20,6 +20,9 @@ interface SourceDao {
     @Query("SELECT COALESCE(MAX(sortOrder) + 1, 0) FROM sources")
     suspend fun nextSortOrder(): Int
 
+    @Query("UPDATE sources SET sortOrder = :place WHERE id = :id")
+    suspend fun setSortOrder(id: Long, place: Int)
+
     @Update
     suspend fun update(source: SourceEntity)
 

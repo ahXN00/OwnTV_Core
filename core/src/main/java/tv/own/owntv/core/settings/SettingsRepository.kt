@@ -3614,7 +3614,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     /**
      * The settings that describe this device's hardware rather than the user's taste: which player
      * engine copes with its decoders, whether hardware decoding works on it, whether its display can
-     * switch frame rate, HDR, what its audio output accepts. Restored from another
+     * switch frame rate, HDR, what its audio output accepts and how late it plays, how large a picture it
+     * copes with, and how much memory and storage it can spare for buffering and pausing. Restored from another
      * device only when the user says so ([importSettings]'s `keepDeviceSettings`) — a phone's or an
      * Android 11 box's values were simply copied onto whatever the backup was restored to.
      */
@@ -3622,7 +3623,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         Keys.LIVE_ENGINE, Keys.VOD_ENGINE, Keys.VOD_PREFER_EXO, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE,
         Keys.AFR_PAUSE_SECS, Keys.AFR_MATCH_RESOLUTION,
         Keys.PREFER_SDR, Keys.SURROUND_MODE, Keys.SURROUND_SOUND, Keys.AUDIO_PASSTHROUGH,
-        Keys.TUNNELED_PLAYBACK, Keys.EXO_FREE_FRAME_TIMING, Keys.AUDIO_DELAY_BY_OUTPUT,
+        Keys.TUNNELED_PLAYBACK, Keys.EXO_FREE_FRAME_TIMING,
+        Keys.AUDIO_DELAY_MS, Keys.MAX_VIDEO_HEIGHT, Keys.VOD_BUFFER_SECS, Keys.TIMESHIFT_ENABLED,
     ).map { it.name }.toSet()
 
     /** Whether a backup's settings block holds any of the [deviceSpecificSettings]. */

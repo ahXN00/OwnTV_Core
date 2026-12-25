@@ -295,7 +295,7 @@ val dataModule = module {
     // sourceDao, syncManager, userDataResolver, channelDao, movieDao, seriesDao, categoryDao
     single { SourceRepository(get(), get(), get(), get(), get(), get(), get(), playbackQuirkDao = get(), playbackPrefsDao = get()) }
     // sourceDao, stalkerAuthManager, catalogSyncScheduler, importFinalizer
-    single { tv.own.owntv.core.repository.SourceEditor(get(), get(), get(), get(), get()) }
+    single { tv.own.owntv.core.repository.SourceEditor(get(), get(), get(), get(), get(), get()) }
     // settings, sourceRepository, channelDao, movieDao, seriesDao
     single { tv.own.owntv.core.nav.NavVisibility(get(), get(), get(), get(), get()) }
     single {
