@@ -412,6 +412,8 @@ class LivePreviewEngine(
     private val audioRescue = AudioRescue()
     /** "Dropping more frames than it shows", also polled from [progressWatchdog]. */
     private val dropWatch = FrameDropWatch()
+    /** "Still dropping after the decoder changed surface", also polled from [progressWatchdog]. */
+    private val surfaceMoveWatch = SurfaceMoveWatch()
     /**
      * Asked when [dropWatch] calls the picture a slideshow: whether another engine is left to take the
      * channel. Null (no live tuner assigned it) answers yes. With nothing left, giving up would swap a
@@ -1005,6 +1007,12 @@ class LivePreviewEngine(
                 // Same frame-hook guards as above; a tunneled decoder reports no frames to compare with.
                 if (!tunneledNow && pictureExpected() && tune.everRendered && hasVideo) {
                     val dropped = (currentDroppedFrames(p) - dropsBaseline).coerceAtLeast(0).toLong()
+                    // 4K only, where the decoder has next to no speed to spare; the hold works on the sound.
+                    if (sawUhd && !audioTrackDisabled && surfaceMoveWatch.poll(now, dropped)) {
+                        LiveDiagnosticsLog.event("progressWatchdog: still dropping frames after the surface change (frames=$frames dropped=$dropped) — holding the sound briefly")
+                        audioDelayClock.hold(SurfaceMoveWatch.HOLD_MS)
+                        dropWatch.reset() // the frames lost so far are answered; count the picture after the hold
+                    }
                     if (dropWatch.poll(frames.toLong(), dropped)) {
                         if (slideshowHandOff?.invoke() != false) {
                             LiveDiagnosticsLog.event("progressWatchdog: dropping more frames than it shows (frames=$frames dropped=$dropped) — giving up on ExoPlayer for this stream")
@@ -1591,6 +1599,7 @@ class LivePreviewEngine(
         }
         surface = s
         if (previous == null && s != null) pictureBack()
+        if (s != null && s !== previous && tune.hasPlayed) surfaceMoveWatch.surfaceMoved(android.os.SystemClock.elapsedRealtime())
         if (s != null) player?.setVideoSurface(s) else player?.clearVideoSurface()
         if (s != null) {
             awaitingFreshSurface = false
@@ -1820,7 +1829,7 @@ class LivePreviewEngine(
         _error.value = null
         _errorInfo.value = null
         frameCounter.set(0)
-        throughputTracker.reset(); fpsSample.resetAll(); ptsRate.reset(); dropWatch.reset(); smoothWatch.reset(); _smoothnessHint.value = false; dropsBaseline = currentDroppedFrames(player)
+        throughputTracker.reset(); fpsSample.resetAll(); ptsRate.reset(); dropWatch.reset(); surfaceMoveWatch.reset(); smoothWatch.reset(); _smoothnessHint.value = false; dropsBaseline = currentDroppedFrames(player)
         audioWatchdog.reset()
         _currentMeta.value = meta
         _zoomMode.value = defaultZoom // start new content at the user's default zoom, same as mpv/VOD

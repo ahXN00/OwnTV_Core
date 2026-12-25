@@ -7352,6 +7352,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: no-progress detected for ${noProgressMs}ms (pos=$pos, state=READY, frameHook=${tune.everRendered})
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: over 20% of frames dropped for 30 s (frames=$frames dropped=$dropped) — hinting the other engine
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: picture frozen, frames stuck at $frames for ${tune.frozenChecks} polls (pos still advancing)
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: still dropping frames after the surface change (frames=$frames dropped=$dropped) — holding the sound briefly
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressive
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider asked for ${secs}s (HTTP $HTTP_TOO_MANY_REQUESTS Retry-After) — waiting, then retrying the
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider back-off elapsed — retrying the same URL on the same engine
