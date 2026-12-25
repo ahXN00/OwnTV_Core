@@ -3,6 +3,7 @@ package tv.own.owntv.player
 import dev.jdtech.mpv.MPVLib.MpvEndFileReason
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -137,6 +138,79 @@ class MpvEngineTest {
         assertEquals(1 + OwnTVPlayer.MAX_LIVE_RECONNECTS, h.core.loads.size)
         assertEquals(PlaybackFailure.LostConnection, h.player.error.value)
         assertFalse(h.player.buffering.value)
+    }
+
+    /** The channel at [A] played, dropped, and its reconnect and first retry failed: the other format is open now. */
+    private fun droppedOntoTheOtherFormat() {
+        h.playLive(A)
+        h.opened()
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.LIVE_RECONNECT_DELAY_MS + 100)
+        failToOpen() // the reconnect
+        failToOpen() // its retry
+        assertEquals(listOf(A, A, A, A_HLS), h.core.loads)
+    }
+
+    /** The open on hand fails, with [log] as mpv's reason; the next one is on its way when this returns. */
+    private fun failToOpen(log: String? = null) {
+        log?.let { h.core.log(it, level = 20) }
+        h.core.endFile(MpvEndFileReason.ERROR, -13)
+        h.advance(OwnTVPlayer.EOF_GRACE_MS + 1_100)
+    }
+
+    @Test
+    fun aChannelThatPlayedGoesBackToItsOwnAddressWhenTheOtherFormatIsRefused() {
+        droppedOntoTheOtherFormat()
+        failToOpen("http: HTTP error 404 Not Found")
+        assertEquals(A, h.core.loads.last())
+        assertEquals(5, h.core.loads.size)
+        assertNull(h.player.error.value)
+        h.opened()
+        h.advance(OwnTVPlayer.LIVE_OPEN_TIMEOUT_MS)
+        assertEquals(5, h.core.loads.size)
+        assertNull(h.player.error.value)
+    }
+
+    /** An outage longer than the first tries: every later one is spent on the address that is known to work. */
+    @Test
+    fun aChannelThatPlayedIsRetriedOnItsOwnAddressForTheRestOfAnOutage() {
+        droppedOntoTheOtherFormat()
+        repeat(20) { if (h.player.error.value == null) { h.core.endFile(MpvEndFileReason.ERROR, -13); h.advance(6_000) } }
+        assertNotNull(h.player.error.value)
+        assertEquals("the other format is asked once", 1, h.core.loads.count { it == A_HLS })
+        assertTrue("${h.core.loads}", h.core.loads.drop(4).size >= OwnTVPlayer.MAX_AUTO_RETRIES + 1)
+    }
+
+    @Test
+    fun aChannelThatPlayedGoesBackToItsOwnAddressWhenTheOtherFormatNeverAnswers() {
+        droppedOntoTheOtherFormat()
+        h.advance(OwnTVPlayer.LIVE_OPEN_TIMEOUT_MS + OwnTVPlayer.LIVE_STALL_POLL_LOW_SPEC_MS)
+        assertEquals(A, h.core.loads.last())
+        assertNull(h.player.error.value)
+    }
+
+    /** A panel that only serves HLS: the address given never played, so the other format keeps every try. */
+    @Test
+    fun aChannelThatNeverPlayedStaysOnTheOtherFormat() {
+        h.playLive(A)
+        failToOpen()
+        failToOpen()
+        assertEquals(listOf(A, A, A_HLS), h.core.loads)
+        failToOpen()
+        assertEquals(listOf(A, A, A_HLS, A_HLS), h.core.loads)
+    }
+
+    /** The other format played after the drop, so it is now the address that is known to work. */
+    @Test
+    fun aChannelThatPlaysOnTheOtherFormatIsReconnectedThere() {
+        droppedOntoTheOtherFormat()
+        h.opened()
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.LIVE_RECONNECT_DELAY_MS + 100)
+        failToOpen()
+        failToOpen()
+        assertEquals(listOf(A, A, A, A_HLS, A_HLS, A_HLS), h.core.loads.take(6))
+        assertFalse("${h.core.loads}", A in h.core.loads.drop(4))
     }
 
     // --- films ----------------------------------------------------------------------------------------
@@ -399,6 +473,65 @@ class MpvEngineTest {
     }
 
     @Test
+    fun aRewindWhosePieceEndsIsAskedToGoOn() {
+        var asked = 0
+        h.player.onRewindEnded = { asked++; true }
+        // No length, so the end of the piece reads as a dropped connection.
+        h.player.play(C1, isArchive = true, rewindStartMs = 1_700_000_000_000L)
+        h.settle()
+        h.opened(positionSecs = 300)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertEquals(1, asked)
+        assertNull("the next piece is on its way", h.player.error.value)
+        assertTrue(h.player.buffering.value)
+        // With a length, the same end is a finished item.
+        h.player.play(C2, isArchive = true, rewindStartMs = 1_700_000_300_000L)
+        h.settle()
+        h.opened(positionSecs = 360, durationSecs = 360)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertEquals(2, asked)
+        assertTrue(h.player.buffering.value)
+    }
+
+    @Test
+    fun aRewindThatGoesLiveAtOnceLeavesTheNewStreamAlone() {
+        h.player.onRewindEnded = { h.player.stop(); true }
+        h.player.play(C1, isArchive = true, rewindStartMs = 1_700_000_000_000L)
+        h.settle()
+        h.opened(positionSecs = 300)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertFalse("no spinner left behind by the finished piece", h.player.buffering.value)
+    }
+
+    @Test
+    fun aRewindThatCannotGoOnSaysSo() {
+        h.player.onRewindEnded = { false }
+        h.player.play(C1, isArchive = true, rewindStartMs = 1_700_000_000_000L)
+        h.settle()
+        h.opened(positionSecs = 300)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertNotNull(h.player.error.value)
+        assertFalse(h.player.buffering.value)
+    }
+
+    @Test
+    fun aCatchUpProgrammeIsNeverTakenForARewind() {
+        var asked = 0
+        h.player.onRewindEnded = { asked++; true }
+        h.player.play(C1, isArchive = true)
+        h.settle()
+        h.opened(positionSecs = 300)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.settle()
+        assertEquals(0, asked)
+        assertNotNull(h.player.error.value)
+    }
+
+    @Test
     fun aCatchUpLosingFramesOnTheDirectPathStaysThere() {
         h.player.play(C1, isArchive = true)
         h.settle()
@@ -517,10 +650,115 @@ class MpvEngineTest {
         assertNull(h.player.error.value)
     }
 
+    @Test
+    fun aPauseWhileTheTuneWaitsIsTheWaitingTunes() {
+        val waiting = WaitingTune()
+        h.player.waitingTune = waiting
+        assertTrue(h.player.playRequested)
+        h.player.togglePlayPause()
+        assertTrue(waiting.paused)
+        assertFalse(h.player.playRequested)
+        h.player.togglePlayPause()
+        assertFalse(waiting.paused)
+    }
+
+    @Test
+    fun aPauseWhileExoPlayerWaitsForMpvIsKept() {
+        h.playFilm(F1)
+        h.opened(positionSecs = 0)
+        val holdStop = java.util.concurrent.CountDownLatch(1)
+        h.core.holdStop = holdStop
+        h.player.toggleVodEngine() // to ExoPlayer, which waits until mpv has stopped
+        assertTrue("it will play", h.player.playRequested)
+        h.player.togglePlayPause()
+        assertFalse(h.player.playRequested)
+        holdStop.countDown()
+        h.settle()
+        h.advance(1_000)
+        h.recreateSurface()
+        assertTrue(h.player.exoActiveState.value)
+        assertFalse("still paused when ExoPlayer has it", h.player.playRequested)
+    }
+
+    @Test
+    fun aStoppedPlayerHasNothingToRetry() {
+        h.playLive(A)
+        h.player.abandonLive("gave up")
+        h.player.stop()
+        val loads = h.core.loads.size
+        h.player.retry()
+        h.settle()
+        assertEquals(loads, h.core.loads.size)
+        assertFalse(h.player.hasActiveStream)
+    }
+
+    @Test
+    fun aCatchUpPausedWhileItsLinkWasFetchedOpensPaused() {
+        for (paused in listOf(true, false)) {
+            h.player.waitingTune = WaitingTune(paused)
+            h.player.play(C1, isArchive = true)
+            h.settle()
+            assertNull("the player has the archive now", h.player.waitingTune)
+            assertEquals(!paused, h.player.playRequested)
+            h.opened()
+            assertEquals(paused, h.core.props["pause"])
+            assertEquals(!paused, h.player.playRequested)
+        }
+    }
+
+    @Test
+    fun aLiveChannelOpenedPausedCountsAsOpened() {
+        h.player.play(A, isLive = true, startPaused = true)
+        h.settle()
+        assertFalse(h.player.playRequested)
+        assertFalse(h.player.playbackStarted.value)
+        assertEquals(listOf(A), h.core.loads)
+        h.core.props["track-list/count"] = 1 // with sound, or the player probes the file a second time
+        h.core.props["track-list/0/type"] = "audio"
+        h.core.props["track-list/0/id"] = 1
+        h.core.fileLoaded()
+        h.settle()
+        assertEquals(true, h.core.props["pause"])
+        h.core.property("pause", true) // mpv confirms; no position will come
+        h.settle()
+        assertTrue("a paused channel has opened", h.player.playbackStarted.value)
+        h.advance(60_000)
+        assertNull(h.player.error.value)
+        assertFalse(h.player.playRequested)
+    }
+
+    @Test
+    fun playPressedBeforeAPausedChannelHasOpenedPlaysIt() {
+        h.player.play(A, isLive = true, startPaused = true)
+        h.settle()
+        h.player.togglePlayPause()
+        assertTrue(h.player.playRequested)
+        h.opened()
+        assertEquals(false, h.core.props["pause"])
+        assertTrue(h.player.playRequested)
+    }
+
+    @Test
+    fun aPauseBeforeTheChannelHasOpenedOutlivesMpvsOwnReopen() {
+        h.playLive(A)
+        assertTrue(h.player.playRequested)
+        h.player.togglePlayPause()
+        h.settle()
+        assertFalse(h.player.playRequested)
+        h.core.endFile(MpvEndFileReason.ERROR, -13) // refused: mpv tries the channel again by itself
+        h.advance(QUIET_MS)
+        assertTrue("reopened: ${h.core.loads}", h.core.loads.size > 1)
+        h.core.fileLoaded()
+        h.settle()
+        assertEquals(true, h.core.props["pause"])
+        assertFalse(h.player.playRequested)
+    }
+
     private companion object {
         /** Past the EOF grace and the live reconnect delay, short of the frozen-picture watchdog. */
         const val QUIET_MS = 6_000L
         const val A = "http://panel.test/live/u/p/1.ts"
+        const val A_HLS = "http://panel.test/live/u/p/1.m3u8"
         const val B = "http://panel.test/live/u/p/2.ts"
         const val F1 = "http://panel.test/movie/u/p/10.mkv"
         const val F2 = "http://panel.test/movie/u/p/11.mkv"

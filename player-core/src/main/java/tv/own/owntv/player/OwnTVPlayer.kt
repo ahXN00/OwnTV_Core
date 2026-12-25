@@ -1488,6 +1488,9 @@ class OwnTVPlayer(
     @Volatile private var startedGeneration = -1
     @Volatile private var item = ItemState()
 
+    /** One rebuild per film for a dead sound output. Reset with [item], so never by the rebuild itself. */
+    private val audioRescue = AudioRescue()
+
     @Volatile private var loadGeneration = 0
     // App-issued loadfile/stop commands can leave a cleanup END_FILE behind. Track those separately
     // so mpv's event thread can classify them as STOP instead of startup failure or reconnect.
@@ -1554,6 +1557,27 @@ class OwnTVPlayer(
     // ([tv.own.owntv.core.live.CatchupContinue.liveAfterStall]).
     private val _archiveStalled = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val archiveStalled: kotlinx.coroutines.flow.SharedFlow<Unit> = _archiveStalled
+
+    /**
+     * Assigned by the app's live side: a rewind's piece of the provider's archive has ended or broken off.
+     * True when it goes on from there (the next piece, or the live stream), so no error is shown and
+     * nothing is marked finished. Asked rather than announced, because the answer decides which. Main thread.
+     */
+    var onRewindEnded: (() -> Boolean)? = null
+
+    /** The rewind on screen, if there is one, goes on by itself: a spinner until its next stream opens. */
+    private fun rewindGoesOn(): Boolean {
+        if (currentRewindStartMs == null) return false
+        val gen = loadGeneration
+        val at = _position.value
+        if (onRewindEnded?.invoke() != true) return false
+        android.util.Log.i(TAG, "rewind: this piece of the archive is over at ${at}ms — going on")
+        if (gen != loadGeneration) return true // the next stream is loading already; its state is its own
+        // Nothing more is owed to this load: its own checks must not answer for the next one.
+        load.expectingPlayback = false
+        _buffering.value = true
+        return true
+    }
 
     // Sleep timer "End of film / episode": the next natural end stops here instead of continuing.
     override var stopAtItemEnd: Boolean
@@ -2482,6 +2506,7 @@ class OwnTVPlayer(
         engine.drmConfig = currentDrm
         engine.manifestType = currentManifestType
         val restartGen = loadGeneration
+        engine.audioRescue = audioRescue
         engine.onAudioFallback = { stereoLatched ->
             if (stereoLatched) toast(toastRenderer.render(PlaybackFailure.Surround))
             // Rebuilding immediately on the same Surface leaves some Realtek/TCL decoders alive-but-
@@ -2832,7 +2857,13 @@ class OwnTVPlayer(
      *  (advance the episode queue, or signal the series VM at the end of a season). */
     private fun onExoEnded() {
         if (!exoActive || isLiveContent) return
-        if (reachedEnd(_duration.value, _position.value)) advanceAfterNaturalEnd()
+        if (reachedEnd(_duration.value, _position.value)) {
+            advanceAfterNaturalEnd()
+        } else if (currentRewindStartMs != null && !rewindGoesOn()) {
+            _isPlaying.value = false
+            _buffering.value = false
+            _error.value = PlaybackFailure.LostConnection
+        }
     }
 
     /**
@@ -2865,6 +2896,7 @@ class OwnTVPlayer(
             markFinished()
             return
         }
+        if (rewindGoesOn()) return
         if (item.autoNextCancelled || (!autoPlayNext && !isAudioQueue())) return markFinished()
         val advance: () -> Unit = when {
             isAudioQueue() -> ({
@@ -3054,10 +3086,13 @@ class OwnTVPlayer(
         pendingUrl = null
         load.pendingExoStart = false
         load.exoStarting = true
+        // Play and Pause pressed until ExoPlayer has started change this; what mpv last said is over.
+        load.pendingStartPaused = startPaused
+        load.pausedAtMs = 0L
         val start = {
             scope.launch {
                 if (settleMs > 0) delay(settleMs)
-                if (gen == loadGeneration) startExoOnSurface(url, positionMs, sub, startPaused, freshSurface)
+                if (gen == loadGeneration) startExoOnSurface(url, positionMs, sub, load.pendingStartPaused, freshSurface)
             }
         }
         // Between a reset and the next core there is no mpv to stop.
@@ -3377,6 +3412,9 @@ class OwnTVPlayer(
         jellyfinOfflineUri: String? = null,
     ) {
         cancelQueueLookup()
+        // A catch-up is opened by the app, not by the controller: it takes over the tune that waited for its address.
+        val pausedWhileWaiting = isArchive && waitingTune?.paused == true
+        if (isArchive) waitingTune = null
         _speed.value = 1.0
         finishJellyfinPlayback()
         jellyfinAlternate = null
@@ -3417,7 +3455,7 @@ class OwnTVPlayer(
             startPositionMs,
             muted,
             isArchive = isArchive,
-            startPaused = startPaused,
+            startPaused = startPaused || pausedWhileWaiting,
         )
         if (!isLive && jellyfinSourceId != null && jellyfinOfflineUri != null) {
             val generation = loadGeneration
@@ -3777,6 +3815,20 @@ class OwnTVPlayer(
     }
 
     /**
+     * The other format of a live channel that had played [why]: open the address it played on again, with a
+     * fresh set of retries. Once per trial of the other format, so the two cannot take turns; false when there is nothing to go back to.
+     */
+    private fun backToPlayedAddress(why: String): Boolean {
+        val url = item.playedUrl ?: return false
+        item.playedUrl = null
+        item.autoRetries = 0
+        android.util.Log.w(TAG, "live: the other format $why — back to the address that has played")
+        _buffering.value = true
+        reloadLive(url, resetRetries = false)
+        return true
+    }
+
+    /**
      * A refusal — 403, 429, a session limit — is the panel answering the *account*, and the same answer
      * waits at every URL on it. Another address can only invent a URL that 404s, so the format rungs stay
      * out of the way and let the real refusal reach the user's screen.
@@ -3866,7 +3918,9 @@ class OwnTVPlayer(
         if (isLive) _speed.value = 1.0
         // A reload of the same film keeps its pause, and the external subtitle on screen; mpv itself keeps
         // the choice of one inside the file.
-        val holdPaused = startPaused || (!resetRetries && !isLive && pausedNow())
+        // A live channel keeps it only until it has opened: after that a reload is a reconnect, or Play going
+        // back to the live edge.
+        val holdPaused = startPaused || (!resetRetries && if (isLive) load.pendingStartPaused else pausedNow())
         if (!resetRetries && item.pendingExternalAdd == null && item.pendingSelectSid == null && item.pendingSelectSubOrdinal == null) {
             val shown = _subTrackList.value.firstOrNull { it.selected }
             item.pendingExternalAdd = shown?.let { s -> sessionExternalSubs.firstOrNull { it.title == s.label } }
@@ -3965,6 +4019,7 @@ class OwnTVPlayer(
                 item.forceCopyThisLoad
             // THE reset. Everything a new item must not inherit is in [ItemState]; the values that are not
             // simply cleared are handed to the constructor, so the whole thing stays one statement.
+            audioRescue.reset()
             item = ItemState(
                 altFormatBaseUrl = url,
                 archiveThisItem = isArchive,
@@ -4125,6 +4180,7 @@ class OwnTVPlayer(
                     if (load.expectingPlayback) {
                         val openingMs = android.os.SystemClock.elapsedRealtime() - load.loadStartTime
                         if (openingMs >= LIVE_OPEN_TIMEOUT_MS) {
+                            if (_error.value == null && backToPlayedAddress("did not answer in ${openingMs}ms")) return@launch
                             // Only bound the silent hang here. The `.ts`↔`.m3u8` switch belongs to the
                             // END_FILE ladder, which already owns `item.triedAltFormat`; flipping the format
                             // here too made the two paths take turns and doubled the requests a refusing
@@ -4499,7 +4555,7 @@ class OwnTVPlayer(
         // mpv only fires the "pause" observer on a *change*; at startup pause is already false, so the
         // observer never fires and nothing would move this off its initial value. Seed it here —
         // otherwise the HUD sits on a stale paused state while the stream is actually running.
-        _isPlaying.value = true
+        _isPlaying.value = !load.pendingStartPaused
     }
 
     /** Mute/unmute without reloading — lets preview → fullscreen reuse the same stream connection. */
@@ -4507,7 +4563,32 @@ class OwnTVPlayer(
         if (initialized) mpvAsync { setPropertyBoolean("mute", muted) }
     }
 
+    /** The live tune still waiting to open, which Play and Pause are for until an engine has its stream. */
+    @Volatile var waitingTune: WaitingTune? = null
+
+    /** The user has paused what this player holds. */
+    val pausedByUser: Boolean get() = hasActiveStream && pausedNow()
+
+    /** See [PlaybackEngine.playRequested]. mpv's own state already stays "playing" while it only buffers. */
+    val playRequested: Boolean get() = waitingTune?.let { !it.paused } ?: ownPlayRequested
+
+    private val ownPlayRequested: Boolean
+        get() = when {
+            exoActive -> exoEngine?.playRequested == true
+            opening -> !load.pendingStartPaused
+            else -> _isPlaying.value
+        }
+
+    /** mpv has been given an item and has not opened it, or ExoPlayer waits for mpv to let go. Both start
+     *  playing, so a Pause given now is kept in [LoadState.pendingStartPaused] and applied at the start. */
+    private val opening: Boolean
+        get() = !exoActive && hasActiveStream && (load.exoStarting || (load.expectingPlayback && !load.fileLoaded))
+
     fun togglePlayPause() {
+        waitingTune?.let { tune ->
+            // What this player still plays, the channel being left, follows.
+            if (!tune.toggle(leftPlays = hasActiveStream && ownPlayRequested)) return
+        }
         val queued = playlist.getOrNull(playlistIndex)
         if (queued?.meta?.localFile != null && !_isPlaying.value && _duration.value > 0 &&
             _position.value >= _duration.value
@@ -4525,6 +4606,11 @@ class OwnTVPlayer(
             return
         }
         if (exoActive) { exoEngine?.togglePlayPause(); return }
+        if (opening) {
+            load.pendingStartPaused = !load.pendingStartPaused
+            _isPlaying.value = !load.pendingStartPaused
+            return
+        }
         val now = android.os.SystemClock.elapsedRealtime()
         val pausedAt = load.pausedAtMs
         if (url != null && !_isPlaying.value && LiveResume.backToLiveEdge(
@@ -4889,6 +4975,7 @@ class OwnTVPlayer(
         liveStallJob?.cancel()
         if (initialized) mpvAsync { stopWithStopClassification("stop") }
         currentUrl = null
+        abandonedLiveUrl = null
         pendingUrl = null
         _isPlaying.value = false
         _buffering.value = false
@@ -4905,7 +4992,7 @@ class OwnTVPlayer(
         _error.value = PlayerErrors.visibleFailure(reason, url, PlaybackFailure.Channel)
     }
 
-    /** The channel [abandonLive] gave up on, for [retry]; cleared by the next load. */
+    /** The channel [abandonLive] gave up on, for [retry]; cleared by the next load and by [stop]. */
     private var abandonedLiveUrl: String? = null
 
     /**
@@ -5950,6 +6037,8 @@ class OwnTVPlayer(
                 if (value > 0) {
                     load.expectingPlayback = false // playback actually started
                     _playbackStarted.value = true
+                    item.hasPlayed = true
+                    item.playedUrl = null // the address on hand is the one that plays
                 }
                 logLiveFirstPosition()
                 maybeRefineFilmCache()
@@ -6074,8 +6163,11 @@ class OwnTVPlayer(
         if (exoActive) return
         when (property) {
             "pause" -> {
-                _isPlaying.value = !value
+                _isPlaying.value = !value && !load.pendingStartPaused
                 load.pausedAtMs = if (value) android.os.SystemClock.elapsedRealtime() else 0L
+                // Paused before its first position: none will come, and the channel must not count as one
+                // that never opened.
+                if (value && isLiveContent && load.fileLoaded) _playbackStarted.value = true
             }
             "paused-for-cache" -> { mpvPausedForCache = value; _buffering.value = value }
         }
@@ -6692,6 +6784,7 @@ class OwnTVPlayer(
                         maxRetries = maxRetries(),
                         altFormatAvailable = altFormat != null,
                         catchupPhpAvailable = catchupAlt != null,
+                        playedAddressWaits = isLiveContent && item.playedUrl != null,
                         triedTolerantDemux = item.triedTolerantDemux,
                         lastMpvError = load.lastMpvError,
                     ),
@@ -6699,12 +6792,17 @@ class OwnTVPlayer(
                 if (rung == StartFailureLadder.Rung.ALT_FORMAT && altFormat != null) {
                     item.triedAltFormat = true
                     item.autoRetries = 0
+                    if (isLiveContent && item.hasPlayed) item.playedUrl = currentUrl
                     android.util.Log.w(TAG, "live stream didn't start — trying format fallback -> ${altFormat.substringAfterLast('.')}")
                     _buffering.value = true
                     delay(FALLBACK_RETRY_DELAY_MS)
                     if (gen == loadGeneration) {
                         loadUrl(altFormat, currentMetaSnapshot(), isLiveContent, 0L, resetRetries = false)
                     }
+                } else if (rung == StartFailureLadder.Rung.PLAYED_ADDRESS) {
+                    _buffering.value = true
+                    delay(FALLBACK_RETRY_DELAY_MS)
+                    if (gen == loadGeneration) backToPlayedAddress("did not open")
                 } else if (rung == StartFailureLadder.Rung.CATCHUP_PHP && catchupAlt != null) {
                     // Some Xtream panels reject the path-style catch-up URL (they return an HTML
                     // error page → "unrecognized format") but accept the PHP query form. Try it.
@@ -6866,7 +6964,7 @@ class OwnTVPlayer(
             val reachedEnd = reachedEnd(dur, pos)
             if (reachedEnd) {
                 advanceAfterNaturalEnd()
-            } else {
+            } else if (!rewindGoesOn()) {
                 // The item did NOT reach its end: the provider dropped the connection mid-film.
                 // Nothing used to handle this — mpv went idle, the last frame stayed on screen and
                 // the app said nothing, so a cut-off movie was indistinguishable from a frozen one.
@@ -7004,6 +7102,11 @@ internal data class ItemState(
      *  catch-up archive the opposite, a panel whose live edge remuxes to HLS while its timeshift server
      *  only ever has `.ts` on disk. */
     @field:Volatile var triedAltFormat: Boolean = false,
+    /** This item has played, on whichever address. */
+    @field:Volatile var hasPlayed: Boolean = false,
+    /** Set while a live channel that had played is trying its other format: the address it played on, to go
+     *  back to when that does not open. Null once it was used or the other format plays. */
+    @field:Volatile var playedUrl: String? = null,
     /** This channel's early EOF has been checked once ([OwnTVPlayer.checkEarlyEof]). One shot, so a
      *  response that keeps ending early falls through to the open timeout instead of reloading forever. */
     @field:Volatile var eofChecked: Boolean = false,

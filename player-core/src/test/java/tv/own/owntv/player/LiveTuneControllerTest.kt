@@ -47,6 +47,7 @@ class LiveTuneControllerTest {
         override fun exoPlay(url: String, muted: Boolean, request: LiveRequest) {
             exoUrl = url
             exoFailed = false // a new load clears the engine's error, as the real one does
+            startedPaused = request.startPaused
             log += "exo:$url"
             order += "exo-open"
         }
@@ -69,7 +70,17 @@ class LiveTuneControllerTest {
             if (reason == null) exoLaterFailure?.let { val r = it.await(); if (stillOurs()) handOver(HandOver(r)) }
         }
 
+        /** The tune waiting to open, as the real engines are told of it. */
+        var waiting: WaitingTune? = null
+        /** Whether the latest stream was opened paused. */
+        var startedPaused = false
+        var pausedByUser = false
+        override fun setWaitingTune(tune: WaitingTune?) { waiting = tune }
+        override fun pausedByUser(onExo: Boolean) = pausedByUser
+        override fun exoPause() { log += "exo-pause" }
+
         override fun mpvPlay(url: String, request: LiveRequest) {
+            startedPaused = request.startPaused
             mpvHasStream = true
             log += "mpv:$url"
         }
@@ -742,6 +753,39 @@ class LiveTuneControllerTest {
     }
 
     @Test
+    fun `retry after giving up is a whole new tune, with its alarm and the other engine`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { budgetSecs = 10 }
+        val c = controller(engines, host)
+        c.preview(channel(70), muted = true) // opened from the preview pane, as on the television
+        runCurrent()
+        c.tune(channel(70))
+        advanceTimeBy(10_001)
+        assertEquals("exo-abandon", engines.log.last())
+        engines.exoFailed = true
+        engines.log.clear()
+
+        assertTrue(c.retry())
+        runCurrent()
+        assertEquals("ExoPlayer gets its turn again", listOf("exo:${channel(70).streamUrl}"), engines.log)
+        engines.exoWatch!!.complete("never opened")
+        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        assertEquals("mpv:${channel(70).streamUrl}", engines.log.last())
+        advanceTimeBy(10_000) // mpv stays silent too
+        assertEquals("mpv-abandon", engines.log.last())
+    }
+
+    @Test
+    fun `retry is the engine's own when no channel is being driven`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        c.tune(channel(71))
+        runCurrent()
+        c.releaseForArchive()
+        assertFalse(c.retry())
+    }
+
+    @Test
     fun `on other panels the handover from mpv keeps its asynchronous stop`() = runTest {
         LiveStreamQuirks.clearForTest()
         val engines = FakeEngines().apply { mpvHasStream = true }
@@ -749,5 +793,208 @@ class LiveTuneControllerTest {
         c.tune(channel(21))
         runCurrent()
         assertEquals(listOf("mpv-stop", "exo-open"), engines.order)
+    }
+
+    // --- Pause while no engine has the stream yet ---------------------------------------------------
+
+    @Test
+    fun `a pause while the tune waits opens the channel paused`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this).apply { sourceDelayMs = 1_000 })
+        c.tune(channel(80))
+        runCurrent()
+        assertTrue("a tune that will play is waiting", c.opening)
+        assertFalse(engines.waiting!!.paused)
+        engines.waiting!!.paused = true
+        advanceTimeBy(1_001)
+        assertEquals(listOf("exo:${channel(80).streamUrl}"), engines.log)
+        assertTrue(engines.startedPaused)
+        assertFalse("the engine takes over Play and Pause", c.opening)
+        assertEquals(null, engines.waiting)
+    }
+
+    @Test
+    fun `play after a pause while waiting plays`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this).apply { sourceDelayMs = 1_000 })
+        c.tune(channel(81))
+        runCurrent()
+        engines.waiting!!.paused = true
+        advanceTimeBy(500)
+        engines.waiting!!.paused = false
+        advanceTimeBy(501)
+        assertEquals(listOf("exo:${channel(81).streamUrl}"), engines.log)
+        assertFalse(engines.startedPaused)
+    }
+
+    @Test
+    fun `another channel picked after the pause plays, and so does a retry`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this).apply { sourceDelayMs = 1_000 })
+        c.tune(channel(82))
+        runCurrent()
+        engines.waiting!!.paused = true
+        c.tune(channel(83))
+        advanceTimeBy(1_001)
+        assertEquals(listOf("exo:${channel(83).streamUrl}"), engines.log)
+        assertFalse(engines.startedPaused)
+
+        engines.pausedByUser = true
+        assertTrue(c.retry())
+        assertFalse(engines.waiting!!.paused)
+        advanceTimeBy(1_001)
+        assertFalse(engines.startedPaused)
+    }
+
+    @Test
+    fun `a pause while the portal makes the link is kept, on both engines`() = runTest {
+        for (preference in listOf(EnginePreference.EXO_FIRST, EnginePreference.MPV_FIRST)) {
+            val link = CompletableDeferred<String?>()
+            val engines = FakeEngines()
+            val host = FakeHost(this).apply { stalker = true; this.preference = preference }
+            val slow = object : LiveTuneController.Host by host {
+                override suspend fun resolve(source: SourceEntity, cmd: String): String? = link.await()
+            }
+            val c = LiveTuneController(backgroundScope, engines, slow)
+            c.tune(channel(84))
+            runCurrent()
+            assertTrue(c.opening)
+            engines.waiting!!.paused = true
+            link.complete("http://portal.invalid/link")
+            runCurrent()
+            assertTrue("opened on $preference: ${engines.log}", engines.log.last().endsWith("http://portal.invalid/link"))
+            assertTrue(engines.startedPaused)
+            assertFalse(c.opening)
+        }
+    }
+
+    @Test
+    fun `a pause while mpv waits for ExoPlayer's release opens mpv paused`() = runTest {
+        val engines = FakeEngines().apply { exoUrl = "http://preview.invalid/x" }
+        val c = controller(engines, FakeHost(this).apply { preference = EnginePreference.MPV_FIRST })
+        c.tune(channel(85))
+        runCurrent()
+        engines.waiting!!.paused = true
+        advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+        assertEquals("mpv:${channel(85).streamUrl}", engines.log.last())
+        assertTrue(engines.startedPaused)
+    }
+
+    @Test
+    fun `a paused channel handed to the other engine stays paused, and may be played while it waits`() = runTest {
+        for (played in listOf(false, true)) {
+            val engines = FakeEngines()
+            val c = controller(engines, FakeHost(this))
+            c.tune(channel(86))
+            runCurrent()
+            engines.pausedByUser = true
+            engines.exoWatch!!.complete("boom")
+            runCurrent()
+            assertTrue(c.opening)
+            assertTrue(engines.waiting!!.paused)
+            if (played) engines.waiting!!.paused = false
+            advanceTimeBy(OwnTVPlayer.SURFACE_HANDOFF_MS + 1)
+            assertEquals("mpv:${channel(86).streamUrl}", engines.log.last())
+            assertEquals(!played, engines.startedPaused)
+        }
+    }
+
+    @Test
+    fun `a preview promoted by a paused tune is paused`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this)
+        val c = controller(engines, host)
+        c.preview(channel(87), muted = true)
+        runCurrent()
+        host.sourceDelayMs = 1_000
+        c.tune(channel(87))
+        runCurrent()
+        engines.waiting!!.paused = true
+        advanceTimeBy(1_001)
+        assertEquals(listOf("exo-unmute", "exo-pause"), engines.log.takeLast(2))
+        assertFalse(c.opening)
+    }
+
+    @Test
+    fun `the wait ends with whatever ends the tune`() = runTest {
+        val ends = listOf<Pair<String, (LiveTuneController) -> Unit>>(
+            "stop" to { it.stop() },
+            "film or catch-up" to { it.cancelTune(); it.releaseForArchive() },
+            "detach" to { it.detach() },
+            "hidden" to { it.onHidden() },
+            "cancelled" to { it.cancelTune() },
+        )
+        for ((name, end) in ends) {
+            val engines = FakeEngines()
+            val c = controller(engines, FakeHost(this).apply { sourceDelayMs = 1_000 })
+            c.tune(channel(88))
+            runCurrent()
+            assertTrue(name, c.opening)
+            end(c)
+            runCurrent()
+            assertFalse(name, c.opening)
+            assertEquals(name, null, engines.waiting)
+            advanceTimeBy(2_000)
+            assertTrue(name, engines.log.isEmpty())
+        }
+    }
+
+    @Test
+    fun `a tune the app refuses ends the wait`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        c.launch { delay(500) }
+        runCurrent()
+        assertTrue(c.opening)
+        advanceTimeBy(501)
+        assertFalse(c.opening)
+    }
+
+    @Test
+    fun `a pause while a catch-up's link is fetched reaches the archive`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        var handedOver: WaitingTune? = null
+        c.launch {
+            delay(1_000) // the archive's address
+            releaseForArchive()
+            handedOver = engines.waiting // what the player finds when it is given the archive next
+        }
+        runCurrent()
+        engines.waiting!!.paused = true
+        advanceTimeBy(1_001)
+        assertEquals(true, handedOver?.paused)
+        assertFalse("and ends with the tune", c.opening)
+        assertEquals(null, engines.waiting)
+    }
+
+    @Test
+    fun `giving up while the link is awaited ends the wait`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { stalker = true; budgetSecs = 10 }
+        val c = LiveTuneController(backgroundScope, engines, object : LiveTuneController.Host by host {
+            override suspend fun resolve(source: SourceEntity, cmd: String): String? = CompletableDeferred<String?>().await()
+        })
+        c.tune(channel(89))
+        advanceTimeBy(9_000)
+        assertTrue(c.opening)
+        advanceTimeBy(1_001)
+        assertEquals("exo-abandon", engines.log.last())
+        assertFalse(c.opening)
+    }
+
+    @Test
+    fun `the television's return plays the channel`() = runTest {
+        val engines = FakeEngines()
+        val c = controller(engines, FakeHost(this))
+        c.tune(channel(90))
+        runCurrent()
+        engines.pausedByUser = true
+        assertTrue(c.onHidden())
+        engines.exoStop() // the app frees both engines while it is hidden
+        c.onVisible()
+        runCurrent()
+        assertEquals(2, engines.log.count { it.startsWith("exo:") })
+        assertFalse(engines.startedPaused)
     }
 }

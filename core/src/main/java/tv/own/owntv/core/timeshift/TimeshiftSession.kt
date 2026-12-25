@@ -1,5 +1,7 @@
 package tv.own.owntv.core.timeshift
 
+import tv.own.owntv.core.recording.DashPosition
+import tv.own.owntv.core.recording.HlsPosition
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileInputStream
@@ -61,6 +63,22 @@ class TimeshiftSession(
      * stream has no such clock. A reconnect skips what it already has up to here — see [TsCutter].
      */
     @Volatile var savedPcrMs: Long? = null
+
+    /**
+     * Whether the connection that wrote the saved copy flagged random-access keyframes. A stream that
+     * never sets the flag cannot wait for one on resume; a stream known to set it keeps waiting.
+     */
+    @Volatile var savedStreamFlaggedRandomAccess: Boolean = true
+
+    /**
+     * How far the channel's HLS playlist has been saved. Kept when the pieces are dropped (a new init
+     * segment): it says what the provider was already asked for, not what is still on disk.
+     */
+    internal val hls = HlsPosition()
+
+    /** The same for a DASH channel. */
+    internal val dash = DashPosition()
+
     private var initFile: File? = null
     private var initBytes: ByteArray? = null
 
@@ -101,6 +119,9 @@ class TimeshiftSession(
     /** Delete every saved piece but stay open: readers wait for the next piece, as at a new buffer's start. */
     fun discardSaved() = synchronized(lock) {
         dropAllLocked()
+        // With nothing kept there is nothing to repeat: the channel starts as if tuned afresh.
+        hls.main.restart()
+        dash.tracks.forEach { it.restart() }
         lock.notifyAll()
     }
 
@@ -123,6 +144,9 @@ class TimeshiftSession(
         pieces.addLast(piece)
         lock.notifyAll()
     }
+
+    /** A piece is being written; false after a drop or a park closed it. */
+    val hasOpenPiece: Boolean get() = synchronized(lock) { out != null }
 
     fun write(bytes: ByteArray, offset: Int, length: Int) {
         val stream = synchronized(lock) { out } ?: return
@@ -359,6 +383,7 @@ class TimeshiftSession(
 
     private fun dropAllLocked() {
         savedPcrMs = null
+        savedStreamFlaggedRandomAccess = true
         runCatching { out?.close() }
         out = null
         pieces.forEach { it.file.delete() }

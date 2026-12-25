@@ -23,6 +23,16 @@ class TsCutter(
     private val targetMs: Long = TARGET_PIECE_MS,
     /** The stream clock (ms) of the newest picture already saved; null for a copy with nothing in it. */
     private val resumeAfterPcrMs: Long? = null,
+    /**
+     * Whether the saved copy was written from a stream that flagged random-access keyframes. A
+     * stream that never flags them cannot be asked to wait for a flag on resume.
+     */
+    private val savedStreamFlaggedRandomAccess: Boolean = true,
+    /**
+     * For a source that repeats more than a provider's usual burst: given the first stream-clock value of this
+     * connection, the value up to which it is saved already. Null, or null from it: [resumeAfterPcrMs] decides.
+     */
+    private val savedUntil: ((firstPcrMs: Long) -> Long?)? = null,
     private val wallClock: () -> Long = System::currentTimeMillis,
 ) {
     /** Where the packets go. [cut] closes the running piece and opens the next. */
@@ -49,6 +59,7 @@ class TsCutter(
 
     /** Still inside the provider's replay of what the copy already holds (see [resumeAfterPcrMs]). */
     private var skippingReplay = resumeAfterPcrMs != null
+    private var savedUntilMs: Long? = null
     /** Past the replay, waiting for a place a player can start. */
     private var awaitingStart = false
     /** Packets dropped as already saved — for the join's log line. */
@@ -62,6 +73,9 @@ class TsCutter(
     /** The stream clock of the newest packet written to [Sink]; -1 before any. */
     var writtenPcrMs = -1L
         private set
+
+    /** Whether this connection has flagged a video packet as a random-access point. */
+    val flaggedRandomAccess: Boolean get() = sawRandomAccess
 
     /** True once a 0x47 sync pattern has been found — false for a stream that is not TS at all. */
     var synced = false
@@ -149,6 +163,11 @@ class TsCutter(
             firstPesPid = pid
         }
 
+        // Remember a random-access flag even while replay packets are skipped: whether the stream
+        // sets the flag at all tells a later resume whether it may fall back to a picture start.
+        // Some HLS/TS encoders never set it.
+        if (pid == videoPid && randomAccess) sawRandomAccess = true
+
         if (skippingReplay || awaitingStart) {
             packetsSkipped++
             // The replay itself is bounded by the clock (MAX_REPLAY_MS), however many megabytes a 4K
@@ -189,7 +208,13 @@ class TsCutter(
     /** Where a piece may begin after a replay: a keyframe, the tables known. */
     private fun isStartPoint(pid: Int, pusi: Boolean, randomAccess: Boolean): Boolean {
         if (patPacket == null || pmtPacket == null) return false
-        if (videoPid >= 0) return pid == videoPid && randomAccess
+        // A saved stream that never flagged random-access keyframes cannot wait for a flag that never
+        // comes, so its picture starts are the best boundary. A stream that flagged them keeps the
+        // stricter rule; one that starts flagging them now does too once a flag has been seen.
+        if (videoPid >= 0) {
+            return pid == videoPid &&
+                (randomAccess || (pusi && !savedStreamFlaggedRandomAccess && !sawRandomAccess))
+        }
         return pid == firstPesPid && pusi
     }
 
@@ -199,7 +224,6 @@ class TsCutter(
         val elapsed = pieceDurationMs()
         if (videoPid >= 0) {
             if (pid != videoPid) return false
-            if (randomAccess) sawRandomAccess = true
             if (randomAccess) return elapsed >= targetMs
             // A stream that never flags keyframes: cut on a picture start once a piece has run long,
             // so the buffer still moves. The first frames after such a cut may show blocks.
@@ -218,12 +242,15 @@ class TsCutter(
     }
 
     private fun onPcr(ms: Long) {
-        if (firstPcrMs < 0) firstPcrMs = ms
+        if (firstPcrMs < 0) {
+            firstPcrMs = ms
+            if (skippingReplay) savedUntilMs = savedUntil?.invoke(ms)
+        }
         if (skippingReplay) {
             val saved = resumeAfterPcrMs ?: -1L
             // Behind the saved copy by less than a provider's replay: already saved. Anything else — the
             // stream moved on, or its clock restarted — is new.
-            val replayed = ms <= saved && saved - ms <= MAX_REPLAY_MS
+            val replayed = savedUntilMs?.let { ms <= it } ?: (ms <= saved && saved - ms <= MAX_REPLAY_MS)
             if (!replayed) {
                 skippingReplay = false
                 awaitingStart = true

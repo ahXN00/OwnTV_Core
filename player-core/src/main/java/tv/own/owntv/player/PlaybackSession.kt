@@ -120,6 +120,9 @@ class PlaybackSession(
      * button did nothing. Assigned once by the app's live screen; null keeps the old no-op.
      */
     var livePrevious: (() -> Unit)? = null
+
+    /** "Next" on a live channel, which no engine can answer either: only the app knows its list. Null does nothing. */
+    var liveNext: (() -> Unit)? = null
     private var collectJob: Job? = null
     private var session: MediaSession? = null
 
@@ -164,7 +167,8 @@ class PlaybackSession(
             engine.currentMeta,
             engine.position,
             engine.duration,
-        ) { playing, meta, position, duration -> State(playing, meta, position, duration, engine.isLiveContent) }
+            engine.playRequestedUpdates(),
+        ) { playing, meta, position, duration, requested -> State(playing, requested, meta, position, duration, engine.isLiveContent) }
             .onEach(::publish)
             .launchIn(scope)
     }
@@ -186,6 +190,8 @@ class PlaybackSession(
 
     private data class State(
         val playing: Boolean,
+        /** Asked to play, loading included: what the card's button goes by. */
+        val requested: Boolean,
         val meta: MediaMeta,
         val positionMs: Long,
         val durationMs: Long,
@@ -235,7 +241,7 @@ class PlaybackSession(
                 PlaybackState.Builder()
                     .setActions(actions)
                     .setState(
-                        if (state.playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED,
+                        if (state.playing || state.requested) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED,
                         state.positionMs,
                         if (state.playing) 1f else 0f,
                     )
@@ -264,7 +270,7 @@ class PlaybackSession(
                             when (ev.keyCode) {
                                 KeyEvent.KEYCODE_MEDIA_PLAY -> onPlay()
                                 KeyEvent.KEYCODE_MEDIA_PAUSE -> onPause()
-                                else -> if (engine?.isPlaying?.value == true) onPause() else onPlay()
+                                else -> withEngine { if (it.playRequested) onPause() else onPlay() }
                             }
                             return true
                         }
@@ -274,7 +280,7 @@ class PlaybackSession(
             }
             // Either transport button is the user speaking for themselves, so any resume this class
             // still owed is cancelled: their choice is newer than the interruption's.
-            override fun onPlay() = withEngine { interruption = null; if (!it.isPlaying.value) it.togglePlayPause() }
+            override fun onPlay() = withEngine { interruption = null; if (!it.playRequested) it.togglePlayPause() }
             override fun onPause() = pauseByChoice()
             // Nothing here may tear the player down — this session doesn't own the UI. "Stop" from a
             // system control therefore means "silence it", which is a pause the user can undo.
@@ -297,8 +303,8 @@ class PlaybackSession(
                 val seek = it.nav.value.skipSeekMs(seekOnStandaloneSkip, it.isLiveContent, forward, it.seekStepMs.value)
                 when {
                     seek != null -> it.seekBy(seek)
+                    it.isLiveContent -> (if (forward) liveNext else livePrevious)?.invoke()
                     forward -> it.next()
-                    it.isLiveContent -> livePrevious?.invoke()
                     else -> it.previous()
                 }
             }
@@ -361,7 +367,7 @@ class PlaybackSession(
         interruption = null
         withEngine {
             // An already paused engine emits no new state to trigger publish().
-            if (it.isPlaying.value) it.togglePlayPause() else abandonFocus()
+            if (it.playRequested) it.togglePlayPause() else abandonFocus()
         }
     }
 
@@ -370,7 +376,7 @@ class PlaybackSession(
 
     private fun pauseForInterruption() {
         withEngine {
-            if (!it.isPlaying.value) return@withEngine // already paused: nothing owed, nothing to do
+            if (!it.playRequested) return@withEngine // already paused: nothing owed, nothing to do
             interruption = Interruption(it.currentMeta.value.title)
             it.togglePlayPause()
         }
@@ -380,7 +386,7 @@ class PlaybackSession(
         withEngine {
             val pause = interruption ?: return@withEngine
             interruption = null
-            if (!it.isPlaying.value) {
+            if (!it.playRequested) {
                 if (pause.stillOwed(it.currentMeta.value.title, playing = false)) it.togglePlayPause()
                 else abandonFocus()
             }

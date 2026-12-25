@@ -10,15 +10,21 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.Call
+import okhttp3.Headers
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import tv.own.owntv.core.recording.DashManifest
-import tv.own.owntv.core.recording.DashRecordingPlan
-import tv.own.owntv.core.recording.HlsAes
+import tv.own.owntv.core.recording.DashClock
+import tv.own.owntv.core.recording.DashSource
 import tv.own.owntv.core.recording.HlsMediaPlaylist
-import java.io.ByteArrayInputStream
+import tv.own.owntv.core.recording.HlsSink
+import tv.own.owntv.core.recording.HlsSource
+import tv.own.owntv.core.recording.HlsTrack
+import tv.own.owntv.core.recording.HlsUnsupported
+import tv.own.owntv.core.recording.MAX_PLAYLIST_BYTES
+import tv.own.owntv.core.recording.wholeBody
 import java.io.InputStream
 
 /**
@@ -35,7 +41,9 @@ import java.io.InputStream
  * HLS `METHOD=AES-128` is decrypted as it arrives, as the recorder does: the key is a plain URL every
  * player fetches, and a saved copy of ciphertext is a channel no engine can open.
  *
- * What it cannot turn into one stream — other encrypted HLS, separate audio (HLS renditions, two-track DASH),
+ * HLS sound with a playlist of its own is joined into the MPEG-TS stream, when the channel has just one.
+ *
+ * What it cannot turn into one stream — other encrypted HLS, a choice of separate sounds, two-track DASH,
  * protected DASH, anything that is not TS or fragmented MP4 — is [Result.Unsupported], and the channel
  * plays the ordinary way instead. A refusal on the first connection is [Result.Refused] for the same
  * reason: timeshift must never make a channel less playable than it was without it.
@@ -138,8 +146,7 @@ class TimeshiftDownloader(
                 return Result.Refused(why)
             }
             if (offline) {
-                session.endPiece(durationMs = null)
-                session.markGap()
+                breakOff()
                 log("timeshift: no network ($why) — waiting")
                 delay(TimeshiftRules.reconnectDelayMs(TimeshiftRules.MAX_RECONNECTS))
                 continue
@@ -147,9 +154,7 @@ class TimeshiftDownloader(
             // Earned back by a long run of good downloading, as the live engines' reconnect budget is.
             if (clock() - attemptStart >= TimeshiftRules.HEALTHY_MS) failures = 0
             failures++
-            // The piece the drop cut short is closed on the wall clock; the next one follows a hole.
-            session.endPiece(durationMs = null)
-            session.markGap()
+            breakOff()
             if (failures > TimeshiftRules.MAX_RECONNECTS) {
                 log("timeshift: giving up after $failures drops — $why")
                 return Result.GaveUp(why)
@@ -160,19 +165,32 @@ class TimeshiftDownloader(
         }
     }
 
+    /**
+     * The piece the drop cut short is closed on the wall clock; the next one follows a hole. A
+     * fragment that can still be completed stays open: without its missing half the stream would be broken.
+     */
+    private fun breakOff() {
+        val completable = (session.hls.main.partial != null || session.dash.tracks[0].partial != null) && session.container == TimeshiftSession.Container.FMP4
+        if (!completable) session.endPiece(durationMs = null)
+        session.markGap()
+    }
+
     private suspend fun attempt() {
         val url = request.url() ?: throw Failure("no stream address")
-        call(url).use { response ->
+        // A playlist's own answer is closed before its segments are fetched: held open for as long as the
+        // channel is saved, it can be the account's only connection.
+        val follow: suspend () -> Unit = call(url).use { response ->
             if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
             val peek = response.peekBody(PEEK_BYTES).string()
             val type = response.header("Content-Type")
             val finalUrl = response.request.url.toString()
             when {
-                HlsMediaPlaylist.looksLikePlaylist(type, peek) -> hls(finalUrl, text(response))
-                DashManifest.looksLikeDashManifest(type, peek) -> dash(finalUrl, text(response))
-                else -> transportStream(response.body.byteStream())
+                HlsMediaPlaylist.looksLikePlaylist(type, peek) -> text(response).let { { hls(finalUrl, it) } }
+                DashManifest.looksLikeDashManifest(type, peek) -> text(response).let { { dash(finalUrl, it, response.headers) } }
+                else -> return transportStream(response.body.byteStream())
             }
         }
+        follow()
     }
 
     // --- MPEG-TS ------------------------------------------------------------------------------------
@@ -193,7 +211,11 @@ class TimeshiftDownloader(
     private suspend fun transportStream(input: InputStream) {
         session.setContainer(TimeshiftSession.Container.TS)
         val resumeAfter = session.savedPcrMs
-        val cutter = TsCutter(wallClock = clock, resumeAfterPcrMs = resumeAfter)
+        val cutter = TsCutter(
+            resumeAfterPcrMs = resumeAfter,
+            savedStreamFlaggedRandomAccess = session.savedStreamFlaggedRandomAccess,
+            wallClock = clock,
+        )
         val sink = PieceSink()
         val buffer = ByteArray(READ_BYTES)
         var joinLogged = false
@@ -213,6 +235,7 @@ class TimeshiftDownloader(
                     }
                     session.flush()
                     cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
+                    session.savedStreamFlaggedRandomAccess = cutter.flaggedRandomAccess
                     started = true
                 }
             }
@@ -222,158 +245,95 @@ class TimeshiftDownloader(
     // --- HLS ----------------------------------------------------------------------------------------
 
     private suspend fun hls(url: String, firstText: String) {
-        var playlistUrl = url
-        var text = firstText
-        if (HlsMaster.isMaster(text)) {
-            val variant = HlsMaster.choose(text, request.maxVideoHeight)
-                ?: throw NotSupported("every HLS variant has separate sound")
-            playlistUrl = absolute(url, variant.uri) ?: throw NotSupported("unreadable HLS variant address")
-            text = fetchText(playlistUrl)
+        val source = HlsSource(
+            call = ::call,
+            position = session.hls,
+            choose = { master, _ -> HlsMaster.chooseForRewind(master, request.maxVideoHeight) },
+            edgeOnly = true,
+            clock = clock,
+            log = { log("timeshift: $it") },
+        )
+        try {
+            source.open(url, firstText)
+            source.run(RewindSink())
+        } catch (e: HlsUnsupported) {
+            throw NotSupported(e.message.orEmpty())
         }
-        val cutter = TsCutter(wallClock = clock, resumeAfterPcrMs = session.savedPcrMs)
-        val sink = PieceSink()
-        var lastSequence = -1L
-        var mapKey: String? = null
-        val keys = HashMap<String, ByteArray>()
-        while (true) {
-            currentCoroutineContext().ensureActive()
-            val playlist = HlsMediaPlaylist.parse(text)
-            if (playlist.isEncrypted) throw NotSupported("encrypted HLS")
-            val map = HlsMaster.mapUri(text)
-            if (map != null) {
-                // The init URI may be re-signed every cycle; only its path says whether it changed.
-                val key = map.substringBefore('?')
-                if (key != mapKey) {
-                    val initUrl = absolute(playlistUrl, map) ?: throw NotSupported("unreadable init segment address")
-                    session.setContainer(TimeshiftSession.Container.FMP4, fetchBytes(initUrl))
-                    mapKey = key
-                }
-            } else if (mapKey == null) {
-                session.setContainer(TimeshiftSession.Container.TS)
+        throw Failure("the playlist ended")
+    }
+
+    private inner class RewindSink : HlsSink {
+        private val cutter = TsCutter(
+            resumeAfterPcrMs = session.savedPcrMs,
+            savedStreamFlaggedRandomAccess = session.savedStreamFlaggedRandomAccess,
+            wallClock = clock,
+        )
+        private val pieces = PieceSink()
+
+        override suspend fun proceed() = true
+
+        override fun gap() = session.markGap()
+
+        override fun header(track: HlsTrack, init: ByteArray) =
+            session.setContainer(TimeshiftSession.Container.FMP4, init)
+
+        // Fragments are copied as they are, so the rest of one goes behind its first part, as long as that
+        // piece is still open. MPEG-TS is taken again from the start: the cutter drops what is saved.
+        override fun resumes(track: HlsTrack) =
+            session.container == TimeshiftSession.Container.FMP4 && session.hasOpenPiece
+
+        override fun begin(track: HlsTrack, segment: HlsMediaPlaylist.Segment, resumed: Boolean) {
+            if (segment.map == null) session.setContainer(TimeshiftSession.Container.TS)
+            else if (!resumed) session.beginPiece()
+        }
+
+        override fun write(track: HlsTrack, bytes: ByteArray, offset: Int, length: Int) {
+            if (session.container == TimeshiftSession.Container.FMP4) {
+                session.write(bytes, offset, length)
+                session.flush()
+                started = true
+                return
             }
-            // The window has scrolled past us (a slow cycle): rejoin where it is now.
-            if (lastSequence >= 0 && playlist.mediaSequence > lastSequence + 1) {
-                lastSequence = playlist.mediaSequence - 1
-                session.markGap()
+            cutter.feed(bytes, offset, length, pieces)
+            if (!pieces.open) return
+            session.flush()
+            cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
+            session.savedStreamFlaggedRandomAccess = cutter.flaggedRandomAccess
+            started = true
+        }
+
+        override fun end(track: HlsTrack, segment: HlsMediaPlaylist.Segment, complete: Boolean) {
+            if (!complete) return
+            if (segment.map == null) {
+                if (!cutter.synced) throw NotSupported("HLS segments are not MPEG-TS")
+                return
             }
-            // First cycle: the newest few segments, as a player starts — not the provider's whole window.
-            val due = if (lastSequence < 0) playlist.segments.takeLast(START_SEGMENTS)
-                else playlist.segments.filter { it.sequence > lastSequence }
-            for (segment in due) {
-                currentCoroutineContext().ensureActive()
-                val segmentUrl = absolute(playlistUrl, segment.uri) ?: run {
-                    log("timeshift: segment ${segment.sequence} has an unreadable address — skipped")
-                    continue
-                }
-                val aes = segment.key?.let { k ->
-                    // Under a key the init segment is encrypted too; that shape is left to the players.
-                    if (map != null) throw NotSupported("AES-128 fragmented MP4 HLS")
-                    val keyUrl = absolute(playlistUrl, k.uri) ?: throw NotSupported("unreadable HLS key address")
-                    Aes(keys.getOrPut(keyUrl) { fetchKey(keyUrl) }, HlsAes.ivFor(segment))
-                }
-                val ok = if (map != null) {
-                    fmp4Piece(segmentUrl, (segment.durationSecs * 1000).toLong())
-                } else {
-                    tsSegment(segmentUrl, cutter, sink, aes)
-                }
-                // One refused segment is a hole, not a failure — the recorder's judgement.
-                if (!ok) log("timeshift: segment ${segment.sequence} refused")
-                lastSequence = segment.sequence
-            }
-            if (playlist.endList) throw Failure("the playlist ended")
-            delay(playlist.pollIntervalMs)
-            text = fetchText(playlistUrl)
+            session.endPiece(Math.round(segment.durationSecs * 1000))
+            session.trim(windowMs())
         }
     }
 
-    /** The key and IV of one AES-128 segment. */
-    private class Aes(val key: ByteArray, val iv: ByteArray)
-
-    private suspend fun tsSegment(url: String, cutter: TsCutter, sink: PieceSink, aes: Aes?): Boolean =
-        call(url).use { response ->
-            if (!response.isSuccessful) return false
-            val buffer = ByteArray(READ_BYTES)
-            body(response, aes).use { input ->
-                while (true) {
-                    currentCoroutineContext().ensureActive()
-                    val n = input.read(buffer)
-                    currentCoroutineContext().ensureActive() // see [transportStream]
-                    if (n < 0) break
-                    cutter.feed(buffer, 0, n, sink)
-                    if (sink.open) {
-                        session.flush()
-                        cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
-                        started = true
-                    }
-                }
-            }
-            if (!cutter.synced) throw NotSupported("HLS segments are not MPEG-TS")
-            true
-        }
-
-    /** One fragmented-MP4 segment as one piece, readable while it is still arriving. */
-    private suspend fun fmp4Piece(url: String, durationMs: Long): Boolean =
-        call(url).use { response ->
-            if (!response.isSuccessful) return false
-            session.beginPiece()
-            val buffer = ByteArray(READ_BYTES)
-            response.body.byteStream().use { input ->
-                while (true) {
-                    currentCoroutineContext().ensureActive()
-                    val n = input.read(buffer)
-                    currentCoroutineContext().ensureActive() // see [transportStream]
-                    if (n < 0) break
-                    session.write(buffer, 0, n)
-                    session.flush()
-                    started = true
-                }
-            }
-            session.endPiece(durationMs)
-            session.trim(windowMs())
-            true
-        }
-
     // --- DASH ---------------------------------------------------------------------------------------
 
-    private suspend fun dash(url: String, firstText: String) {
-        var text = firstText
-        var representationId: String? = null
-        var lastNumber = -1L
-        while (true) {
-            currentCoroutineContext().ensureActive()
-            val manifest = DashManifest.parse(text) ?: throw NotSupported("unreadable DASH manifest")
-            if (manifest.contentProtected) throw NotSupported("protected DASH")
-            val representation = if (representationId == null) {
-                val selection = DashRecordingPlan.selectTracks(manifest) ?: throw NotSupported("DASH without tracks")
-                if (selection.needsMux) throw NotSupported("DASH with separate audio and video")
-                val chosen = selection.tracks.single()
-                if (chosen.mimeType?.contains("webm", ignoreCase = true) == true) throw NotSupported("WebM DASH")
-                val init = chosen.initializationUrl ?: throw NotSupported("DASH without an init segment")
-                session.setContainer(
-                    TimeshiftSession.Container.FMP4,
-                    fetchBytes(absolute(url, init) ?: throw NotSupported("unreadable init segment address")),
-                )
-                representationId = chosen.id
-                chosen
-            } else {
-                manifest.representations.firstOrNull { it.id == representationId }
-                    ?: throw Failure("the DASH representation went away")
-            }
-            val plan = DashRecordingPlan.nextSegments(manifest, representation, lastNumber, clock())
-            if (plan.unschedulable) throw NotSupported("unschedulable DASH manifest")
-            for (segment in plan.segments) {
-                currentCoroutineContext().ensureActive()
-                val segmentUrl = absolute(url, segment.url) ?: run {
-                    log("timeshift: DASH segment ${segment.number} has an unreadable address — skipped")
-                    continue
-                }
-                if (!fmp4Piece(segmentUrl, segment.durationMs)) log("timeshift: DASH segment ${segment.number} refused")
-            }
-            lastNumber = plan.lastNumber
-            if (!manifest.dynamic) throw Failure("the DASH manifest is not live")
-            delay(DashRecordingPlan.pollIntervalMs(manifest, representation))
-            text = fetchText(url)
+    private suspend fun dash(url: String, firstText: String, headers: Headers) {
+        val source = DashSource(
+            call = ::call,
+            position = session.dash,
+            time = DashClock(clock, newCall = client::newCall, userAgent = request.userAgent),
+            edgeOnly = true,
+            clock = clock,
+            log = { log("timeshift: $it") },
+        )
+        try {
+            source.open(url, firstText, headers)
+            if (source.separateSound) throw NotSupported("DASH with separate audio and video")
+            if (source.main.mimeType?.contains("webm", ignoreCase = true) == true) throw NotSupported("WebM DASH")
+            if (source.main.initializationUrl == null) throw NotSupported("DASH without an init segment")
+            source.run(RewindSink())
+        } catch (e: HlsUnsupported) {
+            throw NotSupported(e.message.orEmpty())
         }
+        throw Failure("the DASH manifest ended")
     }
 
     // --- HTTP ---------------------------------------------------------------------------------------
@@ -387,64 +347,14 @@ class TimeshiftDownloader(
         return call.execute()
     }
 
-    private fun fetchText(url: String): String = call(url).use { response ->
-        if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
-        text(response)
-    }
-
-    /** A playlist or manifest body, at most [MAX_MANIFEST_BYTES]. */
-    private fun text(response: Response): String = capped(response, MAX_MANIFEST_BYTES, "playlist").toString(Charsets.UTF_8)
-
-    /**
-     * The whole body when it is at most [max] bytes; a [Failure] otherwise. These reads land in memory,
-     * and a panel answering an address with a stream instead of the small file it names would fill it.
-     */
-    private fun capped(response: Response, max: Long, what: String): ByteArray {
-        val declared = response.body.contentLength()
-        if (declared > max) throw Failure("$what too large ($declared bytes)")
-        val source = response.body.source()
-        source.request(max + 1)
-        if (source.buffer.size > max) throw Failure("$what too large")
-        return source.buffer.readByteArray()
-    }
-
-    /** A segment's bytes: as they arrive, or — under AES-128 — whole and decrypted (CBC needs the end). */
-    private fun body(response: Response, aes: Aes?): InputStream {
-        if (aes == null) return response.body.byteStream()
-        // A wrong key fails the padding check rather than saving noise.
-        val clear = runCatching { HlsAes.decrypt(response.body.bytes(), aes.key, aes.iv) }
-            .getOrElse { throw Failure("AES-128 segment would not decrypt") }
-        return ByteArrayInputStream(clear)
-    }
-
-    private fun fetchKey(url: String): ByteArray = call(url).use { response ->
-        if (!response.isSuccessful) throw Failure("AES-128 key: HTTP ${response.code}")
-        // Judged before reading: a declared length that is not a key's is not a key.
-        val declared = response.body.contentLength()
-        if (declared >= 0 && declared != HlsAes.KEY_BYTES.toLong()) throw Failure("AES-128 key is not a key")
-        capped(response, HlsAes.KEY_BYTES.toLong(), "AES-128 key")
-            .takeIf { it.size == HlsAes.KEY_BYTES } ?: throw Failure("AES-128 key is not a key")
-    }
-
-    /** An init segment: a few kilobytes, never more than [MAX_INIT_BYTES]. */
-    private fun fetchBytes(url: String): ByteArray = call(url).use { response ->
-        if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
-        capped(response, MAX_INIT_BYTES, "init segment")
-    }
-
-    private fun absolute(base: String, uri: String): String? = resolveSegmentUrl(base, uri)
+    /** A playlist or manifest body, read whole. */
+    private fun text(response: Response): String = response.wholeBody(MAX_PLAYLIST_BYTES, "playlist").toString(Charsets.UTF_8)
 
     private companion object {
         const val PEEK_BYTES = 1024L
         const val READ_BYTES = 64 * 1024
         /** Half a megabyte without one TS sync pattern is not a transport stream. */
         const val NOT_TS_BYTES = 512L * 1024
-        /** How far behind the HLS live edge the buffer starts, in segments — where a player would. */
-        const val START_SEGMENTS = 3
-        /** A live playlist or DASH manifest is kilobytes; a long DVR window, a few megabytes at most. */
-        const val MAX_MANIFEST_BYTES = 8L * 1024 * 1024
-        /** An fMP4 init segment (`ftyp` + `moov`) is a few kilobytes. */
-        const val MAX_INIT_BYTES = 2L * 1024 * 1024
     }
 }
 
