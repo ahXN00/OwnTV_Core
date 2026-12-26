@@ -94,7 +94,7 @@ enum class RecordingStatus { SCHEDULED, RECORDING, COMPLETED, FAILED, MISSED, CA
 enum class RecordingFailure {
     NONE,
 
-    /** Free space reached the reserve floor. Whatever was captured is kept and playable. */
+    /** Free space reached the reserve floor. Whatever was captured is kept and playable, so a COMPLETED row can carry this. */
     NO_SPACE,
 
     /**

@@ -74,7 +74,7 @@ data class RecordingEntity(
     val startMs: Long,
     val stopMs: Long,
     val status: RecordingStatus = RecordingStatus.SCHEDULED,
-    /** Why it failed or was missed. [RecordingFailure.NONE] whenever nothing went wrong. */
+    /** Why it failed, was missed or was cut short. [RecordingFailure.NONE] whenever nothing went wrong. */
     val failure: RecordingFailure = RecordingFailure.NONE,
     val filePath: String? = null,
     val bytes: Long = 0,

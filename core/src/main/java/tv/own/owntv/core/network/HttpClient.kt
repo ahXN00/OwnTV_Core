@@ -159,8 +159,9 @@ class HttpClient(private val client: OkHttpClient) {
         // `mac` is a Stalker portal's credential (`…/play/live.php?mac=…`).
         private val QUERY_CREDENTIALS = Regex("(?i)(username|password|user|pass|token|data|auth|signature|sig|key|mac)=[^&]*")
         // `timeshift` is the catch-up/archive form (/timeshift/user/pass/duration/start/id.ts) — it embeds
-        // the same credentials as a live URL, so it must be masked here too.
-        private val PATH_CREDENTIALS = Regex("(?i)(://[^/]+/(?:live|movie|series|vod|timeshift)/)([^/]+)/([^/]+)/")
+        // the same credentials as a live URL, so it must be masked here too. `playlist` is the short form
+        // some panels give the M3U itself (/playlist/user/pass/m3u_plus).
+        private val PATH_CREDENTIALS = Regex("(?i)(://[^/]+/(?:live|movie|series|vod|timeshift|playlist)/)([^/]+)/([^/]+)/")
         // Userinfo credentials in a `scheme://user:pass@host` URL (e.g. a proxy URL handed to mpv, or any
         // source URL with embedded creds).
         private val USERINFO = Regex("(?i)(://)([^/@:]+)(:[^/@]*)?@")

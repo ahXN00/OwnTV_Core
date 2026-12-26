@@ -772,6 +772,8 @@ class LivePreviewEngine(
     override val currentMeta: StateFlow<MediaMeta> = _currentMeta.asStateFlow()
     override val isLiveContent: Boolean = true
 
+    /** Set for good by [release]. */
+    private var released = false
     /** URL the preview is currently on (null when stopped) — lets the VM skip a redundant reload. */
     var currentUrl: String? = null
         private set
@@ -1263,6 +1265,17 @@ class LivePreviewEngine(
      */
     val receivingData: Boolean
         get() = android.os.SystemClock.elapsedRealtime() - throughputTracker.lastBytesAtMs < RECENT_BYTES_MS
+
+    /**
+     * As much video is buffered as it takes to start or resume the picture. While this holds and the state
+     * is still LOADING, the stream is waiting for this device's decoder, not for the network.
+     */
+    val bufferedToPlay: Boolean
+        get() {
+            val needed = builtLoadControl?.let { maxOf(it.bufferForPlaybackMs, it.bufferForPlaybackAfterRebufferMs) }
+                ?: LiveBuffer.DEFAULT_RESTART_MS
+            return (player?.totalBufferedDuration ?: 0L) >= needed
+        }
 
     /** Terminal failure of the current load that is NOT worth another reconnect: stand the watchdogs down
      *  and surface an error so the ViewModel can retry elsewhere (TS variant / mpv) immediately. */
@@ -1772,6 +1785,8 @@ class LivePreviewEngine(
         /** Open paused, as the user asked while the tune was still waiting. */
         startPaused: Boolean = false,
     ) {
+        // A tune that was still resolving when its tile closed would build a player nobody can stop.
+        if (released) return
         LiveDiagnosticsLog.event("play() engine=$engineId url=${HttpClient.redactUrl(url)} muted=$muted")
         cancelRetry()
         // A retry, a decoder rebuild or a screensaver restore is the same channel continuing, and so is a
@@ -2165,6 +2180,7 @@ class LivePreviewEngine(
     private fun releaseHttpConnections() = HttpEvictor.evict(streamingHttp)
 
     fun release() {
+        released = true
         _audioDelayTunneled.value = false
         LiveDiagnosticsLog.event("release() — intentional")
         releaseLoudness()

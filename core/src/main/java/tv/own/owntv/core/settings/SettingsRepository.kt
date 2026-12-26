@@ -581,6 +581,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         // What the player's swipes do on a touch screen. Every default is the behaviour the phone app
         // already had, so nobody's gestures change until they ask.
         val SWIPE_SIDEWAYS_LIVE = stringPreferencesKey("swipe_sideways_live")
+        val SWIPE_SEEK_VOD = booleanPreferencesKey("swipe_seek_vod")
         val SWIPE_DOWN_ACTION = stringPreferencesKey("swipe_down_action")
         val SWIPE_LEVELS = booleanPreferencesKey("swipe_levels")
         val DOWNLOADS_WIFI_ONLY = booleanPreferencesKey("downloads_wifi_only")
@@ -1672,6 +1673,12 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     }
     suspend fun setSwipeSidewaysLive(mode: SwipeSidewaysLive) {
         context.dataStore.edit { it[Keys.SWIPE_SIDEWAYS_LIVE] = mode.name }
+    }
+
+    /** Whether a sideways swipe rewinds and fast-forwards a film, an episode or a catch-up programme. On by default. */
+    val swipeSeekVod: Flow<Boolean> = prefsFlow { it[Keys.SWIPE_SEEK_VOD] ?: true }
+    suspend fun setSwipeSeekVod(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.SWIPE_SEEK_VOD] = enabled }
     }
 
     /** What a swipe down the player does: shrink it into the mini player, or (Live TV) open the channel list. */
@@ -3523,7 +3530,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.BG_ACCENT_LIGHT, Keys.BRAND_ACCENT_TRIANGLE,
             // Touch-host settings. They travel even though a television has no row for them: a phone
             // restored from a phone must keep them, and a television simply ignores what it never reads.
-            Keys.BACKGROUND_PLAYBACK, Keys.PIP_ENABLED, Keys.DATA_SAVER, Keys.DOWNLOADS_WIFI_ONLY, Keys.SWIPE_LEVELS,
+            Keys.BACKGROUND_PLAYBACK, Keys.PIP_ENABLED, Keys.DATA_SAVER, Keys.DOWNLOADS_WIFI_ONLY, Keys.SWIPE_LEVELS, Keys.SWIPE_SEEK_VOD,
             Keys.PHONE_NAV_LABELS, Keys.PHONE_NAV_HIDE_ON_SCROLL, Keys.SHEET_COUNTS,
             Keys.PIP_ON_BACK, Keys.PIP_SNAP, Keys.AUDIO_ON_SCREEN_OFF, Keys.AUDIO_ON_MOBILE_DATA,
             Keys.AUDIO_PER_CHANNEL,

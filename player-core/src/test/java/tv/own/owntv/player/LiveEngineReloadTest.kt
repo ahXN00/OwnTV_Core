@@ -317,7 +317,8 @@ class LiveEngineReloadTest {
         ShadowMediaCodecList.reset()
         MediaCodecUtil.clearDecoderInfoCache()
         engine.play(url("/endless/u/p/1.ts"), muted = false)
-        runUntil(3_000) { engine.state.value == LivePreviewEngine.State.ERROR }
+        // Small steps: the load runs in real time, and the watchdogs must not come first on a slow machine.
+        runUntil(3_000, stepMs = 2) { engine.state.value == LivePreviewEngine.State.ERROR }
         assertEquals("stream ended before it started playing", engine.errorInfo.value?.raw)
     }
 
@@ -436,13 +437,13 @@ class LiveEngineReloadTest {
         Thread.sleep(20)
     }
 
-    private fun runUntil(limitMs: Long = 20_000, done: () -> Boolean) {
+    private fun runUntil(limitMs: Long = 20_000, stepMs: Long = 20, done: () -> Boolean) {
         var spent = 0L
         while (!done()) {
             check(spent < limitMs) { "not reached after ${spent}ms: state=${engine.state.value} error=${engine.errorInfo.value}" }
-            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(stepMs))
             Thread.sleep(10)
-            spent += 20
+            spent += stepMs
         }
     }
 }

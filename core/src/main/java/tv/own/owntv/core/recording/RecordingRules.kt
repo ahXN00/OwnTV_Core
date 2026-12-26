@@ -80,14 +80,14 @@ object RecordingRules {
      *
      * **Any real amount of video is a success** — at least [MIN_PLAYABLE_BYTES]. A `.ts` file is playable to whatever point it reached, so
      * ten minutes of a programme that dropped is a recording the user can watch, not a failure — and
-     * marking it FAILED would hide a file that is on disk. The one exception is running out of room,
-     * which stays a failure however much was captured, because the user has to know why it is short.
+     * marking it FAILED would hide a file that is on disk. One that ran out of room keeps that reason
+     * beside it: the programme is cut short for good, and the user has to know why.
      *
      * Less than that is a failure whatever the reason: there is no programme to offer.
      */
     fun outcomeOf(bytes: Long, failure: RecordingFailure): Pair<RecordingStatus, RecordingFailure> = when {
-        failure == RecordingFailure.NO_SPACE -> RecordingStatus.FAILED to RecordingFailure.NO_SPACE
-        bytes >= MIN_PLAYABLE_BYTES -> RecordingStatus.COMPLETED to RecordingFailure.NONE
+        bytes >= MIN_PLAYABLE_BYTES -> RecordingStatus.COMPLETED to
+            (if (failure == RecordingFailure.NO_SPACE) failure else RecordingFailure.NONE)
         failure != RecordingFailure.NONE -> RecordingStatus.FAILED to failure
         else -> RecordingStatus.FAILED to RecordingFailure.STREAM_UNAVAILABLE
     }

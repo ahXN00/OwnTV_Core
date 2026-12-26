@@ -243,6 +243,7 @@ val dataModule = module {
             autoServer = get(),
             settings = get(),
             profileDao = get(),
+            fetchPlaylists = { tv.own.owntv.core.setup.fetchEmptyPlaylists(get(), get(), get()) },
         )
     }
     // Automatic sync with paired devices: its agreements, the paired-only listener on its own port,
