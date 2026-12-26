@@ -1,6 +1,7 @@
 package tv.own.owntv.core.recording
 
 import tv.own.owntv.core.database.entity.RecordingEntity
+import tv.own.owntv.core.live.CatchupWindow
 import tv.own.owntv.core.model.RecordingStatus
 
 /**
@@ -134,8 +135,7 @@ object RecordingSchedule {
      */
     fun isWithinArchive(programmeStopMs: Long, catchupDays: Int, now: Long): Boolean {
         if (programmeStopMs > now) return false
-        val days = (if (catchupDays > 0) catchupDays else DEFAULT_ARCHIVE_DAYS).coerceAtMost(MAX_ARCHIVE_DAYS)
-        return programmeStopMs >= now - days * DAY_MS
+        return programmeStopMs >= now - CatchupWindow.days(catchupDays) * DAY_MS
     }
 
     /**
@@ -173,10 +173,4 @@ object RecordingSchedule {
      * that serves the archive slower than real time.
      */
     private const val ARCHIVE_SLACK_MS = 10 * MINUTE_MS
-
-    /** What to assume when a playlist claims catch-up but never says how deep it goes. */
-    private const val DEFAULT_ARCHIVE_DAYS = 7
-
-    /** A `catchup-days` from a playlist is not to be trusted; a month is already more than anyone keeps. */
-    private const val MAX_ARCHIVE_DAYS = 31
 }
