@@ -21,13 +21,18 @@ import tv.own.owntv.core.customize.CategoryUnlockSession
 import tv.own.owntv.core.customize.CategoryLockView
 import tv.own.owntv.core.customize.CustomizationStore
 import tv.own.owntv.core.database.OwnTVDatabase
+import tv.own.owntv.core.database.entity.ChannelEntity
+import tv.own.owntv.core.database.entity.FavoriteEntity
+import tv.own.owntv.core.database.entity.PlaybackProgressEntity
 import tv.own.owntv.core.database.entity.ProfileEntity
 import tv.own.owntv.core.database.entity.ProfileSourceCrossRef
 import tv.own.owntv.core.database.entity.SourceEntity
+import tv.own.owntv.core.database.entity.WatchHistoryEntity
 import tv.own.owntv.core.database.jvmTestDatabase
 import tv.own.owntv.core.epg.EpgSourceStore
 import tv.own.owntv.core.i18n.LocaleStore
 import tv.own.owntv.core.metadata.MetadataOverrideStore
+import tv.own.owntv.core.model.MediaType
 import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.player.ForceMpvStore
 import tv.own.owntv.core.player.VodEngineStore
@@ -207,4 +212,94 @@ class BackupRoundTripTest {
         userData.dropPending(2)
         assertTrue(context.pendingStore.data.first().asMap().isEmpty())
     }
+
+    /** What another device hands over in a local sync: its profile "Ann" with a PIN, a playlist and one item of each kind. */
+    private suspend fun otherDevicesFile(sections: Set<BackupManager.Section> = BackupManager.Section.entries.toSet()): File {
+        db.profileDao().insert(ProfileEntity(id = 7, name = "Ann", avatarColor = 3, pinHash = "hash"))
+        db.sourceDao().insert(source(1, "List", SourceType.M3U, "http://list.example/a.m3u"))
+        db.sourceDao().link(ProfileSourceCrossRef(7, 1))
+        db.channelDao().insertAll(listOf(ChannelEntity(id = 5, sourceId = 1, name = "One", streamUrl = "http://s/1", remoteId = "r1")))
+        db.favoriteDao().add(FavoriteEntity(profileId = 7, mediaType = MediaType.LIVE, itemId = 5))
+        db.historyDao().insertIfAbsent(WatchHistoryEntity(profileId = 7, mediaType = MediaType.LIVE, itemId = 5))
+        db.progressDao().insertIfAbsent(PlaybackProgressEntity(profileId = 7, mediaType = MediaType.LIVE, itemId = 5, positionMs = 60_000, durationMs = 600_000))
+        settings.setActiveProfile(7)
+        val file = File(
+            backup.export(folder, sections, "key", setOf(7L), recordAsBackup = false, profileSettings = true).getOrThrow(),
+        ).copyTo(File(folder, "sync.own"), overwrite = true)
+        db.sourceDao().getAllOnce().forEach { db.sourceDao().delete(it) }
+        db.profileDao().getAllOnce().forEach { db.profileDao().delete(it) }
+        settings.setActiveProfile(-1)
+        return file
+    }
+
+    private suspend fun waiting() = context.pendingStore.data.first().asMap().values.joinToString()
+
+    private suspend fun sync(file: File, into: Long?, sections: Set<BackupManager.Section> = BackupManager.Section.entries.toSet()) =
+        backup.import(file, sections, "key", BackupManager.ImportMode.MERGE, intoProfile = into)
+
+    @Test
+    fun `a sync onto a device with no profile brings the other device's profile and opens it`() = runBlocking {
+        val file = otherDevicesFile()
+        val preview = backup.previewImport(file, backupPassword = "key").getOrThrow()
+        assertEquals(listOf(1, 1, 1, 1, 1), listOf(preview.newProfiles, preview.newSources, preview.newFavorites, preview.newHistory, preview.newResume))
+
+        sync(file, into = null).getOrThrow()
+
+        val ann = db.profileDao().getAllOnce().single()
+        assertEquals("Ann", ann.name)
+        assertEquals("its PIN comes along", "hash", ann.pinHash)
+        assertEquals(ann.id, settings.activeProfileId.first())
+        assertEquals(listOf(sources().single().id), db.sourceDao().sourceIdsForProfile(ann.id))
+        val left = waiting()
+        listOf("fav", "his", "prog").forEach { assertTrue("$it waits for the playlist", "\"$it\"" in left) }
+    }
+
+    @Test
+    fun `without playlists ticked a new device still gets the profile`() = runBlocking {
+        val sections = BackupManager.Section.entries.toSet() - BackupManager.Section.SOURCES
+        val file = otherDevicesFile(sections)
+        sync(file, into = null, sections).getOrThrow()
+        val ann = db.profileDao().getAllOnce().single()
+        assertEquals("Ann", ann.name)
+        assertEquals(ann.id, settings.activeProfileId.first())
+        assertTrue(sources().isEmpty())
+        assertTrue("\"fav\"" in waiting())
+    }
+
+    @Test
+    fun `trying a first sync again takes the profile that is already there`() = runBlocking {
+        val file = otherDevicesFile()
+        sync(file, into = null).getOrThrow()
+        settings.setActiveProfile(-1)
+        sync(file, into = null).getOrThrow()
+        val ann = db.profileDao().getAllOnce().single()
+        assertEquals(ann.id, settings.activeProfileId.first())
+        assertEquals(1, sources().size)
+    }
+
+    @Test
+    fun `a sync into the profile in use adds no profile and changes neither its name nor its PIN`() = runBlocking {
+        val file = otherDevicesFile()
+        db.profileDao().insert(ProfileEntity(id = 2, name = "Me", avatarColor = 0))
+        settings.setActiveProfile(2)
+        sync(file, into = 2).getOrThrow()
+        val me = db.profileDao().getAllOnce().single()
+        assertEquals("Me", me.name)
+        assertNull(me.pinHash)
+        assertEquals(2L, settings.activeProfileId.first())
+        assertEquals(listOf(sources().single().id), db.sourceDao().sourceIdsForProfile(2))
+    }
+
+    @Test
+    fun `a sync into a profile that is not here changes nothing`() = runBlocking {
+        val file = otherDevicesFile()
+        assertTrue(sync(file, into = -1).isFailure)
+        assertTrue(db.profileDao().getAllOnce().isEmpty())
+        assertTrue(sources().isEmpty())
+        assertNull("it does not count as an interrupted restore", restoreMarker())
+    }
+
+    /** The marker as a fresh start of the app reads it. */
+    private suspend fun restoreMarker() =
+        SettingsRepository(context, LocaleStore(context.getSharedPreferences("locale", 0), null)).restoreMarkerAtLaunch()
 }

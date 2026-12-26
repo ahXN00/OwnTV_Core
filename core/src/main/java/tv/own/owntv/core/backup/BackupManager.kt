@@ -743,7 +743,13 @@ class BackupManager(
                 val incoming = profileFrom(fileProfiles.getJSONObject(i), noSecrets)
                 val existing = deviceProfiles.firstOrNull { profileMatchKey(it.name) == profileMatchKey(incoming.name) }
                 if (intoProfile != null) continue
-                if (existing != null) profileIdByFileId[incoming.id] = existing.id else newProfiles++
+                if (existing != null) {
+                    profileIdByFileId[incoming.id] = existing.id
+                } else {
+                    // No row has this id, so everything the new profile brings counts as new.
+                    profileIdByFileId[incoming.id] = -1L
+                    newProfiles++
+                }
             }
             if (intoProfile != null) syncedFileProfile(root, fileProfiles)?.let { profileIdByFileId[it] = intoProfile }
 
@@ -900,6 +906,9 @@ class BackupManager(
          * Local sync: the profile here that the other device's profile in use merges into, whatever the
          * names. No profile row is added or changed, its PINs and download switch stay as they are, and
          * its own settings come along even when Settings is not ticked (see [export]'s `profileSettings`).
+         *
+         * Null with [ImportMode.MERGE] is a sync onto a device with no profile yet: the other device's
+         * profile is created here (or found by its name) whatever is ticked, and becomes the one in use.
          */
         intoProfile: Long? = null,
     ): Result<ImportSummary> = withContext(Dispatchers.IO) {
@@ -960,6 +969,10 @@ class BackupManager(
             val fileProfiles = root.optJSONArray("profiles") ?: JSONArray()
             val fileSources = root.optJSONArray("sources") ?: JSONArray()
             val applySources = Section.SOURCES in sections && (root.has("profiles") || root.has("sources"))
+            // Everything a sync brings hangs on a profile, so a device without one takes the other device's.
+            val syncToNewDevice = mode == ImportMode.MERGE && intoProfile == null
+            // Refused before anything is written: a profile that is not here, or no profile to take over.
+            require(if (syncToNewDevice) fileProfiles.length() > 0 else intoProfile == null || intoProfile in existingProfileIds)
 
             // Interrupted-restore marker: set before the first write of any kind, cleared only
             // after the last one. A restore spans the database AND several DataStore files, so no
@@ -1028,7 +1041,7 @@ class BackupManager(
                             profileIdMap[incoming.id] = existing.id
                             if (applySources) claimedAvatar(existing.id)
                         }
-                        applySources -> {
+                        applySources || syncToNewDevice -> {
                             val keepId = incoming.id > 0 && incoming.id !in takenProfileIds
                             val named = if (choice is ProfileRestoreChoice.KeepBoth) incoming.copy(name = freeName(choice.name, takenNames)) else incoming
                             takenNames += profileMatchKey(named.name)
@@ -1150,14 +1163,7 @@ class BackupManager(
                 }
             }
 
-            if (applySources) {
-                // EPG sources merge by URL; the returned map remaps the auto-refresh keys below.
-                // A masked one is completed first, or it would be added beside the feed it stands for.
-                val feeds = EpgSourceJson.parse(root.optString("epgSources"))
-                val sourcesNow = sourceDao.getAllOnce()
-                repairedFeeds(epgSources.getAll(), feeds, sourcesNow).forEach { epgSources.update(it) }
-                epgIdMap = epgSources.mergeJson(EpgSourceJson.write(completedFeeds(feeds, epgSources.getAll(), sourcesNow)))
-
+            if (applySources || syncToNewDevice) {
                 val profileIds = profileDao.getAllOnce().map { it.id }.toSet()
                 // Only a device with no usable active profile (fresh install) adopts a restored one —
                 // a merge restore must not switch the profile out from under someone mid-session.
@@ -1171,13 +1177,23 @@ class BackupManager(
                         .takeIf { it > 0 }?.let { profileIdMap[it] }
                     profileToAdopt = preferred ?: profileIdMap.values.firstOrNull()
                 }
+                existingProfileIds = profileIds
+            }
+
+            if (applySources) {
+                // EPG sources merge by URL; the returned map remaps the auto-refresh keys below.
+                // A masked one is completed first, or it would be added beside the feed it stands for.
+                val feeds = EpgSourceJson.parse(root.optString("epgSources"))
+                val sourcesNow = sourceDao.getAllOnce()
+                repairedFeeds(epgSources.getAll(), feeds, sourcesNow).forEach { epgSources.update(it) }
+                epgIdMap = epgSources.mergeJson(EpgSourceJson.write(completedFeeds(feeds, epgSources.getAll(), sourcesNow)))
+
                 // Pre-v17 files carried these in the SOURCES block, so keep honouring that for them.
                 // v17+ files are handled in the SETTINGS block, where they now belong.
                 if (fileVersion < 17) {
-                    root.optJSONObject("startupModes")?.let { settings.importStartupModes(remapProfileKeys(it, profileIdMap), profileIds) }
-                    root.optJSONObject("customizePins")?.let { settings.importCustomizePins(remapProfileKeys(it, profileIdMap), profileIds) }
+                    root.optJSONObject("startupModes")?.let { settings.importStartupModes(remapProfileKeys(it, profileIdMap), existingProfileIds) }
+                    root.optJSONObject("customizePins")?.let { settings.importCustomizePins(remapProfileKeys(it, profileIdMap), existingProfileIds) }
                 }
-                existingProfileIds = profileIds
                 // Auto-refresh maps + default source, remapped to device ids; entries whose ids didn't
                 // survive the merge are dropped; the device's other choices are kept (merge).
                 val sourceIds = sourceDao.getAllOnce().map { it.id }.toSet()
@@ -1289,7 +1305,7 @@ class BackupManager(
                 }
             }
 
-            if (intoProfile != null && Section.SETTINGS !in sections && fileVersion >= 17) {
+            if (mode == ImportMode.MERGE && Section.SETTINGS !in sections && fileVersion >= 17) {
                 importProfileSettings(root, profileIdMap, sourceIdMap, profileDao.getAllOnce().map { it.id }.toSet())
             }
             root.optJSONObject("jellyfinActivity")?.let { activity ->
