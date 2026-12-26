@@ -883,8 +883,10 @@ class RecordingEngine(
             val file = (MediaTarget.of(context, filePath) as? MediaTarget.Path)?.file
             // The same rule as a device recording: an attempt that dropped and reconnected earlier
             // still leaves a recording worth keeping. Publishing refuses a file too small to play.
-            val keep = failure != RecordingFailure.NO_SPACE && failure != RecordingFailure.ENCRYPTED &&
-                failure != RecordingFailure.DRM_PROTECTED
+            // Room that ran out here says nothing about the server. Only while files still wait to be joined
+            // does nothing go there yet ([withParts]).
+            val keep = failure != RecordingFailure.ENCRYPTED && failure != RecordingFailure.DRM_PROTECTED &&
+                (failure != RecordingFailure.NO_SPACE || withParts)
             if (keep && file != null) {
                 for (attempt in 0..2) {
                     try {
@@ -893,7 +895,7 @@ class RecordingEngine(
                             destination = result.first
                             finalBytes = result.second
                             status = RecordingStatus.COMPLETED
-                            reason = RecordingFailure.NONE
+                            reason = if (failure == RecordingFailure.NO_SPACE) failure else RecordingFailure.NONE
                         } else if (status == RecordingStatus.COMPLETED) {
                             destination = server.publishRecording(remote, file)
                         }
@@ -903,6 +905,7 @@ class RecordingEngine(
                             if (e is DownloadServer.Failure) "${e.reason} ${e.status}" else e.javaClass.simpleName)
                         if (e is DownloadServer.Failure && e.reason == DownloadReason.NO_SPACE) {
                             reason = RecordingFailure.NO_SPACE
+                            notSent = false
                             break
                         }
                         notSent = status == RecordingStatus.COMPLETED
@@ -914,9 +917,10 @@ class RecordingEngine(
                 status = RecordingStatus.FAILED
                 // A recording that is all here and could not be sent is the server's fault, whatever the
                 // channel did before.
-                if (reason != RecordingFailure.NO_SPACE) {
-                    reason = if (notSent) RecordingFailure.SERVER_UNAVAILABLE
-                        else failure.takeUnless { it == RecordingFailure.NONE } ?: RecordingFailure.NETWORK
+                if (notSent) {
+                    reason = RecordingFailure.SERVER_UNAVAILABLE
+                } else if (reason != RecordingFailure.NO_SPACE) {
+                    reason = failure.takeUnless { it == RecordingFailure.NONE } ?: RecordingFailure.NETWORK
                 }
             }
         }
