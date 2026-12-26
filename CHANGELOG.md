@@ -14,10 +14,19 @@
 
 ### ✨ New features
 
+- **A sideways swipe in movies, episodes and catch-up can be switched off** `7eee1cf9`
 - **Saved audio and subtitle choices can be counted and reset** `f91ce3d9`
 
 ### 🐛 Fixes
 
+- **First setup can take the profile and its PIN from another device** `ba914408`
+- **Watch from start and rewind agree on how many days a channel keeps** `4d551e4c`
+- **Multiview brings channels back after a break and moves the sound when a tile fails** `033a36df`
+- **The next episode can start a new season on Stalker and Jellyfin** `e3497a97`
+- **A recording cut short by a full drive can be watched and says why it ended** `e4ffa3cc`
+- **Opening the file picker keeps a film from a locked category where it was** `59a56a8e`
+- **A pause from the notification or a headset still counts when the app returns** `3653a609`
+- **Playlist addresses hide the login even in the short form of an M3U link** `d1ed8d91`
 - **A guide download that breaks off says so in the app's own words** `90432bf8`
 - **The question before deleting a playlist says that its favorites and history go too** `eb48e54f`
 - **Settings help says what the app really does, in every language** `4561279f`
