@@ -804,12 +804,14 @@ class LiveTuneControllerTest {
         c.tune(channel(80))
         runCurrent()
         assertTrue("a tune that will play is waiting", c.opening)
+        assertTrue("the player shows its ring", c.waitingForEngine.value)
         assertFalse(engines.waiting!!.paused)
         engines.waiting!!.paused = true
         advanceTimeBy(1_001)
         assertEquals(listOf("exo:${channel(80).streamUrl}"), engines.log)
         assertTrue(engines.startedPaused)
         assertFalse("the engine takes over Play and Pause", c.opening)
+        assertFalse(c.waitingForEngine.value)
         assertEquals(null, engines.waiting)
     }
 

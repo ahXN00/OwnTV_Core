@@ -183,8 +183,14 @@ class LiveTuneController(
      *  finds both engines idle then, although Play and Pause already count. */
     val opening: Boolean get() = waiting != null
 
+    private val _waitingForEngine = MutableStateFlow(false)
+
+    /** [opening] as it changes, for a player's waiting ring: neither engine says "loading" yet. */
+    val waitingForEngine: StateFlow<Boolean> = _waitingForEngine.asStateFlow()
+
     private fun setWaiting(tune: WaitingTune?) {
         waiting = tune
+        _waitingForEngine.value = tune != null
         engines.setWaitingTune(tune)
     }
 
@@ -460,9 +466,10 @@ class LiveTuneController(
     /**
      * Tune [channel] into a Multiview tile's own [engine] — same URL, headers, overrides and Stalker
      * minting as a full-screen tune, so the grid can never drift from it. No ladder: a tile that fails
-     * shows its failure.
+     * shows its failure. [muted] is asked when the stream starts: the sound can move to another tile
+     * while a Stalker link is being minted.
      */
-    suspend fun playTile(engine: LivePreviewEngine, channel: ChannelEntity, muted: Boolean) {
+    suspend fun playTile(engine: LivePreviewEngine, channel: ChannelEntity, muted: () -> Boolean) {
         LiveStreamQuirks.awaitPersisted()
         val source = host.sourceOf(channel.sourceId)
         val url = if (host.needsResolve(source)) {
@@ -473,7 +480,9 @@ class LiveTuneController(
         } else {
             exoUrlFor(channel, source)
         }
-        engine.play(url, muted, request(channel, source))
+        // A tile that loses its stream needs a new link as much as a full-screen channel does.
+        engine.reconnectUrlProvider = newLinks(channel, source)
+        engine.play(url, muted(), request(channel, source))
     }
 
     /**
@@ -1241,22 +1250,22 @@ class LiveTuneController(
      * stream death mints a fresh `create_link` instead of looping on the expired one; cleared otherwise.
      */
     private fun setReconnect(channel: ChannelEntity?, source: SourceEntity?) {
-        if (channel == null || source == null || !host.needsResolve(source)) {
-            engines.setReconnectProvider(null)
-            return
+        engines.setReconnectProvider(newLinks(channel, source))
+    }
+
+    /** Mints a new link for a Stalker [channel] on every reconnect; null for a channel whose address lasts. */
+    private fun newLinks(channel: ChannelEntity?, source: SourceEntity?): ReconnectUrlProvider? {
+        if (channel == null || source == null || !host.needsResolve(source)) return null
+        return ReconnectUrlProvider {
+            try {
+                host.resolve(source, channel.streamUrl)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.w(ENGINE_TAG, "stalker reconnect re-resolve failed '${channel.name}'", e)
+                null
+            }
         }
-        engines.setReconnectProvider(
-            ReconnectUrlProvider {
-                try {
-                    host.resolve(source, channel.streamUrl)
-                } catch (e: kotlinx.coroutines.CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    android.util.Log.w(ENGINE_TAG, "stalker reconnect re-resolve failed '${channel.name}'", e)
-                    null
-                }
-            },
-        )
     }
 
     private fun request(channel: ChannelEntity, source: SourceEntity?) = LiveRequest(
