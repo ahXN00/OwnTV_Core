@@ -3287,7 +3287,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	$1•••/•••/$2
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	(://[^/\\s]+/)[^/\\s?#]+/[^/\\s?#]+/(\\d+(?:\\.[A-Za-z0-9]+)?)(?=$|[?#:\\s"'),;\\]>])
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	(?i)(://)([^/@:]+)(:[^/@]*)?@
-1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	(?i)(://[^/]+/(?:live|movie|series|vod|timeshift)/)([^/]+)/([^/]+)/
+1	regex	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	(?i)(://[^/]+/(?:live|movie|series|vod|timeshift|playlist)/)([^/]+)/([^/]+)/
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	(?i)(username|password|user|pass|token|data|auth|signature|sig|key|mac)=[^&]*
 2	protocol	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	Content-Encoding
 1	log	core/src/main/java/tv/own/owntv/core/network/HttpClient.kt	GET body done url=$safeUrl totalMs=${SystemClock.elapsedRealtime() - startedAt}
@@ -4415,6 +4415,7 @@
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	surround_sound
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	swipe_down_action
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	swipe_levels
+1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	swipe_seek_vod
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	swipe_sideways_live
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	theintrodb_api_key
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	theme_mode
