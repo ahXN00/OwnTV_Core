@@ -79,6 +79,28 @@ class MpvEngineTest {
         assertEquals(0, (field.get(h.player) as PendingStopCredits).peek())
     }
 
+    // --- frame rate -------------------------------------------------------------------------------
+
+    @Test
+    fun aStoppedItemsFrameRateNeverReachesTheNextOne() {
+        h.playFilm(F1)
+        h.opened()
+        h.core.property("container-fps", 25.0)
+        h.settle()
+        assertEquals(25f, h.player.videoFps.value)
+        h.player.stop()
+        assertNull("the next surface may be mounted before its item loads", h.player.videoFps.value)
+        h.core.property("container-fps", 25.0)
+        h.settle()
+        assertNull("a reading still queued from the stopped item", h.player.videoFps.value)
+        h.playFilm(F2)
+        assertNull(h.player.videoFps.value)
+        h.opened()
+        h.core.property("container-fps", 50.0)
+        h.settle()
+        assertEquals(50f, h.player.videoFps.value)
+    }
+
     // --- END_FILE classification ------------------------------------------------------------------
 
     @Test

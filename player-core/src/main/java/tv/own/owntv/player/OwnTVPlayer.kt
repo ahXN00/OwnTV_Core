@@ -1537,12 +1537,6 @@ class OwnTVPlayer(
     /** A catch-up or live-rewind archive programme is loaded — never a film or an episode. */
     val isArchiveItem: Boolean get() = item.archiveThisItem
 
-    // Emitted when the LAST item of an episode queue finishes naturally and auto-play is on, so the
-    // series ViewModel can continue into the next season (it has the full series; the player only has
-    // the current season's queue). Within-season advance is handled by the player itself.
-    private val _queueEnded = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val queueEnded: kotlinx.coroutines.flow.SharedFlow<Unit> = _queueEnded
-
     // Emitted with the new playlist index when the player ITSELF advances within an episode queue
     // (auto-next / HUD prev-next). The series ViewModel initiated neither, but owns per-episode state
     // keyed to the playing item — the subtitle search/restore context — so it
@@ -1553,8 +1547,7 @@ class OwnTVPlayer(
 
     // Emitted when a catch-up ARCHIVE programme plays to its end with no queue behind it and auto-play
     // is on. What comes next lives in the guide, which the player knows nothing about, so LiveViewModel
-    // decides. Deliberately NOT [queueEnded]: that one means "a season ran out" and SeriesViewModel acts
-    // on it, so borrowing it here would make a finished catch-up programme start an episode.
+    // decides.
     private val _archiveEnded = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val archiveEnded: kotlinx.coroutines.flow.SharedFlow<Unit> = _archiveEnded
 
@@ -2876,8 +2869,7 @@ class OwnTVPlayer(
     /**
      * A non-live item played all the way to its end. Continue with whatever follows it, if anything:
      *
-     *  - the next episode in the queue — the player owns that one;
-     *  - the end of a season queue → [queueEnded], for the series view model to roll into the next;
+     *  - the next episode in the queue, which holds the whole show, so a season runs into the next;
      *  - a catch-up archive with no queue → [archiveEnded], for the live view model to look up the next
      *    programme in the guide. Without this a finished catch-up programme just left a black screen.
      *
@@ -2914,8 +2906,7 @@ class OwnTVPlayer(
             })
             playlist.isEmpty() -> if (item.archiveThisItem) ({ markFinished(); _archiveEnded.tryEmit(Unit) }) else return markFinished()
             playlistIndex < playlist.size - 1 -> ({ next() })
-            localFile -> return markFinished()
-            else -> ({ markFinished(); _queueEnded.tryEmit(Unit) })
+            else -> return markFinished()
         }
         val gen = loadGeneration
         scope.launch { delay(DECODER_RELEASE_MS); if (gen == loadGeneration) advance() }
@@ -3527,7 +3518,8 @@ class OwnTVPlayer(
         val item = playlist.getOrNull(playlistIndex) ?: return
         loadItem(item, startPositionMs = 0)
         updateNav()
-        _queueItemChanged.tryEmit(playlistIndex)
+        // Files and music are queues too, and an episode queue kept from before would answer for them.
+        if (item.meta.seasonNumber != null) _queueItemChanged.tryEmit(playlistIndex)
     }
 
     private var queueLoadGeneration = 0
@@ -4987,6 +4979,10 @@ class OwnTVPlayer(
         _isPlaying.value = false
         _buffering.value = false
         _audioOnlyMedia.value = false
+        // The video surface can be up before the next item is loaded (its link is still being asked for, or
+        // ExoPlayer had the channel first): it would switch the display to this item's rate, and again to
+        // the right one seconds later.
+        _videoFps.value = null
     }
 
     /** Live TV's fallback ladder has given up on the channel mpv is holding — no rung left, or the whole
@@ -6204,7 +6200,8 @@ class OwnTVPlayer(
     }
     private fun onProperty(property: String, value: Double) {
         if (exoActive) return
-        if (property == "container-fps" && value > 0) _videoFps.value = value.toFloat()
+        // With nothing loaded it is the stopped item's, still in flight.
+        if (property == "container-fps" && value > 0 && currentUrl != null) _videoFps.value = value.toFloat()
     }
 
     /** mpv's own `paused-for-cache`, for the live stall watchdog. The spinner flag is not enough — the

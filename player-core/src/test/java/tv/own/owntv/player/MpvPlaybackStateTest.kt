@@ -4,6 +4,8 @@ import android.graphics.SurfaceTexture
 import android.view.Surface
 import dev.jdtech.mpv.MPVLib.MpvEndFileReason
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -399,6 +401,47 @@ class MpvPlaybackStateTest {
         assertEquals(2, asked)
         assertEquals(listOf(F1, F2), h.core.loads)
         assertNull(h.player.error.value)
+    }
+
+    /** The portal's stored address is one command for a whole season, so only the queue knows what is next. */
+    @Test
+    fun aSeasonRunsIntoTheNextOneAndTheLastEpisodeStops() {
+        fun episode(season: Int, link: String) = PlaylistItem(
+            "season-$season-command", MediaMeta(title = link, seasonNumber = season, episodeNumber = 1), resolveUrl = { link },
+        )
+        h.player.playEpisodes(listOf(episode(1, F1), episode(2, F2)), startIndex = 0)
+        h.settle()
+        fun finish() {
+            h.opened(positionSecs = 5_999, durationSecs = 6_000)
+            h.core.endFile(MpvEndFileReason.EOF)
+            h.advance(OwnTVPlayer.DECODER_RELEASE_MS + 100)
+            h.settle()
+        }
+        finish()
+        assertEquals(listOf(F1, F2), h.core.loads)
+        assertEquals(2, h.player.currentMeta.value.seasonNumber)
+        finish()
+        assertEquals("nothing after the last one", listOf(F1, F2), h.core.loads)
+        assertFalse(h.player.isPlaying.value)
+    }
+
+    /** Whoever follows the episodes would otherwise take the second file for the second episode. */
+    @Test
+    fun onlyAnEpisodeQueueReportsItsNextItem() = runBlocking {
+        val moves = mutableListOf<Int>()
+        val watch = launch(Dispatchers.Unconfined) { h.player.queueItemChanged.collect { moves += it } }
+        fun queue(season: Int?) = listOf(F1, F2).map { PlaylistItem(it, MediaMeta(title = it, seasonNumber = season)) }
+        h.player.playEpisodes(queue(season = null), startIndex = 0)
+        h.settle()
+        h.player.next()
+        h.settle()
+        assertTrue(moves.isEmpty())
+        h.player.playEpisodes(queue(season = 1), startIndex = 0)
+        h.settle()
+        h.player.next()
+        h.settle()
+        assertEquals(listOf(1), moves)
+        watch.cancel()
     }
 
     // --- a core that hangs ------------------------------------------------------------------------------
