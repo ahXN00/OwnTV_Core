@@ -100,9 +100,12 @@ class TimeshiftDownloader(
                 current?.cancel()
             }
         }
+        session.reconnecting = false
+        session.downloading = true
         try {
             withContext(Dispatchers.IO) { loop() }
         } finally {
+            session.downloading = false
             watcher.cancel()
         }
     }
@@ -165,13 +168,17 @@ class TimeshiftDownloader(
         }
     }
 
+    private var hlsPieceMs: Long? = null
+
     /**
-     * The piece the drop cut short is closed on the wall clock; the next one follows a hole. A
+     * HLS downloads arrive in bursts, so measure the last piece on the stream clock. A
      * fragment that can still be completed stays open: without its missing half the stream would be broken.
      */
     private fun breakOff() {
+        session.reconnecting = true
         val completable = (session.hls.main.partial != null || session.dash.tracks[0].partial != null) && session.container == TimeshiftSession.Container.FMP4
-        if (!completable) session.endPiece(durationMs = null)
+        if (!completable) session.endPiece(durationMs = hlsPieceMs)
+        hlsPieceMs = null
         session.markGap()
     }
 
@@ -276,6 +283,7 @@ class TimeshiftDownloader(
         override fun gap() {
             if (pieces.open) {
                 session.endPiece(cutter.pieceDurationMs())
+                hlsPieceMs = null
                 pieces.open = false
                 cutter.afterHole()
             } else if (session.container == TimeshiftSession.Container.FMP4) {
@@ -306,6 +314,8 @@ class TimeshiftDownloader(
             }
             cutter.feed(bytes, offset, length, pieces)
             if (!pieces.open) return
+            // Without PCR the cutter uses elapsed time, so sample before the next network wait.
+            hlsPieceMs = cutter.pieceDurationMs()
             session.flush()
             cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
             session.savedStreamFlaggedRandomAccess = cutter.flaggedRandomAccess

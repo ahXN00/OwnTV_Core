@@ -383,7 +383,7 @@ class MpvEngineTest {
     }
 
     @Test
-    fun filmCutMidStreamReloadsOnceThenShowsLostConnection() {
+    fun filmCutMidStreamReloadsOnceThenShowsNetworkProblem() {
         h.playFilm(F1)
         h.opened(positionSecs = 600, durationSecs = 6_000)
         h.core.endFile(MpvEndFileReason.EOF)
@@ -393,7 +393,7 @@ class MpvEngineTest {
         h.core.endFile(MpvEndFileReason.EOF)
         h.advance(OwnTVPlayer.DECODER_RELEASE_MS + 100)
         assertEquals(listOf(F1, F1), h.core.loads)
-        assertEquals(PlaybackFailure.LostConnection, h.player.error.value)
+        assertEquals(PlaybackFailure.Network, h.player.error.value)
     }
 
     @Test
@@ -775,6 +775,19 @@ class MpvEngineTest {
         h.recreateSurface()
         assertTrue(h.player.exoActiveState.value)
         assertFalse("still paused when ExoPlayer has it", h.player.playRequested)
+    }
+
+    /** The give-up alarm can ring when the retry on hand has heard nothing yet. */
+    @Test
+    fun givingUpOnAChannelTheProviderRefusedSaysTheAccountIsInUse() {
+        h.playLive(A)
+        failToOpen("ffmpeg: https: HTTP error 458 ")
+        h.player.abandonLive("no picture within 30s of tuning")
+        assertEquals(PlaybackFailure.AccountInUse, h.player.error.value)
+
+        h.playLive(B)
+        h.player.abandonLive("no picture within 30s of tuning")
+        assertEquals("the next channel starts clean", PlaybackFailure.Channel, h.player.error.value)
     }
 
     @Test

@@ -165,13 +165,44 @@ class DashSourceTest {
     }
 
     @Test
-    fun `a segment the provider lost is passed as soon as the next one is there`() = runTest {
+    fun `a segment the provider lost is passed after a short wait`() = runTest {
         val lost = T0 / 2_000 + 2
         val saved = Saved(stopAfter = 5)
         connect(Channel(this) { if (it == "s-$lost") 404 else null }, saved)
         assertEquals(1, saved.gaps)
         assertEquals((T0 / 2_000).toInt().let { listOf(it, it + 1, it + 3, it + 4, it + 5) }, saved.numbers)
-        assertTrue("asked ${asked.count { it == "s-$lost" }} times", asked.count { it == "s-$lost" } in 2..3)
+        assertTrue("asked ${asked.count { it == "s-$lost" }} times", asked.count { it == "s-$lost" } in 8..10)
+    }
+
+    @Test
+    fun `a segment published six seconds late stays in order`() = runTest {
+        val lost = T0 / 2_000 + 2
+        val saved = Saved(stopAfter = 6)
+        connect(Channel(this) { if (it == "s-$lost" && currentTime < 10_000) 404 else null }, saved)
+        assertEquals(0, saved.gaps)
+        assertInOrder(saved.numbers)
+    }
+
+    @Test
+    fun `the next segment is taken before a short window moves on`() = runTest {
+        val lost = T0 / 2_000 + 1
+        val saved = Saved(stopAfter = 3)
+        connect(Channel(this, manifest = { numbered.replace("PT60S", "PT4S") }) {
+            if (it == "s-$lost") 404 else null
+        }, saved)
+        assertEquals(listOf(lost - 1, lost + 1, lost + 2).map { it.toInt() }, saved.numbers)
+        assertTrue(currentTime < 10_000)
+    }
+
+    @Test
+    fun `a missing archive tail shares a bounded wait`() = runTest {
+        val mpd = manifest(type = "static").replace("PT8S", "PT80S")
+        val saved = Saved(stopAfter = 99)
+        assertEquals(null, connect(Channel(this, manifest = { mpd }) {
+            if (it.startsWith("s-") && it != "s-1") 404 else null
+        }, saved))
+        assertEquals(listOf(1), saved.numbers)
+        assertTrue(currentTime <= 26_000)
     }
 
     @Test
@@ -298,6 +329,18 @@ class DashSourceTest {
         val saved = Saved(stopAfter = 99)
         assertEquals(null, connect(Channel(this, manifest = { mpd }) { if (it.length == 3) "x" else null }, saved))
         assertEquals(listOf("v-1", "a-1", "a-2", "v-2", "a-3", "a-4", "v-3", "a-5", "a-6"), saved.order.filter { it.length == 3 })
+
+        val late = Saved(stopAfter = 99)
+        val channel = Channel(this, manifest = { mpd }) {
+            when {
+                it == "v-1" && currentTime < 6_000 -> 404
+                it.length == 3 -> "x"
+                else -> null
+            }
+        }
+        assertEquals(null, connect(channel, late))
+        assertEquals(0, late.gaps)
+        assertTrue(late.order.indexOf("a-6") in 0 until late.order.indexOf("v-1"))
     }
 
     @Test

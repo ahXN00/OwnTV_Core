@@ -193,6 +193,14 @@ internal object EspnParser {
         return objects(league.optJSONArray("teams")).mapNotNull { it.optJSONObject("team")?.let(::team) }
     }
 
+    /** A sport's league list (`leagues/dropdown`). Entries without a slug are announced events with no pages yet. */
+    fun leagues(sport: Sport, body: String): List<League> =
+        objects(JSONObject(body).optJSONArray("leagues")).mapNotNull { l ->
+            val slug = l.optString("slug").takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            val name = l.optString("name").trim().takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            League(sport, slug, name, l.optString("shortName").trim().ifEmpty { name }, hasTable = l.optBoolean("hasStandings", true))
+        }
+
     // --- events ---
 
     private fun teamMatch(sport: Sport, feed: String, slug: String, leagueName: String, event: JSONObject, c: JSONObject): Match {

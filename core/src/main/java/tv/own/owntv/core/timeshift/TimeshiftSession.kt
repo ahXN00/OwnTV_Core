@@ -56,6 +56,18 @@ class TimeshiftSession(
     private var out: OutputStream? = null
     private var pendingGap = false
     @Volatile private var closed = false
+    private var lastGrowthMs: Long? = null
+    @Volatile internal var downloading = false
+    @Volatile internal var reconnecting = false
+
+    /** Milliseconds without media during a stall, zero while healthy, null without a running copy.
+     * The live edge of an open piece keeps moving even when the provider stops sending bytes. */
+    fun stalledForMs(): Long? = synchronized(lock) {
+        if (closed || !downloading) return@synchronized null
+        val age = lastGrowthMs?.let { (clock() - it).coerceAtLeast(0) } ?: return@synchronized null
+        // A playlist can be silent for several target durations before its first retry.
+        if (reconnecting || age >= 12_000L) age.coerceAtLeast(1L) else 0L
+    }
 
     @Volatile var container: Container = Container.TS
         private set
@@ -161,8 +173,13 @@ class TimeshiftSession(
             val stream = out ?: return
             stream.flush()
             pieces.lastOrNull()?.let {
-                it.bytes = it.file.length()
+                val size = it.file.length()
                 it.lastBytesAtMs = clock()
+                if (size > it.bytes) {
+                    lastGrowthMs = it.lastBytesAtMs
+                    reconnecting = false
+                }
+                it.bytes = size
             }
             lock.notifyAll()
         }

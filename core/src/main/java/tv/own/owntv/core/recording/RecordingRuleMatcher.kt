@@ -101,16 +101,8 @@ object RecordingRuleMatcher {
      * row for it would record the same programme twice, and on a one-connection account the stale row
      * would take the connection from the right one.
      *
-     * A showing belongs to a row this rule made when their times overlap:
-     *
-     * - a **timer** whose own start is no longer in the guide moves, however small the overlap;
-     * - a **running** recording is never moved, only kept going when the programme now ends later;
-     * - one already **recorded or cancelled** by hand keeps the showing from coming back.
-     *
-     * The last two, and a row still in the guide (two feeds can list one showing minutes apart), must
-     * share at least half of the shorter showing, so back-to-back episodes whose listed times overlap by
-     * a minute stay separate. No overlap means another showing — a repeat later in the day gets its own
-     * row. Rows scheduled by hand are left as they are.
+     * Match timers before excluding occupied starts. A neighbouring episode can move into
+     * the old slot. Running and finished rows keep their slots, as do manual timers.
      */
     fun planFor(
         rule: RecordingRuleEntity,
@@ -118,47 +110,84 @@ object RecordingRuleMatcher {
         existing: List<RecordingEntity>,
         now: Long,
     ): Plan {
-        val showings = showingsToSchedule(rule.titleKey, rule.channelId, programmes, existing, now).sortedBy { it.startMs }
-        val listed = programmes.filter { fold(it.title) == rule.titleKey }.groupBy { it.startMs }
         val own = existing.filter {
             it.ruleId == rule.id && it.channelId == rule.channelId && it.status in CLAIMING && fold(it.title) == rule.titleKey
         }
-        val add = ArrayList<EpgProgrammeEntity>()
-        val changed = LinkedHashMap<Long, Pair<RecordingEntity, EpgProgrammeEntity>>()
-        for (showing in showings) {
-            val start = showing.startMs
-            val stop = showing.stopMs
-            // The same showing from a second feed, already dealt with above.
-            if ((add + changed.values.map { it.second }).any { mostlySame(it.startMs, it.stopMs, start, stop) }) continue
-            val row = own.filter { row ->
-                val stale = row.status == RecordingStatus.SCHEDULED && row.programmeStartMs !in listed
-                row.id !in changed && if (stale) {
-                    overlapMs(row.programmeStartMs, row.programmeStopMs, start, stop) > 0
-                } else {
-                    mostlySame(row.programmeStartMs, row.programmeStopMs, start, stop)
-                }
-            }.maxByOrNull { overlapMs(it.programmeStartMs, it.programmeStopMs, start, stop) }
-            when {
-                row == null -> add += showing
-                row.programmeStartMs in listed -> Unit
-                row.status == RecordingStatus.SCHEDULED -> changed[row.id] = row to showing
-                row.status == RecordingStatus.RECORDING && stop > row.programmeStopMs -> changed[row.id] = row to showing
+        val timers = own.filter { it.status == RecordingStatus.SCHEDULED }
+        val fixed = existing - timers.toSet()
+        val showings = showingsToSchedule(rule.titleKey, rule.channelId, programmes, fixed, now)
+            .sortedBy { it.startMs }
+        val matches = linkedMapOf<RecordingEntity, EpgProgrammeEntity>()
+        val used = mutableSetOf<Long>()
+        // Give the strongest matches first choice across the whole run of episodes.
+        val candidates = timers.flatMap { row ->
+            showings.mapNotNull { p ->
+                val overlaps = overlapMs(row.programmeStartMs, row.programmeStopMs, p.startMs, p.stopMs) > 0
+                val adjacent = row.programmeStopMs == p.startMs || p.stopMs == row.programmeStartMs
+                if (!overlaps && !adjacent) return@mapNotNull null
+                val score = similarity(row, p)
+                // A plain series title alone cannot distinguish the next showing from a repeat.
+                val plainTitleOnly = score == 2 && !EPISODE_SUFFIX.containsMatchIn(p.title) && !TRAILING_TAG.containsMatchIn(p.title)
+                if (overlaps || (score > 0 && !plainTitleOnly)) {
+                    Triple(row, p, score)
+                } else null
             }
+        }.sortedWith(
+            compareByDescending<Triple<RecordingEntity, EpgProgrammeEntity, Int>> { it.third }
+                .thenBy { kotlin.math.abs(it.first.programmeStartMs - it.second.startMs) }
+                .thenBy { it.first.programmeStartMs },
+        )
+        for ((row, p) in candidates) {
+            if (row !in matches && used.add(p.startMs)) matches[row] = p
         }
-        // The start stayed and only the end moved.
-        for (row in own) {
-            if (row.id in changed) continue
+
+        // Free each destination before moving another timer into it. If all slots are
+        // occupied, refresh their programme details in place to preserve the unique key.
+        val moves = mutableListOf<Pair<RecordingEntity, EpgProgrammeEntity>>()
+        val occupied = timers.associateBy { it.programmeStartMs }.toMutableMap()
+        while (matches.isNotEmpty()) {
+            val next = matches.entries.firstOrNull { (row, p) ->
+                p.startMs == row.programmeStartMs || p.startMs !in occupied
+            } ?: break
+            val (row, p) = next
+            if (row.programmeStartMs != p.startMs || row.programmeStopMs != p.stopMs || similarity(row, p) < 0) {
+                moves += row to p
+            }
+            occupied.remove(row.programmeStartMs)
+            matches.remove(row)
+        }
+        for (p in matches.values) moves += occupied.getValue(p.startMs) to p
+
+        val add = mutableListOf<EpgProgrammeEntity>()
+        val extend = mutableListOf<Pair<RecordingEntity, EpgProgrammeEntity>>()
+        val claimed = showings.filter { it.startMs in used }.toMutableList()
+        val other = own.filter { it.status != RecordingStatus.SCHEDULED }
+        val listed = programmes.filter { fold(it.title) == rule.titleKey }.groupBy { it.startMs }
+        for (row in other.filter { it.status == RecordingStatus.RECORDING }) {
             val same = listed[row.programmeStartMs].orEmpty()
-            if (same.isEmpty() || same.any { it.stopMs == row.programmeStopMs }) continue
-            val showing = same.maxBy { it.stopMs }
-            if (row.status == RecordingStatus.SCHEDULED ||
-                (row.status == RecordingStatus.RECORDING && showing.stopMs > row.programmeStopMs)
-            ) {
-                changed[row.id] = row to showing
+            if (same.none { it.stopMs == row.programmeStopMs }) {
+                same.maxByOrNull { it.stopMs }?.takeIf { it.stopMs > row.programmeStopMs }?.let { extend += row to it }
             }
         }
-        val (move, extend) = changed.values.partition { it.first.status == RecordingStatus.SCHEDULED }
-        return Plan(add, move, extend)
+        for (p in showings) {
+            if (claimed.any { mostlySame(it.startMs, it.stopMs, p.startMs, p.stopMs) }) continue
+            val row = other.filter { mostlySame(it.programmeStartMs, it.programmeStopMs, p.startMs, p.stopMs) }
+                .minByOrNull { kotlin.math.abs(it.programmeStartMs - p.startMs) }
+            if (row == null) add += p
+            else if (row.status == RecordingStatus.RECORDING && row.programmeStartMs !in listed && p.stopMs > row.programmeStopMs) {
+                extend += row to p
+            }
+            claimed += p
+        }
+        return Plan(add, moves, extend)
+    }
+
+    private fun similarity(row: RecordingEntity, p: EpgProgrammeEntity): Int {
+        val numbered = !row.episode.isNullOrBlank() && !p.episode.isNullOrBlank()
+        if (numbered && !row.episode.equals(p.episode, ignoreCase = true)) return -1
+        val title = row.title.trim().equals(p.title.trim(), ignoreCase = true)
+        val description = !row.description.isNullOrBlank() && row.description == p.description
+        return (if (numbered) 4 else 0) + (if (title) 2 else 0) + (if (description) 1 else 0)
     }
 
     private fun overlapMs(aStart: Long, aStop: Long, bStart: Long, bStop: Long): Long =

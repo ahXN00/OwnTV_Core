@@ -9,6 +9,7 @@ import tv.own.owntv.core.storage.MediaTarget
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
+import java.nio.ByteBuffer
 
 /** Writing failed: the disk's or the server's fault, never the channel's. */
 internal class WriteFailure(override val cause: Exception) : IOException(cause.message, cause)
@@ -118,6 +119,7 @@ internal class RecordingOutput(
     private var earlier = 0L
     private var size: Long
     private var out: OutputStream? = null
+    private var fragments: FragmentClock? = null
     private var initSegment: ByteArray? = null
     private var segmentStart: Long? = null
 
@@ -133,6 +135,15 @@ internal class RecordingOutput(
     /** All of the recording's files together. */
     val totalBytes: Long get() = earlier + size
 
+    /** Drops what was written after [total] bytes: the start of a segment that is fetched again as a whole. */
+    fun cutBack(total: Long) {
+        val file = (current as? MediaTarget.Path)?.file ?: return
+        val left = total - earlier
+        if (left !in 1 until size) return
+        java.io.RandomAccessFile(file, "rw").use { it.setLength(left) }
+        size = left
+    }
+
     fun usableSpace(): Long = current.usableSpace()
 
     /** Time for the next file, at the next place one can begin. */
@@ -144,6 +155,7 @@ internal class RecordingOutput(
     /** What follows is MPEG-TS, or anything else that plays from wherever it starts. */
     fun beginStream() {
         if (initSegment != null || (size > 0 && current.displayName.endsWith(MP4))) {
+            fragments = null
             initSegment = null
             nextPart("ts")
         }
@@ -164,6 +176,7 @@ internal class RecordingOutput(
             size = current.length()
             if (size > 0) nextPart("mp4") // left by an earlier try
         }
+        fragments = FragmentClock(header)
         initSegment = header
         append(header, 0, header.size)
         close()
@@ -173,13 +186,22 @@ internal class RecordingOutput(
     val canResume: Boolean get() = parts == null || segmentStart != null
 
     fun beginSegment(resumed: Boolean) {
+        if (!resumed) fragments?.reset()
         if (!resumed && isFull) nextPart()
         if (!resumed || segmentStart == null) segmentStart = size
     }
 
-    fun endSegment() = close()
+    fun endSegment(complete: Boolean = true) {
+        if (complete) fragments?.finish(::writeChunk)
+        close()
+    }
 
     fun write(bytes: ByteArray, offset: Int, length: Int) {
+        val clock = fragments ?: return writeChunk(bytes, offset, length)
+        clock.feed(bytes, offset, length, ::writeChunk)
+    }
+
+    private fun writeChunk(bytes: ByteArray, offset: Int, length: Int) {
         val before = size
         try {
             append(bytes, offset, length)
@@ -248,5 +270,152 @@ internal class RecordingOutput(
         const val MP4 = ".mp4"
         const val COPY_BYTES = 128 * 1024
         const val OVERFULL_MARGIN_BYTES = 100_000_000L
+    }
+}
+
+/** Hold only a movie fragment header. Media data passes through in the original read buffer. */
+private class FragmentClock(init: ByteArray) {
+    private val scales = mutableMapOf<Int, Long>()
+    private var originSeconds: Long? = null
+    private var newest = 0.0
+    private var buffer = ByteBuffer.allocate(16)
+    private var remaining = 0L
+    private var collecting = false
+
+    init {
+        boxes(ByteBuffer.wrap(init), "moov") { movie ->
+            boxes(movie, "trak") { track ->
+                var id: Int? = null
+                boxes(track, "tkhd") { header ->
+                    val at = if (header.get(0).toInt() == 1) 20 else 12
+                    if (header.limit() >= at + 4) id = header.getInt(at)
+                }
+                boxes(track, "mdia") { media ->
+                    boxes(media, "mdhd") { header ->
+                        val at = if (header.get(0).toInt() == 1) 20 else 12
+                        if (header.limit() >= at + 4) {
+                            val scale = header.getInt(at).toLong() and 0xffffffffL
+                            if (scale > 0) id?.let { scales[it] = scale }
+                        }
+                    }
+                }
+            }
+        }
+        reset()
+    }
+
+    private fun boxes(parent: ByteBuffer, type: String, visit: (ByteBuffer) -> Unit) {
+        val b = parent.duplicate()
+        while (b.remaining() >= 8) {
+            val start = b.position()
+            var size = b.int.toLong() and 0xffffffffL
+            val tag = b.int
+            if (size == 1L) {
+                if (b.remaining() < 8) return
+                size = b.long
+            }
+            if (size == 0L) size = (b.limit() - start).toLong()
+            if (size < b.position() - start || size > b.limit() - start) return
+            val end = start + size.toInt()
+            if (tag == type.fold(0) { n, c -> n * 256 + c.code } && end > b.position()) {
+                val child = b.slice()
+                child.limit(end - b.position())
+                visit(child)
+            }
+            b.position(end)
+        }
+    }
+
+    private fun shift() {
+        buffer.flip()
+        boxes(buffer, "moof") { movie ->
+            boxes(movie, "traf") fragment@{ track ->
+                var rate: Long? = null
+                boxes(track, "tfhd") { if (it.limit() >= 8) rate = scales[it.getInt(4)] }
+                val scale = rate ?: return@fragment
+                boxes(track, "tfdt") decode@{ time ->
+                    val wide = when (time.get(0).toInt()) {
+                        0 -> false
+                        1 -> true
+                        else -> return@decode
+                    }
+                    if (time.limit() < (if (wide) 12 else 8)) return@decode
+                    val ticks = if (wide) time.getLong(4) else time.getInt(4).toLong() and 0xffffffffL
+                    if (ticks < 0) return@decode
+                    // Leave a second for sound that starts just before the first picture.
+                    var base = originSeconds ?: (ticks / scale - 1).coerceAtLeast(0L)
+                    // The stream's clock was set back: go on behind what is written already.
+                    if (ticks.toDouble() / scale - base < newest - CLOCK_BACK_SECONDS) base = ticks / scale - newest.toLong() - CLOCK_STEP_SECONDS
+                    originSeconds = base
+                    val shifted = (ticks - base * scale).coerceAtLeast(0L)
+                    newest = maxOf(newest, shifted.toDouble() / scale)
+                    if (wide) time.putLong(4, shifted) else time.putInt(4, shifted.toInt())
+                }
+            }
+        }
+    }
+
+    fun reset() {
+        buffer.clear()
+        buffer.limit(8)
+        remaining = 0
+        collecting = false
+    }
+
+    fun finish(write: (ByteArray, Int, Int) -> Unit) {
+        if (buffer.position() > 0) write(buffer.array(), 0, buffer.position())
+        reset()
+    }
+
+    fun feed(bytes: ByteArray, offset: Int, length: Int, write: (ByteArray, Int, Int) -> Unit) {
+        if (scales.isEmpty()) return write(bytes, offset, length)
+        var at = offset
+        val end = offset + length
+        while (at < end) {
+            if (remaining > 0) {
+                val n = minOf(remaining, (end - at).toLong()).toInt()
+                write(bytes, at, n)
+                remaining -= n
+                at += n
+                continue
+            }
+            val n = minOf(buffer.remaining(), end - at)
+            buffer.put(bytes, at, n)
+            at += n
+            if (buffer.hasRemaining()) continue
+            if (collecting) {
+                shift()
+                write(buffer.array(), 0, buffer.limit())
+                reset()
+                continue
+            }
+            var size = buffer.getInt(0).toLong() and 0xffffffffL
+            if (size == 1L) {
+                if (buffer.limit() == 8) {
+                    buffer.limit(16)
+                    continue
+                }
+                size = buffer.getLong(8)
+            }
+            val header = buffer.position()
+            if (buffer.getInt(4) == 0x6d6f6f66 && size > header && size <= 1024 * 1024) {
+                if (buffer.capacity() < size) {
+                    buffer = ByteBuffer.allocate(size.toInt()).put(buffer.array(), 0, header)
+                }
+                buffer.limit(size.toInt())
+                collecting = true
+            } else {
+                finish(write)
+                remaining = if (size < header) Long.MAX_VALUE else size - header
+            }
+        }
+    }
+
+    private companion object {
+        /** Picture and sound of one moment are never this far apart. */
+        const val CLOCK_BACK_SECONDS = 30
+
+        /** How long the last piece may have been: what follows must not lie on top of it. */
+        const val CLOCK_STEP_SECONDS = 10
     }
 }

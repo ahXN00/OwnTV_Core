@@ -572,7 +572,20 @@
     <string name="sports_rebuild_failed">Sportdaten konnten nicht aktualisiert werden</string>
     <string name="sports_refresh_data_now">Sportdaten jetzt aktualisieren</string>
     <string name="sports_last_updated">Zuletzt aktualisiert: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Sender können ab <xliff:g id="time">%1$s</xliff:g> gesucht werden, 30 Minuten vor Anpfiff.</string>
+    <string name="sports_find_channels_from">Sender können ab <xliff:g id="time">%1$s</xliff:g> gesucht werden.</string>
+    <string name="sports_find_channels_time">Sendersuche vor Anpfiff</string>
+    <string name="sports_find_channels_time_description">Wie früh du nach Sendern suchen kannst, die ein Spiel zeigen. Lange vor Anpfiff steht es eventuell noch nicht im Programm.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> Stunde</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> Stunden</item>
+    </plurals>
+    <string name="sports_add_league">Liga hinzufügen</string>
+    <string name="sports_add_league_description">Bei ESPN nach einer Liga suchen, die in der Liste fehlt</string>
+    <string name="sports_add_league_search">Name der Liga, zum Beispiel EPL</string>
+    <string name="sports_add_league_none">ESPN hat keine Liga mit diesem Namen.</string>
+    <string name="sports_add_league_empty">ESPN hat für <xliff:g id="league">%1$s</xliff:g> keine aktuellen Spiele und keine Tabelle, deshalb wurde sie nicht hinzugefügt.</string>
+    <string name="sports_add_league_failed">ESPN ist nicht erreichbar. Versuche es gleich noch einmal.</string>
+    <string name="sports_added_leagues">Hinzugefügte Ligen</string>
     <string name="sports_find_channels_ended">Dieses Spiel ist vorbei, daher gibt es keine Sender zu finden.</string>
     <string name="sports_tab_broadcasts">Übertragungen</string>
     <string name="sports_broadcasts_guide">In deinem Programm</string>

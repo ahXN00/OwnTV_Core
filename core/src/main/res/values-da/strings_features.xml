@@ -572,7 +572,20 @@
     <string name="sports_rebuild_failed">Sportsdata kunne ikke opdateres</string>
     <string name="sports_refresh_data_now">Opdater sportsdata nu</string>
     <string name="sports_last_updated">Sidst opdateret <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Kanaler kan findes fra <xliff:g id="time">%1$s</xliff:g>, 30 minutter før kampstart.</string>
+    <string name="sports_find_channels_from">Kanaler kan findes fra <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Find kanaler før kampstart</string>
+    <string name="sports_find_channels_time_description">Hvor tidligt du kan søge efter kanaler, der viser en kamp. Længe før kampstart er den måske ikke i guiden endnu.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> time</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> timer</item>
+    </plurals>
+    <string name="sports_add_league">Tilføj liga</string>
+    <string name="sports_add_league_description">Søg på ESPN efter en liga, der mangler på listen</string>
+    <string name="sports_add_league_search">Ligaens navn, f.eks. EPL</string>
+    <string name="sports_add_league_none">ESPN har ingen liga med dette navn.</string>
+    <string name="sports_add_league_empty">ESPN har ingen aktuelle kampe eller stilling for <xliff:g id="league">%1$s</xliff:g>, så den blev ikke tilføjet.</string>
+    <string name="sports_add_league_failed">ESPN kunne ikke nås. Prøv igen om lidt.</string>
+    <string name="sports_added_leagues">Tilføjede ligaer</string>
     <string name="sports_find_channels_ended">Kampen er slut, så der er ingen kanaler at finde.</string>
     <string name="sports_tab_broadcasts">Transmissioner</string>
     <string name="sports_broadcasts_guide">I din guide</string>

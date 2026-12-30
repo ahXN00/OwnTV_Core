@@ -548,7 +548,19 @@
     <string name="sports_rebuild_failed">無法更新體育資料</string>
     <string name="sports_refresh_data_now">立即重新整理體育資料</string>
     <string name="sports_last_updated">上次更新：<xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">可從 <xliff:g id="time">%1$s</xliff:g> 起尋找頻道，即開賽前 30 分鐘。</string>
+    <string name="sports_find_channels_from">可從 <xliff:g id="time">%1$s</xliff:g> 起尋找頻道。</string>
+    <string name="sports_find_channels_time">開賽前尋找頻道</string>
+    <string name="sports_find_channels_time_description">可以提前多久尋找轉播比賽的頻道。離開賽還早時，節目表中可能還沒有該比賽。</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 小時</item>
+    </plurals>
+    <string name="sports_add_league">新增聯賽</string>
+    <string name="sports_add_league_description">在 ESPN 上搜尋清單中沒有的聯賽</string>
+    <string name="sports_add_league_search">聯賽名稱，例如 EPL</string>
+    <string name="sports_add_league_none">ESPN 上沒有這個名稱的聯賽。</string>
+    <string name="sports_add_league_empty">ESPN 上沒有 <xliff:g id="league">%1$s</xliff:g> 的近期比賽或積分榜，因此未新增。</string>
+    <string name="sports_add_league_failed">無法連線至 ESPN。請稍後再試。</string>
+    <string name="sports_added_leagues">已新增的聯賽</string>
     <string name="sports_find_channels_ended">這場比賽已結束，無需尋找頻道。</string>
     <string name="sports_tab_broadcasts">轉播</string>
     <string name="sports_broadcasts_guide">你的節目表中</string>

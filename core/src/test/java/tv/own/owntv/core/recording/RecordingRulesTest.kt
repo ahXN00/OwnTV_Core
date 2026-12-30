@@ -22,6 +22,15 @@ import tv.own.owntv.core.model.SourceType
  * concurrency/reserve rule and clash → MISSED — are all here.
  */
 class RecordingRulesTest {
+    @Test
+    fun `only unsuccessful attempts can be scheduled again`() {
+        assertTrue(RecordingRules.canSchedule(null))
+        assertEquals(
+            setOf(RecordingStatus.FAILED, RecordingStatus.MISSED, RecordingStatus.CANCELLED),
+            RecordingStatus.entries.filter { RecordingRules.canSchedule(it) }.toSet(),
+        )
+    }
+
 
     // --- The 500 MB floor ---
 

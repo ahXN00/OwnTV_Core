@@ -596,7 +596,21 @@
     <string name="sports_rebuild_failed">Não foi possível atualizar os dados de esportes</string>
     <string name="sports_refresh_data_now">Atualizar dados de esportes agora</string>
     <string name="sports_last_updated">Última atualização: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Os canais podem ser buscados a partir de <xliff:g id="time">%1$s</xliff:g>, 30 minutos antes do início.</string>
+    <string name="sports_find_channels_from">Os canais podem ser buscados a partir de <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Encontrar canais antes do início</string>
+    <string name="sports_find_channels_time_description">Com que antecedência você pode buscar canais que transmitem um jogo. Muito antes do início, ele pode ainda não estar no guia.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> hora</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> de horas</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> horas</item>
+    </plurals>
+    <string name="sports_add_league">Adicionar liga</string>
+    <string name="sports_add_league_description">Busque na ESPN uma liga que falta na lista</string>
+    <string name="sports_add_league_search">Nome da liga, por exemplo EPL</string>
+    <string name="sports_add_league_none">A ESPN não tem nenhuma liga com esse nome.</string>
+    <string name="sports_add_league_empty">A ESPN não tem jogos atuais nem classificação para <xliff:g id="league">%1$s</xliff:g>, por isso ela não foi adicionada.</string>
+    <string name="sports_add_league_failed">Não foi possível acessar a ESPN. Tente novamente em instantes.</string>
+    <string name="sports_added_leagues">Ligas adicionadas</string>
     <string name="sports_find_channels_ended">Esta partida já terminou, então não há canais para buscar.</string>
     <string name="sports_tab_broadcasts">Transmissões</string>
     <string name="sports_broadcasts_guide">No seu guia</string>

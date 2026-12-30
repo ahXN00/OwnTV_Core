@@ -548,7 +548,19 @@
     <string name="sports_rebuild_failed">스포츠 데이터를 업데이트하지 못했습니다</string>
     <string name="sports_refresh_data_now">지금 스포츠 데이터 새로 고침</string>
     <string name="sports_last_updated">마지막 업데이트: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">채널은 <xliff:g id="time">%1$s</xliff:g>부터(경기 시작 30분 전) 찾을 수 있습니다.</string>
+    <string name="sports_find_channels_from">채널은 <xliff:g id="time">%1$s</xliff:g>부터 찾을 수 있습니다.</string>
+    <string name="sports_find_channels_time">경기 시작 전 채널 찾기</string>
+    <string name="sports_find_channels_time_description">경기를 방송하는 채널을 얼마나 일찍 찾을 수 있는지 정합니다. 경기 시작 한참 전에는 아직 편성표에 없을 수 있습니다.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g>시간</item>
+    </plurals>
+    <string name="sports_add_league">리그 추가</string>
+    <string name="sports_add_league_description">목록에 없는 리그를 ESPN에서 검색합니다</string>
+    <string name="sports_add_league_search">리그 이름(예: EPL)</string>
+    <string name="sports_add_league_none">ESPN에 이 이름의 리그가 없습니다.</string>
+    <string name="sports_add_league_empty">ESPN에 <xliff:g id="league">%1$s</xliff:g>의 현재 경기나 순위표가 없어 추가하지 않았습니다.</string>
+    <string name="sports_add_league_failed">ESPN에 연결할 수 없습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="sports_added_leagues">추가한 리그</string>
     <string name="sports_find_channels_ended">이 경기는 끝나서 찾을 채널이 없습니다.</string>
     <string name="sports_tab_broadcasts">중계</string>
     <string name="sports_broadcasts_guide">내 편성표</string>

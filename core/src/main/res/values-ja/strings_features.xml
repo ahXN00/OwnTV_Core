@@ -548,7 +548,19 @@
     <string name="sports_rebuild_failed">スポーツデータを更新できませんでした</string>
     <string name="sports_refresh_data_now">スポーツデータを今すぐ更新</string>
     <string name="sports_last_updated">最終更新：<xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">チャンネルは <xliff:g id="time">%1$s</xliff:g>（試合開始 30 分前）から探せます。</string>
+    <string name="sports_find_channels_from">チャンネルは <xliff:g id="time">%1$s</xliff:g> から探せます。</string>
+    <string name="sports_find_channels_time">試合開始前のチャンネル検索</string>
+    <string name="sports_find_channels_time_description">試合を放送するチャンネルをどのくらい前から探せるかを設定します。試合開始のかなり前は、まだ番組表に載っていないことがあります。</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 時間</item>
+    </plurals>
+    <string name="sports_add_league">リーグを追加</string>
+    <string name="sports_add_league_description">一覧にないリーグを ESPN で検索します</string>
+    <string name="sports_add_league_search">リーグ名（例: EPL）</string>
+    <string name="sports_add_league_none">ESPN にこの名前のリーグはありません。</string>
+    <string name="sports_add_league_empty">ESPN に <xliff:g id="league">%1$s</xliff:g> の現在の試合や順位表がないため、追加しませんでした。</string>
+    <string name="sports_add_league_failed">ESPN に接続できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="sports_added_leagues">追加したリーグ</string>
     <string name="sports_find_channels_ended">この試合は終了したため、探すチャンネルはありません。</string>
     <string name="sports_tab_broadcasts">放送</string>
     <string name="sports_broadcasts_guide">あなたの番組表</string>

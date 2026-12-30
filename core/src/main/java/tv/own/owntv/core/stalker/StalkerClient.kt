@@ -155,8 +155,28 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
      * A portal that redirects the handshake to another host is used at that host from then on.
      * OkHttp drops `Authorization` on a cross-host redirect, so every later call sent to the first
      * address would reach the real portal without its token and be refused.
+     *
+     * Some portals redirect with a rule that lacks its last `/`, so `/portal.php` is sent to
+     * `http://hostportal.php`, a host that does not exist. Only the bare address is redirected
+     * correctly there. So when no candidate worked, that address is asked once where it points, and
+     * the candidates are tried there. A portal that answers never gets this extra request.
      */
     open suspend fun resolveHandshake(portalUrl: String, mac: String, userAgent: String? = null): Handshake {
+        val error = try {
+            return firstHandshake(portalUrl, mac, userAgent)
+        } catch (e: IOException) {
+            e
+        }
+        val portalAnswered = error is StalkerAuthException || error is StalkerRefusedException ||
+            (error is StalkerHttpException && error.code == 429)
+        if (portalAnswered) throw error
+        val target = redirectedRoot(portalUrl, mac, userAgent) ?: throw error
+        Log.i(TAG, "handshake retry at the redirect target of the portal address")
+        return firstHandshake(target, mac, userAgent)
+    }
+
+    /** The first of [portalUrl]'s endpoint candidates that completes a handshake; else the last error. */
+    private suspend fun firstHandshake(portalUrl: String, mac: String, userAgent: String?): Handshake {
         var lastError: Exception? = null
         apiCandidates(portalUrl).forEach { apiBase ->
             try {
@@ -172,6 +192,27 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
             }
         }
         throw lastError ?: IOException("No portal API endpoint candidates for $portalUrl")
+    }
+
+    /** Where the bare portal address redirects to, or null when it does not redirect anywhere else. */
+    private suspend fun redirectedRoot(portalUrl: String, mac: String, userAgent: String?): String? = withContext(Dispatchers.IO) {
+        val root = portalRoot(portalUrl)
+        val noFollow = client.newBuilder().followRedirects(false).followSslRedirects(false).build()
+        try {
+            val call = noFollow.newCall(portalRequest("$root/", mac, token = null, userAgent = userAgent))
+            call.cancelledWithCaller {
+                call.execute().use { response ->
+                    if (!response.isRedirect) return@use null
+                    response.header("Location")
+                        ?.let { response.request.url.resolve(it) }
+                        ?.let { portalRoot(it.newBuilder().query(null).fragment(null).build().toString()) }
+                        ?.takeIf { !it.equals(root, ignoreCase = true) }
+                }
+            }
+        } catch (e: IOException) {
+            Log.w(TAG, "portal address did not answer message=${e.message}")
+            null
+        }
     }
 
     /** `?type=stb&action=handshake` → the Bearer token used by every authorized call. */

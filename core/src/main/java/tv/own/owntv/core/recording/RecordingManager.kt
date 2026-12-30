@@ -8,6 +8,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
@@ -28,6 +29,7 @@ import tv.own.owntv.core.live.StreamPurpose
 import tv.own.owntv.core.live.connectionBudget
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.live.OpenStreamRegistry
+import tv.own.owntv.core.live.OpenStreams
 import tv.own.owntv.core.model.RecordingFailure
 import tv.own.owntv.core.model.RecordingStatus
 import tv.own.owntv.core.settings.SettingsRepository
@@ -111,6 +113,18 @@ class RecordingManager(
         )
     }
 
+    fun recordingBlocksPreview(sourceId: Long, source: SourceEntity?, singleSession: Boolean): Boolean =
+        streams.openOn(sourceId).blocksPreview(source, singleSession)
+
+    /** The worker must wait for the pane to stop before it opens the provider connection. */
+    fun registerPreview(stopIfBusy: (Long) -> Unit): () -> Unit {
+        val callback: (Long) -> Unit = { id ->
+            kotlinx.coroutines.runBlocking(Dispatchers.Main.immediate) { stopIfBusy(id) }
+        }
+        streams.beforeRecording = callback
+        return { if (streams.beforeRecording === callback) streams.beforeRecording = null }
+    }
+
     /**
      * Would one more recording on this playlist be allowed right now? The apps ask before they offer
      * the button, so a refusal is a sentence rather than a failure.
@@ -145,9 +159,7 @@ class RecordingManager(
         // Already recording or already recorded: leave it alone. Re-scheduling a finished recording
         // from the guide would otherwise wipe the row pointing at the file on disk. A failed one is
         // tried again — that is what Retry on it asks for.
-        if (existing != null && existing.status != RecordingStatus.MISSED &&
-            existing.status != RecordingStatus.CANCELLED && existing.status != RecordingStatus.FAILED
-        ) {
+        if (existing != null && !RecordingRules.canSchedule(existing.status)) {
             return@withContext existing
         }
         val enriched = recording.withProgrammeDetails(epgDao) {
@@ -401,6 +413,7 @@ class RecordingManager(
                         programmeStopMs = programme.stopMs,
                         startMs = window.first,
                         stopMs = window.last,
+                        episode = programme.episode,
                         ruleId = rule.id,
                     ),
                 )
@@ -451,6 +464,13 @@ class RecordingManager(
         android.util.Log.i(TAG, "recording ${row.id} moved with the guide by ${(moved.programmeStartMs - row.programmeStartMs) / 60_000} min")
         RecordingSchedule.wakeAtFor(moved, now)?.let { scheduler.arm(moved.id, it) }
         kick()
+    }
+
+    /** Wait for the provider connections to close before retrying playback. */
+    suspend fun stopForPlayback(ids: Collection<Long>) {
+        ids.mapNotNull { id ->
+            recordingDao.getById(id)?.takeIf { it.status == RecordingStatus.RECORDING }?.let { stop(it) }
+        }.joinAll()
     }
 
     /**
@@ -645,6 +665,10 @@ internal suspend fun RecordingEntity.withProgrammeDetails(epgDao: EpgDao, guideK
         this
     }
 }
+
+internal fun OpenStreams.blocksPreview(source: SourceEntity?, singleSession: Boolean): Boolean =
+    recording > 0 && source?.ignoreConnectionLimit != true &&
+        (singleSession || connectionBudget(source, this, StreamPurpose.WATCHING) is StreamGrant.Refused)
 
 private const val TAG = "RecordingManager"
 

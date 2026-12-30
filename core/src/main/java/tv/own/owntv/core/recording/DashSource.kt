@@ -190,6 +190,7 @@ internal class DashSource(
     private val tracks = listOf(Track(HlsTrack.MAIN, position.tracks[0]), Track(HlsTrack.SOUND, position.tracks[1]))
     private lateinit var used: List<Track>
     private lateinit var manifest: DashManifest
+    private var staticWaitMs = 0L
     private var address = ""
     private var url = ""
 
@@ -258,8 +259,12 @@ internal class DashSource(
             // cycle found nothing more.
             if (!manifest.dynamic && !found) return
             if (manifest.dynamic) used.forEach(::checkProgress)
-            if (manifest.dynamic || used.any { it.position.refusedNumber > it.position.lastNumber }) {
-                delay(DashRecordingPlan.pollIntervalMs(manifest, main))
+            val waiting = used.any { it.position.refusedNumber > it.position.lastNumber }
+            if (manifest.dynamic || waiting) {
+                val poll = DashRecordingPlan.pollIntervalMs(manifest, main)
+                val pause = if (waiting && !edgeOnly) minOf(poll, RETRY_POLL_MS) else poll
+                if (!manifest.dynamic) staticWaitMs += pause
+                delay(pause)
             }
             call(address).use {
                 read(it.request.url.toString(), it.wholeBody(MAX_PLAYLIST_BYTES, "DASH manifest").toString(Charsets.UTF_8), it.headers)
@@ -296,33 +301,49 @@ internal class DashSource(
         while (true) {
             val next = used.indices.filter { index[it] < due[it].size }.minByOrNull { ms[it] } ?: return true
             if (!sink.proceed()) return false
-            val segment = due[next][index[next]]
-            if (deliver(used[next], segment, due[next].getOrNull(index[next] + 1), sink)) {
+            val track = used[next]
+            val segments = due[next]
+            val i = index[next]
+            val segment = segments[i]
+            if (save(track, segment, sink) || skipMissing(track, segments, i, sink)) {
                 index[next]++
                 ms[next] += segment.durationMs
             } else {
-                index[next] = due[next].size // the rest comes with the next read
+                index[next] = segments.size // the rest comes with the next read
             }
         }
     }
 
-    /** False when [segment] was refused and [track] is done for this read. */
-    private suspend fun deliver(track: Track, segment: DashSegment, next: DashSegment?, sink: HlsSink): Boolean {
-        if (save(track, segment, sink)) return true
+    /** Give a late segment time without making the other track wait for it. */
+    private suspend fun skipMissing(track: Track, pending: List<DashSegment>, index: Int, sink: HlsSink): Boolean {
+        val segment = pending[index]
         val at = track.position
         at.refused(segment.number, clock())
         log("segment ${segment.number} of ${track.representation.id} refused, try ${at.refusals}")
-        if (at.refusals < LOOK_AHEAD_TRIES) return false
-        if (next != null && save(track, next, sink)) {
+        val next = pending.getOrNull(index + 1)
+        val waited = clock() - at.refusedSince
+        val listed = (track.representation.segments as? DashSegments.Explicit)?.segments
+        val depth = manifest.timeShiftBufferDepthMs
+        val poll = minOf(DashRecordingPlan.pollIntervalMs(manifest, main), RETRY_POLL_MS)
+        // Leave a poll in reserve before the next segment could fall out too.
+        val expiring = manifest.dynamic && next != null &&
+            (listed?.firstOrNull()?.number == segment.number ||
+                (depth != null && depth <= pending.subList(index, pending.size).sumOf { it.durationMs } + poll))
+        // A missing tail must not cost a separate timeout for every segment in a finished programme.
+        val urgent = !edgeOnly && (expiring || (!manifest.dynamic && staticWaitMs >= 2 * GIVE_UP_MS))
+        if (edgeOnly) {
+            if (at.refusals < LOOK_AHEAD_TRIES) return false
+        } else if (!urgent && waited < 8_000L) return false
+        if (!urgent && next != null && save(track, next, sink)) {
             log("segment ${segment.number} is missing, the next one is there")
             sink.gap()
             return false
         }
-        if (at.refusals < GIVE_UP_TRIES || clock() - at.refusedSince < GIVE_UP_MS) return false
+        if (!urgent && (at.refusals < GIVE_UP_TRIES || waited < GIVE_UP_MS)) return false
         log("segment ${segment.number} given up")
         at.done(segment.number)
         sink.gap()
-        return false
+        return !edgeOnly
     }
 
     /**
@@ -422,7 +443,9 @@ internal class DashSource(
     private companion object {
         const val READ_BYTES = 64 * 1024
 
-        /** Refused this often, the segment behind it is tried too: if that one is there, this one is lost. */
+        const val RETRY_POLL_MS = 2_000L
+
+        /** The rewind buffer favours staying close to live. */
         const val LOOK_AHEAD_TRIES = 2
         const val GIVE_UP_TRIES = 3
         const val GIVE_UP_MS = 12_000L

@@ -596,7 +596,21 @@
     <string name="sports_rebuild_failed">No se han podido actualizar los datos deportivos</string>
     <string name="sports_refresh_data_now">Actualizar datos deportivos ahora</string>
     <string name="sports_last_updated">Última actualización: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Los canales se pueden buscar desde <xliff:g id="time">%1$s</xliff:g>, 30 minutos antes del inicio.</string>
+    <string name="sports_find_channels_from">Los canales se pueden buscar desde <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Buscar canales antes del inicio</string>
+    <string name="sports_find_channels_time_description">Con cuánta antelación puedes buscar canales que emitan un partido. Mucho antes del inicio, puede que aún no aparezca en la guía.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> hora</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> de horas</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> horas</item>
+    </plurals>
+    <string name="sports_add_league">Añadir liga</string>
+    <string name="sports_add_league_description">Busca en ESPN una liga que falte en la lista</string>
+    <string name="sports_add_league_search">Nombre de la liga, por ejemplo EPL</string>
+    <string name="sports_add_league_none">ESPN no tiene ninguna liga con este nombre.</string>
+    <string name="sports_add_league_empty">ESPN no tiene partidos actuales ni clasificación de <xliff:g id="league">%1$s</xliff:g>, así que no se ha añadido.</string>
+    <string name="sports_add_league_failed">No se pudo conectar con ESPN. Inténtalo de nuevo en un momento.</string>
+    <string name="sports_added_leagues">Ligas añadidas</string>
     <string name="sports_find_channels_ended">Este partido ha terminado, así que no hay canales que buscar.</string>
     <string name="sports_tab_broadcasts">Retransmisiones</string>
     <string name="sports_broadcasts_guide">En tu guía</string>

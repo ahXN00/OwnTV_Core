@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.database.entity.SourceEntity
@@ -87,6 +88,7 @@ class LiveTuneController(
         suspend fun maxVideoHeight(): Int? = null
         /** A download is using the only stream [sourceId] allows, so the preview pane must not take it. */
         fun downloadHoldsOnlyStream(sourceId: Long): Boolean = false
+        fun recordingBlocksPreview(channel: ChannelEntity): Boolean = false
     }
 
     /**
@@ -169,13 +171,13 @@ class LiveTuneController(
 
     /** The channel whose stream this controller last gave ExoPlayer. A promotion needs it as well as the
      *  URL: two playlist entries can share a URL and differ in headers, User-Agent and saved zoom. */
-    private var exoChannelId: Long? = null
+    private var exoChannel: ChannelEntity? = null
 
     /** Whether ExoPlayer holds [channel]'s stream in a state worth promoting (not failed). */
-    private fun exoHolds(channel: ChannelEntity): Boolean = exoChannelId == channel.id && !engines.exoFailed
+    private fun exoHolds(channel: ChannelEntity): Boolean = exoChannel?.id == channel.id && !engines.exoFailed
 
     private fun exoPlay(channel: ChannelEntity, url: String, muted: Boolean, request: LiveRequest) {
-        exoChannelId = channel.id
+        exoChannel = channel
         engines.exoPlay(url, muted, request)
     }
 
@@ -423,6 +425,12 @@ class LiveTuneController(
             _liveOnExo.value = false
         }
         previewedChannelId = channel.id
+        if (host.recordingBlocksPreview(channel)) {
+            parkTimeshift()
+            stopExo()
+            _previewBlocked.value = true
+            return
+        }
         ts?.let { session ->
             // The pane already shows this channel from its saved copy (Back from full screen): it keeps
             // saving, because the user has not left the channel.
@@ -500,6 +508,19 @@ class LiveTuneController(
         endWaiting()
         current = null
         _liveOnExo.value = false
+        exoChannel?.sourceId?.let(::yieldPreview)
+    }
+
+    /** Only the pane gives way. A promoted stream waits for the viewer to decide. */
+    fun yieldPreview(sourceId: Long) {
+        if (current != null || _liveOnExo.value) return
+        val pending = lastPreview?.first?.takeIf { it.sourceId == sourceId }?.let(host::recordingBlocksPreview) == true
+        if (pending) previewJob?.cancel()
+        if (exoChannel?.takeIf { it.sourceId == sourceId }?.let(host::recordingBlocksPreview) == true) {
+            parkTimeshift()
+            if (pending) stopExo() else stopExoEngine()
+        }
+        if (pending) _previewBlocked.value = true
     }
 
     /** Stop ExoPlayer (the preview, or a detached stream) without touching mpv. */
@@ -1014,7 +1035,7 @@ class LiveTuneController(
 
     private fun stopExoEngine() {
         if (engines.exoUrl != null) exoStoppedAtMs = host.nowMs()
-        exoChannelId = null
+        exoChannel = null
         engines.exoStop()
     }
 
@@ -1060,7 +1081,8 @@ class LiveTuneController(
                     engineLog("'${channel.name}' opened on mpv")
                     standDownAlarm()
                     val failure = engines.awaitMpvFailure()
-                    if (!isStillMpv(token) || mpvHandedBack || !ladder.hasUntried(onMpv = false)) return@launch
+                    if (!isStillMpv(token) || waitForCopy(channel)) return@launch
+                    if (mpvHandedBack || !ladder.hasUntried(onMpv = false)) return@launch
                     mpvHandedBack = true
                     ladder.restartDeadline(host.nowMs(), armedBudgetMs)
                     // Not about the format: the stream played, so the other engine goes first.
@@ -1118,7 +1140,7 @@ class LiveTuneController(
             // Both gates matter: the ladder can still own a channel the user walked away from, and this
             // alarm stops an engine — on mpv's side the shared player, which may be showing a film.
             if (!ladder.owns(channel.streamUrl)) return@launch
-            if (!isCurrent(token)) return@launch
+            if (!isCurrent(token) || waitForCopy(channel)) return@launch
             val detail = "no picture within ${armedBudgetMs / 1000}s of tuning"
             engineLog("'${channel.name}' — giving up: $detail")
             host.recordLadderEvent(_liveOnExo.value, PlayerFailureReason.LIVE_NO_FALLBACK, "'${channel.name}': $detail")
@@ -1129,6 +1151,27 @@ class LiveTuneController(
             exoHandoffJob?.cancel()
             abandon(channel, detail)
         }
+    }
+
+    private fun waitForCopy(channel: ChannelEntity): Boolean {
+        val session = ts ?: return false
+        val stalled = session.stalledForMs() ?: return false
+        if (stalled !in 1L until COPY_LIMIT_MS) return false
+        // Both engines read the same empty edge. Keep a reader while neither plays, otherwise the
+        // manager parks the downloader. A zap or a downloader failure cancels this tune and reader.
+        launchTune(startPaused = pausedByUser()) {
+            val grew = session.open(null).use {
+                engines.waitForCopy(_liveOnExo.value)
+                awaitCopyGrowth(stalled, session::stalledForMs)
+            }
+            if (ts !== session || session.isClosed || session.stalledForMs() == null) return@launchTune
+            if (grew) {
+                start(channel, host.sourceOf(channel.sourceId))
+            } else {
+                abandon(channel, "no data from the saved copy")
+            }
+        }
+        return true
     }
 
     private fun standDownAlarm() {
@@ -1151,6 +1194,7 @@ class LiveTuneController(
     ) {
         val reason = handOver.text
         if (!isCurrent(token) || !ladder.owns(channel.streamUrl)) return // a newer tune owns the ladder now
+        if ((!_liveOnExo.value || !engines.exoContentBroken) && waitForCopy(channel)) return
         val nowMs = host.nowMs()
         // ExoPlayer played this channel, then found its content unplayable (not a connection problem).
         // The opening budget is long spent by then, which would refuse mpv, the engine most likely to
@@ -1242,7 +1286,7 @@ class LiveTuneController(
 
     private fun blockedBySingleSession(url: String, channel: ChannelEntity): Boolean {
         val blocked = (engines.mpvHasStream && LiveStreamQuirks.isSingleSession(url)) ||
-            host.downloadHoldsOnlyStream(channel.sourceId)
+            host.downloadHoldsOnlyStream(channel.sourceId) || host.recordingBlocksPreview(channel)
         _previewBlocked.value = blocked
         return blocked
     }
@@ -1251,7 +1295,7 @@ class LiveTuneController(
      *  its session limit, and the download guard. */
     private fun blockedBeforeMint(channel: ChannelEntity, source: SourceEntity?): Boolean {
         val blocked = (engines.mpvHasStream && singleSessionPanel(channel, source)) ||
-            host.downloadHoldsOnlyStream(channel.sourceId)
+            host.downloadHoldsOnlyStream(channel.sourceId) || host.recordingBlocksPreview(channel)
         _previewBlocked.value = blocked
         return blocked
     }
@@ -1337,6 +1381,7 @@ class LiveTuneController(
         private val backToLiveEdge: () -> Unit = {},
         /** Core's `DownloadWatchGuard.holdsOnlyStream`; see [Host.downloadHoldsOnlyStream]. */
         private val downloadHolds: (Long) -> Boolean = { false },
+        private val recordingHolds: (ChannelEntity) -> Boolean = { false },
     ) : Host {
         override suspend fun sourceOf(sourceId: Long): SourceEntity? =
             sourceLookup?.invoke(sourceId) ?: sourceDao.getById(sourceId)
@@ -1344,6 +1389,7 @@ class LiveTuneController(
         override fun needsResolve(source: SourceEntity?): Boolean = resolver.needsResolve(source)
 
         override fun downloadHoldsOnlyStream(sourceId: Long): Boolean = downloadHolds(sourceId)
+        override fun recordingBlocksPreview(channel: ChannelEntity) = recordingHolds(channel)
 
         // A cancelled tune must stay cancelled: read as "no link", it would carry on as a failed mint.
         override suspend fun resolve(source: SourceEntity, cmd: String): String? =
@@ -1424,6 +1470,18 @@ class LiveTuneController(
         /** How long a new saved copy gets to receive its first bytes before the channel plays directly. */
         const val TIMESHIFT_FIRST_PIECE_MS = 12_000L
 
+        private const val COPY_LIMIT_MS = 90_000L
+
+        internal suspend fun awaitCopyGrowth(stalled: Long, age: () -> Long?): Boolean =
+            withTimeoutOrNull(COPY_LIMIT_MS - stalled) {
+                while (true) {
+                    val current = age() ?: return@withTimeoutOrNull false
+                    if (current == 0L) break
+                    delay(250)
+                }
+                true
+            } ?: false
+
         /** What playing a channel directly is left at least, after its saved copy failed to start: the
          *  smallest "Give up after" on offer. */
         private val MIN_DIRECT_BUDGET_MS = LiveLadder.BUDGET_CHOICES_SECS.filter { it > 0 }.min() * 1000L
@@ -1444,4 +1502,11 @@ class LiveTuneController(
         /** Behind the copy's edge by more than this is not live any more (the rewind counter's own slack). */
         const val LIVE_SLACK_MS = 8_000L
     }
+}
+
+/** A provider refusal can be explained by a running recording. Decoder and network errors cannot. */
+fun PlaybackFailure.mayConflictWithRecording(): Boolean = when (this) {
+    PlaybackFailure.AccountInUse, is PlaybackFailure.StreamUnavailable -> true
+    is PlaybackFailure.Raw -> message.contains(tv.own.owntv.core.recording.RecordingRules.SESSION_LIMIT_CODE.toString())
+    else -> false
 }

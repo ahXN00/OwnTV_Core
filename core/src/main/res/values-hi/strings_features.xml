@@ -572,7 +572,20 @@
     <string name="sports_rebuild_failed">खेल डेटा अपडेट नहीं हो सका</string>
     <string name="sports_refresh_data_now">खेल डेटा अभी रीफ़्रेश करें</string>
     <string name="sports_last_updated">आख़िरी अपडेट: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">चैनल <xliff:g id="time">%1$s</xliff:g> से, यानी मैच शुरू होने से 30 मिनट पहले, खोजे जा सकते हैं।</string>
+    <string name="sports_find_channels_from">चैनल <xliff:g id="time">%1$s</xliff:g> से खोजे जा सकते हैं।</string>
+    <string name="sports_find_channels_time">मैच शुरू होने से पहले चैनल खोजें</string>
+    <string name="sports_find_channels_time_description">मैच दिखाने वाले चैनल आप कितनी पहले से खोज सकते हैं। मैच से बहुत पहले हो सकता है कि वह गाइड में न हो।</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> घंटा</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> घंटे</item>
+    </plurals>
+    <string name="sports_add_league">लीग जोड़ें</string>
+    <string name="sports_add_league_description">सूची में न होने वाली लीग ESPN पर खोजें</string>
+    <string name="sports_add_league_search">लीग का नाम, जैसे EPL</string>
+    <string name="sports_add_league_none">ESPN पर इस नाम की कोई लीग नहीं है।</string>
+    <string name="sports_add_league_empty">ESPN पर <xliff:g id="league">%1$s</xliff:g> के लिए अभी कोई मैच या अंक तालिका नहीं है, इसलिए इसे नहीं जोड़ा गया।</string>
+    <string name="sports_add_league_failed">ESPN से संपर्क नहीं हो सका। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="sports_added_leagues">जोड़ी गई लीग</string>
     <string name="sports_find_channels_ended">यह मैच खत्म हो चुका है, इसलिए खोजने को कोई चैनल नहीं है।</string>
     <string name="sports_tab_broadcasts">प्रसारण</string>
     <string name="sports_broadcasts_guide">आपकी गाइड में</string>

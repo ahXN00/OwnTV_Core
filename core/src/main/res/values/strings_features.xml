@@ -1060,8 +1060,31 @@
     <string name="sports_refresh_data_now">Refresh sports data now</string>
     <!-- Translators: Under that row: when the sports data was last rebuilt. 'time' is a day and time, e.g. "Today 14:05". -->
     <string name="sports_last_updated">Last updated <xliff:g id="time">%1$s</xliff:g></string>
-    <!-- Translators: On a match page before Find channels opens (30 minutes before kick-off). 'time' is a day and time, e.g. "Sat 13:00". -->
-    <string name="sports_find_channels_from">Channels can be found from <xliff:g id="time">%1$s</xliff:g>, 30 minutes before kick-off.</string>
+    <!-- Translators: On a match page before Find channels opens. 'time' is a day and time, e.g. "Sat 13:00". -->
+    <string name="sports_find_channels_from">Channels can be found from <xliff:g id="time">%1$s</xliff:g>.</string>
+    <!-- Translators: Setting: how long before kick-off the "Find channels" button of a match page works. Its value is a number of minutes or hours. -->
+    <string name="sports_find_channels_time">Find channels before kick-off</string>
+    <!-- Translators: Description of that setting. -->
+    <string name="sports_find_channels_time_description">How early you can search for channels that show a match. Long before kick-off the guide may not list it yet.</string>
+    <!-- Translators: A number of hours (2 to 24), the value of the setting above. -->
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> hour</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> hours</item>
+    </plurals>
+    <!-- Translators: Settings row and page title: add a sports league that is not in the app's own list. -->
+    <string name="sports_add_league">Add league</string>
+    <!-- Translators: Description of the "Add league" row. ESPN is the source of the scores. -->
+    <string name="sports_add_league_description">Search ESPN for a league that is missing in the list</string>
+    <!-- Translators: Hint in the empty search field of the "Add league" page. EPL is a well-known short name and stays. -->
+    <string name="sports_add_league_search">League name, for example EPL</string>
+    <!-- Translators: On the "Add league" page when the search found nothing. -->
+    <string name="sports_add_league_none">ESPN has no league with this name.</string>
+    <!-- Translators: After choosing a league that ESPN lists but has no data for. 'league' is its name. -->
+    <string name="sports_add_league_empty">ESPN has no current matches or table for <xliff:g id="league">%1$s</xliff:g>, so it was not added.</string>
+    <!-- Translators: On the "Add league" page when the search or the check got no answer. -->
+    <string name="sports_add_league_failed">ESPN could not be reached. Try again in a moment.</string>
+    <!-- Translators: Heading above the leagues the user added; switching one off removes it. -->
+    <string name="sports_added_leagues">Added leagues</string>
     <!-- Translators: On a match page when the match ended more than 30 minutes ago (or was postponed or cancelled): no channels are searched. -->
     <string name="sports_find_channels_ended">This match is over, so there are no channels to find.</string>
     <!-- Translators: Match page tab: who shows the match on TV. -->

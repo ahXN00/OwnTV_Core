@@ -106,6 +106,7 @@ data class MediaSpec(
 sealed interface PlaybackFailure {
     data object Channel : PlaybackFailure
     data object LostConnection : PlaybackFailure
+    data object Network : PlaybackFailure
     data object StreamLink : PlaybackFailure
     data object NotStreaming : PlaybackFailure
     data object AudioNoVideo : PlaybackFailure
@@ -172,6 +173,7 @@ fun PlaybackFailure.describe(resolve: (Int, List<Any>) -> String): String {
     return when (this) {
         PlaybackFailure.Channel -> str(R.string.player_error_channel)
         PlaybackFailure.LostConnection -> str(R.string.player_error_lost_connection)
+        PlaybackFailure.Network -> str(R.string.player_reason_network)
         PlaybackFailure.StreamLink -> str(R.string.player_error_stream_link)
         PlaybackFailure.NotStreaming -> str(R.string.player_error_not_streaming)
         PlaybackFailure.AudioNoVideo -> str(R.string.player_error_audio_no_video)

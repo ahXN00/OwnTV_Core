@@ -184,6 +184,36 @@ class RecordingRuleMatcherTest {
 
     // --- A showing the guide has moved ---
 
+    @Test
+    fun `episode identity frees the neighbouring slot before it is reused`() {
+        for (shift in listOf(hour, -hour)) {
+            val rows = listOf(recording(nine).copy(episode = "1"), recording(nine + hour).copy(episode = "2"))
+            val guide = rows.map { programme(it.id, it.title, it.startMs + shift).copy(episode = it.episode) }
+            val result = plan(guide.reversed(), rows)
+            assertTrue(result.add.isEmpty())
+            assertEquals(2, result.move.size)
+            assertEquals(if (shift > 0) "2" else "1", result.move.first().first.episode)
+            for ((row, p) in result.move) assertEquals(row.episode, p.episode)
+        }
+    }
+
+    @Test
+    fun `a description or full title beats a nearer slot and a showing is used once`() {
+        for (title in listOf("The News", "The News - Episode 2")) {
+            val detail = if (title == "The News") "second" else null
+            val later = recording(nine + hour).copy(title = title, description = detail)
+            val guide = programme(1, title, nine + minute).copy(description = detail)
+            assertEquals(listOf(later to guide), plan(listOf(guide), listOf(recording(nine), later)).move)
+        }
+    }
+
+    @Test
+    fun `the nearest timer wins when episode details are missing`() {
+        val nearer = recording(nine + hour)
+        val guide = programme(1, nearer.title, nine + hour - minute)
+        assertEquals(listOf(nearer to guide), plan(listOf(guide), listOf(recording(nine), nearer)).move)
+    }
+
     private val minute = 60_000L
     private val rule = RecordingRuleEntity(
         id = 1, profileId = 1, sourceId = 1, channelId = 7, channelName = "BBC One", title = "The News", titleKey = key,

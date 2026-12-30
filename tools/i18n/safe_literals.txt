@@ -2385,8 +2385,8 @@
 1	log	core/src/main/java/tv/own/owntv/core/epg/EpgAutoMatcher.kt	totalMs=${SystemClock.elapsedRealtime() - startedAt}
 1	empty	core/src/main/java/tv/own/owntv/core/epg/EpgDedupe.kt	\0
 1	regex	core/src/main/java/tv/own/owntv/core/epg/EpgDedupe.kt	\\s+
-9	empty	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	\0
-1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	0
+11	empty	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	\0
+2	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	0
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	1
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	10
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	1080
@@ -2409,6 +2409,7 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	[._\\-:|/+]
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	[\\[(\\{][^\\])}]*[\\])}]
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	[^\\p{L}\\p{N} ]
+1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	\\p{Mn}+
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	\\p{N}+
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	\\s+
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	ae
@@ -2527,11 +2528,13 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	spain
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	sweden
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	switzerland
+1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	television
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	ten
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	three
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	tr
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	turkey
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	turkiye
+1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	tv
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	two
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	ua
 1	protocol	core/src/main/java/tv/own/owntv/core/epg/EpgMatcher.kt	uhd
@@ -4059,7 +4062,9 @@
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${e.reason} ${e.status}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	${row.title} ($number)
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	(${e.message})
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	,
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.tmp
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	.ts
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	/proc/mounts
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	/storage/
@@ -4067,6 +4072,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	DASH manifest
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	RecordingEngine
 2	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	User-Agent
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	archive-${row.id}.resume
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	deleting temp files without a recording id=$id
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	joining leftovers failed: ${e.javaClass.simpleName}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	joining what was left of recording id=$id
@@ -4105,9 +4111,19 @@
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	${folderOf(uri)}/$name
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	.mp4
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	RecordingEngine
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	mdhd
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	mdia
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	moof
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	moov
 4	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	mp4
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	no further file can be made
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	recording goes on in file $number
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	rw
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	tfdt
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	tfhd
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	tkhd
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	traf
+1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	trak
 3	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingOutput.kt	ts
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingReceivers.kt	android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingReceivers.kt	tv.own.owntv.core.action.RECORDING_DUE
@@ -4271,6 +4287,7 @@
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/ProfilePositions.kt	${shared}_$profileId
 1	protocol	core/src/main/java/tv/own/owntv/core/settings/RemoteShortcuts.kt	$keyCode:${press.name}
 1	protocol	core/src/main/java/tv/own/owntv/core/settings/RemoteShortcuts.kt	${it.keyCode}$SEPARATOR${it.press.name}$SEPARATOR${it.action.name}
+1	regex	core/src/main/java/tv/own/owntv/core/settings/SettingsImportRules.kt	[A-Za-z0-9][A-Za-z0-9._-]{0,59}
 1	technical	core/src/main/java/tv/own/owntv/core/settings/SettingsImportRules.kt	audio_delay_ms
 1	technical	core/src/main/java/tv/own/owntv/core/settings/SettingsImportRules.kt	catchup_offset_minutes
 1	technical	core/src/main/java/tv/own/owntv/core/settings/SettingsImportRules.kt	dns_doh_url
@@ -4748,6 +4765,7 @@
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	grouping
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	groupings
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	halftime
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	hasStandings
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	header
 3	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	home
 3	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	homeAway
@@ -4761,7 +4779,7 @@
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	label
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	lastFiveGames
 1	technical	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	league
-4	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	leagues
+5	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	leagues
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	linescores
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	location
 2	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	logo
@@ -4769,7 +4787,7 @@
 2	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	losses
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	market
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	media
-20	technical	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	name
+21	technical	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	name
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	names
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	note
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	opponent
@@ -4805,9 +4823,9 @@
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	season
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	shortDetail
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	shortDisplayName
-3	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	shortName
+4	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	shortName
 1	technical	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	shortname
-2	technical	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	slug
+3	technical	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	slug
 2	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	sports
 3	technical	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	standings
 1	json	core/src/main/java/tv/own/owntv/core/sports/EspnParser.kt	startDate
@@ -5525,7 +5543,9 @@
 1	technical	core/src/main/java/tv/own/owntv/core/sports/SportsCatalog.kt	Österreichische Bundesliga
 2	empty	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	\0
 1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	${sport.path}/$id
-4	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	ab
+6	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	ab
+2	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	added
+2	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	al
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	alerts
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	allSports
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	autoRebuild
@@ -5536,7 +5556,8 @@
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	closed
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	countries
 1	technical	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	cricket/all
-2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	id
+2	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	findChannels
+4	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	id
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	kinds
 4	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	l
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	languages
@@ -5544,23 +5565,61 @@
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	liveRefreshSeconds
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	minQuality
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	myTeams
-6	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	n
+8	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	n
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	on
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	onlyConfirmed
 3	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	played
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	rememberFilters
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	reminderLead
-2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	s
+4	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	s
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	scoreInInfoBar
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	showLikely
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	sources
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	spoilerFree
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	sportOrder
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	strict
-2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	t
+4	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	t
 2	json	core/src/main/java/tv/own/owntv/core/sports/SportsConfig.kt	teams
 1	log	core/src/main/java/tv/own/owntv/core/sports/SportsGate.kt	paused
 1	technical	core/src/main/java/tv/own/owntv/core/sports/SportsHomeRow.kt	\0
+4	empty	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	\0
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	'
+1	regex	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	(promotion|playoff)\\.relegation|\\.ply\\.rel
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	1
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	2
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	3
+1	log	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	OwnTV-Sports
+1	regex	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	[^\\p{L}\\p{N}]+
+1	regex	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	\\p{Mn}+
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	a
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	b
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	c
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	championship
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	copa
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	cup
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	division
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	first
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	league
+1	log	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	league list failed sport=${sport.path} error=${e.javaClass.simpleName}
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	liga
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	ligue
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	men
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	mens
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	national
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	playoffs
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	premier
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	premiership
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	primera
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	qualifying
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	second
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	segunda
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	serie
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	super
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	superliga
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	third
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	women
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	womens
+1	protocol	core/src/main/java/tv/own/owntv/core/sports/SportsLeagueFinder.kt	’
 1	technical	core/src/main/java/tv/own/owntv/core/sports/SportsLeagues.kt	${league.key}#$teamId
 1	log	core/src/main/java/tv/own/owntv/core/sports/SportsLeagues.kt	OwnTV-Sports
 1	log	core/src/main/java/tv/own/owntv/core/sports/SportsLeagues.kt	team schedule failed code=${(e as? SportsHttpException)?.code ?: -1} error=${e.javaClass.simpleName}
@@ -5580,6 +5639,7 @@
 1	technical	core/src/main/java/tv/own/owntv/core/sports/SportsRepository.kt	tennis/atp
 1	technical	core/src/main/java/tv/own/owntv/core/sports/SportsRepository.kt	tennis/wta
 1	empty	core/src/main/java/tv/own/owntv/core/sports/SportsSource.kt	\0
+1	url	core/src/main/java/tv/own/owntv/core/sports/SportsSource.kt	$SITE/apis/site/v2/leagues/dropdown?sport=${sport.path}&limit=$MONTH_LIMIT
 1	url	core/src/main/java/tv/own/owntv/core/sports/SportsSource.kt	$SITE/apis/site/v2/sports/${league.sport.path}/$slug/teams/$teamId/schedule
 1	url	core/src/main/java/tv/own/owntv/core/sports/SportsSource.kt	$SITE/apis/site/v2/sports/${league.sport.path}/${league.slug}/scoreboard?
 1	url	core/src/main/java/tv/own/owntv/core/sports/SportsSource.kt	$SITE/apis/site/v2/sports/${league.sport.path}/${league.slug}/scoreboard?dates=${month.format(MONTH)}&limit=$MONTH_LIMIT
@@ -5859,6 +5919,7 @@
 1	url	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	$apiBase?type=vod&action=get_ordered_list&movie_id=${enc(movieId)}&season_id=${enc(seasonId)}&episode_id=${enc(episodeId)}&p=1&JsHttpRequest=1-xml
 1	url	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	$apiBase?type=vod&action=get_ordered_list&movie_id=${enc(movieId)}&season_id=${enc(seasonId)}&episode_id=0&p=$page&JsHttpRequest=1-xml
 1	url	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	$apiBase?type=vod&action=get_ordered_list&movie_id=${enc(movieId)}&season_id=0&episode_id=0&p=$page&JsHttpRequest=1-xml
+1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	$root/
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	$root/portal.php
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	$root/server/load.php
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	$root/stalker_portal/server/load.php
@@ -5899,6 +5960,7 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	GET done url=$safeUrl action=$action totalMs=${SystemClock.elapsedRealtime() - startedAt}
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	GET start url=$safeUrl action=$action
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	HTTP $code for $safeUrl
+1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	Location
 2	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	MAG200
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	MAG245
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	MAG250
@@ -5963,6 +6025,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	guide download url=$safeUrl bytes=$written ms=${SystemClock.elapsedRealtime() - startedAt}
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	handshake candidate failed apiBase=$apiBase message=${e.message}
 1	log	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	handshake ok apiBase=$landed
+1	log	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	handshake retry at the redirect target of the portal address
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	http://
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	https://
 9	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	id
@@ -5978,6 +6041,7 @@
 8	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	name
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	number
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	o_name
+1	log	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	portal address did not answer message=${e.message}
 1	log	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	portal response is not JSON (got $got): ${HttpClient.redactUrl(peeking.head())}
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	poster
 1	protocol	core/src/main/java/tv/own/owntv/core/stalker/StalkerClient.kt	rating
@@ -7147,6 +7211,31 @@
 1	technical	core/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	v
 1	log	core/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	wrong package ${info.packageName}
 2	technical	core/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	x86_64
+5	empty	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	\0
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	"main"
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	#$i ${java.lang.Long.toHexString(offset)} $library ${frame.text(4).orEmpty()}
+1	protocol	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	${HttpClient.redactUrl(it)}
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	ANR
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	CRASH
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	CRASH_NATIVE
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	DEPENDENCY_DIED
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	EXCESSIVE_RESOURCE_USAGE
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	EXIT_SELF
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	FREEZER
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	INITIALIZATION_FAILURE
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	LOW_MEMORY
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	OTHER
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	PERMISSION_CHANGE
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	REASON_$reason
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	SIGNALED
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	USER_REQUESTED
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	USER_STOPPED
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	Unknown wire type
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	[${stamp.format(Date(exit.timestamp))}] ${reasonName(exit.reason)} · status ${exit.status} · importance ${exit.importance}
+1	log	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	abort: ${HttpClient.redactUrl(it)}
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	signal: $it ${signal.text(4).orEmpty()}
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	thread: $it
+1	technical	core/src/main/java/tv/own/owntv/core/util/AppExitReport.kt	yyyy-MM-dd HH:mm:ss
 1	technical	core/src/main/java/tv/own/owntv/core/util/CrashRecorder.kt	Crashed $stamp on thread "${thread.name}"
 1	technical	core/src/main/java/tv/own/owntv/core/util/CrashRecorder.kt	OwnTV ${CoreBuildInfo.versionName} (${CoreBuildInfo.versionCode})
 1	file-path	core/src/main/java/tv/own/owntv/core/util/CrashRecorder.kt	diagnostics
@@ -7697,6 +7786,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	preview play() failed for ${HttpClient.redactUrl(url)}
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: dropping more frames than it shows (frames=$frames dropped=$dropped) — giving up on ExoPlayer for this stream
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: dropping more frames than it shows (frames=$frames dropped=$dropped) — no other engine left, keeping the picture
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: holding the sound did not help (frames=$frames dropped=$dropped) — new decoder and surface
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: no video frame after ${now - tune.readySinceMs}ms (pos=$pos advancing, video track present)
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: no-progress detected for ${noProgressMs}ms (pos=$pos, state=READY, frameHook=${tune.everRendered})
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	progressWatchdog: over 20% of frames dropped for 30 s (frames=$frames dropped=$dropped) — hinting the other engine
@@ -7827,6 +7917,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	mpv handoff for '${channel.name}' abandoned — the channel changed while ExoPlayer released
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	mpv lost it after playing: $failure
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	mpv never opened it (${MPV_OPEN_TIMEOUT_MS / 1000}s, no picture and no error)
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	no data from the saved copy
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	no picture within ${armedBudgetMs / 1000}s of tuning
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	retry '${channel.name}'
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	stalker reconnect re-resolve failed '${channel.name}'
@@ -8376,6 +8467,7 @@
 1	sql	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${MediaStore.MediaColumns._ID} DESC
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- last crash ---
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- live diagnostics (most recent) ---
+1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- why the app was closed (newest first) ---
 1	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	:direct
 1	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	:gpu
 2	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	:hardware
@@ -8392,6 +8484,7 @@
 1	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	Hardware video decoder is busy or can't handle this stream
 1	compiler	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	InlinedApi
 1	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	Network problem reaching the provider
+1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	OwnTV ${CoreBuildInfo.versionName} (${CoreBuildInfo.versionCode})
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	OwnTV playback report
 1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	PlaybackErrorLog
 1	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	Provider blocked the connection — too many streams at once (HTTP 509)
@@ -8575,6 +8668,8 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleShift.kt	vtt
 1	technical	player-core/src/main/java/tv/own/owntv/player/SubtitleShift.kt	webvtt
 2	technical	player-core/src/main/java/tv/own/owntv/player/SurfaceFrameRate.kt	DEPRECATION
+1	protocol	player-core/src/main/java/tv/own/owntv/player/TrackMemory.kt	ttx|
+1	protocol	player-core/src/main/java/tv/own/owntv/player/TrackMemory.kt	ttx|${track.lang.orEmpty()}|${track.hearingImpaired}|${track.label}
 1	technical	player-core/src/main/java/tv/own/owntv/player/VideoQuality.kt	video/
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost failed: ${it.javaClass.simpleName}
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost unavailable: ${it.javaClass.simpleName}

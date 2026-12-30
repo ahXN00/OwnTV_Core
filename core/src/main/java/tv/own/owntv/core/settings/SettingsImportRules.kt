@@ -5,6 +5,7 @@ import tv.own.owntv.core.player.MiniPlayerPosition
 import tv.own.owntv.core.sports.SportsCatalog
 import tv.own.owntv.core.sports.SportsConfig
 import tv.own.owntv.core.sports.SportsRefreshPolicy
+import tv.own.owntv.core.sports.model.League
 
 /**
  * What a restored setting may be. The Settings screens can only ever write values in range, but a
@@ -83,8 +84,22 @@ internal object SettingsImportRules {
     fun sportsCalendarRefresh(v: Int): Int =
         v.takeIf { it in SportsConfig.CALENDAR_REFRESH_CHOICES } ?: SportsConfig.DEFAULT_CALENDAR_REFRESH_DAYS
 
-    /** Only leagues this build can fetch; one from a newer build's catalogue is dropped. */
-    fun sportsLeagues(keys: List<String>): List<String> = keys.filter { SportsCatalog.league(it) != null }.distinct()
+    fun sportsFindChannels(v: Int): Int =
+        v.takeIf { it in SportsConfig.FIND_CHANNELS_CHOICES } ?: SportsConfig.DEFAULT_FIND_CHANNELS_MINUTES
+
+    /** Only leagues this build can fetch, or this profile [added]; one from a newer build's catalogue is dropped. */
+    fun sportsLeagues(keys: List<String>, added: List<League> = emptyList()): List<String> =
+        keys.filter { k -> SportsCatalog.isBuiltIn(k) || added.any { it.key == k } }.distinct()
+
+    /**
+     * Added leagues that can be used: named, not in the catalogue already, and with an id that is nothing
+     * but an id, because it goes into the address of every request.
+     */
+    fun sportsAddedLeagues(leagues: List<League>): List<League> = leagues
+        .filter { it.name.isNotBlank() && LEAGUE_ID.matches(it.slug) && !SportsCatalog.isBuiltIn(it.key) }
+        .distinctBy { it.key }.take(SportsConfig.MAX_ADDED_LEAGUES)
+
+    private val LEAGUE_ID = Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,59}")
 
     /**
      * Play counts: positive, named, and only the [SportsConfig.MAX_PLAYED] most played — a backup

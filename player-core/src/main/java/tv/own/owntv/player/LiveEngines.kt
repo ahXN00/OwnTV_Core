@@ -98,6 +98,7 @@ interface LiveEngines {
     fun exoStop()
     fun exoReleaseUhdDecoder()
     fun exoAbandon(reason: String)
+    fun waitForCopy(onExo: Boolean) {}
 
     /** Run [LiveExoWatchdog] on ExoPlayer until the outcome is settled. */
     suspend fun watchExo(
@@ -186,6 +187,9 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
 
     override fun exoSetMuted(muted: Boolean) = exo.setMuted(muted)
     override fun exoStop() = exo.stop()
+    override fun waitForCopy(onExo: Boolean) {
+        if (onExo) exo.waitForCopy() else mpv.waitForCopy()
+    }
     override fun exoReleaseUhdDecoder() = exo.releaseDecoderForUhd()
     override fun exoAbandon(reason: String) { exo.abandon(reason) }
 

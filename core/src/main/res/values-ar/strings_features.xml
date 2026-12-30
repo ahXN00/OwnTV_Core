@@ -668,7 +668,24 @@
     <string name="sports_rebuild_failed">تعذّر تحديث بيانات الرياضة</string>
     <string name="sports_refresh_data_now">تحديث بيانات الرياضة الآن</string>
     <string name="sports_last_updated">آخر تحديث <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">يمكن البحث عن القنوات ابتداءً من <xliff:g id="time">%1$s</xliff:g>، قبل بداية المباراة بـ 30 دقيقة.</string>
+    <string name="sports_find_channels_from">يمكن البحث عن القنوات ابتداءً من <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">البحث عن القنوات قبل بداية المباراة</string>
+    <string name="sports_find_channels_time_description">متى يمكنك البدء بالبحث عن قنوات تعرض المباراة. قبل المباراة بوقت طويل قد لا تكون مدرجة في الدليل بعد.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> ساعات</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+    </plurals>
+    <string name="sports_add_league">إضافة دوري</string>
+    <string name="sports_add_league_description">ابحث في ESPN عن دوري غير موجود في القائمة</string>
+    <string name="sports_add_league_search">اسم الدوري، مثل EPL</string>
+    <string name="sports_add_league_none">لا يوجد في ESPN دوري بهذا الاسم.</string>
+    <string name="sports_add_league_empty">لا توجد في ESPN مباريات حالية أو جدول ترتيب لـ <xliff:g id="league">%1$s</xliff:g>، لذلك لم تتم إضافته.</string>
+    <string name="sports_add_league_failed">تعذّر الوصول إلى ESPN. حاول مرة أخرى بعد قليل.</string>
+    <string name="sports_added_leagues">الدوريات المضافة</string>
     <string name="sports_find_channels_ended">انتهت هذه المباراة، لذا لا توجد قنوات للبحث عنها.</string>
     <string name="sports_tab_broadcasts">البث</string>
     <string name="sports_broadcasts_guide">في دليلك</string>

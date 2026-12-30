@@ -14,6 +14,8 @@ import java.util.Locale
  * [RecordingEngine] does the reading and writing; this says what the reading and writing *mean*.
  */
 object RecordingRules {
+    fun canSchedule(status: RecordingStatus?): Boolean = status == null || status == RecordingStatus.FAILED ||
+        status == RecordingStatus.MISSED || status == RecordingStatus.CANCELLED
 
     /**
      * The floor free space may not fall through, 500 MB.

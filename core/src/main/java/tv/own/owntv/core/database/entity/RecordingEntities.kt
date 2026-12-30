@@ -95,6 +95,9 @@ data class RecordingEntity(
     val episode: String? = null,
 ) {
     val details: EpgDetails get() = EpgDetails(categories, year, rating, lengthMin, episode)
+
+    /** How long the recorder ran, waits for the network included. */
+    val ranMs: Long get() = (endedAt ?: stopMs) - (startedAt ?: startMs)
 }
 
 /**

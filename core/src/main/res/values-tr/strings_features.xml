@@ -572,7 +572,20 @@
     <string name="sports_rebuild_failed">Spor verileri güncellenemedi</string>
     <string name="sports_refresh_data_now">Spor verilerini şimdi yenile</string>
     <string name="sports_last_updated">Son güncelleme: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Kanallar <xliff:g id="time">%1$s</xliff:g> itibarıyla, başlama vuruşundan 30 dakika önce aranabilir.</string>
+    <string name="sports_find_channels_from">Kanallar <xliff:g id="time">%1$s</xliff:g> itibarıyla aranabilir.</string>
+    <string name="sports_find_channels_time">Maçtan önce kanal bulma</string>
+    <string name="sports_find_channels_time_description">Bir maçı yayınlayan kanalları ne kadar önceden arayabileceğiniz. Başlama vuruşundan çok önce maç henüz rehberde olmayabilir.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> saat</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> saat</item>
+    </plurals>
+    <string name="sports_add_league">Lig ekle</string>
+    <string name="sports_add_league_description">Listede olmayan bir ligi ESPN’de arayın</string>
+    <string name="sports_add_league_search">Lig adı, örneğin EPL</string>
+    <string name="sports_add_league_none">ESPN’de bu ada sahip bir lig yok.</string>
+    <string name="sports_add_league_empty">ESPN’de <xliff:g id="league">%1$s</xliff:g> için güncel maç veya puan durumu yok, bu yüzden eklenmedi.</string>
+    <string name="sports_add_league_failed">ESPN’e ulaşılamadı. Biraz sonra tekrar deneyin.</string>
+    <string name="sports_added_leagues">Eklenen ligler</string>
     <string name="sports_find_channels_ended">Bu maç bitti, bulunacak kanal yok.</string>
     <string name="sports_tab_broadcasts">Yayınlar</string>
     <string name="sports_broadcasts_guide">Rehberinde</string>

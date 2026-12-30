@@ -122,6 +122,8 @@ data class MediaMeta(
     /** A catch-up programme's length from the guide. A raw TS archive has none of its own, and both
      *  engines guess one from the bitrate (a 285 min programme read 1045 min), so this one wins. */
     val programmeLengthMs: Long? = null,
+    /** How long a recording ran. Used only when the file's own length cannot be true; see [fileLengthMs]. */
+    val recordedLengthMs: Long? = null,
     val kind: MediaKind = MediaKind.VIDEO,
     val localFile: LocalFile? = null,
     val localProfileId: Long? = null,
@@ -135,6 +137,18 @@ data class MediaMeta(
     /** What title art is keyed on: the show for an episode, so one logo covers the whole queue. */
     internal val artKey: String? get() = trackKey ?: contentKey
     internal val isAudioItem: Boolean get() = kind == MediaKind.AUDIO
+
+    /**
+     * The length to show for a file that reports [reportedMs]. A transport stream's clock starts again after
+     * 26.5 hours, so a recording whose channel set its clock back in between reads as almost that long on both
+     * engines. Such a length is replaced by [recordedLengthMs]; every other one is taken as it is.
+     */
+    internal fun fileLengthMs(reportedMs: Long): Long =
+        recordedLengthMs?.takeIf { it > 0 && reportedMs > DAY_MS && reportedMs > it * 2 } ?: reportedMs
+
+    private companion object {
+        const val DAY_MS = 24 * 60 * 60_000L
+    }
 }
 
 /** An item in a play queue (e.g. a season's episodes), for prev/next.
@@ -2068,7 +2082,7 @@ class OwnTVPlayer(
         override fun onPositionDuration(positionMs: Long, durationMs: Long, bufferedMs: Long) {
             if (_activeLocalFile.value != null && _isPlaying.value && positionMs > 0) localExoStarted = true
             _position.value = positionMs
-            if (durationMs > 0 && _currentMeta.value.programmeLengthMs == null) _duration.value = durationMs
+            if (durationMs > 0 && _currentMeta.value.programmeLengthMs == null) _duration.value = _currentMeta.value.fileLengthMs(durationMs)
             _bufferedMs.value = bufferedMs
         }
         override fun onFirstFrame() {
@@ -2722,9 +2736,10 @@ class OwnTVPlayer(
     /** Wraps a terminal mpv VOD error message: if ExoPlayer already failed this item first
      *  (ExoPlayer-preferred setting), report that both engines failed rather than just mpv. */
     private fun vodErrorMessage(mpvMsg: PlaybackFailure): PlaybackFailure {
+        if (mpvMsg == PlaybackFailure.LostConnection) return PlaybackFailure.Network
         val exoErr = item.exoFailureBeforeMpv ?: return mpvMsg
         android.util.Log.w(TAG, "VOD failed on BOTH engines — exo first: '$exoErr' / mpv: '$mpvMsg'")
-        return PlaybackFailure.BothEnginesExoFirst
+        return FilmNetwork.terminalFailure(mpvMsg, load.lastMpvError?.takeUnless(::looksLikeDecoderFailure), exoFirst = true)
     }
 
     /**
@@ -2814,11 +2829,14 @@ class OwnTVPlayer(
     private fun failBothEngines(exoError: PlaybackFailure) {
         if (tryJellyfinTranscode { failBothEngines(exoError) }) return
         android.util.Log.w(TAG, "VOD failed on BOTH engines — mpv: '$mpvFailureBeforeFallback' / exo: '$exoError'")
+        val failure = FilmNetwork.terminalFailure(
+            exoError, load.lastMpvError?.takeUnless(::looksLikeDecoderFailure), stillLoading = _buffering.value,
+        )
         deactivateExo()
         _engineChip.value = "EXO" // ExoPlayer was the last to fail
         _isPlaying.value = false
         _buffering.value = false
-        _error.value = PlaybackFailure.BothEnginesMpvFirst(exoError)
+        _error.value = failure
     }
 
     /** ExoPlayer reached end-of-file while it owned VOD playback: mirror mpv's END_FILE auto-play-next
@@ -3373,6 +3391,8 @@ class OwnTVPlayer(
         trackKey: String? = null,
         /** A catch-up programme's length from the guide; see [MediaMeta.programmeLengthMs]. */
         programmeLengthMs: Long? = null,
+        /** How long a recording ran; see [MediaMeta.recordedLengthMs]. */
+        recordedLengthMs: Long? = null,
         jellyfinSourceId: Long? = null,
         jellyfinOfflineUri: String? = null,
     ) {
@@ -3414,7 +3434,7 @@ class OwnTVPlayer(
             url,
             MediaMeta(
                 title, subtitle, year, logoUrl, contentKey, seasonNumber, episodeNumber, rewindStartMs, trackKey,
-                programmeLengthMs = programmeLengthMs,
+                programmeLengthMs = programmeLengthMs, recordedLengthMs = recordedLengthMs,
             ),
             isLive,
             startPositionMs,
@@ -4980,14 +5000,21 @@ class OwnTVPlayer(
         _videoFps.value = null
     }
 
+    internal fun waitForCopy() {
+        stop()
+        _error.value = null
+        _buffering.value = true // the channel is on its way back: the loading ring stays up
+    }
+
     /** Live TV's fallback ladder has given up on the channel mpv is holding — no rung left, or the whole
      *  tune ran out of time. Stop the stream and put the failure on screen: mpv can sit on a stream that
      *  never arrives without ever reporting an error, so the spinner would otherwise never clear. */
     fun abandonLive(reason: String) {
         val url = currentUrl
+        val fallback = if (item.accountInUse) PlaybackFailure.AccountInUse else PlaybackFailure.Channel
         stop()
         abandonedLiveUrl = url
-        _error.value = PlayerErrors.visibleFailure(reason, url, PlaybackFailure.Channel)
+        _error.value = PlayerErrors.visibleFailure(reason, url, fallback)
     }
 
     /** The channel [abandonLive] gave up on, for [retry]; cleared by the next load and by [stop]. */
@@ -5185,6 +5212,7 @@ class OwnTVPlayer(
             vodEngineOverride = r.vodEngineOverride,
             trackKey = r.meta.trackKey,
             programmeLengthMs = r.meta.programmeLengthMs,
+            recordedLengthMs = r.meta.recordedLengthMs,
         )
         setSpeed(speed)
     }
@@ -5812,10 +5840,10 @@ class OwnTVPlayer(
         _audioTrackList.value = _audioTrackList.value.map { it.copy(selected = it.mpvId == mpvId) }
     }
 
-    /** The user picked a subtitle in the HUD — applied, and remembered by language when it took (v44). */
+    /** Remember a subtitle only after the engine accepted the selection. */
     fun selectSubtitle(mpvId: Int) {
-        val lang = _subTrackList.value.find { it.mpvId == mpvId }?.lang
-        if (applySubtitleTrack(mpvId)) rememberSubtitleLang(lang)
+        val choice = _subTrackList.value.find { it.mpvId == mpvId }?.let(TrackMemory::subtitleChoice)
+        if (applySubtitleTrack(mpvId)) rememberSubtitleLang(choice)
     }
 
     /** Captions carried in the picture (CEA-608/708) rather than in a subtitle track of their own. */
@@ -6038,13 +6066,14 @@ class OwnTVPlayer(
                     load.expectingPlayback = false // playback actually started
                     _playbackStarted.value = true
                     item.hasPlayed = true
+                    item.accountInUse = false
                     item.playedUrl = null // the address on hand is the one that plays
                 }
                 logLiveFirstPosition()
                 maybeRefineFilmCache()
             }
             "track-list/count" -> if (load.fileLoaded) refreshSubtitleList()
-            "duration" -> if (_currentMeta.value.programmeLengthMs == null) _duration.value = value * 1000
+            "duration" -> if (_currentMeta.value.programmeLengthMs == null) _duration.value = _currentMeta.value.fileLengthMs(value * 1000)
             // Seconds of demuxed data ahead of the playhead → an absolute media time, so the HUD's ghost
             // means the same thing on both engines.
             "demuxer-cache-duration" -> {
@@ -6745,6 +6774,7 @@ class OwnTVPlayer(
                     _error.value = PlaybackFailure.NoInternet
                     return@launch
                 }
+                if (load.lastMpvError?.let { PlayerErrors.httpStatusIn(it) } == 458) item.accountInUse = true
                 // A LIVE stream that retried once and still won't start may be on a panel that only
                 // serves HLS — try the `.m3u8` variant of the same channel before erroring (we
                 // default to `.ts` since it's more widely supported, with this as the safety net).
@@ -7085,6 +7115,9 @@ internal data class ItemState(
     /** Silent auto-retry budget for a load that fails to start (cold-boot decoder-busy, a provider 5xx,
      *  the surface-timing race). Counts up across retries with backoff, then the error UI takes over. */
     @field:Volatile var autoRetries: Int = 0,
+    /** The provider answered an open of this item with "account already in use" and it has not played since.
+     *  Kept across the retries: the one on hand when the player gives up has often heard nothing yet. */
+    @field:Volatile var accountInUse: Boolean = false,
     /** Set when the user hits "Cancel" on the next-episode countdown card - suppresses the automatic
      *  end-of-file advance for the CURRENT item only. */
     var autoNextCancelled: Boolean = false,

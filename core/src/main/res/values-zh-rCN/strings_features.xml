@@ -548,7 +548,19 @@
     <string name="sports_rebuild_failed">无法更新体育数据</string>
     <string name="sports_refresh_data_now">立即刷新体育数据</string>
     <string name="sports_last_updated">上次更新：<xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">可从 <xliff:g id="time">%1$s</xliff:g> 起查找频道，即开赛前 30 分钟。</string>
+    <string name="sports_find_channels_from">可从 <xliff:g id="time">%1$s</xliff:g> 起查找频道。</string>
+    <string name="sports_find_channels_time">开赛前查找频道</string>
+    <string name="sports_find_channels_time_description">可以提前多久查找转播比赛的频道。离开赛还早时，节目指南中可能还没有该比赛。</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 小时</item>
+    </plurals>
+    <string name="sports_add_league">添加联赛</string>
+    <string name="sports_add_league_description">在 ESPN 上搜索列表中没有的联赛</string>
+    <string name="sports_add_league_search">联赛名称，例如 EPL</string>
+    <string name="sports_add_league_none">ESPN 上没有这个名称的联赛。</string>
+    <string name="sports_add_league_empty">ESPN 上没有 <xliff:g id="league">%1$s</xliff:g> 的近期比赛或积分榜，因此未添加。</string>
+    <string name="sports_add_league_failed">无法连接 ESPN。请稍后重试。</string>
+    <string name="sports_added_leagues">已添加的联赛</string>
     <string name="sports_find_channels_ended">这场比赛已结束，无需查找频道。</string>
     <string name="sports_tab_broadcasts">转播</string>
     <string name="sports_broadcasts_guide">你的节目指南中</string>

@@ -596,7 +596,21 @@
     <string name="sports_rebuild_failed">Impossible de mettre à jour les données sportives</string>
     <string name="sports_refresh_data_now">Actualiser les données sportives</string>
     <string name="sports_last_updated">Dernière mise à jour : <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Les chaînes peuvent être cherchées à partir de <xliff:g id="time">%1$s</xliff:g>, 30 minutes avant le coup d’envoi.</string>
+    <string name="sports_find_channels_from">Les chaînes peuvent être cherchées à partir de <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Trouver les chaînes avant le coup d’envoi</string>
+    <string name="sports_find_channels_time_description">Combien de temps à l’avance vous pouvez chercher les chaînes qui diffusent un match. Longtemps avant le coup d’envoi, il peut ne pas encore figurer dans le guide.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> heure</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> d’heures</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> heures</item>
+    </plurals>
+    <string name="sports_add_league">Ajouter une ligue</string>
+    <string name="sports_add_league_description">Chercher sur ESPN une ligue absente de la liste</string>
+    <string name="sports_add_league_search">Nom de la ligue, par exemple EPL</string>
+    <string name="sports_add_league_none">ESPN n’a aucune ligue de ce nom.</string>
+    <string name="sports_add_league_empty">ESPN n’a ni match actuel ni classement pour <xliff:g id="league">%1$s</xliff:g>, la ligue n’a donc pas été ajoutée.</string>
+    <string name="sports_add_league_failed">ESPN est injoignable. Réessayez dans un instant.</string>
+    <string name="sports_added_leagues">Ligues ajoutées</string>
     <string name="sports_find_channels_ended">Ce match est terminé : il n’y a pas de chaîne à trouver.</string>
     <string name="sports_tab_broadcasts">Diffusion</string>
     <string name="sports_broadcasts_guide">Dans votre guide</string>

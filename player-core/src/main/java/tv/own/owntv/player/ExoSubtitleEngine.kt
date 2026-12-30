@@ -123,6 +123,7 @@ class ExoSubtitleEngine(
     // video, so if ExoPlayer never renders a frame (a format/decoder combo mpv handled fine but this
     // renderer can't), fall back rather than leaving the user on audio with a blank screen.
     private var firstFrameSeen = false
+    private var connectionFailed = false
     // X1: whether this file declares a video track at all. Radio stations filed under Movies, music
     // VOD and audio-only catch-up recordings have none — nothing is broken there and the watchdog
     // below must stay quiet. Assumed true until onTracksChanged says otherwise, so a file whose
@@ -152,7 +153,8 @@ class ExoSubtitleEngine(
                 onSoftwareRescue?.invoke(url, isArchiveItem)
                 return@NoFrameWatchdog
             }
-            callbacks.onError(PlaybackFailure.AudioNoVideo)
+            val waitingForData = connectionFailed && player?.playbackState == Player.STATE_BUFFERING
+            callbacks.onError(if (waitingForData) PlaybackFailure.Network else PlaybackFailure.AudioNoVideo)
         }
     }
 
@@ -223,6 +225,19 @@ class ExoSubtitleEngine(
             }
         }
     private val analytics = object : androidx.media3.exoplayer.analytics.AnalyticsListener {
+        // The picture timer can expire before the player's network retries report a terminal error.
+        override fun onLoadError(
+            eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime,
+            loadEventInfo: androidx.media3.exoplayer.source.LoadEventInfo,
+            mediaLoadData: androidx.media3.exoplayer.source.MediaLoadData,
+            error: java.io.IOException,
+            wasCanceled: Boolean,
+        ) {
+            if (!wasCanceled && mediaLoadData.trackType != C.TRACK_TYPE_TEXT) {
+                connectionFailed = error is androidx.media3.datasource.DataSourceException && error.reason in NETWORK_DROP_CODES
+            }
+        }
+
         override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) {
             // Which decoder actually won the selector, and how long it took to come up. The name is the
             // only reliable way to tell a software decoder (c2.android.* / OMX.google.*) from the vendor
@@ -267,7 +282,10 @@ class ExoSubtitleEngine(
 
         override fun onPlaybackStateChanged(playbackState: Int) {
             callbacks.onBuffering(playbackState == Player.STATE_BUFFERING)
-            if (playbackState == Player.STATE_READY) emitPositionDuration()
+            if (playbackState == Player.STATE_READY) {
+                connectionFailed = false
+                emitPositionDuration()
+            }
             if (playbackState == Player.STATE_ENDED) callbacks.onEnded()
         }
 
@@ -397,6 +415,7 @@ class ExoSubtitleEngine(
         pendingSubTypeIndex = subTypeIndex
         subtitleApplied = false
         firstFrameSeen = false
+        connectionFailed = false
         hasVideoTrack = true
         undecodableAudioReported = false
         // The outgoing item's bitrate first (it needs the old player and the old passive count), then a
@@ -1291,6 +1310,7 @@ class ExoSubtitleEngine(
     }
 
     private fun friendlyFailure(error: PlaybackException): PlaybackFailure = when (error.errorCode) {
+        in NETWORK_DROP_CODES -> PlaybackFailure.Network
         PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED,
         PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
         PlaybackException.ERROR_CODE_AUDIO_TRACK_INIT_FAILED ->

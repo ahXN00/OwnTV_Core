@@ -24,6 +24,29 @@ class TimeshiftSessionTest {
         runCatching { dir.deleteRecursively() }
     }
 
+    @Test
+    fun `only new bytes end a running download stall`() {
+        session.downloading = true
+        session.beginPiece()
+        session.write(byteArrayOf(1), 0, 1)
+        session.flush()
+        now.addAndGet(500)
+        assertEquals(0L, session.stalledForMs())
+        session.reconnecting = true
+        assertEquals(500L, session.stalledForMs())
+        now.addAndGet(45_500)
+        session.flush()
+        assertEquals(46_000L, session.stalledForMs())
+        session.endPiece(1000)
+        session.markGap()
+        now.addAndGet(14_000)
+        assertEquals(60_000L, session.stalledForMs())
+        piece(byteArrayOf(2), 1000)
+        assertEquals(0L, session.stalledForMs())
+        session.downloading = false
+        assertNull(session.stalledForMs())
+    }
+
     private fun piece(bytes: ByteArray, durationMs: Long) {
         session.beginPiece()
         session.write(bytes, 0, bytes.size)

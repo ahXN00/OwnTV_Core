@@ -25,6 +25,9 @@
 - **Playlists can be put in your own order, and a category of your own can follow whole folders** `31f86fe9`
 - **Go back to the previous version without losing data** `b743a4d8`
 - **Popular, top rated and new titles are on Home by default** `27d23f8e`
+- **Add league, and choose how early Find channels works** `ad839e74`
+- **Hebrew is a shipped language** `e1af7725`
+- **The exported error log says why the app was closed** `a341ba2b`
 
 ### 🐛 Fixes
 
@@ -78,10 +81,19 @@
 - **Pausing a download that has just finished no longer marks it as paused** `5a736c62`
 - **Downloaded subtitles and skip times stay with their own film** `257b930f`
 - **"New in cinemas and on TV" no longer repeats the titles of Popular** `d2980079`
+- **Auto-match asks first when two channel names differ by a word** `e4cbee41`
+- **A Stalker portal whose redirect lacks its last slash connects** `c9fbeb7c`
+- **Recordings: late DASH pieces, archives cut short, later joins, a file clock that starts at zero** `003a3287`
+- **Series timers follow their episode, and the preview gives its connection to a recording** `0db078df`
+- **A recording gets the only connection, and waiting for a channel shows the loading ring** `8709fbe0`
+- **A channel blocked by a recording says so instead of "Couldn't play this channel"** `e7f845ea`
+- **A lost connection is named as one, and a channel that stands still comes back by itself** `863988c1`
+- **A 4K channel that keeps stuttering after full screen gets a new decoder** `f0cce935`
+- **A recording whose channel set its clock back shows how long it ran** `77ef6346`
 
-**Closed:** PRs #109
+**Closed:** PRs #109, #111, #114, #115
 
-**Thanks:** @Quad-Plex
+**Thanks:** @Quad-Plex, @Claniel, @Zigoman
 
 ## core-1.0.73 — 2026-12-18
 

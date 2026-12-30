@@ -238,6 +238,8 @@ class LiveEngineReloadTest {
     @Test
     fun aPausedHlsChannelIsBehindLiveAndJumpsBack() {
         SystemClock.setCurrentTimeMillis(1_000_000L)
+        // The clock here runs faster than pictures are decoded, which looks like a slideshow: stay on this engine.
+        engine.slideshowHandOff = { false }
         playing(url("/window/live.m3u8"))
         pass(24_000)
         assertEquals("playing at its normal delay", null, engine.behindLiveMs())
@@ -346,6 +348,19 @@ class LiveEngineReloadTest {
     }
 
     @Test
+    fun waitingForTheSavedCopyShowsLoadingUntilTheChannelIsLeft() {
+        playing(a)
+        engine.waitForCopy()
+        settle()
+        assertTrue(engine.buffering.value)
+        assertEquals(LivePreviewEngine.State.LOADING, engine.state.value)
+        engine.stop()
+        settle()
+        assertFalse(engine.buffering.value)
+        assertEquals(LivePreviewEngine.State.IDLE, engine.state.value)
+    }
+
+    @Test
     fun aRebuilt4kPlayerWaitsForANewSurface() {
         playing(a)
         val generation = engine.surfaceGeneration.value
@@ -421,7 +436,9 @@ class LiveEngineReloadTest {
             playingContinuously()
             val watchdog = watchdog()
             watchdog.onAudioInputFormatChanged(eventTime, aac(channels = 6), null)
-            repeat(AudioOutputPolicy.UNDERRUN_LIMIT) { watchdog.onAudioUnderrun(eventTime, 4_096, 100L, 10L) }
+            watchdog.onIsPlayingChanged(eventTime, true)
+            val settled = AnalyticsListener.EventTime(2000, Timeline.EMPTY, 0, null, 0, Timeline.EMPTY, 0, null, 0, 0)
+            repeat(AudioOutputPolicy.UNDERRUN_LIMIT) { watchdog.onAudioUnderrun(settled, 4_096, 100L, 10L) }
             runUntil { players.size == 2 }
             assertTrue(AudioOutputPolicy.stereoLatched)
         } finally {

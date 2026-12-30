@@ -184,10 +184,12 @@ class RecordingEngineRunTest {
 
     private val settings by lazy { SettingsRepository(context, LocaleStore(preferences, null)) }
 
-    private val engine: RecordingEngine by lazy {
+    private val engine by lazy { newEngine() }
+
+    private fun newEngine(): RecordingEngine {
         val client = OkHttpClient.Builder().readTimeout(60, TimeUnit.SECONDS).build()
         val stalker = StalkerClient(client)
-        RecordingEngine(
+        return RecordingEngine(
             context = context,
             recordingDao = recordings,
             channelDao = fake<ChannelDao> { _, _ -> channel },
@@ -228,6 +230,27 @@ class RecordingEngineRunTest {
         assertEquals("News (2)", entries.single().title)
         assertEquals(80_000L, File(dir, "News (2).mp4").length())
         assertTrue(temps().isEmpty())
+    }
+
+    @Test
+    fun `a failed second join keeps the server target and both remaining halves`() = runBlocking {
+        row = row.copy(filePath = remote.store(), status = RecordingStatus.RECORDING, stopMs = 0)
+        leaveHalves(2)
+        engine.join = RecordingJoin(context, mux = { inputs, output, _ ->
+            if (inputs.first().name.endsWith("-2.part")) false else {
+                output.writeBytes(ByteArray(80_000))
+                true
+            }
+        }, tracksOf = { listOf("video/avc", "audio/mp4a-latm") }, freeSpace = { room })
+        engine.drainQueue {}
+        assertEquals(remote.store(), row.filePath)
+        assertEquals(RecordingFailure.UNKNOWN, row.failure)
+        assertEquals(2, temps().size)
+        val staged = engine.stage(remote)
+        leaveHalves(0)
+        val result = engine.join.join(row.id, staged)
+        assertEquals(1, result.made)
+        assertEquals(80_000L, RecordingParts(context, staged).others().single().length())
     }
 
     @Test
@@ -514,15 +537,43 @@ class RecordingEngineRunTest {
     }.toByteArray()
 
     @Test
-    fun `a programme from the archive is asked for from where it broke off`() = runBlocking {
+    fun `repeated short archive answers leave playable video with a reason`() = runBlocking {
+        row = row.copy(programmeStopMs = 600_000)
+        repeat(4) { answers.add(ts(0, 180)) }
+        engine.drainQueue {}
+        assertEquals(4, requests.size)
+        assertEquals(RecordingStatus.COMPLETED, row.status)
+        assertEquals(RecordingFailure.NETWORK, row.failure)
+        assertEquals(ts(0, 180).size.toLong(), row.bytes)
+    }
+
+    @Test
+    fun `an archive continues after the engine loses all memory`() = resumeArchive(true)
+
+    @Test
+    fun `the archive may end a little early but not halfway through`() {
+        assertTrue(archiveShort(3_600_000, 1_800_000))
+        assertTrue(!archiveShort(3_600_000, 3_510_000))
+        assertTrue(!archiveShort(120_000, 117_000))
+    }
+
+    @Test
+    fun `a programme from the archive is asked for from where it broke off`() = resumeArchive(false)
+
+    private fun resumeArchive(restart: Boolean) = runBlocking {
         video = ts(0, 600)
         row = row.copy(
             programmeStopMs = 0, streamUrl = "http://127.0.0.1:${provider.localPort}/timeshift/u/p/60/2026-01-01:20-55/7.ts",
         )
         val work = scope.launch { engine.drainQueue {} }
         waitForHold()
+        // A killed process gets no chance to write a final checkpoint.
+        val checkpoint = File(dir, "archive-${row.id}.resume")
+        val beforeStop = if (restart) checkpoint.readBytes() else null
         work.cancelAndJoin()
-        val again = scope.launch { engine.drainQueue {} }
+        if (beforeStop != null) checkpoint.writeBytes(beforeStop)
+        val next = if (restart) newEngine() else engine
+        val again = scope.launch { next.drainQueue {} }
         eventually("asked again") { requests.size > 1 }
         again.cancelAndJoin()
         assertTrue(requests[0], requests[0].startsWith("GET /timeshift/u/p/60/2026-01-01:20-55/7.ts "))

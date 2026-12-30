@@ -572,7 +572,20 @@
     <string name="sports_rebuild_failed">Nem sikerült frissíteni a sportadatokat</string>
     <string name="sports_refresh_data_now">Sportadatok frissítése most</string>
     <string name="sports_last_updated">Utoljára frissítve: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">A csatornák <xliff:g id="time">%1$s</xliff:g>-tól kereshetők, 30 perccel a kezdés előtt.</string>
+    <string name="sports_find_channels_from">A csatornák ettől kereshetők: <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Csatornakeresés a kezdés előtt</string>
+    <string name="sports_find_channels_time_description">Milyen korán kereshetsz a meccset közvetítő csatornákat. Jóval a kezdés előtt a műsorújságban még nem biztos, hogy szerepel.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> óra</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> óra</item>
+    </plurals>
+    <string name="sports_add_league">Liga hozzáadása</string>
+    <string name="sports_add_league_description">A listából hiányzó liga keresése az ESPN-en</string>
+    <string name="sports_add_league_search">A liga neve, például EPL</string>
+    <string name="sports_add_league_none">Az ESPN-en nincs ilyen nevű liga.</string>
+    <string name="sports_add_league_empty">Az ESPN-en nincs aktuális meccs vagy tabella ehhez: <xliff:g id="league">%1$s</xliff:g>, ezért nem lett hozzáadva.</string>
+    <string name="sports_add_league_failed">Az ESPN nem érhető el. Próbáld újra egy kicsit később.</string>
+    <string name="sports_added_leagues">Hozzáadott ligák</string>
     <string name="sports_find_channels_ended">Ez a meccs véget ért, így nincs keresnivaló csatorna.</string>
     <string name="sports_tab_broadcasts">Közvetítések</string>
     <string name="sports_broadcasts_guide">A műsorújságodban</string>

@@ -14,6 +14,29 @@ class AudioWatchdogTest {
 
     private val t = AnalyticsListener.EventTime(0, Timeline.EMPTY, 0, null, 0, Timeline.EMPTY, 0, null, 0, 0)
 
+    @Test
+    fun `only four underruns in settled playback raise an output fault`() {
+        val w = AudioWatchdog()
+        fun at(ms: Long) = AnalyticsListener.EventTime(ms, Timeline.EMPTY, 0, null, 0, Timeline.EMPTY, 0, null, 0, 0)
+        fun gaps(ms: Long) {
+            val event = at(ms)
+            repeat(4) { w.onAudioUnderrun(event, 4096, 100, 10) }
+        }
+        gaps(0)
+        assertTrue(w.poll(false) == null)
+        w.onIsPlayingChanged(t, true)
+        gaps(500)
+        assertTrue(w.poll(true) == null)
+        w.onIsPlayingChanged(at(1000), false)
+        gaps(1500)
+        assertTrue(w.poll(false) == null)
+        w.onIsPlayingChanged(at(2000), true)
+        gaps(2500)
+        assertTrue(w.poll(true) == null)
+        gaps(3500)
+        assertTrue(w.poll(true) != null)
+    }
+
     private fun audio(mime: String, channels: Int) =
         Format.Builder().setSampleMimeType(mime).setChannelCount(channels).setSampleRate(48_000).build()
 

@@ -8,6 +8,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import org.json.JSONArray
 import org.json.JSONObject
+import tv.own.owntv.core.CoreBuildInfo
 import tv.own.owntv.core.network.HttpClient
 import java.io.File
 import java.util.concurrent.Executors
@@ -295,6 +296,7 @@ object PlaybackErrorLog {
         val stamp = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
         val text = buildString {
             appendLine("OwnTV playback report")
+            appendLine("OwnTV ${CoreBuildInfo.versionName} (${CoreBuildInfo.versionCode})")
             appendLine("${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
             appendLine("Exported ${stamp.format(java.util.Date())}")
             appendLine()
@@ -302,6 +304,11 @@ object PlaybackErrorLog {
             // dying, and it is the reason most people are asked to export at all.
             tv.own.owntv.core.util.CrashRecorder.read(appContext)?.let {
                 appendLine("--- last crash ---")
+                appendLine(it)
+                appendLine()
+            }
+            tv.own.owntv.core.util.AppExitReport.read(appContext)?.let {
+                appendLine("--- why the app was closed (newest first) ---")
                 appendLine(it)
                 appendLine()
             }

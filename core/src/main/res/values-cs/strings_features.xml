@@ -620,7 +620,22 @@
     <string name="sports_rebuild_failed">Sportovní data se nepodařilo aktualizovat</string>
     <string name="sports_refresh_data_now">Aktualizovat sportovní data teď</string>
     <string name="sports_last_updated">Naposledy aktualizováno <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Kanály lze hledat od <xliff:g id="time">%1$s</xliff:g>, 30 minut před výkopem.</string>
+    <string name="sports_find_channels_from">Kanály lze hledat od <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Hledání kanálů před výkopem</string>
+    <string name="sports_find_channels_time_description">Jak brzy můžete hledat kanály, které vysílají zápas. Dlouho před výkopem ještě nemusí být v programu.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> hodina</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> hodiny</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> hodin</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> hodin</item>
+    </plurals>
+    <string name="sports_add_league">Přidat ligu</string>
+    <string name="sports_add_league_description">Vyhledat na ESPN ligu, která v seznamu chybí</string>
+    <string name="sports_add_league_search">Název ligy, například EPL</string>
+    <string name="sports_add_league_none">ESPN nemá ligu s tímto názvem.</string>
+    <string name="sports_add_league_empty">ESPN nemá pro <xliff:g id="league">%1$s</xliff:g> žádné aktuální zápasy ani tabulku, proto nebyla přidána.</string>
+    <string name="sports_add_league_failed">ESPN není dostupné. Zkuste to za chvíli znovu.</string>
+    <string name="sports_added_leagues">Přidané ligy</string>
     <string name="sports_find_channels_ended">Tento zápas skončil, takže není co hledat.</string>
     <string name="sports_tab_broadcasts">Vysílání</string>
     <string name="sports_broadcasts_guide">Ve vašem průvodci</string>

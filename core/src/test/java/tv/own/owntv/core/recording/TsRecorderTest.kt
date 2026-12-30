@@ -18,6 +18,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
+import java.nio.ByteBuffer
 import java.nio.file.Files
 
 /** The files of a recording: what each connection adds to them, and when another one begins. */
@@ -183,6 +184,69 @@ class TsRecorderTest {
         val error = runCatching { output.write(ByteArray(4), 0, 4) }.exceptionOrNull()
         assertTrue("$error", error is WriteFailure)
         assertFalse(File(dir, "News (2).ts").exists())
+    }
+
+    @Test
+    fun `fragment clocks share an origin across tracks and a broken read`() {
+        fun int(value: Int) = ByteBuffer.allocate(4).putInt(value).array()
+        fun box(type: String, data: ByteArray) = int(data.size + 8) + type.toByteArray() + data
+        fun track(id: Int, rate: Int) = box("trak",
+            box("tkhd", ByteArray(12) + int(id)) + box("mdia", box("mdhd", ByteArray(12) + int(rate))))
+        fun fragment(video: Long, audio: Int): ByteArray {
+            fun times(id: Int, data: ByteArray) = box("traf",
+                box("tfhd", int(0) + int(id)) + box("tfdt", data))
+            return box("moof", times(1, int(1 shl 24) + ByteBuffer.allocate(8).putLong(video).array()) +
+                times(2, int(0) + int(audio))) + box("mdat", ByteArray(45) { 7 })
+        }
+        val header = box("moov", track(1, 90_000) + track(2, 48_000))
+        val first = fragment(5_400_000_000L, -1_414_966_816)
+        val second = fragment(5_400_090_000L, -1_414_918_816)
+        val out = output()
+        out.beginFragments(header)
+        out.beginSegment(false)
+        out.write(first, 0, 17)
+        out.endSegment(false)
+        out.beginFragments(header)
+        out.beginSegment(true)
+        out.write(first, 17, first.size - 17)
+        out.endSegment()
+        out.beginFragments(header)
+        out.beginSegment(false)
+        second.indices.forEach { out.write(second, it, 1) }
+        out.endSegment()
+        assertArrayEquals(header + fragment(90_000, 48_480) + fragment(180_000, 96_480),
+            File(dir, "News.mp4").readBytes())
+    }
+
+    @Test
+    fun `fragments whose clock is set back go on behind what is there`() {
+        fun int(value: Int) = ByteBuffer.allocate(4).putInt(value).array()
+        fun box(type: String, data: ByteArray) = int(data.size + 8) + type.toByteArray() + data
+        fun fragment(seconds: Int) = box("moof", box("traf", box("tfhd", int(0) + int(1)) + box("tfdt", int(0) + int(seconds * 1_000))))
+        val header = box("moov", box("trak", box("tkhd", ByteArray(12) + int(1)) + box("mdia", box("mdhd", ByteArray(12) + int(1_000)))))
+        val out = output()
+        out.beginFragments(header)
+        // 1005 is only sound that comes a little early; 5 is a clock set back.
+        for (at in listOf(1_000, 1_010, 1_005, 5, 11)) {
+            out.beginSegment(false)
+            fragment(at).let { out.write(it, 0, it.size) }
+            out.endSegment()
+        }
+        assertArrayEquals(header + fragment(1) + fragment(11) + fragment(6) + fragment(21) + fragment(27), File(dir, "News.mp4").readBytes())
+    }
+
+    @Test
+    fun `the start of a segment that is fetched again is cut off`() {
+        file.writeBytes(ByteArray(10) { it.toByte() })
+        val out = output()
+        out.cutBack(20)
+        assertEquals("nothing to cut", 10L, out.totalBytes)
+        out.cutBack(6)
+        out.beginSegment(false)
+        out.write(byteArrayOf(9), 0, 1)
+        out.endSegment()
+        assertArrayEquals(byteArrayOf(0, 1, 2, 3, 4, 5, 9), file.readBytes())
+        assertEquals(7L, out.totalBytes)
     }
 
     @Test

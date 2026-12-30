@@ -123,6 +123,8 @@ class LiveTuneControllerTest {
         var stalker = false
         val links = ArrayDeque<String?>()
         var resolveCalls = 0
+        var busySource: Long? = null
+        override fun recordingBlocksPreview(channel: ChannelEntity) = channel.sourceId == busySource
         var downloadHolds = false
 
         override suspend fun sourceOf(sourceId: Long): SourceEntity? {
@@ -144,6 +146,68 @@ class LiveTuneControllerTest {
             events += reason
         }
         override fun nowMs(): Long = scope.testScheduler.currentTime
+    }
+
+    @Test
+    fun `a recording takes the pane connection and blocks refocus only on its playlist`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this)
+        val c = controller(engines, host)
+        c.preview(channel(9), muted = true)
+        runCurrent()
+        assertTrue(engines.exoUrl != null)
+        host.busySource = 2
+        c.yieldPreview(2)
+        assertTrue(engines.exoUrl != null)
+        host.busySource = 1
+        c.yieldPreview(1)
+        assertTrue(engines.exoUrl == null)
+        c.preview(channel(10), muted = true)
+        runCurrent()
+        assertTrue(engines.exoUrl == null)
+        host.busySource = null
+        c.preview(channel(10), muted = true)
+        runCurrent()
+        assertTrue(engines.exoUrl != null)
+    }
+
+    @Test
+    fun `a recording cancels a preview still looking up its playlist`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this).apply { sourceDelayMs = 100 }
+        val c = controller(engines, host)
+        c.preview(channel(9), muted = true)
+        runCurrent()
+        host.busySource = 1
+        c.yieldPreview(1)
+        advanceTimeBy(200)
+        assertTrue(engines.exoUrl == null)
+        assertTrue(c.previewBlockedSingleSession.value)
+    }
+
+    @Test
+    fun `a recording leaves a promoted preview playing until fullscreen closes`() = runTest {
+        val engines = FakeEngines()
+        val host = FakeHost(this)
+        val c = controller(engines, host)
+        c.preview(channel(9), muted = true)
+        runCurrent()
+        c.expectPromotion(channel(9))
+        host.busySource = 1
+        c.yieldPreview(1)
+        assertTrue(engines.exoUrl != null)
+        c.detach()
+        assertTrue(engines.exoUrl == null)
+    }
+
+    @Test
+    fun `only provider refusals suggest stopping a recording`() {
+        assertTrue(PlaybackFailure.AccountInUse.mayConflictWithRecording())
+        assertTrue(PlaybackFailure.StreamUnavailable(false).mayConflictWithRecording())
+        assertTrue(PlaybackFailure.Raw("HTTP 458").mayConflictWithRecording())
+        assertFalse(PlaybackFailure.Raw("HTTP 404").mayConflictWithRecording())
+        assertFalse(PlaybackFailure.LostConnection.mayConflictWithRecording())
+        assertFalse(PlaybackFailure.ExoDecode("codec").mayConflictWithRecording())
     }
 
     private fun channel(id: Long) = ChannelEntity(
@@ -207,6 +271,23 @@ class LiveTuneControllerTest {
             listOf(PlayerFailureReason.LIVE_FALLBACK, PlayerFailureReason.LIVE_NO_FALLBACK),
             host.events,
         )
+    }
+
+    @Test
+    fun `a saved copy that resumes at sixty seconds wakes the player`() = runTest {
+        val grew = LiveTuneController.awaitCopyGrowth(46_000) {
+            if (testScheduler.currentTime < 14_000) 46_000 + testScheduler.currentTime else 0L
+        }
+        assertTrue(grew)
+        assertEquals(14_000L, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `a stopped downloader ends the wait and a dead one has a fixed limit`() = runTest {
+        assertFalse(LiveTuneController.awaitCopyGrowth(46_000) { null })
+        assertEquals(0L, testScheduler.currentTime)
+        assertFalse(LiveTuneController.awaitCopyGrowth(46_000) { 46_000 + testScheduler.currentTime })
+        assertEquals(44_000L, testScheduler.currentTime)
     }
 
     @Test

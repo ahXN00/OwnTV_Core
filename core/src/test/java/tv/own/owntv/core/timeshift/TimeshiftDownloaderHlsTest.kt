@@ -49,6 +49,34 @@ class TimeshiftDownloaderHlsTest {
         return source.asResponseBody(null, -1L)
     }
 
+    @Test
+    fun `a dropped playlist retains the stream duration of the last TS burst`() = runBlocking {
+        val packets = with(TsCutterTest) {
+            packet(0, true, payload = patPayload()) + packet(PMT_PID, true, payload = pmtPayload()) +
+                packet(VIDEO_PID, true, true, 1000L) + packet(VIDEO_PID, true, false, 2500L)
+        }
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            val path = chain.request().url.encodedPath
+            val failed = path in asked
+            asked += path
+            val data = if (path.endsWith(".ts")) Buffer().write(packets) else
+                Buffer().writeUtf8("#EXTM3U\n#EXT-X-TARGETDURATION:2\n#EXT-X-MEDIA-SEQUENCE:1\n#EXTINF:2,\na.ts\n")
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).message("")
+                .code(if (failed) 503 else 200).body(data.asResponseBody(null, data.size)).build()
+        }.build()
+        val downloader = TimeshiftDownloader(
+            client = client, session = session,
+            request = TimeshiftDownloader.Target({ "http://provider.test/live.m3u8" }, "test", emptyMap(), null),
+            windowMs = { 600_000L }, clock = { 1000L },
+        )
+        val job = scope.launch { downloader.run() }
+        kotlinx.coroutines.withTimeout(10_000) {
+            while (asked.size < 3 || session.hasOpenPiece) kotlinx.coroutines.delay(20)
+        }
+        job.cancelAndJoin()
+        assertEquals(1_500L, session.liveEdgeWallMs()!! - session.oldestWallMs()!!)
+    }
+
     private fun list(vararg names: String) = "#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:1\n" +
         "#EXT-X-MAP:URI=\"init.mp4\"\n" + names.joinToString("") { "#EXTINF:1,\n$it\n" }
 
