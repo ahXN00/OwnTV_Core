@@ -162,11 +162,6 @@ internal class MpvHarness(attachInitially: Boolean = true) {
         // What the player learns about a panel lasts the session, which in a JVM is every test after it:
         // a software rescue in one test would start the next test's catch-up in software.
         LiveStreamQuirks.clearForTest()
-        // The diagnostics tail runs `logcat`, which a JVM has not got. Its restarts sleep through
-        // SystemClock, and Robolectric's sleep moves the clock every watchdog reads — so let it give up
-        // before the player starts.
-        diagnostics.start()
-        Thread.getAllStackTraces().keys.filter { it.name == "owntv-logcat" }.forEach { it.join(30_000) }
 
         val localeStore = LocaleStore.from(app)
         settings = SettingsRepository(app, localeStore)

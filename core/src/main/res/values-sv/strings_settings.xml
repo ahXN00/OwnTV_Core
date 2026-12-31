@@ -610,7 +610,7 @@
     <string name="settings_preparing_backup">Förbereder säkerhetskopian…</string>
     <string name="settings_ui_zoom_range">Skala hela gränssnittet (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Varning för låg zoom</string>
-    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% zoom visar många fler objekt på skärmen samtidigt. På enheter med begränsat minne (till exempel tv-stickor med 2 GB) kan detta göra appen instabil eller få den att krascha, särskilt med stora spellistor och mycket EPG-data.\n\nTryck på OK för att fortsätta eller på Tillbaka för att stanna på <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
+    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% zoom visar många fler objekt på skärmen samtidigt. På enheter med begränsat minne (till exempel tv-stickor med 2 GB) kan detta göra appen instabil eller få den att krascha, särskilt med stora spellistor och mycket EPG-data.</string>
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%% zoom visar många fler objekt på skärmen samtidigt. På enheter med begränsat minne kan detta göra appen instabil eller få den att krascha, särskilt med stora spellistor och mycket EPG-data.\n\nVälj Avbryt för att stanna på <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">Jag förstår och accepterar risken</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -908,6 +908,7 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> källa hoppades över eftersom dess spellistetyp inte stöds.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> källor hoppades över eftersom deras spellistetyper inte stöds.</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">Vissa profiler utelämnades eftersom den här enheten inte har någon matchande profil.</string>
     <string name="settings_backup_export_error">Exporten misslyckades.</string>
     <string name="settings_backup_no_file_app">Ingen app på den här telefonen kan spara filen. Använd Dela i stället.</string>
     <string name="settings_backup_read_error">Det gick inte att läsa säkerhetskopian.</string>

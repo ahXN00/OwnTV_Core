@@ -13,6 +13,7 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.view.isVisible
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -83,7 +84,7 @@ class RescueActivity : Activity() {
         val hadFocus = goBack.hasFocus() || tryAgain.hasFocus()
         goBack.visibility = if (busy || state is GoBackManager.State.NotOffered) View.GONE else View.VISIBLE
         tryAgain.visibility = if (busy) View.GONE else View.VISIBLE
-        if (!busy && !hadFocus) (if (goBack.visibility == View.VISIBLE) goBack else tryAgain).requestFocus()
+        if (!busy && !hadFocus) (if (goBack.isVisible) goBack else tryAgain).requestFocus()
         goBack.setOnClickListener {
             when (state) {
                 is GoBackManager.State.Found -> manager.goBack()

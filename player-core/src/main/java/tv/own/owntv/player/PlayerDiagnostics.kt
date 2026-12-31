@@ -36,7 +36,8 @@ class PlayerDiagnostics {
                 val ranAt = SystemClock.elapsedRealtime()
                 readLoop()
                 attempt = if (SystemClock.elapsedRealtime() - ranAt >= STABLE_RUN_MS) 1 else attempt + 1
-                SystemClock.sleep(TAIL_RESTART_DELAY_MS)
+                // Not SystemClock.sleep: under Robolectric that moves the clock of the whole test on by 5 s.
+                Thread.sleep(TAIL_RESTART_DELAY_MS)
             }
         }, "owntv-logcat").apply { isDaemon = true; start() }
     }

@@ -216,14 +216,18 @@ enum class TmdbList(val feed: String, val row: HomeRow, val moviePath: String, v
 /** Enrichment source abstraction. Only [TmdbProvider] exists today; fanart.tv could be added later. */
 interface MetadataProvider {
 
-    /** False while lookups go through the shared Worker, whose quota is for details and Now Trending only. */
+    /**
+     * False while lookups go through the shared Worker, whose quota is for details and Now Trending only. The waits
+     * that save that quota count only then; with direct access, a key or a server of the user's own there are none.
+     */
     suspend fun canLoadExtraRows(): Boolean
 
     /**
      * One page of the current daily Trending feed for [type] (MOVIE or TV), or null when
      * transport/auth/parsing fails. Pages are one-based; merge them with [TrendingFeedPage.merge].
+     * Without [allowWorker] a TMDB that cannot be reached directly is a failure too.
      */
-    suspend fun trendingPage(type: MetadataType, page: Int): TrendingFeedPage?
+    suspend fun trendingPage(type: MetadataType, page: Int, allowWorker: Boolean = true): TrendingFeedPage?
 
     /** One page of another TMDB [list], ranked as TMDB ranks it. Same contract as [trendingPage]. */
     suspend fun listPage(list: TmdbList, type: MetadataType, page: Int): TrendingFeedPage?

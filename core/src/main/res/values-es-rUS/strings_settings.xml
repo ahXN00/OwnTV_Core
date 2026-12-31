@@ -613,7 +613,7 @@
     <string name="settings_preparing_backup">Preparando la copia de seguridad…</string>
     <string name="settings_ui_zoom_range">Ajusta la escala de toda la interfaz (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Advertencia de zoom bajo</string>
-    <string name="settings_low_zoom_warning">El zoom de <xliff:g id="zoom">%1$d</xliff:g>%% muestra muchos más elementos en pantalla al mismo tiempo. En dispositivos con memoria limitada (por ejemplo, dispositivos de streaming para TV con 2 GB), esto puede hacer que la aplicación se vuelva inestable o se cierre, especialmente con listas de reproducción grandes y datos de EPG.\n\nPresiona OK para continuar o Atrás para mantener el valor de <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
+    <string name="settings_low_zoom_warning">El zoom de <xliff:g id="zoom">%1$d</xliff:g>%% muestra muchos más elementos en pantalla al mismo tiempo. En dispositivos con memoria limitada (por ejemplo, dispositivos de streaming para TV con 2 GB), esto puede hacer que la aplicación se vuelva inestable o se cierre, especialmente con listas de reproducción grandes y datos de EPG.</string>
     <string name="settings_low_zoom_warning_mobile">El zoom de <xliff:g id="zoom">%1$d</xliff:g>%% muestra muchos más elementos en pantalla al mismo tiempo. En dispositivos con memoria limitada, esto puede hacer que la aplicación se vuelva inestable o se cierre, especialmente con listas de reproducción grandes y datos de EPG.\n\nElige Cancelar para mantener el valor de <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">Entiendo y acepto el riesgo</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -920,6 +920,7 @@
         <item quantity="many">Se omitieron <xliff:g id="count">%1$d</xliff:g> fuentes porque sus tipos de lista de reproducción no son compatibles.</item>
         <item quantity="other">Se omitieron <xliff:g id="count">%1$d</xliff:g> fuentes porque sus tipos de lista de reproducción no son compatibles.</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">Se omitieron algunos perfiles porque este dispositivo no tiene ningún perfil que coincida.</string>
     <string name="settings_backup_export_error">No se pudo exportar.</string>
     <string name="settings_backup_no_file_app">Ninguna app de este teléfono puede guardar el archivo. Usa Compartir.</string>
     <string name="settings_backup_read_error">No se pudo leer el archivo de copia de seguridad.</string>

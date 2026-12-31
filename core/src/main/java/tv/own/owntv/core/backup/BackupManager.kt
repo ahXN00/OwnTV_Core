@@ -644,6 +644,8 @@ class BackupManager(
         val skippedSources: Int = 0,
         /** Optional locale field was present but not in the SupportedLocales catalogue. */
         val invalidLocale: Boolean = false,
+        /** Profiles with selected records that had no matching profile here. */
+        val skippedProfiles: Int = 0,
     )
 
     /** Thrown when a backup is encrypted and the supplied passphrase is wrong (or missing where required). */
@@ -960,6 +962,7 @@ class BackupManager(
             // The file's ids of the profiles [holdBack] keeps as they are: left unmapped, and never
             // allowed through the unmapped-id fallback below either.
             val heldBackFileIds = HashSet<Long>()
+            val skippedProfiles = HashSet<Long>()
             // Each restored profile paired with its entry in the file, so the pictures the container
             // carries can be written once the database work is done.
             val restoredAvatars = ArrayList<Pair<Long, JSONObject>>()
@@ -1199,7 +1202,7 @@ class BackupManager(
                 // Auto-refresh maps + default source, remapped to device ids; entries whose ids didn't
                 // survive the merge are dropped; the device's other choices are kept (merge).
                 val sourceIds = sourceDao.getAllOnce().map { it.id }.toSet()
-                root.optJSONObject("playlistAutoRefresh")?.let { settings.importPlaylistAutoRefresh(remapKeys(it, sourceIdMap), sourceIds) }
+                root.optJSONObject("playlistAutoRefresh")?.let { settings.importPlaylistAutoRefresh(remapProfileKeys(it, sourceIdMap), sourceIds) }
                 // A guide the file does not carry is dropped: its number may be another guide here.
                 root.optJSONObject("epgAutoRefresh")?.let { settings.importEpgAutoRefresh(remapProfileKeys(it, epgIdMap), epgSources.getAll().map { s -> s.id }.toSet()) }
                 root.optJSONObject("epgUseLogos")?.let { settings.importEpgUseLogos(remapProfileKeys(it, epgIdMap), epgSources.getAll().map { s -> s.id }.toSet()) }
@@ -1277,7 +1280,10 @@ class BackupManager(
                         if (fileP in heldBackFileIds) continue
                         // Unmapped = not on this device; its number may be someone else here. Only a file that
                         // lists no profiles at all has nothing better than its own numbers.
-                        val p = profileIdMap[fileP] ?: if (root.has("profiles")) continue else fileP
+                        val p = profileIdMap[fileP] ?: if (root.has("profiles")) {
+                            if (intoProfile == null && fileP >= 0) skippedProfiles += fileP
+                            continue
+                        } else fileP
                         if (p in holdBack) continue
                         e.put("p", p)
                         val src = e.optLong("src", -1)
@@ -1481,7 +1487,7 @@ class BackupManager(
                 pendingLocaleTag?.let { tag -> settings.applyImportedLocale(tag) }
             }
             Log.i(TAG, "Restore done items=$count skippedSources=$skippedSources invalidLocale=$invalidLocale")
-            ImportSummary(items = count, skippedSources = skippedSources, invalidLocale = invalidLocale)
+            ImportSummary(items = count, skippedSources = skippedSources, invalidLocale = invalidLocale, skippedProfiles = skippedProfiles.size)
         }
     }
 
@@ -2097,28 +2103,14 @@ internal fun restoredSourceOrder(device: List<SourceEntity>, file: List<PlacedSo
 }
 
 /**
- * [remapKeys] for maps keyed by **profile** id (startup modes, Customize PINs, home layouts, "hide new
- * categories"), and by guide id. An id with no entry in [profileIdMap] belongs to someone who is not on this device —
- * profiles are matched by name, so every person who is here is mapped — and is dropped. Passing it
- * through, as [remapKeys] does for sources, handed that person's layout or PIN to whoever holds the
- * same number here. Non-numeric keys pass through.
+ * Profile, playlist and guide numbers are local to a device. An unmapped number
+ * could apply a setting to an unrelated entry here. Non-numeric keys pass through.
  */
 internal fun remapProfileKeys(o: JSONObject, profileIdMap: Map<Long, Long>): JSONObject {
     val out = JSONObject()
     o.keys().forEach { k ->
         val id = k.toLongOrNull()
         if (id == null) out.put(k, o.get(k)) else profileIdMap[id]?.let { out.put(it.toString(), o.get(k)) }
-    }
-    return out
-}
-
-/** Rewrites an id-keyed JSON map ({"<fileId>": …}) to device ids; unmapped keys pass through. */
-internal fun remapKeys(o: JSONObject, idMap: Map<Long, Long>): JSONObject {
-    if (idMap.isEmpty()) return o
-    val out = JSONObject()
-    o.keys().forEach { k ->
-        val mapped = k.toLongOrNull()?.let { idMap[it] }?.toString() ?: k
-        out.put(mapped, o.get(k))
     }
     return out
 }

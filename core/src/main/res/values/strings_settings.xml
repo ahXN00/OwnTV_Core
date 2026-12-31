@@ -1257,8 +1257,8 @@
     <string name="settings_ui_zoom_range">Scale the whole interface (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <!-- Translators: Warning header for the low zoom setting. The warning emoji is part of the display. -->
     <string name="settings_low_zoom_warning_title">⚠️ Low zoom warning</string>
-    <!-- Translators: Warning about low zoom levels causing instability. 'zoom' is the zoom percentage, 'safe_zoom' is the recommended safe level. -->
-    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% zoom shows many more items on screen at once. On devices with limited memory (for example, 2 GB TV sticks) this can make the app unstable or crash, especially with large playlists and EPG data.\n\nPress OK to continue, or Back to stay at <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
+    <!-- Translators: Warning about low zoom levels causing instability. 'zoom' is the zoom percentage. The buttons below it are Cancel and an accept button. -->
+    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% zoom shows many more items on screen at once. On devices with limited memory (for example, 2 GB TV sticks) this can make the app unstable or crash, especially with large playlists and EPG data.</string>
     <!-- Translators: Phone/tablet wording of settings_low_zoom_warning. 'zoom' is the chosen zoom percentage, 'safe_zoom' the recommended level. Cancel is the dialog button common_cancel. -->
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%% zoom shows many more items on screen at once. On devices with limited memory this can make the app unstable or crash, especially with large playlists and EPG data.\n\nChoose Cancel to stay at <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <!-- Translators: Button to acknowledge the low zoom warning. -->
@@ -1833,6 +1833,8 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> source was skipped because its playlist type is not supported.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> sources were skipped because their playlist types are not supported.</item>
     </plurals>
+    <!-- Translators: Note after a restore. The backup held data of profiles that this device does not have, and that data was not restored. -->
+    <string name="settings_backup_skipped_profiles">Some profiles were left out because this device has no matching profile.</string>
     <!-- Translators: Error text when backup export fails. -->
     <string name="settings_backup_export_error">Export failed.</string>
     <!-- Translators: Shown instead of the file picker when no app on the phone can save a file (some phones have the system Files app disabled or removed). "Share" is the backup page's Share button. -->

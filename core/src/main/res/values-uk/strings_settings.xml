@@ -662,7 +662,7 @@
     <string name="settings_preparing_backup">Підготовка резервної копії…</string>
     <string name="settings_ui_zoom_range">Масштабувати весь інтерфейс (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Попередження про малий масштаб</string>
-    <string name="settings_low_zoom_warning">Масштаб <xliff:g id="zoom">%1$d</xliff:g>%% показує на екрані значно більше елементів одночасно. На пристроях з обмеженою пам’яттю (наприклад, 2-гігабайтних ТВ-стіках) це може зробити застосунок нестабільним або призвести до збоїв, особливо з великими плейлистами й даними EPG.\n\nНатисніть OK, щоб продовжити, або «Назад», щоб залишитися на <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
+    <string name="settings_low_zoom_warning">Масштаб <xliff:g id="zoom">%1$d</xliff:g>%% показує на екрані значно більше елементів одночасно. На пристроях з обмеженою пам’яттю (наприклад, 2-гігабайтних ТВ-стіках) це може зробити застосунок нестабільним або призвести до збоїв, особливо з великими плейлистами й даними EPG.</string>
     <string name="settings_low_zoom_warning_mobile">Масштаб <xliff:g id="zoom">%1$d</xliff:g>%% показує на екрані значно більше елементів одночасно. На пристроях з обмеженою пам’яттю це може зробити застосунок нестабільним або призвести до збоїв, особливо з великими плейлистами й даними EPG.\n\nВиберіть «Скасувати», щоб залишитися на <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">Я розумію й приймаю ризик</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -976,6 +976,7 @@
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> джерел пропущено, бо типи їхніх плейлистів не підтримуються.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> джерел пропущено, бо типи їхніх плейлистів не підтримуються.</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">Деякі профілі пропущено, бо на цьому пристрої немає відповідного профілю.</string>
     <string name="settings_backup_export_error">Не вдалося експортувати.</string>
     <string name="settings_backup_no_file_app">На цьому телефоні немає застосунку, який може зберегти файл. Скористайтеся «Поділитися».</string>
     <string name="settings_backup_read_error">Не вдалося прочитати файл резервної копії.</string>

@@ -37,7 +37,6 @@ import tv.own.owntv.core.parser.EpgDetails
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index("status"),
         // The scheduler asks "what is due?" and the clash check asks "what overlaps?"; both walk the
         // recorded window, not the programme's.
@@ -120,7 +119,6 @@ data class RecordingEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index(value = ["profileId", "channelId", "titleKey"], unique = true),
     ],
 )

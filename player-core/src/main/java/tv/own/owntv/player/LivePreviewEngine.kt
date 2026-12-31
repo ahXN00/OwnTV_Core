@@ -2352,6 +2352,8 @@ class LivePreviewEngine(
                 if (tune !== forTune) return@Runnable // a newer tune, even of the same address: not its reconnect
                 if (currentUrl != url) { tune.reconnectPending = false; return@Runnable } // superseded (zapped / stopped)
                 tune.reconnectPending = false
+                // The player was rebuilt while this waited: whoever rebuilt it opens the channel on the new one.
+                if (player !== p) return@Runnable
                 // Media3 kept retrying during the delay and got the stream back by itself. Re-preparing now
                 // would tear down a stream that is already playing or already refilling — measured: a
                 // recovered channel was restarted 11s later, and a response already 450 KB in was thrown
@@ -2856,7 +2858,8 @@ class LivePreviewEngine(
     private fun reopenLater(p: ExoPlayer, url: String, messageUrl: String? = url, delayMs: Long = 0L) {
         val forTune = tune
         mainHandler.postDelayed({
-            if (tune !== forTune || currentUrl != url) return@postDelayed
+            // A player rebuilt meanwhile is opened by whoever rebuilt it.
+            if (tune !== forTune || currentUrl != url || player !== p) return@postDelayed
             reopen(p, url, messageUrl)
         }, delayMs)
     }

@@ -69,6 +69,9 @@ class MetadataRepository(
     /** A stored row that may still be shown: TMDB allows its data to be kept for six months at most. */
     private suspend fun stored(key: String): MetadataCacheEntity? = dao.getCache(key)?.takeIf { it.mayBeShown() }
 
+    /** How long "TMDB does not have it" stands: shorter when asking again does not go through the shared Worker. */
+    private suspend fun negativeTtl(): Long = if (provider.canLoadExtraRows()) NEGATIVE_TTL_DIRECT_MS else NEGATIVE_TTL_MS
+
     /** A stored row that need not be fetched again. */
     private suspend fun fresh(key: String): MetadataCacheEntity? =
         dao.getCache(key)?.takeIf { System.currentTimeMillis() - it.updatedAt < POSITIVE_TTL_MS && it.isUsable() }
@@ -97,7 +100,7 @@ class MetadataRepository(
 
         // 1. Consult the local→tmdb mapping (incl. negative cache) before hitting the network.
         dao.getMatch(matchKey)?.let { match ->
-            val ttl = if (match.tmdbId == null) NEGATIVE_TTL_MS else POSITIVE_TTL_MS
+            val ttl = if (match.tmdbId == null) negativeTtl() else POSITIVE_TTL_MS
             if (now - match.updatedAt < ttl) {
                 val tmdbId = match.tmdbId ?: return null // fresh negative cache
                 fresh(cacheKey(tmdbId, lang))?.let { return it }
@@ -152,7 +155,7 @@ class MetadataRepository(
         }
 
         dao.getMatch(matchKey)?.let { match ->
-            val ttl = if (match.tmdbId == null) NEGATIVE_TTL_MS else POSITIVE_TTL_MS
+            val ttl = if (match.tmdbId == null) negativeTtl() else POSITIVE_TTL_MS
             if (now - match.updatedAt < ttl) {
                 val tmdbId = match.tmdbId ?: return null
                 fresh(tvCacheKey(tmdbId, lang))?.let { return it }
@@ -744,6 +747,7 @@ class MetadataRepository(
         internal fun MetadataCacheEntity.mayBeShown(now: Long = System.currentTimeMillis()): Boolean = now - updatedAt < MAX_AGE_MS
 
         private const val NEGATIVE_TTL_MS = 7L * 24 * 3600 * 1000   // 7 days
+        private const val NEGATIVE_TTL_DIRECT_MS = 24L * 3600 * 1000 // asking again costs the shared Worker nothing
 
         /** Stable, re-sync-proof local key (mirrors CustomizeKeys): sourceId + remoteId, or name fallback. */
         fun movieLocalKey(movie: MovieEntity): String = "$TYPE_MOVIE:${movie.sourceId}:${movie.remoteId ?: movie.name}"

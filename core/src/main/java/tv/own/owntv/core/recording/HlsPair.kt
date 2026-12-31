@@ -18,8 +18,10 @@ import java.io.OutputStream
 internal class HlsPair(private val temp: (index: Int) -> File, private val limitBytes: Long?) {
     private val headers = arrayOfNulls<ByteArray>(2)
     private val started = BooleanArray(2)
-    private var pair = generateSequence(0) { it + 1 }.first { !file(it, 0).exists() && !file(it, 1).exists() }
+    private var pair = freePair(0)
     private var out: OutputStream? = null
+
+    private fun freePair(from: Int) = generateSequence(from) { it + 1 }.first { !file(it, 0).exists() && !file(it, 1).exists() }
 
     private fun file(pair: Int, track: Int) = temp(pair * 2 + track)
 
@@ -64,7 +66,8 @@ internal class HlsPair(private val temp: (index: Int) -> File, private val limit
 
     private fun next() {
         close()
-        pair++
+        // An earlier join may have removed only some pairs.
+        pair = freePair(pair + 1)
         started.fill(false)
         headers.forEachIndexed { track, header ->
             if (header == null) return@forEachIndexed

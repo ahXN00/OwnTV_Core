@@ -368,13 +368,17 @@ class UserDataResolver(
     }
 
     /** Forgets what still waits for an item of [sourceId], once that playlist is deleted: it can never arrive. */
-    suspend fun dropPending(sourceId: Long): Unit = pendingLock.withLock {
+    suspend fun dropPending(sourceId: Long) = dropPending("src", sourceId)
+
+    suspend fun dropPendingForProfile(profileId: Long) = dropPending("p", profileId)
+
+    private suspend fun dropPending(field: String, id: Long): Unit = pendingLock.withLock {
         context.pendingStore.edit { prefs ->
             val waiting = prefs[PENDING_KEY]?.let { runCatching { JSONArray(it) }.getOrNull() } ?: return@edit
             val kept = JSONArray()
             for (i in 0 until waiting.length()) {
                 val e = waiting.getJSONObject(i)
-                if (e.optLong("src", -1) != sourceId) kept.put(e)
+                if (e.optLong(field, -1) != id) kept.put(e)
             }
             if (kept.length() == 0) prefs.remove(PENDING_KEY) else prefs[PENDING_KEY] = kept.toString()
         }

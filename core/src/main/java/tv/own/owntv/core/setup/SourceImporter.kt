@@ -88,6 +88,7 @@ class SourceImporter(
             /** Restored Xtream playlists with no saved password, by name — not synced until one is entered. */
             val needPassword: List<String> = emptyList(),
             val skippedSources: Int = 0,
+            val skippedProfiles: Int = 0,
             val invalidLocale: Boolean = false,
             /** The source as it stands after the sync — the host uses it to offer a guide sync. */
             val source: SourceEntity? = null,
@@ -500,6 +501,7 @@ class SourceImporter(
                     passwordsOmitted = password.isNullOrBlank(),
                     needPassword = needPassword,
                     skippedSources = summary.skippedSources,
+                    skippedProfiles = summary.skippedProfiles,
                     invalidLocale = summary.invalidLocale,
                     // A backup usually brings its guide feeds; the row stays for one that did not.
                     offerGuide = needsGuide(hasLive = true),
