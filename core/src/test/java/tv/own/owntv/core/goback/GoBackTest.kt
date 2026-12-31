@@ -58,7 +58,7 @@ class GoBackTest {
     }
 
     private fun start(version: Version, schema: Int, time: Long = NOW, space: Long = Long.MAX_VALUE) {
-        GoBack.beforeStart(files, version, database.exists(), time)
+        GoBack.beforeStart(files, version, database, time)
         GoBackDatabase(files, driver, schema, { space }).beforeOpen(database)
     }
 
@@ -115,10 +115,22 @@ class GoBackTest {
     }
 
     @Test
+    fun `a newer install between the renames gets the newer database back before opening it`() {
+        updated()
+        askedFor()
+        GoBack.beforeStart(files, back, database, NOW)
+        assertTrue(database.renameTo(files.newerDatabase))
+        GoBack.beforeStart(files, Version(503010, "5.3.1"), database, NOW)
+        assertTrue(database.exists())
+        assertEquals(newSchema, schema())
+        assertNull(files.pending)
+    }
+
+    @Test
     fun `a swap cut off at any point is finished at the next start`() {
         updated()
         askedFor()
-        GoBack.beforeStart(files, back, true, NOW)
+        GoBack.beforeStart(files, back, database, NOW)
         // The newer database was set aside, then the power went.
         assertTrue(database.renameTo(files.newerDatabase))
         start(back, 58)
@@ -184,7 +196,7 @@ class GoBackTest {
         updated()
         GoBackManager.dropStaleCopy(files)
         assertTrue(files.databaseCopy.exists())
-        GoBack.beforeStart(files, Version(503010, "5.3.1"), true, NOW)
+        GoBack.beforeStart(files, Version(503010, "5.3.1"), database, NOW)
         GoBackManager.dropStaleCopy(files)
         assertFalse(files.databaseCopy.exists())
     }

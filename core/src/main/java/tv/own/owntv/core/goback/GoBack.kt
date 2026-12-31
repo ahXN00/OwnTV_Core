@@ -55,12 +55,17 @@ object GoBack {
             val info = context.packageManager.getPackageInfo(context.packageName, 0)
             @Suppress("DEPRECATION")
             val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
-            beforeStart(files(context), GoBackFiles.Version(code, info.versionName.orEmpty()), context.getDatabasePath(OwnTVDatabase.NAME).exists(), System.currentTimeMillis())
+            beforeStart(files(context), GoBackFiles.Version(code, info.versionName.orEmpty()), context.getDatabasePath(OwnTVDatabase.NAME), System.currentTimeMillis())
         }.onFailure { Log.w(TAG, "start check failed", it) }
         if (files(context).pending?.phase.let { it == GoBackFiles.Phase.SWAP || it == GoBackFiles.Phase.MERGE }) DatabaseUpgrade.hold()
     }
 
-    internal fun beforeStart(files: GoBackFiles, now: GoBackFiles.Version, hasDatabase: Boolean, time: Long) {
+    internal fun beforeStart(files: GoBackFiles, now: GoBackFiles.Version, database: File, time: Long) {
+        // Between the two renames both copies are in the backup folder. Put the live file
+        // back before version checks can discard either copy. A pending swap can retry.
+        if (!database.exists() && files.newerDatabase.exists() && files.databaseCopy.exists()) {
+            files.newerDatabase.moveTo(database)
+        }
         val pending = files.pending
         if (files.installed?.code == now.code) {
             if (pending?.phase == GoBackFiles.Phase.READY && time - pending.at !in 0..PENDING_MS) files.deletePending()
@@ -93,7 +98,7 @@ object GoBack {
             }
             files.left = null
             files.previous = null
-            if (hasDatabase) {
+            if (database.exists()) {
                 files.copySettings()
                 files.previous = GoBackFiles.Previous(at = time)
             } else {
