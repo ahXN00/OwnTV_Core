@@ -10,7 +10,7 @@
 
 ## core-1.0.74 — unreleased
 
-**Database v59 · Backup v31**
+**Database v60 · Backup v31**
 
 ### ✨ New features
 
@@ -28,6 +28,7 @@
 - **Add league, and choose how early Find channels works** `ad839e74`
 - **Hebrew is a shipped language** `e1af7725`
 - **The exported error log says why the app was closed** `a341ba2b`
+- **Now Trending and the other TMDB rows load fresh when TMDB is asked directly** `378ae190`
 
 ### 🐛 Fixes
 
@@ -90,10 +91,21 @@
 - **A lost connection is named as one, and a channel that stands still comes back by itself** `863988c1`
 - **A 4K channel that keeps stuttering after full screen gets a new decoder** `f0cce935`
 - **A recording whose channel set its clock back shows how long it ran** `77ef6346`
+- **Rewind goes on smoothly across a piece the provider left out** `6c1769e9`
+- **New in cinemas and on TV refreshes again when many titles match** `8016d72c`
+- **Sport on your channels now leaves out talk shows and entries without a title** `595ba324`
+- **A guide row keeps its next programmes when the provider does not answer** `8a0ec3a9`
+- **Retrying a recording keeps the picture and sound it already has** `af2bb833`
+- **A series timer takes over a changed title and description** `224a50cc`
+- **Restoring a part of a backup says when a profile was left out** `af900a18`
+- **Going back survives a power cut between its two file renames** `ff5f2618`
+- **Multiview gives a tile's connection back before it asks for a new one** `aed0fb2e`
+- **The Kurdish translation is complete** `44646de6`
+- **The low zoom warning no longer names a key, and Arabic texts name the right side** `d077e489`
 
-**Closed:** PRs #109, #111, #114, #115
+**Closed:** issues #121, #122, #123 · PRs #109, #111, #114, #115, #117
 
-**Thanks:** @Quad-Plex, @Claniel, @Zigoman
+**Thanks:** @Quad-Plex, @Claniel, @Zigoman, @AuthenticSm1les
 
 ## core-1.0.73 — 2026-12-18
 
