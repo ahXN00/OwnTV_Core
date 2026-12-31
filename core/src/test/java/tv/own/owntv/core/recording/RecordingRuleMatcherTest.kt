@@ -294,6 +294,17 @@ class RecordingRuleMatcherTest {
     }
 
     @Test
+    fun `changed guide text at the same time refreshes only a waiting timer`() {
+        val timer = recording(nine)
+        for (guide in listOf(programme(1, "The NEWS", nine), programme(1, timer.title, nine).copy(description = "Updated"))) {
+            assertEquals(listOf(timer to guide), plan(listOf(guide), listOf(timer)).move)
+            for (status in listOf(RecordingStatus.RECORDING, RecordingStatus.COMPLETED)) {
+                assertTrue(plan(listOf(guide), listOf(timer.copy(status = status))).move.isEmpty())
+            }
+        }
+    }
+
+    @Test
     fun `only the end moving changes the timer too`() {
         val longer = programme(1, "The News", nine).copy(stopMs = nine + 2 * hour)
         assertEquals(listOf(nine + 2 * hour), plan(listOf(longer), listOf(recording(nine))).move.map { it.second.stopMs })

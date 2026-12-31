@@ -150,7 +150,9 @@ object RecordingRuleMatcher {
                 p.startMs == row.programmeStartMs || p.startMs !in occupied
             } ?: break
             val (row, p) = next
-            if (row.programmeStartMs != p.startMs || row.programmeStopMs != p.stopMs || similarity(row, p) < 0) {
+            if (row.programmeStartMs != p.startMs || row.programmeStopMs != p.stopMs || similarity(row, p) < 0 ||
+                row.title != p.title || (p.description != null && row.description != p.description)
+            ) {
                 moves += row to p
             }
             occupied.remove(row.programmeStartMs)
