@@ -7005,7 +7005,6 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	HEAD
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	HTTP/1.1 200 OK Content-Type: ${session.container.mimeType}
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	HTTP/1.1 404 Not Found Content-Length: 0 Connection: close
-1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	Range: bytes=
 1	url	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	http://$HOST:
 1	url	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	http://$HOST:$port/${session.token}/${fromIndex ?: LIVE}.${session.container.extension}
 1	uri	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	live
@@ -7013,6 +7012,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	owntv-timeshift-server
 1	file-path	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftSession.kt	.
 1	compiler	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftSession.kt	PLATFORM_CLASS_MAPPED_TO_KOTLIN
+1	technical	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftSession.kt	free
 1	file-path	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftSession.kt	init.mp4
 1	file-path	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftSession.kt	mp4
 1	file-path	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftSession.kt	ts
@@ -7054,8 +7054,8 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	published
 1	log	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	seriesId=$seriesId loaded=$loaded seasons=$seasonCount
 1	log	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	sourceId=$sourceId candidates=$movieCandidates/$seriesCandidates matches=${movies.selections.size}/${series.selections.size} final=$finalCount decision=$decision
-1	log	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	sourceId=$sourceId detail fallback count=$detailFailures networkAllowed=$gateOpen
-1	log	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	sourceId=$sourceId gate open=$gateOpen network=$useNetwork force=$force built=$alreadyBuilt
+1	log	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	sourceId=$sourceId detail fallback count=$detailFailures networkAllowed=${gateOpen || directNow}
+1	log	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	sourceId=$sourceId gate open=$gateOpen direct=$direct fetch=$fetch force=$force built=$alreadyBuilt
 1	log	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	sourceId=$sourceId list=${list.feed} matches=${movies.selections.size}/${series.selections.size} eligible=$eligible
 1	log	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	sourceId=$sourceId nextFetchInDays=${((nextFetchAt - completedAt).coerceAtLeast(0)) / TrendingScheduleStore.DAY_MS}
 1	log	core/src/main/java/tv/own/owntv/core/trending/TrendingRepository.kt	sourceId=$sourceId provider metadata backfilled movies=$backfilledMovies series=$backfilledSeries ms=$preparationMs

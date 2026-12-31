@@ -49,11 +49,11 @@ class TmdbProvider(
     private fun langParam(language: String): String =
         if (language.isBlank()) "" else "&language=" + enc(language)
 
-    override suspend fun trendingPage(type: MetadataType, page: Int): TrendingFeedPage? {
+    override suspend fun trendingPage(type: MetadataType, page: Int, allowWorker: Boolean): TrendingFeedPage? {
         require(type == MetadataType.MOVIE || type == MetadataType.TV)
         require(page > 0)
         val language = language()
-        val body = fetch("Trending type=$type page=$page") { base, key -> buildTrendingUrl(base, key, language, type, page) } ?: return null
+        val body = fetch("Trending type=$type page=$page", allowWorker) { base, key -> buildTrendingUrl(base, key, language, type, page) } ?: return null
         return TmdbTrendingParser.parsePage(type, page, body).also {
             if (it == null) Log.w(TAG, "TMDB Trending parse failed type=$type page=$page")
         }
