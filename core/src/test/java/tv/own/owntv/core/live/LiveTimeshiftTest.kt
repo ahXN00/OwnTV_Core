@@ -251,7 +251,8 @@ class LiveTimeshiftTest {
         assertTrue(h.timeshift.onArchiveEnded())
         h.await("the next piece") { h.loads.size == 2 && h.timeshift.watchingWallMs.value == h.effectiveStart(h.loads[1].first) }
         h.playback.positionMs = h.loads[1].first - h.effectiveStart(h.loads[1].first) + 2_000 // 2 s past the join
-        assertFalse(h.timeshift.onArchiveEnded())
+        // Until the job that loaded the piece has ended, a new piece counts as on its way.
+        h.await("nothing to go on with") { !h.timeshift.onArchiveEnded() }
         h.playback.hasError = true
         h.await("the rewind to end") { !h.timeshift.isRewound }
         assertEquals(2, h.loads.size)
