@@ -83,7 +83,6 @@ data class PlaybackProgressEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index(value = ["profileId", "mediaType", "contextKey"]),
         Index(value = ["profileId", "mediaType", "contextKey", "itemId"], unique = true),
     ],
 )
@@ -199,8 +198,6 @@ data class PlaybackQuirkEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
-        Index(value = ["profileId", "mediaType", "contextKey"]),
         Index(value = ["profileId", "mediaType", "contextKey", "itemId"], unique = true),
     ],
 )
@@ -239,7 +236,6 @@ data class CustomCategoryMemberEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index(value = ["profileId", "kind", "identity"], unique = true),
         Index("deletedAt"),
     ],
@@ -260,7 +256,6 @@ data class UserDataTombstoneEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index("status"),
         Index(value = ["profileId", "mediaType", "itemId"], unique = true),
     ],
@@ -305,7 +300,6 @@ data class DownloadEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index(value = ["profileId", "seriesId"], unique = true),
     ],
 )
