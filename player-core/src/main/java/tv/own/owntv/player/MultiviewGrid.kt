@@ -159,25 +159,33 @@ class MultiviewGrid(
         if (tiles.none { it.channel != null }) audible = tile
         tiles[tile] = MultiviewTile(channel = channel)
         jobs[tile] = scope.launch {
-            asking.withLock {
-                val source = sourceOf(channel)
-                val grant = connectionBudget(source, registry.openOn(channel.sourceId), StreamPurpose.WATCHING)
-                if (grant is StreamGrant.Refused) {
-                    end(tile, MultiviewTile(refusal = grant))
-                    return@launch
-                }
-                claims[tile] = registry.claim(channel.sourceId, StreamPurpose.WATCHING)
-            }
-            // Out of sight the pool has stopped every engine; back in front the tile is tuned from the
-            // start again, at the live edge and with a link minted now.
+            // Out of sight the pool has stopped every engine, so the connection goes back too: a recording
+            // may need it. In front again the tile asks for one anew and is tuned from the start, at the
+            // live edge and with a link minted now.
             pool.visible.collectLatest { visible ->
-                if (!visible) return@collectLatest
+                if (!visible) {
+                    releaseClaim(tile)
+                    return@collectLatest
+                }
+                if (!claimFor(tile, channel)) return@collectLatest
                 val engine = pool.engineFor(tile)
                 if (audible == tile) pool.giveSoundTo(tile)
                 tune(engine, channel) { audible != tile }
                 watch(tile, engine)
             }
         }
+    }
+
+    /** A connection for [tile]; false when the playlist has none to spare, which the tile then says. */
+    private suspend fun claimFor(tile: Int, channel: ChannelEntity): Boolean = asking.withLock {
+        val source = sourceOf(channel)
+        val grant = connectionBudget(source, registry.openOn(channel.sourceId), StreamPurpose.WATCHING)
+        if (grant is StreamGrant.Refused) {
+            end(tile, MultiviewTile(refusal = grant))
+            return@withLock false
+        }
+        claims[tile] = registry.claim(channel.sourceId, StreamPurpose.WATCHING)
+        true
     }
 
     /** Follows a tuned tile until it is changed, emptied or found to be more than this device can show. */
