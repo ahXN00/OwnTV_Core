@@ -262,7 +262,8 @@ class BackupRoundTripTest {
                 "userData":[{"t":"MOVIE","src":1,"rid":"r","name":"Stranger's film","p":2,"kind":"fav","at":1}]}""",
             )
         }
-        backup.import(file, setOf(BackupManager.Section.FAVORITES)).getOrThrow()
+        val result = backup.import(file, setOf(BackupManager.Section.FAVORITES)).getOrThrow()
+        assertEquals(1, result.skippedProfiles)
         assertFalse("Stranger's film" in waiting())
     }
 
@@ -381,6 +382,42 @@ class BackupRoundTripTest {
         db.profileDao().getAllOnce().forEach { db.profileDao().delete(it) }
         settings.setActiveProfile(-1)
         return file
+    }
+
+    @Test
+    fun `history and progress missing the same profile count once`() = runBlocking {
+        val file = otherDevicesFile()
+        val result = backup.import(file, setOf(BackupManager.Section.HISTORY, BackupManager.Section.RESUME), "key").getOrThrow()
+        assertEquals(1, result.skippedProfiles)
+    }
+
+    @Test
+    fun `forgetting a profile removes only its waiting records including local sync`() = runBlocking {
+        val file = otherDevicesFile()
+        for (id in listOf(2L, 3L)) {
+            db.profileDao().insert(ProfileEntity(id = id, name = "P$id", avatarColor = 0))
+            sync(file, id).getOrThrow()
+        }
+        fun profiles(raw: String) = JSONArray(raw).let { rows ->
+            (0 until rows.length()).map { rows.getJSONObject(it).getLong("p") }.toSet()
+        }
+        assertEquals(setOf(2L, 3L), profiles(waiting()))
+        userData.dropPendingForProfile(2)
+        assertEquals(setOf(3L), profiles(waiting()))
+        userData.dropPendingForProfile(3)
+        assertTrue(waiting().isEmpty())
+    }
+
+    @Test
+    fun `playlist refresh follows the mapped playlist and ignores an unrelated local number`() = runBlocking {
+        db.sourceDao().insert(source(1, "Mine", SourceType.M3U, "http://h/mine.m3u"))
+        db.sourceDao().insert(source(2, "Other", SourceType.M3U, "http://h/other.m3u"))
+        val file = File(folder, "refresh.json").apply {
+            writeText("""{"version":31,"sources":[{"id":7,"name":"Mine","type":"M3U","url":"http://h/mine.m3u","createdAt":1}],
+                "playlistAutoRefresh":{"7":"STARTUP","2":"STARTUP"}}""")
+        }
+        backup.import(file).getOrThrow()
+        assertEquals(setOf(1L), settings.playlistAutoRefresh.first().keys)
     }
 
     private suspend fun waiting() = context.pendingStore.data.first().asMap().values.joinToString()

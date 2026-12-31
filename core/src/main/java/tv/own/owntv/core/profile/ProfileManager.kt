@@ -1,6 +1,7 @@
 package tv.own.owntv.core.profile
 
 import kotlinx.coroutines.flow.first
+import tv.own.owntv.core.backup.UserDataResolver
 import tv.own.owntv.core.customize.CustomizationStore
 import tv.own.owntv.core.database.dao.ProfileDao
 import tv.own.owntv.core.database.dao.SourceDao
@@ -29,6 +30,7 @@ class ProfileManager(
     private val avatars: ProfileAvatarStore,
     private val protection: ProfileProtection,
     private val customize: CustomizationStore,
+    private val userData: UserDataResolver,
 ) {
 
     /** Make [id] the profile the app is showing. */
@@ -134,6 +136,7 @@ class ProfileManager(
         avatars.clear(profile.id)
         settings.forgetProfile(profile.id)
         customize.clearProfile(profile.id)
+        userData.dropPendingForProfile(profile.id)
         profileDao.delete(profile)
         if (activeProfileId == profile.id) settings.setActiveProfile(remainingProfileId ?: -1L)
     }

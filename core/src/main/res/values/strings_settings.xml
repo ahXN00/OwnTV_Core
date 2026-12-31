@@ -1833,6 +1833,8 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> source was skipped because its playlist type is not supported.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> sources were skipped because their playlist types are not supported.</item>
     </plurals>
+    <!-- Translators: Note after a restore. The backup held data of profiles that this device does not have, and that data was not restored. -->
+    <string name="settings_backup_skipped_profiles">Some profiles were left out because this device has no matching profile.</string>
     <!-- Translators: Error text when backup export fails. -->
     <string name="settings_backup_export_error">Export failed.</string>
     <!-- Translators: Shown instead of the file picker when no app on the phone can save a file (some phones have the system Files app disabled or removed). "Share" is the backup page's Share button. -->
