@@ -12,6 +12,7 @@ import tv.own.owntv.core.database.entity.TrendingAttemptStatus
 import tv.own.owntv.core.database.entity.TrendingSnapshot
 import tv.own.owntv.core.database.entity.TrendingSnapshotEntity
 import tv.own.owntv.core.database.entity.TrendingSnapshotStatus
+import tv.own.owntv.core.metadata.TmdbList
 import tv.own.owntv.core.model.MediaType
 
 @Dao
@@ -83,12 +84,13 @@ interface TrendingDao {
     private fun validateReplacement(state: TrendingSnapshotEntity, items: List<TrendingItemEntity>) {
         require(state.itemCount == items.size)
         require(state.lastAttemptStatus == TrendingAttemptStatus.SUCCESS)
-        require(items.size <= if (state.feed == TRENDING_FEED) MAX_TRENDING_ITEMS else 2 * MAX_ITEMS_PER_MEDIA_TYPE)
+        val perType = MAX_ITEMS_PER_MEDIA_TYPE * if (state.feed == TmdbList.NEW.feed) 2 else 1
+        require(items.size <= if (state.feed == TRENDING_FEED) MAX_TRENDING_ITEMS else 2 * perType)
         require(items.map { it.position } == items.indices.toList())
         require(items.all { it.sourceId == state.sourceId && it.feed == state.feed && it.generationId == state.generationId })
         require(items.all { it.mediaType == MediaType.MOVIE || it.mediaType == MediaType.SERIES })
-        require(items.count { it.mediaType == MediaType.MOVIE } <= MAX_ITEMS_PER_MEDIA_TYPE)
-        require(items.count { it.mediaType == MediaType.SERIES } <= MAX_ITEMS_PER_MEDIA_TYPE)
+        require(items.count { it.mediaType == MediaType.MOVIE } <= perType)
+        require(items.count { it.mediaType == MediaType.SERIES } <= perType)
         require(
             if (state.status == TrendingSnapshotStatus.ELIGIBLE) {
                 items.size >= MIN_ELIGIBLE_ITEMS
