@@ -154,6 +154,7 @@ internal class HlsSource(
         lateinit var playlist: HlsMediaPlaylist
         var headerPath: String? = null
         var lastNewAt = 0L
+        var lastRefused = -1L
 
         fun read(page: Page) {
             url = page.url
@@ -228,7 +229,8 @@ internal class HlsSource(
                 else -> deliver(listOf(main), sink)
             }
             if (!goOn) return finish(sink)
-            if (main.playlist.endList && position.main.lastSequence >= (main.playlist.segments.lastOrNull()?.sequence ?: -1L)) {
+            val attempted = maxOf(position.main.lastSequence, main.lastRefused)
+            if (main.playlist.endList && attempted >= (main.playlist.segments.lastOrNull()?.sequence ?: -1L)) {
                 return finish(sink)
             }
             firstCycle = false
@@ -408,14 +410,25 @@ internal class HlsSource(
                 }
                 complete = true
             } finally {
-                if (!complete && taken > 0) track.position.partial = HlsTrackPosition.Partial(segment.sequence, taken)
+                if (!complete && taken > 0) {
+                    // Even a partial write prevents a retry from inserting an earlier refused segment.
+                    if (archive && track.lastRefused > track.position.lastSequence) track.position.done(track.lastRefused)
+                    track.position.partial = HlsTrackPosition.Partial(segment.sequence, taken)
+                }
                 sink.end(track.kind, segment, complete)
             }
             true
         }
         // One segment the provider will not serve is a hole, not a failure: giving up over it would end a
         // two-hour recording for six seconds. A provider that refuses them all is noticed in [checkProgress].
-        if (saved) track.lastNewAt = clock() else log("segment ${segment.sequence} refused")
+        if (saved) track.lastNewAt = clock() else {
+            log("segment ${segment.sequence} refused")
+            // End this pass normally but leave a missing tail for the short archive retry.
+            if (archive) {
+                track.lastRefused = segment.sequence
+                return
+            }
+        }
         track.position.done(segment.sequence)
     }
 

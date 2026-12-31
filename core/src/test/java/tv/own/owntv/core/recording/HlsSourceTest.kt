@@ -131,6 +131,22 @@ class HlsSourceTest {
     }
 
     @Test
+    fun `an archive retry fills only refusals after the last written segment`() = runTest {
+        val provider = Provider(
+            "live.m3u8" to listOf(list(1, "a", "b", "c", "d", end = true)),
+            *segments("a", "c"), "b" to listOf(null, "b;"), "d" to listOf(null, "d;"),
+        )
+        val position = HlsPosition()
+        val saved = Saved()
+        assertEquals(null, connect(provider, position, saved, archive = true))
+        assertEquals("a;c;", saved.text)
+        assertEquals(null, connect(provider, position, saved, archive = true))
+        assertEquals("a;c;d;", saved.text)
+        assertEquals(1, provider.asked.count { it == "b" })
+        assertEquals(2, provider.asked.count { it == "d" })
+    }
+
+    @Test
     fun `a live channel starts at its last three segments, a finished one at its first`() = runTest {
         val all = segments("a", "b", "c", "d", "e")
         val live = Saved()

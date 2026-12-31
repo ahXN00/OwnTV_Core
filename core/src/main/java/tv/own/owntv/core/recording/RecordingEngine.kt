@@ -314,7 +314,6 @@ class RecordingEngine(
         if (row.status != RecordingStatus.RECORDING) {
             captures.remove(id)
             checkpoint(row).delete()
-            join.delete(id, target)
         }
         val capture = captures.getOrPut(id) {
             Capture(RecordingOutput(target, RecordingParts(context, target), fileLimitOf(target)), row.stopMs).also {

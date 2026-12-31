@@ -220,6 +220,28 @@ class RecordingEngineRunTest {
     private fun temps() = dir.listFiles().orEmpty().filter { it.name.startsWith("owntv-dash-") }
 
     @Test
+    fun `a scheduled retry keeps the previous halves as another file`() = runBlocking {
+        leaveHalves(pairs = 1)
+        val work = scope.launch { engine.drainQueue {} }
+        waitForHold()
+        engine.stop(row.id)
+        work.cancelAndJoin()
+        assertEquals(300_000L, File(dir, "News.ts").length())
+        assertEquals(80_000L, File(dir, "News (2).mp4").length())
+        assertTrue(temps().isEmpty())
+    }
+
+    @Test
+    fun `a retry rolling over skips a later pair that still needs joining`() {
+        val kept = File(dir, "2.part").apply { writeText("old") }
+        val pair = HlsPair({ File(dir, "$it.part") }, limitBytes = 1)
+        pair.header(0, byteArrayOf(1))
+        pair.begin(0, resumed = false)
+        assertEquals("old", kept.readText())
+        assertEquals(1L, File(dir, "4.part").length())
+    }
+
+    @Test
     fun `halves left by a dead process are joined pair by pair`() = runBlocking {
         leaveHalves(pairs = 2)
         row = row.copy(status = RecordingStatus.RECORDING, stopMs = System.currentTimeMillis() - 1_000)
