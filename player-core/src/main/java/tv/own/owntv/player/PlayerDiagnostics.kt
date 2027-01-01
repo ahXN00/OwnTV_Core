@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.util.concurrent.ConcurrentLinkedDeque
+import tv.own.owntv.core.CoreBuildInfo
 import tv.own.owntv.core.R
 
 /**
@@ -171,6 +172,8 @@ sealed interface PlaybackFailure {
  */
 fun PlaybackFailure.describe(resolve: (Int, List<Any>) -> String): String {
     fun str(id: Int, vararg args: Any) = resolve(id, args.toList())
+    fun deviceStr(tv: Int, mobile: Int, vararg args: Any) =
+        resolve(if (CoreBuildInfo.tvHome) tv else mobile, args.toList())
     return when (this) {
         PlaybackFailure.Channel -> str(R.string.player_error_channel)
         PlaybackFailure.LostConnection -> str(R.string.player_error_lost_connection)
@@ -180,21 +183,42 @@ fun PlaybackFailure.describe(resolve: (Int, List<Any>) -> String): String {
         PlaybackFailure.AudioNoVideo -> str(R.string.player_error_audio_no_video)
         PlaybackFailure.FileCorrupt -> str(R.string.player_error_file_corrupt)
         PlaybackFailure.MultipleVideos -> str(R.string.player_error_multiple_videos)
-        PlaybackFailure.DecoderBusy -> str(R.string.player_error_decoder_busy)
-        PlaybackFailure.DecoderExhausted -> str(R.string.multiview_decoder_exhausted)
+        PlaybackFailure.DecoderBusy -> deviceStr(
+            R.string.player_error_decoder_busy,
+            R.string.player_error_decoder_busy_mobile,
+        )
+        PlaybackFailure.DecoderExhausted -> deviceStr(
+            R.string.multiview_decoder_exhausted,
+            R.string.multiview_decoder_exhausted_mobile,
+        )
         PlaybackFailure.NoInternet -> str(R.string.player_error_no_internet)
         PlaybackFailure.Surround -> str(R.string.player_error_surround)
         PlaybackFailure.ImageSubtitleAudio -> str(R.string.player_error_image_subtitle_audio)
         PlaybackFailure.ImageFormat -> str(R.string.player_error_image_format)
         PlaybackFailure.ImageShow -> str(R.string.player_error_image_show)
-        PlaybackFailure.BothEnginesExoFirst -> str(R.string.player_error_both_engines_exo_first)
-        is PlaybackFailure.BothEnginesMpvFirst ->
-            str(R.string.player_error_both_engines_mpv_first, exoError.describe(resolve))
+        PlaybackFailure.BothEnginesExoFirst -> deviceStr(
+            R.string.player_error_both_engines_exo_first,
+            R.string.player_error_both_engines_exo_first_mobile,
+        )
+        is PlaybackFailure.BothEnginesMpvFirst -> deviceStr(
+            R.string.player_error_both_engines_mpv_first,
+            R.string.player_error_both_engines_mpv_first_mobile,
+            exoError.describe(resolve),
+        )
         is PlaybackFailure.ExoDecode -> str(R.string.player_error_exo_decode, code)
         is PlaybackFailure.ExoPlay -> str(R.string.player_error_exo_play, code)
-        is PlaybackFailure.HardwareFallback -> str(R.string.player_error_hardware_fallback, resolution)
+        is PlaybackFailure.HardwareFallback -> deviceStr(
+            R.string.player_error_hardware_fallback,
+            R.string.player_error_hardware_fallback_mobile,
+            resolution,
+        )
         is PlaybackFailure.HardwareDisabled -> str(R.string.player_error_hardware_disabled, resolution)
-        is PlaybackFailure.HardwareFormat -> str(R.string.player_error_hardware_format, resolution, codec)
+        is PlaybackFailure.HardwareFormat -> deviceStr(
+            R.string.player_error_hardware_format,
+            R.string.player_error_hardware_format_mobile,
+            resolution,
+            codec,
+        )
         is PlaybackFailure.StreamUnavailable -> str(
             R.string.player_error_stream_unavailable,
             if (customUserAgentHint) str(R.string.player_error_custom_user_agent) else "",

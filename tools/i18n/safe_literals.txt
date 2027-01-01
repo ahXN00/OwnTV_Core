@@ -4090,10 +4090,12 @@
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	DASH manifest
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	RecordingEngine
 2	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	User-Agent
+1	regex	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}
 1	protocol	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	archive-${row.id}.resume
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	deleting temp files without a recording id=$id
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	joining leftovers failed: ${e.javaClass.simpleName}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	joining what was left of recording id=$id
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	mp4
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	playlist
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	publish to server failed id=${row.id} attempt=$attempt:
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording attempt $attempt ended early id=$id: $reason
@@ -4106,6 +4108,7 @@
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording stopped, disk reserve reached id=${row.id}
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	recording target unavailable id=$id reason=$refusal
 1	log	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	the recording is already kept elsewhere
+1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingEngine.kt	ts
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	$PREFIX$id$MUXED_SUFFIX
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	$PREFIX$id-$index$TEMP_SUFFIX
 1	technical	core/src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt	.mp4

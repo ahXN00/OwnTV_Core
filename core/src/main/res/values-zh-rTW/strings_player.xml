@@ -101,7 +101,9 @@
     <string name="player_smoothness_hint">此頻道正在掉格。將播放器切換至 mpv 可能會更順暢。</string>
     <string name="player_error_image_subtitle_audio">此影片的音訊格式不支援圖像型字幕。</string>
     <string name="player_error_both_engines_exo_first">兩個視訊引擎都無法播放（先嘗試 ExoPlayer，再嘗試 mpv）。檔案可能已損毀，或使用此電視無法播放的格式。</string>
+    <string name="player_error_both_engines_exo_first_mobile">兩個視訊引擎都無法播放（先嘗試 ExoPlayer，再嘗試 mpv）。檔案可能已損毀，或使用此裝置無法播放的格式。</string>
     <string name="player_error_both_engines_mpv_first">兩個視訊引擎都無法播放（mpv 和 ExoPlayer）。檔案可能已損毀，或使用此電視無法播放的格式。（<xliff:g id="error">%1$s</xliff:g>）</string>
+    <string name="player_error_both_engines_mpv_first_mobile">兩個視訊引擎都無法播放（mpv 和 ExoPlayer）。檔案可能已損毀，或使用此裝置無法播放的格式。（<xliff:g id="error">%1$s</xliff:g>）</string>
     <string name="player_error_stream_link">無法從入口網站取得串流連結。請檢查連線後再試一次。</string>
     <string name="player_error_not_streaming">此影片的格式不適合串流播放。請要求供應商使用快速啟動重新編碼，或先下載影片。</string>
     <string name="player_error_lost_connection">已中斷與此頻道的連線。</string>
@@ -125,6 +127,7 @@
     <string name="player_error_fairplay">此串流受 Apple FairPlay 保護，Android 裝置無法播放。此播放清單是為 Apple 裝置製作的。</string>
     <string name="player_error_surround">此音訊輸出不支援環繞音效 — 已切換至立體聲。</string>
     <string name="player_error_hardware_fallback">此串流的格式無法在這台電視上使用硬體解碼，因此已改用軟體解碼 — 但軟體解碼無法在不使電視過載的情況下流暢處理 <xliff:g id="resolution">%1$s</xliff:g>。這台電視可能仍可正常播放其他 4K 內容；問題出在此串流使用的特定格式。</string>
+    <string name="player_error_hardware_fallback_mobile">此串流的格式無法在這台裝置上使用硬體解碼，因此已改用軟體解碼 — 但軟體解碼無法在不使裝置過載的情況下流暢處理 <xliff:g id="resolution">%1$s</xliff:g>。這台裝置可能仍可正常播放其他 4K 內容；問題出在此串流使用的特定格式。</string>
     <string name="player_error_hardware_disabled">硬體解碼已關閉 — 軟體解碼無法處理 <xliff:g id="resolution">%1$s</xliff:g> 視訊。請前往「設定 → 視訊播放器」啟用硬體解碼。</string>
     <string name="player_error_custom_user_agent">此供應商可能要求您在來源設定中指定自訂 User-Agent。</string>
     <string name="player_reason_decoder_busy">硬體視訊解碼器忙碌中，或無法處理此串流</string>
@@ -269,6 +272,7 @@
     <string name="player_stream_readahead">預讀 <xliff:g id="seconds">%1$s</xliff:g> 秒</string>
     <string name="player_stream_playlist_override">播放清單覆寫</string>
     <string name="player_error_hardware_format">這台電視的影像硬體無法解碼 <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>。檔案本身沒問題，但電視無法以這個解析度播放此格式。</string>
+    <string name="player_error_hardware_format_mobile">這台裝置的影像硬體無法解碼 <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>。檔案本身沒問題，但裝置無法以這個解析度播放此格式。</string>
     <string name="player_report_saved">串流報告已儲存到播放紀錄</string>
     <string name="player_subtitles_filter_title">依語言篩選</string>
     <string name="player_subtitles_filter_description">關閉時會顯示 OpenSubtitles 收錄的所有語言字幕，讓您可以從完整清單中挑選。開啟時則只顯示您選擇的語言。</string>

@@ -8,7 +8,7 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
-## core-1.0.74 — unreleased
+## core-1.0.74 — 2027-01-01
 
 **Database v60 · Backup v31**
 
@@ -102,8 +102,11 @@
 - **Multiview gives a tile's connection back before it asks for a new one** `aed0fb2e`
 - **The Kurdish translation is complete** `44646de6`
 - **The low zoom warning no longer names a key, and Arabic texts name the right side** `d077e489`
+- **Guide rows keep finished programmes when the provider sends only coming ones** `b0676533`
+- **Player errors on the phone speak of the device, not of the TV** `33c14d92`
+- **Retry on a recording its server could not take keeps what was recorded** `0ec23075`
 
-**Closed:** issues #121, #122, #123 · PRs #109, #111, #114, #115, #117
+**Closed:** issues #121, #122, #123 · PRs #109, #111, #114, #115, #117, #124
 
 **Thanks:** @Quad-Plex, @Claniel, @Zigoman, @AuthenticSm1les
 

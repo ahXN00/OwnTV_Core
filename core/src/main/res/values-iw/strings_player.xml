@@ -104,7 +104,9 @@
     <string name="player_smoothness_hint">הערוץ הזה מפספס פריימים. העברת הנגן ל-MPV עשויה לנגן אותו חלק יותר.</string>
     <string name="player_error_image_subtitle_audio">כתוביות תמונה לא זמינות לפורמט השמע של הווידאו הזה.</string>
     <string name="player_error_both_engines_exo_first">הניגון נכשל בשני מנועי הווידאו (ExoPlayer ואז mpv). ייתכן שהקובץ פגום או בפורמט שהטלוויזיה הזו לא יכולה לנגן.</string>
+    <string name="player_error_both_engines_exo_first_mobile">הניגון נכשל בשני מנועי הווידאו (ExoPlayer ואז mpv). ייתכן שהקובץ פגום או בפורמט שהמכשיר הזה לא יכול לנגן.</string>
     <string name="player_error_both_engines_mpv_first">הניגון נכשל בשני מנועי הווידאו (mpv ו-ExoPlayer). ייתכן שהקובץ פגום או בפורמט שהטלוויזיה הזו לא יכולה לנגן. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">הניגון נכשל בשני מנועי הווידאו (mpv ו-ExoPlayer). ייתכן שהקובץ פגום או בפורמט שהמכשיר הזה לא יכול לנגן. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">לא הצלחתי לקבל קישור שידור מהפורטל. בדוק את החיבור ונסה שוב.</string>
     <string name="player_error_not_streaming">הווידאו הזה לא מותאם להזרמה. בקש מהספק לקודד מחדש עם fast-start, או הורד אותו קודם.</string>
     <string name="player_error_lost_connection">החיבור לערוץ הזה אבד.</string>
@@ -128,6 +130,7 @@
     <string name="player_error_fairplay">השידור הזה מוגן ב-Apple FairPlay, שמכשירי אנדרואיד לא יכולים לנגן. הפלייליסט מיועד למכשירי אפל.</string>
     <string name="player_error_surround">היציאה הזו לא תומכת בצליל היקפי — עברתי לסטריאו.</string>
     <string name="player_error_hardware_fallback">הפורמט של השידור הזה לא ניתן לפענוח חומרה בטלוויזיה הזו, ולכן עבר לפענוח תוכנה — שלא מצליח להחזיק <xliff:g id="resolution">%1$s</xliff:g> בלי להעמיס על הטלוויזיה. ייתכן שהטלוויזיה תנגן תוכן 4K אחר בלי בעיה; הבעיה היא בפורמט של השידור הזה.</string>
+    <string name="player_error_hardware_fallback_mobile">הפורמט של השידור הזה לא ניתן לפענוח חומרה במכשיר הזה, ולכן עבר לפענוח תוכנה — שלא מצליח להחזיק <xliff:g id="resolution">%1$s</xliff:g> בלי להעמיס על המכשיר. ייתכן שהמכשיר ינגן תוכן 4K אחר בלי בעיה; הבעיה היא בפורמט של השידור הזה.</string>
     <string name="player_error_hardware_disabled">פענוח החומרה כבוי — פענוח תוכנה לא יכול להתמודד עם וידאו <xliff:g id="resolution">%1$s</xliff:g>. הפעל אותו בהגדרות → נגן וידאו.</string>
     <string name="player_error_custom_user_agent">ייתכן שהספק הזה דורש User-Agent מותאם בהגדרות המקור.</string>
     <string name="player_reason_decoder_busy">מפענח הווידאו בחומרה תפוס או לא מצליח להתמודד עם השידור הזה</string>
@@ -288,6 +291,7 @@
     <string name="player_stream_readahead">קריאה מראש <xliff:g id="seconds">%1$s</xliff:g>s</string>
     <string name="player_stream_playlist_override">עקיפת הפלייליסט</string>
     <string name="player_error_hardware_format">החומרה של הטלוויזיה הזו לא יכולה לפענח <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. הקובץ תקין, אבל הטלוויזיה לא יכולה לנגן את הפורמט הזה ברזולוציה הזו.</string>
+    <string name="player_error_hardware_format_mobile">החומרה של המכשיר הזה לא יכולה לפענח <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. הקובץ תקין, אבל המכשיר לא יכול לנגן את הפורמט הזה ברזולוציה הזו.</string>
     <string name="player_report_saved">דוח השידור נשמר ביומן הניגון</string>
     <string name="player_subtitles_filter_title">סינון לפי שפה</string>
     <string name="player_subtitles_filter_description">כבוי מציג כל שפה שיש ל-OpenSubtitles עבור הכותר, כדי שתוכל לבחור מהרשימה המלאה. דלוק מציג רק את השפה שבחרת.</string>

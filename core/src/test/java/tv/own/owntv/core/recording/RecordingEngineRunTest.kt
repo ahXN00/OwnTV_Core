@@ -148,6 +148,7 @@ class RecordingEngineRunTest {
             "dueAt" -> listOf(row).filter {
                 it.status in setOf(RecordingStatus.SCHEDULED, RecordingStatus.RECORDING) && it.stopMs > args[0] as Long
             }
+            "update" -> { row = args[0] as RecordingEntity; Unit }
             "updateProgress" -> {
                 if (args[0] == row.id) row = row.copy(
                     status = args[1] as RecordingStatus, failure = args[2] as RecordingFailure, bytes = args[3] as Long,
@@ -515,6 +516,73 @@ class RecordingEngineRunTest {
         eventually("the row is gone") { deleted.isNotEmpty() }
         assertEquals(listOf(1L), deleted.toList())
         assertTrue(!staged.exists())
+    }
+
+    /** A recording whose upload failed: 80 000 bytes of it wait here, and its server is still away. */
+    private fun leaveUnsent(): File {
+        stored["servers"] = """[{"id":"nas","root":"http://127.0.0.1:1/dav/","username":""}]"""
+        row = row.copy(
+            filePath = remote.store(), status = RecordingStatus.FAILED,
+            failure = RecordingFailure.SERVER_UNAVAILABLE, bytes = 80_000,
+        )
+        return File(dir, "${remote.id}.ts").apply { writeBytes(ByteArray(80_000)) }
+    }
+
+    @Test
+    fun `retrying an unsent recording goes on behind what is there`() = runBlocking {
+        val staged = leaveUnsent()
+        assertEquals(RecordingStatus.RECORDING, engine.goOn(row)?.status)
+        val work = scope.launch { engine.drainQueue {} }
+        waitForHold()
+        engine.stop(row.id)
+        work.cancelAndJoin()
+        assertEquals(380_000L, staged.length())
+        assertEquals(RecordingFailure.SERVER_UNAVAILABLE, row.failure)
+        assertEquals(remote.store(), row.filePath)
+    }
+
+    @Test
+    fun `an unsent recording whose programme is over is only sent`() = runBlocking {
+        val staged = leaveUnsent()
+        row = row.copy(stopMs = System.currentTimeMillis() - 1_000)
+        engine.goOn(row)
+        engine.drainQueue {}
+        assertTrue(requests.isEmpty())
+        assertEquals(80_000L, staged.length())
+        assertEquals(RecordingStatus.FAILED, row.status)
+        assertEquals(RecordingFailure.SERVER_UNAVAILABLE, row.failure)
+        assertEquals(80_000L, row.bytes)
+    }
+
+    @Test
+    fun `one from the archive is sent and not fetched again`() = runBlocking {
+        val staged = leaveUnsent()
+        row = row.copy(programmeStopMs = row.startMs - 60_000)
+        engine.goOn(row)
+        engine.drainQueue {}
+        assertTrue(requests.isEmpty())
+        assertEquals(80_000L, staged.length())
+    }
+
+    @Test
+    fun `only old files that no recording names are cleared away`() = runBlocking {
+        val week = System.currentTimeMillis() - 8 * 24 * 60 * 60_000L
+        val staged = leaveUnsent().apply { setLastModified(week) }
+        fun file(name: String, at: Long) = File(dir, name).apply { writeText("x"); setLastModified(at) }
+        val lost = file("${java.util.UUID.randomUUID()}.ts", week)
+        val fresh = file("${java.util.UUID.randomUUID()}.mp4", System.currentTimeMillis())
+        val other = file("something.ts", week)
+        engine.drainQueue {}
+        assertTrue(!lost.exists())
+        assertTrue(staged.exists() && fresh.exists() && other.exists())
+    }
+
+    @Test
+    fun `a recording without a server to go to is not taken up`() = runBlocking {
+        leaveUnsent()
+        stored.remove("servers")
+        assertEquals(null, engine.goOn(row))
+        assertEquals(RecordingStatus.FAILED, row.status)
     }
 
     // --- Letting go of the connection ---

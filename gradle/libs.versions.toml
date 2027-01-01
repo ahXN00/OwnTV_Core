@@ -44,10 +44,10 @@ lifecycle = "2.11.0"
 # Bumped to 1.11.0: AudioTrack init + HLS live timestamp/refresh fixes, TTML timing, MPEG-TS DTS-HD.
 # Two defaults changed here: playback now uses dynamic scheduling instead of a fixed interval, and
 # the default PCM buffer is a fixed 500ms — both are felt by the forced-stereo DefaultAudioSink path.
-media3 = "1.11.1"
+media3 = "1.11.2"
 # libmpv (FFmpeg-based) — OwnTV's own build (ahXN00/OwnTV_libmpv): pinned mpv master, FFmpeg release, filters.
 # Versions are YYYY.MM.N; a new one arrives as a "Pin libmpv" pull request and waits for the device test.
-libmpv = "2026.12.1"
+libmpv = "2027.01.0"
 
 # --- Kotlin libs ---
 coroutines = "1.11.0"
