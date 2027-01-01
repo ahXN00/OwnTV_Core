@@ -8,6 +8,8 @@ import org.junit.Test
 import java.util.Calendar
 import java.util.TimeZone
 import tv.own.owntv.core.database.entity.RecordingEntity
+import tv.own.owntv.core.download.ServerDownloadTarget
+import tv.own.owntv.core.model.RecordingFailure
 import tv.own.owntv.core.model.RecordingStatus
 
 /** Pre-roll and post-roll arithmetic, and which recordings were missed or are due. */
@@ -173,5 +175,18 @@ class RecordingScheduleTest {
         assertTrue(RecordingSchedule.canRetry(row(1, status = RecordingStatus.MISSED), now = ten - 1))
         assertFalse(RecordingSchedule.canRetry(row(1, status = RecordingStatus.FAILED), now = ten + 1))
         assertFalse(RecordingSchedule.canRetry(row(1, status = RecordingStatus.COMPLETED), now = ten - 1))
+    }
+
+    @Test
+    fun `one that could not be sent to its server can be sent at any time`() {
+        val unsent = row(1, status = RecordingStatus.FAILED).copy(
+            filePath = ServerDownloadTarget("nas", listOf("TV"), "News.ts", "TV").store(),
+            failure = RecordingFailure.SERVER_UNAVAILABLE, bytes = 80_000,
+        )
+        assertTrue(RecordingSchedule.canRetry(unsent, now = ten + 1))
+        assertTrue(RecordingSchedule.canRetry(unsent.copy(failure = RecordingFailure.NO_SPACE), now = ten + 1))
+        assertFalse(RecordingSchedule.canRetry(unsent.copy(bytes = 0), now = ten + 1))
+        assertFalse(RecordingSchedule.canRetry(unsent.copy(failure = RecordingFailure.NETWORK), now = ten + 1))
+        assertFalse(RecordingSchedule.canRetry(unsent.copy(filePath = "/storage/News.ts"), now = ten + 1))
     }
 }

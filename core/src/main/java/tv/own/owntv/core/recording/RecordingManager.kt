@@ -162,6 +162,11 @@ class RecordingManager(
         if (existing != null && !RecordingRules.canSchedule(existing.status)) {
             return@withContext existing
         }
+        // What is recorded already must not be lost: a new file would leave it behind where nobody finds it.
+        // Only the archive gives the whole programme anew.
+        if (existing != null && (recording.id == existing.id || !RecordingSchedule.isCatchUp(recording))) {
+            engine.goOn(existing)?.let { kick(); return@withContext it }
+        }
         val enriched = recording.withProgrammeDetails(epgDao) {
             channelDao.getById(recording.channelId)?.let { epgKeyOf(it, liveSettings(recording.profileId)) }
         }

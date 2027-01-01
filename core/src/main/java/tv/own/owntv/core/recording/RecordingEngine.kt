@@ -131,6 +131,27 @@ class RecordingEngine(
         queueDirty = true
     }
 
+    /** A recording whose window is over waits to be sent. */
+    @Volatile
+    private var sendQueued = false
+
+    /**
+     * Take up a recording that is still on this device because its server could not take it. Its row says
+     * "recording" again, as after an interruption: with its window open it goes on in the same file,
+     * otherwise it is only sent. Null when there is nothing to take up, or its server is not set up any more.
+     */
+    suspend fun goOn(row: RecordingEntity): RecordingEntity? {
+        if (!RecordingSchedule.isUnsent(row)) return null
+        val remote = server.target(row.filePath) ?: return null
+        if (!server.canWrite(remote)) return null
+        // The archive would begin at the start again, behind what is there.
+        val stopMs = if (RecordingSchedule.isCatchUp(row)) minOf(row.stopMs, clock()) else row.stopMs
+        val again = row.copy(status = RecordingStatus.RECORDING, stopMs = stopMs, updatedAt = clock())
+        recordingDao.update(again)
+        if (RecordingRules.shouldStop(clock(), stopMs)) sendQueued = true
+        return again
+    }
+
     /** True while anything is being written — what the worker checks before it lets go. */
     val isRecording: Boolean get() = active.isNotEmpty()
 
@@ -145,9 +166,14 @@ class RecordingEngine(
     suspend fun drainQueue(onProgress: (RecordingProgress) -> Unit) = coroutineScope {
         val report: (RecordingProgress) -> Unit = { activityTracker.progress(it); onProgress(it) }
         // Beside the recordings and not before them: a join or an upload takes minutes, and a programme does not wait.
-        val leftovers = launch(Dispatchers.IO) { joinLeftovers() }
+        sendQueued = false
+        var leftovers = launch(Dispatchers.IO) { joinLeftovers() }
         while (currentCoroutineContext().isActive) {
             queueDirty = false
+            if (sendQueued && !leftovers.isActive) {
+                sendQueued = false
+                leftovers = launch(Dispatchers.IO) { joinLeftovers() }
+            }
             val now = clock()
             val reserve = settings.recordingReserveConnection()
             // Checked once per pass, not per row: it is one system call and every row this pass gets
@@ -181,7 +207,7 @@ class RecordingEngine(
                 if (row == null || RecordingRules.isOverrunning(clock(), row.stopMs)) running.job.cancel()
             }
             if (active.isEmpty() && !leftovers.isActive) {
-                if (queueDirty) continue else return@coroutineScope
+                if (queueDirty || sendQueued) continue else return@coroutineScope
             }
             delay(POLL_MS)
         }
@@ -804,7 +830,9 @@ class RecordingEngine(
                 val target = localTarget(row) ?: continue
                 if (join.hasFiles(row.id, target)) continue // [joinLeftovers]
                 val direct = keptOnShare(row, target)
-                finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock(), target.stored, direct, endedAt = endOf(row))
+                // One taken up again by [goOn] still has its reason, and was not cut short.
+                val reason = if (row.failure == RecordingFailure.NONE) RecordingFailure.NETWORK else RecordingFailure.NONE
+                finish(row, maxOf(row.bytes, target.length()), reason, row.startedAt ?: clock(), target.stored, direct, endedAt = endOf(row))
             } finally {
                 lateJoins.remove(id)
             }
@@ -820,6 +848,7 @@ class RecordingEngine(
     private suspend fun joinLeftovers() {
         try {
             recoverInterrupted()
+            deleteUnreachable()
             for (folder in recordingFolders()) for (id in join.idsIn(folder)) {
                 currentCoroutineContext().ensureActive()
                 if (active.containsKey(id) || id in suppressed || id in unjoinable) continue
@@ -851,6 +880,16 @@ class RecordingEngine(
             // Tried again with the next run; it must not end the recordings beside it.
             android.util.Log.w(TAG, "joining leftovers failed: ${e.javaClass.simpleName}")
         }
+    }
+
+    /** Files that waited here for a server and that no recording names any more: nobody can open, send or delete them. */
+    private suspend fun deleteUnreachable() {
+        val old = context.noBackupFilesDir.listFiles().orEmpty().filter {
+            it.extension in STAGED_EXTENSIONS && it.lastModified() in 1..clock() - ORPHAN_AFTER_MS
+        }.mapNotNull { file -> STAGED_ID.find(file.name)?.let { file to it.value } }
+        if (old.isEmpty()) return
+        val named = recordingDao.filePaths()
+        old.filter { (_, id) -> named.none { id in it } }.forEach { (file, _) -> file.delete() }
     }
 
     /** Wherever temp files can be: beside every recording there is, where new ones go, and in the app's own folders. */
@@ -1191,6 +1230,10 @@ class RecordingEngine(
         /** Addresses go by the minute and players start at a keyframe; this much is asked for a second time. */
         const val ARCHIVE_OVERLAP_MS = 30_000L
         const val ORPHAN_AFTER_MS = 7 * 24 * 60 * 60_000L
+
+        /** What [stage] names a file after, see [tv.own.owntv.core.download.ServerDownloadTarget.id]. */
+        val STAGED_ID = Regex("^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+        val STAGED_EXTENSIONS = setOf("ts", "mp4")
     }
 }
 
