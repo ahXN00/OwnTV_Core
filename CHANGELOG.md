@@ -8,6 +8,12 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
+## core-1.0.75 — unreleased
+
+### 🐛 Fixes
+
+- **Update check and go back no longer fail once on a connection GitHub has closed** `3b853658`
+
 ## core-1.0.74 — 2027-01-01
 
 **Database v60 · Backup v31**
