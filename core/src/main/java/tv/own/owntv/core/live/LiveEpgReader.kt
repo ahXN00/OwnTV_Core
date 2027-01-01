@@ -17,6 +17,7 @@ import tv.own.owntv.core.epg.EpgSourceStore
 import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.parser.XtEpgEntry
 import tv.own.owntv.core.parser.XtreamClient
+import tv.own.owntv.core.repository.EpgRepository
 import tv.own.owntv.core.stalker.StreamUrlResolver
 
 /** Archive window assumed when the playlist doesn't say how many days it keeps. One shared value:
@@ -228,7 +229,7 @@ class LiveEpgReader(
         val key = (cust.epgMatchResolver.epgIdFor(channel) ?: channel.epgChannelId)
             ?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } ?: channel.streamUrl
         val entries = providerEntries(channel, shift) ?: return@withContext providerRows[channel.id]?.rows.orEmpty()
-        val rows = entries.map {
+        val answer = entries.map {
             EpgProgrammeEntity(
                 id = -it.startMs,
                 sourceId = channel.sourceId,
@@ -238,7 +239,8 @@ class LiveEpgReader(
                 title = it.title,
                 description = it.description,
             )
-        }.sortedBy { it.startMs }
+        }
+        val rows = mergeProviderRows(providerRows[channel.id]?.rows.orEmpty(), answer, now, channel.catchup)
         providerRows[channel.id] = CachedRows(now, rows)
         rows
     }
@@ -459,6 +461,21 @@ class LiveEpgReader(
     /** The programme airing at [at] in start-ordered rows: the latest to have started, if two overlap. */
     private fun List<EpgProgrammeEntity>.onAirAt(at: Long): EpgProgrammeEntity? =
         lastOrNull { it.startMs <= at && it.stopMs > at }
+}
+
+/** A short guide replaces the schedule from its first start, but may omit the entire past. */
+internal fun mergeProviderRows(
+    remembered: List<EpgProgrammeEntity>,
+    answer: List<EpgProgrammeEntity>,
+    now: Long,
+    catchup: Boolean,
+): List<EpgProgrammeEntity> {
+    val cutoff = now - (if (catchup) EpgRepository.WINDOW_BACK_MS else EpgRepository.RECENT_PAST_MS)
+    val first = answer.minOfOrNull { it.startMs }
+    val history = remembered.filter {
+        it.stopMs >= cutoff && (if (first == null) it.startMs <= now else it.stopMs <= first)
+    }
+    return (history + answer).distinctBy { it.startMs }.sortedBy { it.startMs }
 }
 
 /** A stored programme as a schedule row; its id lets a screen open the full programme (details, synopsis). */

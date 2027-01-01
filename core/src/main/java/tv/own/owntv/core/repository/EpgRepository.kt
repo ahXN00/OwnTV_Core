@@ -1096,7 +1096,7 @@ class EpgRepository(
         // Keep up to ~7 days of just-aired programmes so the Guide can browse a long catch-up archive
         // (still bounded, and ultimately limited by how much past data the EPG feed actually provides —
         // many xmltv.php feeds only return 1–2 days of past programmes, so storage rarely reaches 7 days).
-        private const val WINDOW_BACK_MS = 7L * 24 * 60 * 60 * 1000
+        internal const val WINDOW_BACK_MS = 7L * 24 * 60 * 60 * 1000
 
         /**
          * How much finished guide a channel that cannot replay it keeps.
@@ -1105,7 +1105,7 @@ class EpgRepository(
          * ended, so it needs to cover a long film and nothing more. Everything past this is history
          * no user of that channel has any way to watch.
          */
-        private const val RECENT_PAST_MS = 6L * 60 * 60 * 1000
+        internal const val RECENT_PAST_MS = 6L * 60 * 60 * 1000
         // WINDOW_AHEAD_MS used to be a hard-coded 48h here. It is now [SettingsRepository.guideDaysToKeep],
         // because two days was throwing away most of what providers actually send: the grid could only
         // scroll two days, and two days after a sync the guide was empty. See [guideAheadMs].

@@ -19,6 +19,7 @@ import tv.own.owntv.core.customize.SectionCustomizations
 import tv.own.owntv.core.database.dao.EpgDao
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.database.entity.ChannelEntity
+import tv.own.owntv.core.database.entity.EpgProgrammeEntity
 import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.epg.EpgSourceStore
 import tv.own.owntv.core.model.SourceType
@@ -37,6 +38,53 @@ class LiveEpgCacheTest {
     private val minute = 60_000L
     private var time = System.currentTimeMillis()
     private val show = XtEpgEntry("News", null, startMs = 0, stopMs = 30 * minute)
+
+    private fun row(start: Long, stop: Long) = EpgProgrammeEntity(
+        sourceId = 1, epgChannelId = "news", startMs = start, stopMs = stop, title = "News",
+    )
+
+    @Test
+    fun `a coming only guide keeps the programme that just finished`() {
+        val before = row(0, minute)
+        val next = row(minute, 2 * minute)
+        assertEquals(listOf(before, next), mergeProviderRows(listOf(before), listOf(next), minute, false))
+    }
+
+    @Test
+    fun `a refreshed schedule wins without overlaps or duplicates`() {
+        val old = listOf(row(0, 2 * minute), row(2 * minute, 3 * minute))
+        val current = row(minute, 2 * minute)
+        val next = old.last().copy(title = "Sport")
+        val answer = listOf(next, current, current)
+        assertEquals(listOf(current, next), mergeProviderRows(old, answer, minute, false))
+    }
+
+    @Test
+    fun `a provider's programmes that overlap by a minute all stay`() {
+        val answer = listOf(row(0, 31 * minute), row(30 * minute, 60 * minute))
+        assertEquals(answer, mergeProviderRows(emptyList(), answer, minute, false))
+    }
+
+    @Test
+    fun `finished rows expire after six hours or seven days for catchup`() {
+        val hour = 60 * minute
+        for ((catchup, limit) in listOf(false to 6 * hour, true to 7 * 24 * hour)) {
+            val recent = row(0, minute)
+            val old = row(-minute, 0)
+            val next = row(limit + minute, limit + 2 * minute)
+            assertEquals(
+                listOf(recent, next),
+                mergeProviderRows(listOf(old, recent), listOf(next), limit + minute, catchup),
+            )
+        }
+    }
+
+    @Test
+    fun `an empty answer keeps only programmes already started`() {
+        val started = listOf(row(0, minute), row(minute, 2 * minute))
+        val remembered = started + row(2 * minute, 3 * minute)
+        assertEquals(started, mergeProviderRows(remembered, emptyList(), minute, false))
+    }
 
     @Test
     fun `a fresh entry whose programme is still on air is used`() {
