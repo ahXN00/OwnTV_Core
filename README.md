@@ -122,7 +122,7 @@ have numbers that can disagree.
 
 ## 🧱 Tech stack
 
-Kotlin 2.5.0 · AGP 9.5.3 · Room 2.8.5 · SQLite 3.50 (bundled) · Media3 1.11.1 · libmpv ·
+Kotlin 2.5.0 · AGP 9.5.3 · Room 2.8.5 · SQLite 3.50 (bundled) · Media3 1.11.2 · libmpv ·
 Koin 4.2.2 · OkHttp 5 · Coroutines 1.11.0 · WorkManager · DataStore · Paging 3 · KSP 2.3.16 ·
 minSdk 26
 
