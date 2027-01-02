@@ -197,6 +197,7 @@ class HomeFeedReader(
     private val profileDao: ProfileDao,
     private val trendingDao: TrendingDao,
     private val guide: GuideReader,
+    private val homeHidden: HomeHidden,
 ) {
     suspend fun load(profileId: Long): HomeFeed = withContext(Dispatchers.IO) {
         coroutineScope {
@@ -218,6 +219,7 @@ class HomeFeedReader(
             val seriesIds = seriesIdsAsync.await()
 
             // Hidden items / hidden categories (per profile) never surface on Home either.
+            homeHidden.bringBackWatched(profileId)
             val hidden = hiddenState(profileId, allIdsAsync.await().toList())
             // Trending and the recent-live query are independent of each other too.
             val recentLiveAsync = async {
@@ -334,9 +336,12 @@ class HomeFeedReader(
     }
 
     private suspend fun hiddenState(profileId: Long, sourceIds: List<Long>): HiddenState {
-        val live = customize.observeVisible(profileId, MediaType.LIVE).first()
-        val movie = customize.observeVisible(profileId, MediaType.MOVIE).first()
-        val series = customize.observeVisible(profileId, MediaType.SERIES).first()
+        // What was taken off Home only counts as hidden here, and nowhere else.
+        suspend fun section(type: MediaType) =
+            customize.observeVisible(profileId, type).first().let { it.copy(hiddenItems = it.hiddenItems + it.homeHidden) }
+        val live = section(MediaType.LIVE)
+        val movie = section(MediaType.MOVIE)
+        val series = section(MediaType.SERIES)
         val isKidsProfile = profileDao.getById(profileId)?.isKids == true
         // A folder the user hid but follows in a category of their own still belongs on Home.
         suspend fun catIds(type: MediaType, cust: SectionCustomizations): Set<Long> {
@@ -407,7 +412,14 @@ class HomeFeedReader(
             .associateBy { it.id }
         val seriesRows = seriesDao.getSeriesByIds(snapshots.filter { it.mediaType == MediaType.SERIES }.map { it.providerItemId })
             .associateBy { it.id }
-        val resolved = snapshots.mapNotNull { snapshot ->
+        // A title taken off Home goes with all its versions, or the next one would take its place.
+        val offHome = snapshots.filter { s ->
+            when (s.mediaType) {
+                MediaType.MOVIE -> movieRows[s.providerItemId]?.let { CustomizeKeys.movie(it) in hidden.movie.homeHidden } == true
+                else -> seriesRows[s.providerItemId]?.let { CustomizeKeys.series(it) in hidden.series.homeHidden } == true
+            }
+        }.mapTo(HashSet()) { it.mediaType to it.tmdbId }
+        val resolved = snapshots.filter { (it.mediaType to it.tmdbId) !in offHome }.mapNotNull { snapshot ->
             when (snapshot.mediaType) {
                 MediaType.MOVIE -> movieRows[snapshot.providerItemId]
                     ?.takeIf { it.sourceId in movieSourceIds }

@@ -149,6 +149,9 @@ data class SectionCustomizations(
     /** Derived, never stored: the locked categories the PIN has not opened this session, hidden or
      *  not. [CategoryLockView] folds them into [hiddenCategories]. */
     val sealedCategories: Set<String> = emptySet(),
+    /** Items taken off Home only: stable key → when, as epoch milliseconds (a string, so it shares the JSON
+     *  map helpers). They stay in their section, History and Favorites; see [tv.own.owntv.core.home.HomeHidden]. */
+    val homeHidden: Map<String, String> = emptyMap(),
     /** Derived, never stored: the part of [sealedCategories] the fold added, i.e. not hidden by the user. */
     val sealHidden: Set<String> = emptySet(),
     /** Derived, never stored: DB ids of the provider folders among [sealedCategories]. */
@@ -188,7 +191,7 @@ data class SectionCustomizations(
         get() = hiddenCategories.isEmpty() && hiddenItems.isEmpty() && categoryNames.isEmpty() &&
             itemNames.isEmpty() && categoryPositions.isEmpty() && epgMatches.isEmpty() &&
             epgShifts.isEmpty() && customCategories.isEmpty() && movedFromOrigin.isEmpty() &&
-            lockedCategories.isEmpty()
+            lockedCategories.isEmpty() && homeHidden.isEmpty()
 }
 
 /**
@@ -258,6 +261,14 @@ class CustomizationStore(private val context: Context, private val locks: Catego
         update(profileId, type) {
             it.copy(hiddenItems = if (hidden) it.hiddenItems + (itemKey to label) else it.hiddenItems - itemKey)
         }
+
+    /** Takes an item off Home, and nowhere else. */
+    suspend fun hideFromHome(profileId: Long, type: MediaType, itemKey: String, at: Long) =
+        update(profileId, type) { it.copy(homeHidden = it.homeHidden + (itemKey to at.toString())) }
+
+    /** Puts items back on Home; null puts back all of the section. */
+    suspend fun showOnHome(profileId: Long, type: MediaType, itemKeys: Set<String>? = null) =
+        update(profileId, type) { it.copy(homeHidden = if (itemKeys == null) emptyMap() else it.homeHidden - itemKeys) }
 
     /** Hide/show a whole span of items in one atomic edit (range select in the Customize items
      *  list). [items] maps stable key → label; the label is only meaningful when hiding. */

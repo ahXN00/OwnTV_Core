@@ -101,4 +101,22 @@ class CustomizationJsonTest {
         val unlinked = CustomizationJson.serialize(mine())
         assertEquals(unlinked, CustomizationJson.keepingLocks(here, unlinked))
     }
+
+    @Test
+    fun `what was taken off Home survives a save, keeps the section, and hides nothing else`() {
+        val kept = SectionCustomizations(homeHidden = mapOf("1:5" to "1000"))
+        assertTrue(!kept.isEmpty)
+        val back = CustomizationJson.parse(CustomizationJson.serialize(kept))
+        assertEquals(mapOf("1:5" to "1000"), back.homeHidden)
+        assertTrue(back.hiddenItems.isEmpty())
+    }
+
+    @Test
+    fun `a merge keeps what is off Home when the file is from before that, and follows one that says so`() {
+        val here = CustomizationJson.serialize(SectionCustomizations(homeHidden = mapOf("1:5" to "1000")))
+        val old = """{"hiddenCats":["1:news"]}"""
+        assertEquals(mapOf("1:5" to "1000"), CustomizationJson.parse(CustomizationJson.keepingLocks(here, old)).homeHidden)
+        val shown = CustomizationJson.serialize(SectionCustomizations(hiddenCategories = setOf("1:news")))
+        assertEquals(shown, CustomizationJson.keepingLocks(here, shown))
+    }
 }
