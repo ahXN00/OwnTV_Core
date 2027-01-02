@@ -13,8 +13,23 @@ internal class TsJoin {
     /** What the stream clock says, or would say, at the start of the programme. */
     var startMs: Long? = null
 
+    /** How much was written, added up step by step: a channel whose clock starts over, or that was away for
+     *  a while, adds nothing for the jump. */
+    var writtenMs = 0L
+        private set
+
+    fun advanceTo(now: Long) {
+        clockMs?.let { before -> if (now - before in 1..MAX_STEP_MS) writtenMs += now - before }
+        clockMs = now
+    }
+
     /** How much of the programme is in the file. */
     val savedMs: Long? get() = clockMs?.let { now -> startMs?.let { now - it } }
+
+    private companion object {
+        /** More than this between two reads is a gap or another clock, not video. */
+        const val MAX_STEP_MS = 10_000L
+    }
 }
 
 /**
@@ -65,7 +80,8 @@ internal class TsRecorder(
         if (joining) join(bytes, length) else watch(bytes, length)
         // A lone sync byte in some other kind of stream can look like a packet; a stream of them cannot.
         if (cutter.synced && cutter.writtenPcrMs >= 0 && cutter.discardedBytes < fed / 20) {
-            memory.clockMs = cutter.writtenPcrMs
+            if (memory.clockMs == null) memory.clockMs = cutter.firstPcrMs
+            memory.advanceTo(cutter.writtenPcrMs)
             if (memory.startMs == null) memory.startMs = cutter.firstPcrMs
             memory.flagsKeyframes = cutter.flaggedRandomAccess
         }

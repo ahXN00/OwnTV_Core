@@ -345,7 +345,12 @@ class RecordingEngine(
             Capture(RecordingOutput(target, RecordingParts(context, target), fileLimitOf(target)), row.stopMs).also {
                 if (row.status == RecordingStatus.RECORDING && RecordingSchedule.isCatchUp(row) &&
                     (it.bytes > 0 || join.hasFiles(id, target) || keptOnShare(row, target))
-                ) it.restore(checkpoint(row))
+                ) {
+                    it.restore(checkpoint(row))
+                    it.lengthKnown = it.ts.savedMs != null || it.mediaMs != null
+                } else if (row.status == RecordingStatus.RECORDING && row.bytes > 0) {
+                    it.lengthKnown = false
+                }
             }
         }
         recordingDao.updateProgress(
@@ -769,12 +774,11 @@ class RecordingEngine(
 
         override fun end(track: HlsTrack, segment: HlsMediaPlaylist.Segment, complete: Boolean) {
             capture.pair?.close() ?: output.endSegment(complete)
-            if (complete && RecordingSchedule.isCatchUp(row)) {
-                if (track == HlsTrack.MAIN) {
-                    capture.mediaMs = (capture.mediaMs ?: 0L) + (segment.durationSecs * 1000).toLong()
-                }
-                capture.save(checkpoint(row), track, segment.sequence)
+            if (!complete) return
+            if (track == HlsTrack.MAIN) {
+                capture.mediaMs = (capture.mediaMs ?: 0L) + (segment.durationSecs * 1000).toLong()
             }
+            if (RecordingSchedule.isCatchUp(row)) capture.save(checkpoint(row), track, segment.sequence)
         }
 
         override fun finished() = output.close()
@@ -915,7 +919,7 @@ class RecordingEngine(
             captures[row.id]?.takeIf { it.ts.savedMs != null }?.save(checkpoint(row))
         }
         writeProgress(row, bytes, path)
-        onProgress(RecordingProgress(row.id, row.title, row.channelName, bytes, row.stopMs))
+        onProgress(RecordingProgress(row.id, row.title, row.channelName, bytes, row.stopMs, captures[row.id]?.lengthMs(RecordingSchedule.isCatchUp(row))))
     }
 
     private suspend fun writeProgress(row: RecordingEntity, bytes: Long, path: String, endedAt: Long? = null) = recordingDao.updateProgress(
@@ -1150,7 +1154,18 @@ class RecordingEngine(
         var wholeArchive = false
         var mediaMs: Long? = null
         var isDash = false
+
+        /** False when the file already held something whose length was not kept. */
+        var lengthKnown = true
         private val saved = BooleanArray(2)
+
+        /** How much video is in the file, or null when that cannot be told. */
+        fun lengthMs(catchUp: Boolean): Long? = when {
+            !lengthKnown -> null
+            catchUp -> ts.savedMs ?: mediaMs
+            ts.clockMs == null -> mediaMs
+            else -> ts.writtenMs + (mediaMs ?: 0L)
+        }?.coerceAtLeast(0L)
 
         // Save the clocks and both segment cursors together. The sink closes a segment just before
         // the source advances its cursor, so include the segment that just finished.

@@ -296,4 +296,19 @@ class TsRecorderTest {
         HlsPair(temp = { File(dir, "temp-$it.part") }, limitBytes = null).header(0, "X".toByteArray())
         assertEquals("X", File(dir, "temp-6.part").readText())
     }
+
+    @Test
+    fun `the saved length grows with the video, and a gap or a clock that starts over adds nothing`() {
+        val memory = TsJoin()
+        val output = output()
+        record(memory, output, ts(100_000, 120_500))
+        assertEquals(20_000L, memory.writtenMs)
+        // Half a minute is missing, then ten seconds more. The read the gap falls into is not counted.
+        record(memory, output, ts(150_000, 160_500))
+        assertTrue("${memory.writtenMs}", memory.writtenMs in 27_000L..30_000L)
+        // The clock starts over.
+        val before = memory.writtenMs
+        record(memory, output, ts(1_000, 2_500))
+        assertTrue("${memory.writtenMs}", memory.writtenMs in before..before + 2_000L)
+    }
 }

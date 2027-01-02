@@ -375,7 +375,14 @@ class TvHomeRepository(
         val program = WatchNextProgram.Builder()
             .setWatchNextType(watchNextType)
             .setType(TvContractCompat.PreviewProgramColumns.TYPE_TV_EPISODE)
-            .setTitle(episode.name.ifBlank { show.name })
+            // The show is the title; the episode goes in its own columns. Launchers that read only the
+            // title showed "S06E22" with no word of which show it was.
+            .setTitle(show.name)
+            .apply {
+                if (episode.name.isNotBlank()) setEpisodeTitle(episode.name)
+                setSeasonNumber(episode.seasonNumber)
+                if (episode.episodeNumber > 0) setEpisodeNumber(episode.episodeNumber)
+            }
             .setDescription(buildList {
                 add(show.name)
                 add(renderContext.getString(R.string.player_season_number, episode.seasonNumber))

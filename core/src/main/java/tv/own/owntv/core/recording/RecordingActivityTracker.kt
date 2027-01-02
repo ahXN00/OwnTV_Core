@@ -12,6 +12,8 @@ data class RecordingProgress(
     val bytes: Long,
     /** When the recording is due to stop, so the pill can say how much is left rather than how big it is. */
     val stopMs: Long,
+    /** How much video is in the file so far; null when that cannot be told. */
+    val savedMs: Long? = null,
 )
 
 /**

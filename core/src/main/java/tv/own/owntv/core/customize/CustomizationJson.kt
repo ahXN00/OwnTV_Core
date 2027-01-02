@@ -23,6 +23,7 @@ internal object CustomizationJson {
                 customCategories = o.optJSONArray("customCats").toCustomCategories(),
                 movedFromOrigin = o.optJSONObject("movedFrom").toStringMap(),
                 lockedCategories = o.optJSONArray("lockedCats").toStringSet(),
+                homeHidden = o.optJSONObject("homeHidden").toStringMap(),
             )
         }.getOrDefault(SectionCustomizations())
     }
@@ -37,6 +38,8 @@ internal object CustomizationJson {
         put("epgShift", JSONObject(c.epgShifts as Map<*, *>))
         put("movedFrom", JSONObject(c.movedFromOrigin as Map<*, *>))
         put("lockedCats", JSONArray(c.lockedCategories.toList()))
+        // Written even when empty: its absence marks a file from before items could be hidden from Home only.
+        put("homeHidden", JSONObject(c.homeHidden as Map<*, *>))
         put(
             "customCats",
             JSONArray(c.customCategories.map {
@@ -53,7 +56,7 @@ internal object CustomizationJson {
      * one; a lock the incoming side holds is added.
      *
      * A custom category's linked folders are kept as well when the incoming blob says nothing about them,
-     * which is a file or a device from before they existed.
+     * which is a file or a device from before they existed. So is the list of items hidden from Home.
      */
     fun keepingLocks(existing: String?, incoming: String): String {
         val held = parse(existing)
@@ -63,9 +66,12 @@ internal object CustomizationJson {
         val merged = next.copy(
             lockedCategories = next.lockedCategories + held.lockedCategories,
             customCategories = next.customCategories.map { if (it.id in silent) it.copy(folders = linked[it.id].orEmpty()) else it },
+            homeHidden = if (held.homeHidden.isEmpty() || saysHomeHidden(incoming)) next.homeHidden else held.homeHidden,
         )
         return if (merged == next) incoming else serialize(merged)
     }
+
+    private fun saysHomeHidden(raw: String): Boolean = runCatching { JSONObject(raw).has("homeHidden") }.getOrDefault(false)
 
     private fun categoriesWithoutLinkField(raw: String): Set<String> = runCatching {
         val cats = JSONObject(raw).optJSONArray("customCats") ?: return emptySet()

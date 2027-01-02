@@ -35,9 +35,16 @@ import java.io.IOException
  */
 class UpdateManager(
     private val context: Context,
-    private val client: OkHttpClient,
+    client: OkHttpClient,
     private val settings: tv.own.owntv.core.settings.SettingsRepository,
 ) {
+    /**
+     * The shared client never sends a request again by itself. GitHub closes a connection that was idle for a
+     * while, so the next check or download went out on a dead one and failed once. This one opens a new
+     * connection then; everything else (pool, proxy, DNS) is shared.
+     */
+    private val client: OkHttpClient = client.newBuilder().retryOnConnectionFailure(true).build()
+
     data class UpdateInfo(val version: String, val notes: String, val apkUrl: String)
 
     sealed interface Failure {

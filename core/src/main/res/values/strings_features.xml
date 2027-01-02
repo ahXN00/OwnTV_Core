@@ -152,6 +152,8 @@
     <string name="home_no_rows">All Home rows are hidden.</string>
     <!-- Translators: Instructional text when Home rows are hidden. Directs to Settings. -->
     <string name="home_enable_rows">Turn rows back on in Settings \u2192 Home screen.</string>
+    <!-- Translators: Menu option on a Home card: take the film, series or channel off the Home screen only. It stays in its own section, in History and in Favorites. -->
+    <string name="home_hide">Hide from Home</string>
     <!-- Translators: Empty-state message on the Home screen before any watch history exists. -->
     <string name="home_start_watching">Start watching to see your activity here.</string>
     <!-- Translators: Empty-state message for the continue-watching row when no history exists. -->
@@ -438,6 +440,10 @@
     <string name="recording_stopped_named">Recording stopped: <xliff:g id="title">%1$s</xliff:g></string>
     <!-- Translators: Line in the status pill while a programme on a channel locked with the PIN is being recorded; its name stays hidden until the PIN opens the category. -->
     <string name="recording_pill_line_locked">Recording from a locked category</string>
+    <!-- Translators: How much video a running recording holds so far, in the status pill, e.g. "12 s". Abbreviated. -->
+    <string name="recording_length_seconds"><xliff:g id="seconds">%1$d</xliff:g> s</string>
+    <!-- Translators: How much video a running recording holds so far, in the status pill, e.g. "1 min 12 s". Abbreviated. -->
+    <string name="recording_length_minutes_seconds"><xliff:g id="minutes">%1$d</xliff:g> min <xliff:g id="seconds">%2$d</xliff:g> s</string>
     <!-- Translators: Warning shown when a new recording would overlap one already scheduled, and the provider has no spare connection. "programme" is the other recording's title. -->
     <string name="recording_clash_with">Clashes with <xliff:g id="programme">%1$s</xliff:g></string>
     <!-- Translators: Heading of the Recording group on the settings screen. -->
